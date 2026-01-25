@@ -1,0 +1,4 @@
+langchain_huggingface
+python-dotenv
+tree_sitter
+tree_sitter_python
