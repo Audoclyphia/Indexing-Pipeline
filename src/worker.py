@@ -1,0 +1,97 @@
+"""
+Indexing Pipeline Worker
+
+Consumes tasks from RabbitMQ (from GitHub backend) and processes them
+through the indexing pipeline, then publishes results for the Multi-Agents service.
+"""
+
+import logging
+import signal
+import sys
+from typing import Dict, Any, Optional
+
+from src.services.messageQueue import get_mq_service, RabbitMQService
+from src.schemas.entities.task import DocumentationTask
+from src.schemas.enums.task_type import TaskStatus
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+
+def process_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
+    """
+    Process a documentation task through the indexing pipeline.
+    
+    Args:
+        task: The documentation task to process
+        
+    Returns:
+        Result dict with status and any generated data
+    """
+    logger.info(f"📥 Processing task: {task.task_id}")
+    logger.info(f"   Repository: {task.repository.full_name}")
+    logger.info(f"   Task type: {task.metadata.task_type}")
+    
+    try:
+        # TODO: Implement actual indexing pipeline processing
+        # 1. Parse files
+        # 2. Generate embeddings
+        # 3. Write to knowledge graph
+        # 4. Return indexed data for Multi-Agents service
+        
+        logger.info(f"✅ Task {task.task_id} processed successfully")
+        
+        return {
+            "status": TaskStatus.COMPLETED,
+            "task_id": str(task.task_id),
+            "message": "Indexing completed successfully"
+        }
+        
+    except Exception as e:
+        logger.error(f"❌ Task {task.task_id} failed: {e}")
+        return {
+            "status": TaskStatus.FAILED,
+            "task_id": str(task.task_id),
+            "error": str(e)
+        }
+
+
+def main():
+    """Main entry point for the worker."""
+    logger.info("🚀 Starting Indexing Pipeline Worker...")
+    
+    # Get RabbitMQ service
+    mq_service = get_mq_service()
+    
+    # Setup graceful shutdown
+    def signal_handler(sig, frame):
+        logger.info("🛑 Shutdown signal received, stopping worker...")
+        mq_service.disconnect()
+        sys.exit(0)
+    
+    signal.signal(signal.SIGINT, signal_handler)
+    signal.signal(signal.SIGTERM, signal_handler)
+    
+    try:
+        # Connect to RabbitMQ
+        mq_service.connect()
+        
+        # Start consuming tasks
+        logger.info("👂 Listening for tasks...")
+        mq_service.start_consuming(process_task)
+        
+    except KeyboardInterrupt:
+        logger.info("🛑 Worker stopped by user")
+    except Exception as e:
+        logger.error(f"❌ Worker error: {e}")
+        raise
+    finally:
+        mq_service.disconnect()
+
+
+if __name__ == "__main__":
+    main()
