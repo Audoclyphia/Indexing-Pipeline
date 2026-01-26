@@ -45,11 +45,11 @@ class Node(BaseModel):
     name: str = Field(..., description="The symbol name (e.g., 'processRequest')")
     kind: NodeKind
     file_path: str = Field(..., description="Relative path from repo root")
-    language: str = Field(..., description="python, typescript, go, etc.")
+    language: Optional[str] = Field(None, description="python, typescript, go, etc.")
     
     # Content
-    code_snippet: str = Field(
-        ..., 
+    code_snippet: Optional[str] = Field(
+        None, 
         description="The raw source code, used for embedding generation.",
         # repr=False  # Exclude from string representation (logs) to keep them clean
     )

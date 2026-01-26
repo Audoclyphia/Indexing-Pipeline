@@ -14,7 +14,7 @@ def main():
 
     res = []
 
-    res.append(parser.parse("person.py", """
+    res.append(parser.parse("folder1/folder2/person.py", """
                        from folder1.folder2.main3 import Human
 
 class Person:
@@ -39,7 +39,11 @@ def add(x, y):
     
     print("linked = ", linked)
     
-    print("parser results = " , res)
+    relations = []
+    
+    for r in res: 
+        relations.extend(r.relations)
+    print("ALL = ", relations)
 
 main()
 

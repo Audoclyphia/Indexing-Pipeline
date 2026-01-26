@@ -1,28 +1,44 @@
+import json
+from pydantic import ValidationError
+from src.schemas.node import SemanticSummary, Node
 from src.core.config import Settings
-
-from src.schemas.node import Node
 
 class SemanticEngine:
     def __init__(self, config: Settings = None):
         self.config = config if config else Settings()
 
-    def generate(self, node: Node):
+    def generate(self, node: Node) -> SemanticSummary:
         llm = self.config.get_llm()
-        prompt_content = f"""You are an AI technical writer. Your task is to provide a high-level semantic analysis of the following code snippet. This analysis will be used as context to help write project documentation.
 
-    Your analysis MUST:
-    1.  Describe the code's purpose, functionality, and business logic in clear, plain English.
-    2.  Focus only on what the code is intended to *do* and its role within a system.
+        schema_hint = {
+            "purpose": "string",
+            "side_effects": "string|null",
+            "complexity_score": "High|Medium|Low|null",
+            "technical_tags": ["string", "..."],
+            "extracted_claims": ["string", "..."],
+        }
 
-    Your analysis MUST NOT:
-    1.  Identify, mention, or allude to any potential code errors, bugs, or syntax issues.
-    2.  Provide any suggestions, optimizations, refactoring ideas, or critiques of code style or quality.
-    3.  Include any code snippets in your analysis.
+        prompt_content = f"""
+You are an AI technical writer. Produce a high-level semantic analysis of the code.
 
-    Based *only* on these rules, analyze the following code:
+Return ONLY valid JSON (no markdown, no extra text) matching this shape:
+{json.dumps(schema_hint, indent=2)}
 
-    ```
-    {node.code_snippet}
-    ```
-    """
-        return llm.call(prompt_content)
+Rules:
+- Do not mention bugs, errors, or syntax issues.
+- Do not suggest improvements or refactors.
+- Do not include code snippets.
+
+Code:
+{node.code_snippet}
+""".strip()
+
+        raw = llm.call(prompt_content)  # expected to be JSON text
+
+        # Parse + validate into your Pydantic model
+        try:
+            return SemanticSummary.model_validate_json(raw)
+        except ValidationError:
+            # If your LLM sometimes wraps JSON in text, you can add a cleanup step here
+            # or implement a retry with a "return only JSON" correction prompt.
+            raise

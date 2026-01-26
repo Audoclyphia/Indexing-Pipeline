@@ -5,6 +5,7 @@ from typing import List, Dict, Any, Optional
 from src.schemas.node import Node
 from src.schemas.relation import Relation
 from src.schemas.relation import UnClearRelation
+from src.core.config import Settings
 
 @dataclass
 class ParserResult:
@@ -18,6 +19,9 @@ class ParserBase(ABC):
     Parser interface: given a file path and its content produce nodes and relations.
     Implementations should produce stable_uri values that can be used to persist and re-link.
     """
+    def __init__(self, config: Settings):
+        self.config = config
+        self.repo_id = self.config.repo_id
 
     @abstractmethod
     def parse(self, file_path: str, content: str) -> ParserResult:
@@ -25,5 +29,5 @@ class ParserBase(ABC):
 
     def _make_stable_uri(self, file_path: str, kind: str, name: str) -> str:
         # Deterministic stable URI used across re-indexes.
-        # Keep simple: <file_path>#<kind>:<name>
-        return f"{file_path}#{kind}:{name}"
+        # URI: repo://<repo_id>/<file_path>#<kind>:<name>
+        return f"repo://{self.repo_id}/{file_path}#{kind}:{name}"

@@ -28,11 +28,34 @@ class PythonParser(ParserBase):
             nodes: List[Node] = []
             relations: List[Relation] = []
             
+            # Create Root File Node
+            file_uri = self._make_stable_uri(file_path=file_path, kind="FILE", name=name)
+            
+            path_parts = file_path.split('/')
+            
+            for i in range(0, len(path_parts)):
+                if (i != len(path_parts) - 1):
+                    dir_name = path_parts[i]
+                    current_uri = self._make_stable_uri(file_path='/'.join(path_parts[:i+1]), kind="MODULE", name=dir_name)
+                    
+                    if not any(n.uri == current_uri for n in nodes):
+                        nodes.append(Node(
+                            uri=current_uri, name=dir_name, kind=NodeKind("MODULE"),
+                            file_path='/'.join(path_parts[:i+1])
+                        ))
+                else:
+                    current_uri = file_uri
+                    
+                if i > 0:
+                    parent_dir_uri = self._make_stable_uri(file_path='/'.join(path_parts[:i]), kind="MODULE", name=path_parts[i-1])
+                    relations.append(Relation(src=parent_dir_uri, dst=current_uri, type="CONTAINS"))
+                
+                    
+            
             # Map names to URIs within this file scope for local resolution
             local_scope: Dict[str, str] = {} 
 
-            # Create Root File Node
-            file_uri = self._make_stable_uri(file_path=file_path, kind="FILE", name=name)
+            
             nodes.append(Node(
                 uri=file_uri, name=name, kind=NodeKind("FILE"),
                 file_path=file_path, language="python", code_snippet=content
