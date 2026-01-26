@@ -6,3 +6,5 @@ pydantic_settings
 chromadb
 langchain_community
 neo4j
+pika
+protobuf

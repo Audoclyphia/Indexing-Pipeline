@@ -1,33 +1,90 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import Field
 from dotenv import load_dotenv
+from functools import lru_cache
+from typing import TYPE_CHECKING, Optional
 import os
 
-from src.services.llm.base import LLMBase
-from src.services.embedding.base import EmbeddingBase
-from src.services.knowledge_graph.base import KnowledgeGraphBase
-
-from src.services.llm.huggingface import HuggingFace
-from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
-from src.services.knowledge_graph.neo4j import Neo4jKnowledgeGraph
+# Only import for type hints, not at runtime (avoids chromadb loading)
+if TYPE_CHECKING:
+    from src.services.llm.base import LLMBase
+    from src.services.embedding.base import EmbeddingBase
+    from src.services.knowledge_graph.base import KnowledgeGraphBase
 
 
+# Load .env file before settings are initialized
 load_dotenv()
 
+
+class RabbitMQSettings(BaseSettings):
+    """RabbitMQ connection settings."""
+    model_config = SettingsConfigDict(
+        env_prefix="RABBITMQ_",
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore"
+    )
+    
+    url: str = Field(
+        default="amqp://guest:guest@localhost:5672/",
+        description="RabbitMQ connection URL"
+    )
+    generation_queue: str = Field(
+        default="audoc_indexing",
+        description="Queue for receiving indexing tasks from GitHub backend"
+    )
+    results_queue: str = Field(
+        default="audoc_generation",
+        description="Queue for sending results to Multi-Agents service"
+    )
+    prefetch_count: int = Field(
+        default=1,
+        description="Number of messages to prefetch"
+    )
+
+
 class Settings(BaseSettings):
-    def __init__(self, llm_model: LLMBase = None, embed_model: EmbeddingBase = None, knowledge_graph: KnowledgeGraphBase = None):
-        self.llm_model = llm_model if llm_model else HuggingFace()
-        self.embed_model = embed_model if embed_model else SentenceTransformerEmbedding()
-        self.knowledge_graph = knowledge_graph if knowledge_graph else Neo4jKnowledgeGraph()
-        self.supported_languages = {"python" : ["py"]}
-        self.dependency_file_names = ["requirements.txt", "Pipfile", "pyproject.toml"]
-        self.irrelevant_directories = ["__pycache__", ".venv", "venv", ".git"]
-        
-        
-    def get_llm(self):
-        return self.llm_model
+    """Main application settings."""
     
-    def get_embed_model(self):
-        return self.embed_model
+    # RabbitMQ settings
+    rabbitmq: RabbitMQSettings = Field(default_factory=RabbitMQSettings)
     
-    def get_knowledge_graph(self):
-        return self.knowledge_graph
+    # Lazy-loaded services
+    _llm_model: Optional["LLMBase"] = None
+    _embed_model: Optional["EmbeddingBase"] = None
+    _knowledge_graph: Optional["KnowledgeGraphBase"] = None
+    
+    # Configuration
+    supported_languages: dict = {"python": ["py"]}
+    dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml"]
+    irrelevant_directories: list = ["__pycache__", ".venv", "venv", ".git"]
+    
+    class Config:
+        arbitrary_types_allowed = True
+        
+    def get_llm(self) -> "LLMBase":
+        """Lazy-load LLM service."""
+        if self._llm_model is None:
+            from src.services.llm.huggingface import HuggingFace
+            self._llm_model = HuggingFace()
+        return self._llm_model
+    
+    def get_embed_model(self) -> "EmbeddingBase":
+        """Lazy-load embedding service."""
+        if self._embed_model is None:
+            from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
+            self._embed_model = SentenceTransformerEmbedding()
+        return self._embed_model
+    
+    def get_knowledge_graph(self) -> "KnowledgeGraphBase":
+        """Lazy-load knowledge graph service."""
+        if self._knowledge_graph is None:
+            from src.services.knowledge_graph.neo4j import Neo4jKnowledgeGraph
+            self._knowledge_graph = Neo4jKnowledgeGraph()
+        return self._knowledge_graph
+
+
+@lru_cache()
+def get_settings() -> Settings:
+    """Get cached settings instance."""
+    return Settings()
