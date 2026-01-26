@@ -1,5 +1,6 @@
 from src.schemas.node import Node, NodeKind
 from src.schemas.relation import Relation
+from src.schemas.relation import UnClearRelation
 from src.components.parser.base import ParserBase, ParserResult
 import re
 from tree_sitter import Language, Parser
@@ -74,61 +75,109 @@ class PythonParser(ParserBase):
             discover_nodes(tree.root_node, file_uri)
 
             # --- Pass 2: Logic & Dependency Extraction ---
-            self._extract_logic_relations(tree.root_node, file_uri, get_text, relations, local_scope)
-
-            print(relations)
-            pass
+            unclear_relations, extra_relations = self._extract_logic_relations(tree.root_node, file_uri, get_text, name, local_scope)
+            
+            relations.extend(extra_relations)
+            
+            return ParserResult(nodes = nodes, relations = relations, unclear_relations = unclear_relations)
 
         except Exception as e:
             print(f"Error: {e}")
             pass
 
-    def _extract_logic_relations(self, root_node, file_uri, get_text, relations, scope):
+    def _extract_logic_relations(self, root_node, file_uri, get_text, file_name, scope):
         stack = [(root_node, file_uri)]
-        
+        realname_import = {}  # alias -> (real_name, module_dist)
+        relation_mapping = []
+        relations = []
+
         while stack:
             node, context_uri = stack.pop()
 
-            # 1. Inheritance
+            # 1. Inheritance (Remains largely the same, but check scope)
             if node.type == "class_definition":
-                context_uri = scope.get(get_text(node.child_by_field_name("name")), context_uri)
+                class_name = get_text(node.child_by_field_name("name"))
+                context_uri = scope.get(class_name, context_uri)
                 bases = node.child_by_field_name("superclasses")
                 if bases:
                     for base in bases.children:
                         if base.type in ("identifier", "attribute"):
                             base_name = get_text(base)
-                            relations.append(Relation(
-                                src=context_uri, 
-                                dst=scope.get(base_name, f"external://{base_name}"), 
-                                type="INHERITS"
-                            ))
+                            if base_name in realname_import:
+                                real_name, dist = realname_import[base_name]
+                                relation_mapping.append(
+                                UnClearRelation(src=context_uri, node_name=real_name, dist=dist, type="INHERITS")
+                            )
+                            elif base_name in scope:
+                                real_name, dist = base_name, scope.get(base_name, file_uri)
+                                relations.append(Relation(src=context_uri, dst=scope.get(base_name), type="INHERITS"))
+                            
 
-            # 2. Imports (Dependency Mapping)
-            elif node.type in ("import_statement", "import_from_statement"):
-                module_node = node.child_by_field_name("module_name") if node.type == "import_from_statement" else None
-                # Simplification: treat all imports as File-level dependencies
-                dep_name = get_text(module_node) if module_node else get_text(node)
-                relations.append(Relation(src=file_uri, dst=f"external://{dep_name}", type="DEPENDS_ON"))
+                            # 2. Imports 
+            elif node.type == "import_from_statement":
+                module_node = node.child_by_field_name("module_name")
+                dep_name = get_text(module_node) if module_node else ""
 
-            # 3. Functional Calls
+                # Tree-sitter uses the 'name' field for 'from x import y' 
+                # and 'import_list' for 'from x import (y, z)'
+                import_list = node.child_by_field_name("import_list")
+                single_name = node.child_by_field_name("name")
+
+                targets = []
+                if import_list:
+                    # Filter to keep only actual symbols, ignoring '(' ',' and ')'
+                    targets = [c for c in import_list.children 
+                            if c.type in ("identifier", "aliased_import", "dotted_name")]
+                elif single_name:
+                    targets = [single_name]
+                else:
+                    # Fallback for older tree-sitter versions or specific edge cases
+                    targets = [c for c in node.children 
+                            if c.type in ("identifier", "aliased_import", "dotted_name")]
+
+                for imp in targets:
+                    if imp.type == "aliased_import":
+                        real_name = get_text(imp.child_by_field_name("name"))
+                        alias = get_text(imp.child_by_field_name("alias"))
+                    else:
+                        # Covers both 'identifier' and 'dotted_name'
+                        real_name = get_text(imp)
+                        alias = real_name
+
+                    realname_import[alias] = (real_name, dep_name)
+            # 3. Functional Calls (The Critical Fix)
             elif node.type == "call":
                 func_node = node.child_by_field_name("function")
                 if func_node:
-                    call_name = get_text(func_node).split('.')[-1] # Handle self.method -> method
-                    if call_name not in self.BUILTIN_BLACKLIST:
-                        relations.append(Relation(
-                            src=context_uri,
-                            dst=scope.get(call_name, f"symbol://{call_name}"),
-                            type="CALLS"
-                        ))
+                    raw_call_name = get_text(func_node)
+                    call_name = raw_call_name.split('.')
+                    
+                    for i in range(len(call_name) - 1, -1, -1):
+                        if call_name[i] not in self.BUILTIN_BLACKLIST:
+                            # Priority 1: Check if it was imported
+                            if call_name[i] in realname_import:
+                                real_name, dist = realname_import[call_name[i]]
+                                relation_mapping.append(UnClearRelation(src=context_uri, node_name=real_name, dist=dist, type="USES"))
+                                break
+                            
+                            # Priority 2: Check if it is a local class/function defined in this file
+                            elif call_name[i] in scope:
+                                relations.append(Relation(src=context_uri, dst=scope.get(call_name[i]), type="USES"))
+                                break
 
-            # Update context_uri for nested traversal
+            # Update context for nested traversal
             child_context = context_uri
             if node.type == "function_definition":
-                child_context = scope.get(get_text(node.child_by_field_name("name")), context_uri)
+                f_name = get_text(node.child_by_field_name("name"))
+                child_context = scope.get(f_name, context_uri)
+            elif node.type == "class_definition":
+                c_name = get_text(node.child_by_field_name("name"))
+                child_context = scope.get(c_name, context_uri)
 
             for child in reversed(node.children):
                 stack.append((child, child_context))
+                
+        return relation_mapping, relations
 
     def _check_is_endpoint(self, node, get_text_fn):
         parent = node.parent

@@ -4,11 +4,13 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Any, Optional
 from src.schemas.node import Node
 from src.schemas.relation import Relation
+from src.schemas.relation import UnClearRelation
 
 @dataclass
 class ParserResult:
     nodes: List[Node]
     relations: List[Relation]
+    unclear_relations: List[UnClearRelation]
 
 
 class ParserBase(ABC):

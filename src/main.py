@@ -7,98 +7,68 @@ from src.services.llm.base import LLMBase
 from src.services.llm.huggingface import HuggingFace
 
 from src.components.parser.languages.python import PythonParser
+from src.components.parser.linker import Linker
 
 def main():
     parser = PythonParser()
 
-    res = parser.parse("main2.py", """import math
-import json
-from datetime import datetime
+    res = []
 
+    res.append(parser.parse("person.py", """
+                       from folder1.folder2.main3 import Human
 
-class Shape:
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
 
-    def area(self) -> float:
-        raise NotImplementedError("Subclasses must implement area()")
-
-    def perimeter(self) -> float:
-        raise NotImplementedError("Subclasses must implement perimeter()")
+def add(x, y):
+    human = Human()
+    print(human.make_human())
+    return x + y
+    """, "person"))
     
-    def circler(self) -> bool: 
-        raise NotImplementedError("Subclasses must implement circler()")
-
-class Rectangle(Shape):
-
-    def __init__(self, width: float, height: float):
-        self.width = width
-        self.height = height
-
-    def area(self) -> float:
-        return self.width * self.height
-
-    def perimeter(self) -> float:
-        return 2 * (self.width + self.height)
+    res.append(parser.parse("folder1/folder2/main3.py", """
+                            class Human:
+    def make_human():
+        return "Human created"
+        """, "main3"))
     
-    def circler(self):
-        return False
-
-class Circle(Shape):
-
-    def __init__(self, radius: float):
-        self.radius = radius
-
-    def area(self) -> float:
-        return math.pi * self.radius ** 2
-
-    def perimeter(self) -> float:
-        return 2 * math.pi * self.radius
+    linker = Linker()
+    linked = linker.link(res)
     
-    def circler(self):
-        return True
-
-class Square(Shape):
-
-    def __init__(self, radius: float):
-        self.radius = radius
-
-    def area(self) -> float:
-        return math.pi * self.radius ** 2
-
-    def perimeter(self) -> float:
-        return 2 * math.pi * self.radius
+    print("linked = ", linked)
     
-    def circler(self):
-        return False
-
-
-
-
-def shape_summary(shape: Shape) -> dict:
-    return {
-        "type": shape.__class__.__name__,
-        "area": shape.area(),
-        "perimeter": shape.perimeter(),
-        "timestamp": datetime.utcnow().isoformat()
-    }
-
-
-def save_summary(summary: dict, filename: str) -> None:
-    with open(filename, "w", encoding="utf-8") as f:
-        json.dump(summary, f, indent=2)
-
-
-if __name__ == "__main__":
-    circle = Circle(radius=5)
-    rectangle = Rectangle(width=4, height=6)
-
-    for s in (circle, rectangle):
-        info = shape_summary(s)
-        print(f"Shape: {info['type']}")
-        print(f" Area: {info['area']:.2f}")
-        print(f" Perimeter: {info['perimeter']:.2f}")
-        print()
-        save_summary(info, f"{info['type'].lower()}_summary.json")
-""", "main2")
-    print(res)
+    print("parser results = " , res)
 
 main()
+
+# import os
+# from dotenv import load_dotenv
+# from neo4j import GraphDatabase
+
+# load_dotenv()  
+
+# NEO4J_URI = os.getenv("NEO4J_URI")
+# NEO4J_USERNAME = os.getenv("NEO4J_USERNAME")
+# NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
+
+# missing = [k for k,v in {
+#     "NEO4J_URI": NEO4J_URI,
+#     "NEO4J_USERNAME": NEO4J_USERNAME,
+#     "NEO4J_PASSWORD": NEO4J_PASSWORD
+# }.items() if not v]
+
+# if missing:
+#     raise RuntimeError(f"Missing environment variables: {', '.join(missing)}")
+
+# driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USERNAME, NEO4J_PASSWORD))
+
+# def test_connection():
+#     with driver.session() as session:
+#         value = session.run("RETURN 1 AS ok").single()["ok"]
+#         print("Connected, ok =", value)
+
+# if __name__ == "__main__":
+#     test_connection()
+#     driver.close()
