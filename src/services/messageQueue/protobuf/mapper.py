@@ -114,6 +114,8 @@ class ProtobufMapper:
             size=pb_repo.size,
             forks_count=pb_repo.forks_count,
             stargazers_count=pb_repo.stargazers_count,
+            watchers_count=pb_repo.watchers_count,
+            open_issues_count=pb_repo.open_issues_count,
         )
     
     @classmethod
@@ -147,6 +149,7 @@ class ProtobufMapper:
         return FileContent(
             path=pb_content.path,
             content=pb_content.content,
+            name=pb_content.name or "",
             encoding=pb_content.encoding or "utf-8",
             size=pb_content.size,
             sha=pb_content.sha or None,
@@ -258,6 +261,8 @@ class ProtobufMapper:
         pb_repo.size = repo.size
         pb_repo.forks_count = repo.forks_count
         pb_repo.stargazers_count = repo.stargazers_count
+        pb_repo.watchers_count = repo.watchers_count
+        pb_repo.open_issues_count = repo.open_issues_count
         return pb_repo
     
     @classmethod

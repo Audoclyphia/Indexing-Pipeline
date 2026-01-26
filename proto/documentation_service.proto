@@ -69,17 +69,18 @@ message FileChange {
 }
 
 message FileContent {
-  string path = 1;
-  string content = 2;
-  string encoding = 3;  // "base64", "utf-8", etc.
-  int64 size = 4;
-  string sha = 5;
+  string path = 1; // Full path: "src/utils/helper.js"
+  string name = 2; // Filename only: "helper.js"
+  string content = 3;
+  string encoding = 4; // "base64", "utf-8", etc.
+  int64 size = 5;
+  string sha = 6;
 }
 
 message ReadmeFile {
   string path = 1;
   string content = 2;
-  string language = 3;  // e.g., "markdown", "rst"
+  string language = 3; // e.g., "markdown", "rst"
   bool auto_generated = 4;
 }
 
@@ -128,7 +129,7 @@ message TaskMetadata {
   string source_service = 4;
   google.protobuf.Timestamp created_at = 5;
   google.protobuf.Timestamp scheduled_for = 6;
-  int32 priority = 7;  // 0-10, higher = more urgent
+  int32 priority = 7; // 0-10, higher = more urgent
   map<string, string> labels = 8;
 }
 
@@ -141,8 +142,8 @@ message InitializeTask {
   
   // Repository Data
   repeated FileStructure structure = 4;
-  repeated FileContent key_files = 5;  // package.json, requirements.txt, etc.
-  repeated FileContent sample_files = 6;  // Random sample of code files
+  repeated FileContent key_files = 5; // package.json, requirements.txt, etc.
+  repeated FileContent sample_files = 6; // Random sample of code files
   PackageInfo package_info = 7;
   
   // Configuration
@@ -159,7 +160,7 @@ message UpdateTask {
   // Commit Data
   repeated Commit commits = 4;
   repeated FileChange changed_files = 5;
-  map<string, FileContent> file_contents = 6;  // path -> content
+  map<string, FileContent> file_contents = 6; // path -> content
   repeated ReadmeFile current_readme_files = 7;
   
   // Configuration
@@ -185,8 +186,8 @@ message DocumentationConfig {
   bool include_todos = 9;
   
   // Style
-  string tone = 10;  // "technical", "friendly", "concise"
-  string language = 11;  // "en", "es", "fr"
+  string tone = 10; // "technical", "friendly", "concise"
+  string language = 11; // "en", "es", "fr"
   string template_name = 12;
   
   // Advanced
@@ -302,6 +303,9 @@ message TaskResult {
   // Repository Context
   Repository repository = 13;
   string installation_id = 14;
+
+  // For retry support - store the original task
+  optional TaskWrapper original_task = 15;
 }
 
 // ===========================================
@@ -359,7 +363,7 @@ message CancelTaskResponse {
 // ===========================================
 
 message WebhookEvent {
-  string event_type = 1;  // "push", "installation", "pull_request"
+  string event_type = 1; // "push", "installation", "pull_request"
   string delivery_id = 2;
   string signature = 3;
   bytes raw_payload = 4;
