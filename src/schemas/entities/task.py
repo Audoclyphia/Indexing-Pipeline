@@ -62,6 +62,7 @@ class FileChange:
 class FileContent:
     path: str
     content: str
+    name: str = ""  # Filename only (e.g., "helper.js")
     encoding: str = "utf-8"
     size: int = 0
     sha: Optional[str] = None
@@ -70,6 +71,9 @@ class FileContent:
         # Auto-calculate size if not provided
         if self.size == 0 and self.content:
             self.size = len(self.content.encode(self.encoding))
+        # Auto-extract name from path if not provided
+        if not self.name and self.path:
+            self.name = self.path.split('/')[-1]
 
 
 @dataclass

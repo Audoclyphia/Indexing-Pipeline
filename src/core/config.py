@@ -29,17 +29,21 @@ class RabbitMQSettings(BaseSettings):
         default="amqp://guest:guest@localhost:5672/",
         description="RabbitMQ connection URL"
     )
-    generation_queue: str = Field(
+    input_queue: str = Field(
         default="audoc_indexing",
         description="Queue for receiving indexing tasks from GitHub backend"
     )
-    results_queue: str = Field(
+    output_queue: str = Field(
         default="audoc_generation",
         description="Queue for sending results to Multi-Agents service"
     )
     prefetch_count: int = Field(
         default=1,
         description="Number of messages to prefetch"
+    )
+    retry_delay_seconds: int = Field(
+        default=5,
+        description="Delay between reconnection attempts"
     )
 
 
