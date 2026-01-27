@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from functools import lru_cache
 from typing import TYPE_CHECKING, Optional
 import os
+from src.schemas.entities.repository import Repository
 
 # Only import for type hints, not at runtime (avoids chromadb loading)
 if TYPE_CHECKING:
@@ -62,6 +63,8 @@ class Settings(BaseSettings):
     supported_languages: dict = {"python": ["py"]}
     dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml"]
     irrelevant_directories: list = ["__pycache__", ".venv", "venv", ".git"]
+
+    repository: Optional[Repository] = None
     
     class Config:
         arbitrary_types_allowed = True

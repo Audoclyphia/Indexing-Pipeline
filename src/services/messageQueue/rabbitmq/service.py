@@ -374,8 +374,9 @@ class RabbitMQService:
             task = self._task_from_protobuf(wrapper)
             retry_count = wrapper.retry_count
             
+            repo_name = task.repository.full_name if getattr(task, 'repository', None) else "unknown"
             logger.info(f"⚡ Received task: {task.task_id} (type: {task.metadata.task_type.value})")
-            logger.info(f"   Repository: {task.repository.full_name}")
+            logger.info(f"   Repository: {repo_name}")
             
             # Execute the handler (indexing/enrichment logic)
             result = handler(task)

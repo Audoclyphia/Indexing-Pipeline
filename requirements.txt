@@ -8,3 +8,5 @@ langchain_community
 neo4j
 pika
 protobuf
+sentence_transformers
+langchain_neo4j

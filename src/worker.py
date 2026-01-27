@@ -14,6 +14,8 @@ from src.services.messageQueue import get_mq_service, RabbitMQService
 from src.schemas.entities.task import DocumentationTask
 from src.schemas.enums.task_type import TaskStatus
 
+from src.pipeline.orchestrator import Orchestrator
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -32,8 +34,9 @@ def process_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
     Returns:
         Result dict with status and any generated data
     """
+    repo_name = task.repository.full_name if getattr(task, 'repository', None) else "unknown"
     logger.info(f"📥 Processing task: {task.task_id}")
-    logger.info(f"   Repository: {task.repository.full_name}")
+    logger.info(f"   Repository: {repo_name}")
     logger.info(f"   Task type: {task.metadata.task_type}")
     
     try:
@@ -42,6 +45,8 @@ def process_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
         # 2. Generate embeddings
         # 3. Write to knowledge graph
         # 4. Return indexed data for Multi-Agents service
+        orchestrator = Orchestrator(task)
+        orchestrator.run()
         
         logger.info(f"✅ Task {task.task_id} processed successfully")
         
