@@ -18,8 +18,10 @@ class Writer:
         for node in dependencies_nodes:
             relations.append(Relation(src=repository_uri, dst=node.uri, type="DEPENDS"))
         for node in nodes:
-            relations.append(Relation(src=repository_uri, dst=node.uri, type="CONTAINS"))
+            if node.kind in (NodeKind.MODULE, NodeKind.FILE):
+                relations.append(Relation(src=repository_uri, dst=node.uri, type="CONTAINS"))
         self.knowledge_graph.build_graph(repository_node)
+        self.add_nodes(dependencies_nodes)
         self.add_nodes(nodes)
         self.add_relations(relations)
         

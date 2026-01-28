@@ -6,6 +6,7 @@ import re
 from tree_sitter import Language, Parser
 import tree_sitter_python as tspython
 from typing import List, Dict, Tuple
+from src.core.config import Settings
 
 class PythonParser(ParserBase):
     
@@ -14,6 +15,9 @@ class PythonParser(ParserBase):
         'print', 'len', 'range', 'str', 'int', 'dict', 'list', 'set', 'tuple', 
         'enumerate', 'zip', 'getattr', 'setattr', 'hasattr', 'isinstance', 'super'
     }
+    
+    def __init__(self, config: Settings = None):
+        super().__init__(config)
 
     def parse(self, file_path: str, content: str, name: str) -> ParserResult:
         try:
@@ -63,13 +67,15 @@ class PythonParser(ParserBase):
 
             # --- Pass 1: Node Discovery & Structural Hierarchy ---
             # This pass builds the "CONTAINS" tree (File -> Class -> Function)
-            def discover_nodes(cursor, parent_uri):
+            def discover_nodes(cursor, parent_uri, parent_name=""):
                 for child in cursor.children:
                     current_uri = parent_uri
+                    current_name = parent_name
                     
                     if child.type == "class_definition":
                         c_name = get_text(child.child_by_field_name("name"))
                         current_uri = self._make_stable_uri(file_path=file_path, kind="CLASS", name=c_name)
+                        current_name = c_name
                         
                         nodes.append(Node(
                             uri=current_uri, name=c_name, kind=NodeKind("CLASS"),
@@ -85,7 +91,9 @@ class PythonParser(ParserBase):
                         kind = "ENDPOINT" if is_ep else "FUNCTION"
                         disp_name = f"{f_name} [{method.upper()}]" if is_ep else f_name
                         
-                        current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=f_name)
+                        # Include parent class name to make URI unique
+                        unique_name = f"{parent_name}.{f_name}" if parent_name else f_name
+                        current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
                         nodes.append(Node(
                             uri=current_uri, name=disp_name, kind=NodeKind(kind),
                             file_path=file_path, language="python", code_snippet=get_text(child)
@@ -93,9 +101,9 @@ class PythonParser(ParserBase):
                         local_scope[f_name] = current_uri
                         relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
 
-                    discover_nodes(child, current_uri)
+                    discover_nodes(child, current_uri, current_name)
 
-            discover_nodes(tree.root_node, file_uri)
+            discover_nodes(tree.root_node, file_uri, "")
 
             # --- Pass 2: Logic & Dependency Extraction ---
             unclear_relations, extra_relations = self._extract_logic_relations(tree.root_node, file_uri, get_text, name, local_scope)
@@ -136,34 +144,24 @@ class PythonParser(ParserBase):
                                 relations.append(Relation(src=context_uri, dst=scope.get(base_name), type="INHERITS"))
                             
 
-                            # 2. Imports 
+            # 2. Imports 
             elif node.type == "import_from_statement":
                 module_node = node.child_by_field_name("module_name")
                 dep_name = get_text(module_node) if module_node else ""
 
-                # Tree-sitter uses the 'name' field for 'from x import y' 
-                # and 'import_list' for 'from x import (y, z)'
-                import_list = node.child_by_field_name("import_list")
-                single_name = node.child_by_field_name("name")
-
+                # Collect all imported symbols
                 targets = []
-                if import_list:
-                    # Filter to keep only actual symbols, ignoring '(' ',' and ')'
-                    targets = [c for c in import_list.children 
-                            if c.type in ("identifier", "aliased_import", "dotted_name")]
-                elif single_name:
-                    targets = [single_name]
-                else:
-                    # Fallback for older tree-sitter versions or specific edge cases
-                    targets = [c for c in node.children 
-                            if c.type in ("identifier", "aliased_import", "dotted_name")]
+                for child in node.children:
+                    if child.type in ("identifier", "aliased_import"):
+                        targets.append(child)
+                    elif child.type == "dotted_name" and child != module_node:
+                        targets.append(child)
 
                 for imp in targets:
                     if imp.type == "aliased_import":
                         real_name = get_text(imp.child_by_field_name("name"))
                         alias = get_text(imp.child_by_field_name("alias"))
                     else:
-                        # Covers both 'identifier' and 'dotted_name'
                         real_name = get_text(imp)
                         alias = real_name
 

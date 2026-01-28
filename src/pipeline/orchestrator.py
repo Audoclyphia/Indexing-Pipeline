@@ -47,23 +47,26 @@ class Orchestrator:
         print(f"Starting orchestration for task")
         # phase 1: file processing separate added, modified, deleted files
         self.seprate_files()
-        print(f"Total files to process:")
-        
+        print(f"Total files to process: ", len(self.added_files) + len(self.modified_files) + len(self.deleted_files))
+                
         # phase 2: process code files separate dependency files and code files
         self.check_files(self.added_files)
-        print(f"Total code files to parse: ")
+        print(f"Total code files to parse: ", len(self.code_files))
         
         # phase 3: parsing code files
         self.parsing_code_files(self.code_files)
-        print(f"Total nodes generated:")
+        print(f"Total nodes generated: ", len(self.nodes))
 
-        # phase 4: geneerate semantic analysis for nodes
-        self.semantic_generation()
-        print(f"Semantic generation completed for nodes.")
+        # # phase 4: geneerate semantic analysis for nodes
+        # self.semantic_generation()
+        # print(f"Semantic generation completed for nodes.")
 
         # phase 5: store nodes and relations to knowledge graph
         self.kg_write()
         print(f"Knowledge graph write completed.")
+        
+        # print("Nodes :", self.nodes)
+        # print("Relations :", self.relations)
         
     
     def seprate_files(self):
@@ -92,7 +95,7 @@ class Orchestrator:
 
     def parsing_code_files(self, files):
         for file in files:
-            parser = get_parser_for_language(file.language)
+            parser = get_parser_for_language(file.language, self.settings)
             file_name = file.path.split("/")[-1]
             parser_result = parser.parse(file.path, file.content, file_name)
             self.parser_results.append(parser_result)

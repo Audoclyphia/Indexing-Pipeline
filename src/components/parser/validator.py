@@ -46,6 +46,9 @@ class Validator:
         if relation.type == "INHERITS" and ("CLASS" not in relation.src or "CLASS" not in relation.dst):
             return False, "INHERITS relation must be between CLASS nodes!"
         
+        if relation.src == relation.dst:
+            return False, "Source and destination URIs are the same!"
+        
         return True, "Valid relation."
     
     def remove_duplicate_relations(self, relations: List[Relation]) -> List[Relation]:
@@ -54,6 +57,8 @@ class Validator:
             key = (relation.src, relation.dst, relation.type)
             if key not in unique_relations:
                 unique_relations[key] = relation
+            else:
+                print("Dup Rel: ", relation)
         return list(unique_relations.values())
     
     def remove_duplicate_nodes(self, nodes: List[Node]) -> List[Node]:
@@ -61,6 +66,8 @@ class Validator:
         for node in nodes:
             if node.uri not in unique_nodes:
                 unique_nodes[node.uri] = node
+            else:
+                print("Dup Node: ", node)
         return list(unique_nodes.values())
     
     def validate(self, nodes: List[Node], relations: List[Relation]) -> Tuple[List[Node], List[Relation], List[str]]:
