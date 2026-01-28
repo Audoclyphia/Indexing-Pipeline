@@ -1,15 +1,16 @@
 import os
+from typing import Any, List
 
 from .base import EmbeddingBase
-from typing import Any
+from sentence_transformers import SentenceTransformer
 
-from chromadb.utils import embedding_functions
 
 class SentenceTransformerEmbedding(EmbeddingBase):
     def __init__(self, model_name: str = None):
-        self.model_name = model_name or os.getenv("EMBEDDING_MODEL_NAME")
+        self.model_name = model_name or os.getenv("EMBEDDING_MODEL_NAME", "all-MiniLM-L6-v2")
+        self.model = SentenceTransformer(self.model_name)
 
-        self.model = embedding_functions.SentenceTransformerEmbeddingFunction(model_name=self.model_name)
-
-    def encode(self, text: str) -> Any:
-        return self.model.encode(text)
+    def encode(self, text: str) -> List[float]:
+        """Encode text into an embedding vector."""
+        embedding = self.model.encode(text, convert_to_numpy=True)
+        return embedding.tolist()

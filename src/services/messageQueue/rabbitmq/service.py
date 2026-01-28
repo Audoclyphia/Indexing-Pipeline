@@ -4,9 +4,8 @@ RabbitMQ Messaging Service
 Unified service for handling RabbitMQ communication with protobuf serialization.
 
 Queue Architecture:
-    audoc_generation  ->  AI Generation Service (this service listens here)
-    audoc_results     <-  AI publishes results back
-    audoc_dead_letter <-  Failed messages for analysis
+    audoc_indexing    ->  Indexing Pipeline (this service listens here)
+    audoc_generation  <-  Forwards to Multi-Agents service after indexing
 """
 
 import pika
@@ -386,7 +385,6 @@ class RabbitMQService:
                 # The wrapper contains all the original task data needed for doc generation
                 # Optionally enrich the wrapper with indexed data here if needed
                 self.publish_to_generation(wrapper)
-                logger.info(f"📤 Forwarded task {task.task_id} to generation queue")
             else:
                 # Only publish TaskResult if there's an error
                 self.publish_task_result(

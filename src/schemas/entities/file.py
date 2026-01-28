@@ -9,14 +9,14 @@ import os
 class FileMetadata:
     """Metadata information about a file."""
     path: str
-    size: Optional[int]
+    size: Optional[int] = 0
     encoding: Optional[str] = "utf-8"
     last_modified: Optional[datetime] = None
     is_binary: Optional[bool] = False
     lines_of_code: Optional[int] = 0
 
     def __post_init__(self):
-        if self.size < 0:
+        if self.size is not None and self.size < 0:
             raise ValueError("File size cannot be negative")
 
 

@@ -48,7 +48,7 @@ class Validator:
         
         return True, "Valid relation."
     
-    def remove_duplicate(self, relations: List[Relation]) -> List[Relation]:
+    def remove_duplicate_relations(self, relations: List[Relation]) -> List[Relation]:
         unique_relations = {}
         for relation in relations:
             key = (relation.src, relation.dst, relation.type)
@@ -56,7 +56,7 @@ class Validator:
                 unique_relations[key] = relation
         return list(unique_relations.values())
     
-    def remove_duplicate(self, nodes: List[Node]) -> List[Node]:
+    def remove_duplicate_nodes(self, nodes: List[Node]) -> List[Node]:
         unique_nodes = {}
         for node in nodes:
             if node.uri not in unique_nodes:
@@ -83,8 +83,8 @@ class Validator:
             else:
                 errors.append(f"Relation {relation.src} -> {relation.dst} invalid: {message}")
         
-        valid_nodes = self.remove_duplicate(valid_nodes)
-        valid_relations = self.remove_duplicate(valid_relations)
+        valid_nodes = self.remove_duplicate_nodes(valid_nodes)
+        valid_relations = self.remove_duplicate_relations(valid_relations)
         
         return valid_nodes, valid_relations, errors
         

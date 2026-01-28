@@ -14,12 +14,10 @@ from src.components.parser.base import ParserResult
 from src.components.parser.linker import Linker
 from src.components.parser.validator import Validator
 
-from src.schemas.node import Node
+from src.schemas.node import Node, NodeKind, SemanticSummary
 from src.schemas.relation import Relation
 
 from typing import List
-
-from src.schemas.node import SemanticSummary
 from src.components.semantic_engine.generator import SemanticEngine
 from src.components.graph_writer.writer import Writer
 
@@ -33,12 +31,12 @@ class Orchestrator:
         
         self.task = task
         self.task_type = task.metadata.task_type
-        self.added_files: File = []
-        self.modified_files: File = []
-        self.deleted_files: File = []
+        self.added_files: List[File] = []
+        self.modified_files: List[File] = []
+        self.deleted_files: List[File] = []
         
-        self.dependecies: Node = []
-        self.code_files: File = []
+        self.dependencies: List[Node] = []
+        self.code_files: List[File] = []
         
         self.parser_results: List[ParserResult] = []
         
@@ -83,7 +81,7 @@ class Orchestrator:
             if checker.is_dependency_file(file_path):
                 file_name = file_path.split("/")[-1]
                 file_uri = f"repo://{self.settings.repository.full_name}/{file.path}#DEPENDENCY:{file_name}"
-                self.dependecies.append(Node(uri=file_uri, file_path=file.path, code_snippet=file.content, name=file_name))
+                self.dependencies.append(Node(uri=file_uri, file_path=file.path, code_snippet=file.content, name=file_name, kind=NodeKind.FILE))
                 continue
                 
             lang = checker.get_file_language(file_path)
@@ -123,5 +121,5 @@ class Orchestrator:
             
     def kg_write(self):
         kg_writer = Writer(self.settings)
-        kg_writer.build_graph(self.nodes, self.relations, self.task.repository, self.dependecies)
+        kg_writer.build_graph(self.nodes, self.relations, self.task.repository, self.dependencies)
         return
