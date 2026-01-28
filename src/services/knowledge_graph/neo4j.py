@@ -1,7 +1,8 @@
 import os
 from .base import KnowledgeGraphBase
 
-from langchain_community.graphs import Neo4jGraph 
+# from langchain_community.graphs import Neo4jGraph 
+from langchain_neo4j import Neo4jGraph
 from neo4j import GraphDatabase
 
 from src.schemas.node import Node, NodeKind, SemanticSummary

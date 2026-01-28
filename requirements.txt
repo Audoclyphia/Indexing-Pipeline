@@ -3,8 +3,9 @@ python-dotenv
 tree_sitter
 tree_sitter_python
 pydantic_settings
-chromadb
 langchain_community
 neo4j
 pika
 protobuf
+sentence_transformers
+langchain_neo4j

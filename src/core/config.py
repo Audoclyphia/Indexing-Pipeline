@@ -3,7 +3,9 @@ from pydantic import Field
 from dotenv import load_dotenv
 from functools import lru_cache
 from typing import TYPE_CHECKING, Optional
+from typing import List
 import os
+from src.schemas.entities.repository import Repository
 
 # Only import for type hints, not at runtime (avoids chromadb loading)
 if TYPE_CHECKING:
@@ -29,17 +31,21 @@ class RabbitMQSettings(BaseSettings):
         default="amqp://guest:guest@localhost:5672/",
         description="RabbitMQ connection URL"
     )
-    generation_queue: str = Field(
+    input_queue: str = Field(
         default="audoc_indexing",
         description="Queue for receiving indexing tasks from GitHub backend"
     )
-    results_queue: str = Field(
+    output_queue: str = Field(
         default="audoc_generation",
         description="Queue for sending results to Multi-Agents service"
     )
     prefetch_count: int = Field(
         default=1,
         description="Number of messages to prefetch"
+    )
+    retry_delay_seconds: int = Field(
+        default=5,
+        description="Delay between reconnection attempts"
     )
 
 
@@ -58,6 +64,13 @@ class Settings(BaseSettings):
     supported_languages: dict = {"python": ["py"]}
     dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml"]
     irrelevant_directories: list = ["__pycache__", ".venv", "venv", ".git"]
+
+    repository: Optional[Repository] = None
+    # Hugging Face models (comma-separated in env or list)
+    huggingface_models: List[str] = Field(default_factory=lambda: [
+        "google/flan-t5-small",
+        "google/flan-t5-base",
+    ])
     
     class Config:
         arbitrary_types_allowed = True
@@ -66,7 +79,8 @@ class Settings(BaseSettings):
         """Lazy-load LLM service."""
         if self._llm_model is None:
             from src.services.llm.huggingface import HuggingFace
-            self._llm_model = HuggingFace()
+            # Pass configured model list to the HuggingFace wrapper
+            self._llm_model = HuggingFace(model_list=self.huggingface_models)
         return self._llm_model
     
     def get_embed_model(self) -> "EmbeddingBase":

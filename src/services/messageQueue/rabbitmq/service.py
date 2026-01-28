@@ -4,9 +4,8 @@ RabbitMQ Messaging Service
 Unified service for handling RabbitMQ communication with protobuf serialization.
 
 Queue Architecture:
-    audoc_generation  ->  AI Generation Service (this service listens here)
-    audoc_results     <-  AI publishes results back
-    audoc_dead_letter <-  Failed messages for analysis
+    audoc_indexing    ->  Indexing Pipeline (this service listens here)
+    audoc_generation  <-  Forwards to Multi-Agents service after indexing
 """
 
 import pika
@@ -83,8 +82,8 @@ class RabbitMQService:
                 self.channel.basic_qos(prefetch_count=self.settings.prefetch_count)
                 
                 logger.info("✅ Connected to RabbitMQ")
-                logger.info(f"   📥 Listening on: {self.settings.generation_queue}")
-                logger.info(f"   📤 Publishing to: {self.settings.results_queue}")
+                logger.info(f"   📥 Listening on: {self.settings.input_queue}")
+                logger.info(f"   📤 Publishing to: {self.settings.output_queue}")
                 
             except pika.exceptions.AMQPConnectionError as e:
                 logger.error(f"❌ Failed to connect to RabbitMQ: {e}")
@@ -99,26 +98,26 @@ class RabbitMQService:
         be created by the Node.js backend or Indexing Pipeline.
         """
         try:
-            # Just ensure the generation queue exists (don't override settings)
+            # Ensure the input queue exists (where we listen for tasks)
             self.channel.queue_declare(
-                queue=self.settings.generation_queue,
+                queue=self.settings.input_queue,
                 durable=True,
                 passive=False  # Create if doesn't exist, but don't fail if it does
             )
-            logger.info(f"   ✅ Queue ready: {self.settings.generation_queue}")
+            logger.info(f"   ✅ Queue ready: {self.settings.input_queue}")
         except Exception as e:
-            logger.warning(f"   ⚠️ Generation queue issue (may already exist): {e}")
+            logger.warning(f"   ⚠️ Input queue issue (may already exist): {e}")
         
         try:
-            # Ensure results queue exists
+            # Ensure output queue exists (where we publish to Multi-Agents)
             self.channel.queue_declare(
-                queue=self.settings.results_queue,
+                queue=self.settings.output_queue,
                 durable=True,
                 passive=False
             )
-            logger.info(f"   ✅ Queue ready: {self.settings.results_queue}")
+            logger.info(f"   ✅ Queue ready: {self.settings.output_queue}")
         except Exception as e:
-            logger.warning(f"   ⚠️ Results queue issue (may already exist): {e}")
+            logger.warning(f"   ⚠️ Output queue issue (may already exist): {e}")
     
     def disconnect(self) -> None:
         """Gracefully close the connection."""
@@ -179,7 +178,7 @@ class RabbitMQService:
             
             self.channel.basic_publish(
                 exchange='',
-                routing_key=self.settings.results_queue,
+                routing_key=self.settings.output_queue,
                 body=result.SerializeToString(),
                 properties=pika.BasicProperties(
                     delivery_mode=2,  # Persistent
@@ -224,6 +223,50 @@ class RabbitMQService:
         )
         return self.publish_result(result)
     
+    def publish_to_generation(self, wrapper: pb.TaskWrapper) -> bool:
+        """
+        Forward the enriched TaskWrapper to the generation queue.
+        
+        Args:
+            wrapper: The TaskWrapper protobuf (possibly enriched with indexed data)
+            
+        Returns:
+            True if published successfully
+        """
+        try:
+            self._ensure_connected()
+            
+            # Serialize the TaskWrapper (NOT TaskResult!)
+            self.channel.basic_publish(
+                exchange='',
+                routing_key=self.settings.output_queue,  # Publish to Multi-Agents service
+                body=wrapper.SerializeToString(),
+                properties=pika.BasicProperties(
+                    delivery_mode=2,  # Persistent
+                    content_type='application/x-protobuf',
+                    headers={
+                        'proto-schema': 'documentation.TaskWrapper',
+                        'x-retry-count': wrapper.retry_count,
+                    }
+                )
+            )
+            
+            # Get task_id for logging
+            task_field = wrapper.WhichOneof('task')
+            if task_field == 'initialize_task':
+                task_id = wrapper.initialize_task.metadata.task_id
+            elif task_field == 'update_task':
+                task_id = wrapper.update_task.metadata.task_id
+            else:
+                task_id = "unknown"
+            
+            logger.info(f"📤 Forwarded task {task_id} to generation queue")
+            return True
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to forward task to generation: {e}")
+            return False
+
     def _log_failed_message(
         self, 
         body: bytes, 
@@ -278,7 +321,7 @@ class RabbitMQService:
         while self._is_consuming:
             try:
                 self.connect()
-                logger.info(f"📥 Waiting for tasks on {self.settings.generation_queue}...")
+                logger.info(f"📥 Waiting for tasks on {self.settings.input_queue}...")
                 
                 # Reset retry count on successful connection
                 retry_count = 0
@@ -288,7 +331,7 @@ class RabbitMQService:
                     self._handle_message(ch, method, properties, body, handler)
                 
                 self.channel.basic_consume(
-                    queue=self.settings.generation_queue,
+                    queue=self.settings.input_queue,
                     on_message_callback=on_message,
                     auto_ack=False
                 )
@@ -330,24 +373,24 @@ class RabbitMQService:
             task = self._task_from_protobuf(wrapper)
             retry_count = wrapper.retry_count
             
+            repo_name = task.repository.full_name if getattr(task, 'repository', None) else "unknown"
             logger.info(f"⚡ Received task: {task.task_id} (type: {task.metadata.task_type.value})")
-            logger.info(f"   Repository: {task.repository.full_name}")
+            logger.info(f"   Repository: {repo_name}")
             
-            # Execute the handler
+            # Execute the handler (indexing/enrichment logic)
             result = handler(task)
             
-            if result:
-                # Publish the result
-                status = result.get('status', TaskStatus.COMPLETED)
+            if result and result.get('status') == TaskStatus.COMPLETED:
+                # IMPORTANT: Forward the WRAPPER to generation queue for Multi-Agents service
+                # The wrapper contains all the original task data needed for doc generation
+                # Optionally enrich the wrapper with indexed data here if needed
+                self.publish_to_generation(wrapper)
+            else:
+                # Only publish TaskResult if there's an error
                 self.publish_task_result(
                     task=task,
-                    status=status,
-                    generated_files=result.get('generated_files'),
-                    errors=result.get('errors'),
-                    warnings=result.get('warnings'),
-                    stats=result.get('stats'),
-                    commit_sha=result.get('commit_sha'),
-                    pull_request_url=result.get('pull_request_url'),
+                    status=TaskStatus.FAILED,
+                    errors=result.get('errors', [{'code': 'INDEXING_FAILED', 'message': 'Indexing failed'}]) if result else [{'code': 'INDEXING_FAILED', 'message': 'No result returned'}]
                 )
             
             # Acknowledge the message

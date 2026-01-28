@@ -9,14 +9,14 @@ import os
 class FileMetadata:
     """Metadata information about a file."""
     path: str
-    size: int
-    encoding: str = "utf-8"
+    size: Optional[int] = 0
+    encoding: Optional[str] = "utf-8"
     last_modified: Optional[datetime] = None
-    is_binary: bool = False
-    lines_of_code: int = 0
-    
+    is_binary: Optional[bool] = False
+    lines_of_code: Optional[int] = 0
+
     def __post_init__(self):
-        if self.size < 0:
+        if self.size is not None and self.size < 0:
             raise ValueError("File size cannot be negative")
 
 
@@ -25,10 +25,10 @@ class File:
     """Represents a file in the repository with its content and metadata."""
     path: str
     content: str
-    metadata: FileMetadata
+    metadata: Optional[FileMetadata] = None
     language: Optional[str] = None
-    is_ignored: bool = False
-    tags: List[str] = field(default_factory=list)
+    is_ignored: Optional[bool] = False
+    tags: Optional[List[str]] = field(default_factory=list)
     
     def __post_init__(self):
         # Normalize path separators
