@@ -1,0 +1,81 @@
+from typing import List, Dict
+from src.schemas.node import Node, SemanticSummary
+from src.components.semantic_engine.generator import SemanticEngine
+from src.core.config import Settings
+import json
+import os
+
+class BatchSemanticEngine(SemanticEngine):
+    def __init__(self, config: Settings = None):
+        self.config = config if config else Settings()
+        self.threshold = int(os.getenv("SEMANTIC_NODE_BATCH_MAX_INPUT_TOKENS", "2000"))
+        self.max_nodes = int(os.getenv("SEMANTIC_NODE_BATCH_MAX_NODES", "5"))
+        self.llm = self.config.get_llm()
+
+    def generate_semantics(self, nodes: List[Node]) -> Dict[str, SemanticSummary]:
+        i = 0
+        results = {}
+        while i < len(nodes):
+            token_size = 0
+            node_count = 0
+            sent_nodes = []
+            while token_size < self.threshold and node_count < self.max_nodes and i < len(nodes):
+                node = nodes[i]
+                i += 1
+                node_tokens = self.llm._count_tokens(self.llm.repo_id, node.code_snippet)
+                if token_size + node_tokens > self.threshold:
+                    break
+                token_size += node_tokens
+                node_count += 1
+                sent_nodes.append(node)
+            batch_results = self.generate_batch(sent_nodes)
+            results.update(batch_results)
+        return results
+
+    def generate_batch(self, nodes: List[Node]) -> Dict[str, SemanticSummary]:
+        batch_data = {
+            str(idx): {
+                "name": node.name,
+                "kind": node.kind.value,
+                "code": node.code_snippet
+            }
+            for idx, node in enumerate(nodes)
+        }
+
+        prompt = f"""
+You MUST return valid JSON only.
+No explanations, no markdown, no extra text.
+
+Analyze the following code elements and return a JSON object.
+
+Rules:
+- The top-level JSON must be an object
+- Keys MUST be exactly the IDs provided
+- Each value must contain:
+  - purpose (string)
+  - side_effects (string or null)
+  - complexity_score ("High" | "Medium" | "Low")
+- Use null if unknown
+- Do NOT add or remove keys
+
+Input:
+{json.dumps(batch_data, indent=2)}
+"""
+
+        response = self.llm.call(prompt)
+        cleaned = self._extract_json(response)
+        parsed = json.loads(cleaned)
+
+        results = {}
+        for idx, summary in parsed.items():
+            node = nodes[int(idx)]
+            results[node.uri] = SemanticSummary(
+                purpose=summary.get("purpose", ""),
+                side_effects=summary.get("side_effects"),
+                complexity_score=summary.get("complexity_score"),
+                technical_tags=[],
+                extracted_claims=[]
+            )
+
+        return results
+        

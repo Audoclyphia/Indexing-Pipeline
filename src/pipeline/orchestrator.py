@@ -19,6 +19,7 @@ from src.schemas.relation import Relation
 
 from typing import List
 from src.components.semantic_engine.generator import SemanticEngine
+from src.components.semantic_engine.batch_generator import BatchSemanticEngine
 from src.components.graph_writer.writer import Writer
 
 class Orchestrator:
@@ -58,8 +59,8 @@ class Orchestrator:
         print(f"Total nodes generated: ", len(self.nodes))
 
         # # phase 4: geneerate semantic analysis for nodes
-        # self.semantic_generation()
-        # print(f"Semantic generation completed for nodes.")
+        self.semantic_generation()
+        print(f"Semantic generation completed for nodes.")
 
         # phase 5: store nodes and relations to knowledge graph
         self.kg_write()
@@ -115,11 +116,10 @@ class Orchestrator:
     
     def semantic_generation(self):
         semantic_engine = SemanticEngine(self.settings)
+        results = semantic_engine.generate_semantics(self.nodes)
         for node in self.nodes:
-            res: SemanticSummary = semantic_engine.generate(node)
-            node.summary = res
-            
-        return
+            if node.uri in results:
+                node.summary = results[node.uri]
             
             
     def kg_write(self):

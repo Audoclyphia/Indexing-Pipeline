@@ -1,5 +1,6 @@
 import json
 import re
+from typing import List, Dict
 from pydantic import ValidationError
 from src.schemas.node import SemanticSummary, Node
 from src.core.config import Settings
@@ -27,6 +28,16 @@ class SemanticEngine:
         
         # Return as-is if no JSON structure found
         return text
+    
+    def generate_semantics(self, nodes: List[Node]) -> Dict[str, SemanticSummary]:
+        results = {}
+        for node in nodes:
+            try:
+                summary = self.generate(node)
+                results[node.uri] = summary
+            except ValidationError as e:
+                print(f"Failed to generate semantics for node {node.uri}: {e}")
+        return results
 
     def generate(self, node: Node) -> SemanticSummary:
         llm = self.config.get_llm()
