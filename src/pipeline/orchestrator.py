@@ -24,6 +24,8 @@ from src.components.semantic_engine.generator import SemanticEngine
 from src.components.semantic_engine.batch_generator import BatchSemanticEngine
 from src.components.graph_writer.writer import Writer
 
+from src.components.clustering.strategy import ClusteringStrategy
+
 class Orchestrator:
     def __init__(self, task: DocumentationTask):
         self.settings = Settings()
@@ -48,6 +50,7 @@ class Orchestrator:
         
         self.nodes: List[Node] = []
         self.relations: List[Relation] = []
+        self.clusters: List[Node] = []
         
     def run(self):
         print(f"Starting orchestration for task")
@@ -63,11 +66,19 @@ class Orchestrator:
         self.parsing_code_files()
         print(f"Total nodes generated: ", len(self.nodes))
 
-        # # phase 4: geneerate semantic analysis for nodes
+        # phase 4: generate semantic analysis for nodes
         self.semantic_generation()
         print(f"Semantic generation completed for nodes.")
 
-        # phase 5: store nodes and relations to knowledge graph
+        # phase 5: generate embeddings
+        self.embedding_generation()
+        print(f"Embedding generation completed for nodes.")
+
+        # phase 6: generate clusters
+        self.generate_clusters()
+        print(f"Generated {len(self.clusters)} clusters.")
+
+        # phase 7: store nodes and relations to knowledge graph
         self.kg_write()
         print(f"Knowledge graph write completed.")
         
@@ -158,6 +169,32 @@ class Orchestrator:
         for node in self.nodes:
             if node.uri in results:
                 node.summary = results[node.uri]
+    
+    def embedding_generation(self):
+        """Generate embeddings for nodes with summaries"""
+        embed_model = self.settings.get_embed_model()
+        for node in self.nodes:
+            # Generate text embedding from semantic summary
+            if node.summary and node.summary.purpose:
+                node.text_embedding = embed_model.encode(node.summary.purpose)
+            
+            # Generate code embedding from code snippet
+            if node.code_snippet:
+                node.code_embedding = embed_model.encode(node.code_snippet)
+    
+    def generate_clusters(self):
+        strategy = ClusteringStrategy(self.settings)
+        cluster_nodes, cluster_relations = strategy.process_clustering(self.nodes)
+        self.clusters = cluster_nodes
+        
+        self.nodes.extend(self.clusters)
+        self.relations.extend(cluster_relations)
+        for node in self.clusters:
+            self.relations.append(Relation(
+                src=self.kg_writer.repository_uri,
+                dst=node.uri,
+                type="CONTAINS"
+            ))
             
             
     def kg_write(self):

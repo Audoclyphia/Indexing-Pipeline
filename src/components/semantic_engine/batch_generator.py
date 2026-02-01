@@ -65,9 +65,18 @@ Input:
 {json.dumps(batch_data, indent=2)}
 """
 
-        response = self.llm.call(prompt)
-        cleaned = self._extract_json(response)
-        parsed = json.loads(cleaned)
+        for attempt in range(3):
+            response = self.llm.call(prompt)
+            cleaned = self._extract_json(response)
+            
+            try:
+                parsed = json.loads(cleaned)
+                break
+            except json.JSONDecodeError as e:
+                if attempt == 2:
+                    print(f"Failed to parse JSON after 3 attempts: {e}")
+                    print(f"Raw response: {response[:500]}...")
+                    return {}
 
         results = {}
         for idx, summary in parsed.items():

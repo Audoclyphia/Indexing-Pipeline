@@ -9,3 +9,6 @@ pika
 protobuf
 sentence_transformers
 langchain_neo4j
+scikit-learn
+hdbscan
+umap-learn
