@@ -71,6 +71,13 @@ class Node(BaseModel):
         description="Vector representation of the summary.purpose",
         repr=False
     )
+    
+    # Cluster centroid (only for CLUSTER nodes)
+    centroid: Optional[List[float]] = Field(
+        None,
+        description="Centroid vector for cluster nodes (mean of member embeddings)",
+        repr=False
+    )
 
     # --- 3. Metadata & Graph Attributes ---
     metadata: Dict[str, Any] = Field(

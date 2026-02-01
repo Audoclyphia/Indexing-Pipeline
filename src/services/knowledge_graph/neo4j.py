@@ -17,6 +17,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         "USES",
         "DEPENDS",
         "INHERITS",
+        "BELONGS_TO",
     }
 
     _RELTYPE_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
@@ -143,6 +144,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             # Embeddings
             "code_embedding": node.code_embedding,
             "text_embedding": node.text_embedding,
+            "centroid": node.centroid,
 
             # Metadata as JSON
             "metadata_json": json.dumps(node.metadata or {}, ensure_ascii=False),
@@ -185,6 +187,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             summary=summary,
             code_embedding=props.get("code_embedding"),
             text_embedding=props.get("text_embedding"),
+            centroid=props.get("centroid"),
             metadata=metadata,
         )
     
@@ -225,6 +228,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
 
           n.code_embedding = $code_embedding,
           n.text_embedding = $text_embedding,
+          n.centroid = $centroid,
 
           n.metadata_json = $metadata_json
         RETURN n
@@ -283,4 +287,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         DELETE r
         """
         self.kg.query(cypher, {"src": relation.src, "dst": relation.dst})
+
+    def query(self, cypher: str, params: Dict[str, Any] = None):
+        return self.kg.query(cypher, params)
     
