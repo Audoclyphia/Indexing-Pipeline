@@ -21,7 +21,7 @@ class ClusterGenerator:
         
         # Use UMAP for dimensionality reduction
         reducer = umap.UMAP(
-            n_neighbors=30,      # locality; higher => broader clusters
+            n_neighbors=15,      # locality; higher => broader clusters
             n_components=10,     # reduced dims
             metric="cosine",
             random_state=42,

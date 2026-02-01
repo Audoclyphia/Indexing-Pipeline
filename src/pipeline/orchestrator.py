@@ -147,6 +147,15 @@ class Orchestrator:
         strategy = ClusteringStrategy(self.settings)
         cluster_nodes, cluster_relations = strategy.process_clustering(self.nodes)
         self.clusters = cluster_nodes
+        semantic_engine = SemanticEngine(self.settings)
+
+        ### TODO: to be optimized later
+        # results = semantic_engine.generate_semantics(self.clusters)
+        # for node in self.clusters:
+        #     if node.uri in results:
+        #         node.summary = results[node.uri]
+        
+        self.nodes.extend(self.clusters)
         self.relations.extend(cluster_relations)
             
             
