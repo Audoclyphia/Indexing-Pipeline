@@ -70,10 +70,10 @@ class Validator:
                 print("Dup Node: ", node)
         return list(unique_nodes.values())
     
-    def validate(self, nodes: List[Node], relations: List[Relation]) -> Tuple[List[Node], List[Relation], List[str]]:
+    def validate(self, nodes: List[Node], relations: List[Relation], URIs: List[str]) -> Tuple[List[Node], List[Relation], List[str]]:
         valid_nodes = []
         valid_relations = []
-        uris = [node.uri for node in nodes]
+        URIs.extend([node.uri for node in nodes])
         errors = []
         
         for node in nodes:
@@ -84,7 +84,7 @@ class Validator:
                 errors.append(f"Node {node.uri} invalid: {message}")
         
         for relation in relations:
-            is_valid, message = self.validate_relation(relation, uris)
+            is_valid, message = self.validate_relation(relation, URIs)
             if is_valid:
                 valid_relations.append(relation)
             else:

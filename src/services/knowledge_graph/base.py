@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from src.schemas.node import Node
 from src.schemas.relation import Relation
-from typing import List
+from typing import List, Dict
 
 class KnowledgeGraphBase(ABC):
     @abstractmethod
@@ -10,6 +10,10 @@ class KnowledgeGraphBase(ABC):
     
     @abstractmethod
     def get_related_nodes(self, node_uri: str, relation_type: str) -> List[Node]:
+        pass
+    
+    @abstractmethod
+    def get_related_nodes_batch(self, node_uris: List[str], relation_type: str) -> Dict[str, List[Node]]:
         pass
 
     @abstractmethod
@@ -26,4 +30,16 @@ class KnowledgeGraphBase(ABC):
 
     @abstractmethod
     def delete_relation(self, relation: Relation):
+        pass
+    
+    @abstractmethod
+    def get_all_nodes_uri(self, repo_name: str):
+        pass
+    
+    @abstractmethod
+    def delete_file_and_contents(self, file_uri: str):
+        pass
+    
+    @abstractmethod
+    def delete_outgoing_relations(self, node_uris: List[str]):
         pass

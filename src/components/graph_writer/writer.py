@@ -5,34 +5,42 @@ from typing import List
 
 from src.schemas.entities.repository import Repository
 from src.schemas.node import NodeKind
+from src.schemas.entities.file import File
 
 class Writer:
     def __init__(self, config: Settings = None):
         self.config = config if config else Settings()
         self.knowledge_graph = config.get_knowledge_graph()
+        repo_full = self.config.repository.full_name if self.config.repository else ""
+        self.repository_uri = f"repo://{repo_full}"
 
-    def build_graph(self, nodes: List[Node], relations: List[Relation], repository: Repository, dependencies_nodes: List[Node]):
-        repo_full = repository.full_name if repository and getattr(repository, 'full_name', None) else "unknown"
-        repository_uri = f"repo://{repo_full}"
-        repository_node: Node = Node(uri=repository_uri, name=(repository.name if repository and getattr(repository, 'name', None) else repo_full), kind=NodeKind("REPOSITORY"), file_path="/")
-        for node in dependencies_nodes:
-            relations.append(Relation(src=repository_uri, dst=node.uri, type="DEPENDS"))
-        for node in nodes:
-            if node.kind in (NodeKind.MODULE, NodeKind.FILE):
-                relations.append(Relation(src=repository_uri, dst=node.uri, type="CONTAINS"))
+    def build_graph(self, nodes: List[Node], relations: List[Relation], dependencies_nodes: List[Node]):
+        repository_node: Node = Node(uri=self.repository_uri, name=self.config.repository.name, kind=NodeKind("REPOSITORY"), file_path="/")
         self.knowledge_graph.build_graph(repository_node)
-        self.add_nodes(dependencies_nodes)
+        
+        self.add_dependencies(dependencies_nodes)
+        
         self.add_nodes(nodes)
         self.add_relations(relations)
         
         
-    def update_nodes(self, modified_nodes: List[Node]): 
-        for node in modified_nodes:
-            self.knowledge_graph.update_node(node)
+    def add_dependencies(self, dependencies: List[Node]):
+        relations: List[Relation] = []
+        for node in dependencies:
+            relations.append(Relation(src=self.repository_uri, dst=node.uri, type="DEPENDS"))
+            self.knowledge_graph.add_node(node)
+        self.add_relations(relations)
+        
             
     def add_nodes(self, nodes: List[Node]):
+        relations: List[Relation] = []
         for node in nodes:
+            if node.kind in (NodeKind.MODULE, NodeKind.FILE):
+                relations.append(Relation(src=self.repository_uri, dst=node.uri, type="CONTAINS"))
+
             self.knowledge_graph.add_node(node)
+            
+        self.add_relations(relations)
             
     def add_relations(self, relation: List[Relation]):
         for rel in relation:
@@ -46,3 +54,25 @@ class Writer:
     def delete_relations(self, relations: List[Relation]):
         for relation in relations:
             self.knowledge_graph.delete_relation(relation)
+            
+    def get_related_nodes(self, node_uri: str, relation: str = None):
+        return self.knowledge_graph.get_related_nodes(node_uri, relation)
+    
+    def get_related_nodes_batch(self, nodes_uri: List[str], relation: str = None):
+        return self.knowledge_graph.get_related_nodes_batch(nodes_uri, relation)
+    
+    
+    def get_all_nodes_uri(self): 
+        return self.knowledge_graph.get_all_nodes_uri(self.config.repository.full_name)
+    
+    def delete_files(self, files: List[File]):
+        """Delete file nodes and all their contained nodes."""
+        for file in files:
+            file_name = file.path.split("/")[-1]
+            file_uri = f"{self.repository_uri}/{file.path}#FILE:{file_name}"
+            self.knowledge_graph.delete_file_and_contents(file_uri)
+    
+    def delete_relations_with_nodes(self, nodes: List[Node]):
+        """Delete all outgoing relations from the given nodes."""
+        node_uris = [node.uri for node in nodes]
+        self.knowledge_graph.delete_outgoing_relations(node_uris)

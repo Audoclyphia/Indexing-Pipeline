@@ -232,14 +232,47 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         self.kg.query(cypher, params)
     
     def get_related_nodes(self, node_uri, relation_type) -> List[Node]:
-        rel_type = self._validate_rel_type(relation_type)
-
-        cypher = f"""
-        MATCH (src:KGNode {{uri: $uri}})-[r:{rel_type}]->(dst:KGNode)
-        RETURN properties(dst) AS dst_props
-        """
+        if relation_type:
+            rel_type = self._validate_rel_type(relation_type)
+            cypher = f"""
+            MATCH (src:KGNode {{uri: $uri}})-[r:{rel_type}]->(dst:KGNode)
+            RETURN properties(dst) AS dst_props
+            """
+        else:
+            cypher = """
+            MATCH (src:KGNode {uri: $uri})-[r]->(dst:KGNode)
+            RETURN properties(dst) AS dst_props
+            """
         rows = self.kg.query(cypher, {"uri": node_uri}) or []
         return [self._props_to_node(row["dst_props"]) for row in rows]
+    
+    def get_related_nodes_batch(self, node_uris: List[str], relation_type: str = None) -> Dict[str, List[Node]]:
+        """Get related nodes for multiple URIs in a single query."""
+        if not node_uris:
+            return {}
+        
+        if relation_type:
+            rel_type = self._validate_rel_type(relation_type)
+            cypher = f"""
+            UNWIND $uris AS uri
+            MATCH (src:KGNode {{uri: uri}})-[r:{rel_type}]->(dst:KGNode)
+            RETURN uri, properties(dst) AS dst_props
+            """
+        else:
+            cypher = """
+            UNWIND $uris AS uri
+            MATCH (src:KGNode {uri: uri})-[r]->(dst:KGNode)
+            RETURN uri, properties(dst) AS dst_props
+            """
+        
+        rows = self.kg.query(cypher, {"uris": node_uris}) or []
+        
+        result = {uri: [] for uri in node_uris}
+        for row in rows:
+            uri = row["uri"]
+            result[uri].append(self._props_to_node(row["dst_props"]))
+        
+        return result
     
     def add_relation(self, relation: Relation):
         rel_type = self._validate_rel_type(relation.type)
@@ -284,3 +317,34 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         """
         self.kg.query(cypher, {"src": relation.src, "dst": relation.dst})
     
+    
+    def get_all_nodes_uri(self, repo_name: str) -> List[str]:
+        cypher = """
+        MATCH (n:KGNode)
+        WHERE n.uri CONTAINS $repo_name
+        RETURN n.uri
+        """
+        rows = self.kg.query(cypher, {"repo_name": repo_name})
+        return [row["n.uri"] for row in rows]
+    
+    def delete_file_and_contents(self, file_uri: str):
+        """Delete a file node and all nodes it contains (via CONTAINS relationship)."""
+        cypher = """
+        MATCH (file:KGNode {uri: $file_uri})-[:CONTAINS*]->(child:KGNode)
+        DETACH DELETE child
+        WITH file
+        DETACH DELETE file
+        """
+        self.kg.query(cypher, {"file_uri": file_uri})
+    
+    def delete_outgoing_relations(self, node_uris: List[str]):
+        """Delete all outgoing relationships from the given nodes."""
+        if not node_uris:
+            return
+        
+        cypher = """
+        UNWIND $uris AS uri
+        MATCH (n:KGNode {uri: uri})-[r]->()
+        DELETE r
+        """
+        self.kg.query(cypher, {"uris": node_uris})

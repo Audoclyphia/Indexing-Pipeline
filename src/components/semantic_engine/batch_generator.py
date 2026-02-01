@@ -22,14 +22,17 @@ class BatchSemanticEngine(SemanticEngine):
             while token_size < self.threshold and node_count < self.max_nodes and i < len(nodes):
                 node = nodes[i]
                 i += 1
+                if not node.code_snippet:
+                    continue
                 node_tokens = self.llm._count_tokens(self.llm.repo_id, node.code_snippet)
                 if token_size + node_tokens > self.threshold:
                     break
                 token_size += node_tokens
                 node_count += 1
                 sent_nodes.append(node)
-            batch_results = self.generate_batch(sent_nodes)
-            results.update(batch_results)
+            if sent_nodes:
+                batch_results = self.generate_batch(sent_nodes)
+                results.update(batch_results)
         return results
 
     def generate_batch(self, nodes: List[Node]) -> Dict[str, SemanticSummary]:

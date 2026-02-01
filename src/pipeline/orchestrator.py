@@ -1,23 +1,25 @@
-from src.schemas.entities.task import DocumentationTask
 from src.core.config import Settings
+from typing import List, Dict
 
 from src.services.llm.huggingface import HuggingFace
 from src.services.knowledge_graph.neo4j import Neo4jKnowledgeGraph
 from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
+
+from src.schemas.entities.task import DocumentationTask
 from src.schemas.entities.task import FileContent
 from src.schemas.entities.file import File
+from src.schemas.node import Node, NodeKind, SemanticSummary
+from src.schemas.relation import Relation, UnClearRelation
+
 from src.components.parser.factory import get_parser_for_language
 
 from src.components.file_checker.checker import FileChecker
 
 from src.components.parser.base import ParserResult
+from src.components.diff_analysis.diff_analysis import DiffAnalysis
 from src.components.parser.linker import Linker
 from src.components.parser.validator import Validator
 
-from src.schemas.node import Node, NodeKind, SemanticSummary
-from src.schemas.relation import Relation
-
-from typing import List
 from src.components.semantic_engine.generator import SemanticEngine
 from src.components.semantic_engine.batch_generator import BatchSemanticEngine
 from src.components.graph_writer.writer import Writer
@@ -29,6 +31,9 @@ class Orchestrator:
         self.settings._embed_model = SentenceTransformerEmbedding()
         self.settings._llm_model = HuggingFace()
         self.settings._knowledge_graph = Neo4jKnowledgeGraph()
+        
+        self.checker = FileChecker(self.settings)
+        self.kg_writer = Writer(self.settings)
         
         self.task = task
         self.task_type = task.metadata.task_type
@@ -51,11 +56,11 @@ class Orchestrator:
         print(f"Total files to process: ", len(self.added_files) + len(self.modified_files) + len(self.deleted_files))
                 
         # phase 2: process code files separate dependency files and code files
-        self.check_files(self.added_files)
+        self.check_files()
         print(f"Total code files to parse: ", len(self.code_files))
         
         # phase 3: parsing code files
-        self.parsing_code_files(self.code_files)
+        self.parsing_code_files()
         print(f"Total nodes generated: ", len(self.nodes))
 
         # # phase 4: geneerate semantic analysis for nodes
@@ -71,41 +76,74 @@ class Orchestrator:
         
     
     def seprate_files(self):
-        # `file_contents` is a dict (path -> FileContent). iterate .items()
-        for name, file in self.task.file_contents.items():
-            self.added_files.append(File(path=file.path, content=file.content))
+        file_status: Dict[str, str] = {} # path -> status
+        for file in self.task.file_changes:
+            file_status[file.filename] = file.status
+            if file.status == "DELETED":
+                self.deleted_files.append(File(path=file.filename, content="", status="DELETED"))
+                
+        print("Files: ", file_status)
+        
+        for _, file in self.task.file_contents.items():
+            if self.task_type == "initialize":
+                self.added_files.append(File(path=file.path, content=file.content, status="ADDED"))
+                continue
+            status = file_status[file.path]
+            if status == "ADDED":
+                self.added_files.append(File(path=file.path, content=file.content, status="ADDED"))
+            elif status == "MODIFIED":
+                self.modified_files.append(File(path=file.path, content=file.content, status="MODIFIED"))
         return
         
-    def check_files(self, files):
-        checker = FileChecker(self.settings)
+    def check_files(self):
+        files = self.added_files + self.modified_files
         for file in files:
             file_path = file.path
-            if checker.is_irrelevent(file_path):
+            if self.checker.is_irrelevent(file_path):
                 continue
-            if checker.is_dependency_file(file_path):
+            if self.checker.is_dependency_file(file_path):
                 file_name = file_path.split("/")[-1]
-                file_uri = f"repo://{self.settings.repository.full_name}/{file.path}#DEPENDENCY:{file_name}"
+                file_uri = f"repo://{self.settings.repository.full_name}/{file.path}#FILE:{file_name}"
                 self.dependencies.append(Node(uri=file_uri, file_path=file.path, code_snippet=file.content, name=file_name, kind=NodeKind.FILE))
                 continue
                 
-            lang = checker.get_file_language(file_path)
+            lang = self.checker.get_file_language(file_path)
+            file.language = lang
             
-            self.code_files.append(File(path=file_path, content=file.content, language=lang))
+            self.code_files.append(file)
             
         return
 
-    def parsing_code_files(self, files):
-        for file in files:
+
+    def parsing_code_files(self):
+        modified_files_nodes: Dict[str, List[Node]] = {} # URI -> ParserResult
+        modified_files_URIs: List[str] = []
+        unclear_relations: List[UnClearRelation] = []
+        for file in self.code_files:
             parser = get_parser_for_language(file.language, self.settings)
             file_name = file.path.split("/")[-1]
             parser_result = parser.parse(file.path, file.content, file_name)
-            self.parser_results.append(parser_result)
-            self.nodes.extend(parser_result.nodes)
             self.relations.extend(parser_result.relations)
+            unclear_relations.extend(parser_result.unclear_relations)
+            if file.status == "MODIFIED":
+                file_uri = parser._make_stable_uri(file.path, "FILE", file_name)
+                modified_files_nodes[file_uri] = parser_result.nodes
+                modified_files_URIs.append(file_uri)
+                continue
+            self.nodes.extend(parser_result.nodes)
+            
+        related_nodes = self.kg_writer.get_related_nodes_batch(modified_files_URIs, "CONTAINS")
+        
+        diff_analyzer = DiffAnalysis(self.settings)
+        
+        self.modified_nodes = diff_analyzer.check_diff(modified_files_URIs, modified_files_nodes, related_nodes)
+        self.nodes.extend(self.modified_nodes)
+        
+        URIs = self.kg_writer.get_all_nodes_uri()
         linker = Linker()
-        self.relations.extend(linker.link(self.parser_results))
+        self.relations.extend(linker.link(self.nodes, unclear_relations, URIs))
         validator = Validator()
-        self.nodes, self.relations, errors = validator.validate(self.nodes, self.relations)
+        self.nodes, self.relations, errors = validator.validate(self.nodes, self.relations, URIs)
         if errors:
             print("Validation errors found:")
             for error in errors:
@@ -115,7 +153,7 @@ class Orchestrator:
     
     
     def semantic_generation(self):
-        semantic_engine = SemanticEngine(self.settings)
+        semantic_engine = BatchSemanticEngine(self.settings)
         results = semantic_engine.generate_semantics(self.nodes)
         for node in self.nodes:
             if node.uri in results:
@@ -123,6 +161,14 @@ class Orchestrator:
             
             
     def kg_write(self):
-        kg_writer = Writer(self.settings)
-        kg_writer.build_graph(self.nodes, self.relations, self.task.repository, self.dependencies)
+        if self.task_type == "initialize":
+            self.kg_writer.build_graph(self.nodes, self.relations, self.dependencies)
+        elif self.task_type == "update":
+            self.kg_writer.delete_files(self.deleted_files)
+            self.kg_writer.delete_relations_with_nodes(self.modified_nodes)
+            # add_node already uses MERGE, so it will update existing nodes
+            self.kg_writer.add_dependencies(self.dependencies)
+            self.kg_writer.add_nodes(self.nodes)
+            self.kg_writer.add_relations(self.relations)
+        
         return

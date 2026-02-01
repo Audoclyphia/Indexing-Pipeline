@@ -33,6 +33,8 @@ class SemanticEngine:
         results = {}
         for node in nodes:
             try:
+                if not node.code_snippet:
+                    continue
                 summary = self.generate(node)
                 results[node.uri] = summary
             except ValidationError as e:

@@ -4,6 +4,8 @@ from datetime import datetime
 from pathlib import PurePosixPath
 import os
 
+from .task import FileChangeStatus
+
 
 @dataclass
 class FileMetadata:
@@ -29,6 +31,7 @@ class File:
     language: Optional[str] = None
     is_ignored: Optional[bool] = False
     tags: Optional[List[str]] = field(default_factory=list)
+    status: Optional[FileChangeStatus] = None
     
     def __post_init__(self):
         # Normalize path separators
