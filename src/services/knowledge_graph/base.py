@@ -13,7 +13,7 @@ class KnowledgeGraphBase(ABC):
         pass
     
     @abstractmethod
-    def get_related_nodes_batch(self, node_uris: List[str], relation_type: str) -> Dict[str, List[Node]]:
+    def get_related_nodes_batch(self, node_uris: List[str], relation_types: List[str]) -> Dict[str, List[Node]]:
         pass
 
     @abstractmethod

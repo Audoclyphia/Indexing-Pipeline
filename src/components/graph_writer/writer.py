@@ -58,8 +58,8 @@ class Writer:
     def get_related_nodes(self, node_uri: str, relation: str = None):
         return self.knowledge_graph.get_related_nodes(node_uri, relation)
     
-    def get_related_nodes_batch(self, nodes_uri: List[str], relation: str = None):
-        return self.knowledge_graph.get_related_nodes_batch(nodes_uri, relation)
+    def get_related_nodes_batch(self, nodes_uri: List[str], relation_types: List[str] = None):
+        return self.knowledge_graph.get_related_nodes_batch(nodes_uri, relation_types)
     
     
     def get_all_nodes_uri(self): 

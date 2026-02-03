@@ -22,6 +22,7 @@ from src.components.parser.validator import Validator
 
 from src.components.semantic_engine.generator import SemanticEngine
 from src.components.semantic_engine.batch_generator import BatchSemanticEngine
+from src.components.semantic_engine.smart_batch_generator import SmartBatchSemanticEngine
 from src.components.graph_writer.writer import Writer
 
 from src.components.clustering.strategy import ClusteringStrategy
@@ -143,7 +144,7 @@ class Orchestrator:
                 continue
             self.nodes.extend(parser_result.nodes)
             
-        related_nodes = self.kg_writer.get_related_nodes_batch(modified_files_URIs, "CONTAINS")
+        related_nodes = self.kg_writer.get_related_nodes_batch(modified_files_URIs, ["CONTAINS"])
         
         diff_analyzer = DiffAnalysis(self.settings)
         
@@ -164,7 +165,21 @@ class Orchestrator:
     
     
     def semantic_generation(self):
-        semantic_engine = BatchSemanticEngine(self.settings)
+        # Collect existing semantics from related nodes in KG
+        existing_semantics: Dict[str, SemanticSummary] = {}
+        
+        node_uris = [node.uri for node in self.nodes]
+        related_nodes_map = self.kg_writer.get_related_nodes_batch(
+            node_uris, ["USES", "INHERITS"]
+        )
+        
+        # Flatten and dedupe related nodes, extract their existing semantics
+        for uri, related_nodes in related_nodes_map.items():
+            for related_node in related_nodes:
+                if related_node.summary and related_node.uri not in existing_semantics:
+                    existing_semantics[related_node.uri] = related_node.summary
+        
+        semantic_engine = SmartBatchSemanticEngine(self.settings, self.relations, existing_semantics)
         results = semantic_engine.generate_semantics(self.nodes)
         for node in self.nodes:
             if node.uri in results:
