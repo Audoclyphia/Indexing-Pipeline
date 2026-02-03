@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     _knowledge_graph: Optional["KnowledgeGraphBase"] = None
     
     # Configuration
-    supported_languages: dict = {"python": ["py"]}
+    supported_languages: dict = {"python": ["py"], "java": ["java"], "javascript": ["js", "jsx", "mjs", "cjs"]}
     dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml"]
     irrelevant_directories: list = ["__pycache__", ".venv", "venv", ".git"]
 

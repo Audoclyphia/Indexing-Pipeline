@@ -16,12 +16,13 @@ class ClusterGenerator:
         """Generate cluster nodes and relations from semantic embeddings."""
         # Filter nodes with text embeddings
         nodes_with_embeddings = [n for n in nodes if n.text_embedding]
-        if len(nodes_with_embeddings) < 2:
+        if len(nodes_with_embeddings) < 4:
             return [], []
         
         # Use UMAP for dimensionality reduction
-        n_components = min(10, len(nodes_with_embeddings) - 1)
-        n_neighbors = min(15, len(nodes_with_embeddings) - 1)
+        n_samples = len(nodes_with_embeddings)
+        n_components = min(10, max(2, n_samples - 2))
+        n_neighbors = min(15, max(2, n_samples - 1))
         
         reducer = umap.UMAP(
             n_neighbors=n_neighbors,
@@ -30,12 +31,13 @@ class ClusterGenerator:
             random_state=42,
         )
         
-        # Extract embeddings
+        # Extract embeddings and L2-normalize for cosine-equivalent distance
         embeddings = np.array([n.text_embedding for n in nodes_with_embeddings])
         embeddings = self._l2_normalize(embeddings)
         embeddings = reducer.fit_transform(embeddings)
+        embeddings = self._l2_normalize(embeddings)  # Normalize UMAP output for cosine-equivalent euclidean
         
-        # Cluster using HDBSCAN
+        # Cluster using HDBSCAN with euclidean on normalized embeddings (equivalent to cosine)
         clusterer = hdbscan.HDBSCAN(min_cluster_size=4, min_samples=3, metric='euclidean', cluster_selection_method='eom')
         labels = clusterer.fit_predict(embeddings)
         probs = getattr(clusterer, 'membership_vector_', None)

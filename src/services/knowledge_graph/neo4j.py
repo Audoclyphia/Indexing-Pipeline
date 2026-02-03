@@ -18,6 +18,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         "DEPENDS",
         "INHERITS",
         "BELONGS_TO",
+        "IMPLEMENTS",
     }
 
     _RELTYPE_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
