@@ -43,8 +43,19 @@ class Validator:
         if relation.dst not in uris:
             return False, "Destination URI does not exist!"
         
-        if relation.type == "INHERITS" and ("CLASS" not in relation.src or "CLASS" not in relation.dst):
-            return False, "INHERITS relation must be between CLASS nodes!"
+        # Extract kinds from URIs
+        src_kind = relation.src.split('#')[1].split(':')[0] if '#' in relation.src else None
+        dst_kind = relation.dst.split('#')[1].split(':')[0] if '#' in relation.dst else None
+        
+        # Validate INHERITS: CLASS->CLASS or INTERFACE->INTERFACE
+        if relation.type == "INHERITS":
+            if src_kind not in ('CLASS', 'INTERFACE') or dst_kind not in ('CLASS', 'INTERFACE'):
+                return False, f"INHERITS relation must be between CLASS/INTERFACE nodes, got {src_kind}->{dst_kind}!"
+        
+        # Validate IMPLEMENTS: CLASS->INTERFACE
+        if relation.type == "IMPLEMENTS":
+            if src_kind != 'CLASS' or dst_kind != 'INTERFACE':
+                return False, f"IMPLEMENTS relation must be CLASS->INTERFACE, got {src_kind}->{dst_kind}!"
         
         if relation.src == relation.dst:
             return False, "Source and destination URIs are the same!"

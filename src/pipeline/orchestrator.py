@@ -100,7 +100,7 @@ class Orchestrator:
                 self.added_files.append(File(path=file.path, content=file.content, status="ADDED"))
                 continue
             status = file_status[file.path]
-            if status == "ADDED":
+            if status == "ADDED" or status == "RENAMED":
                 self.added_files.append(File(path=file.path, content=file.content, status="ADDED"))
             elif status == "MODIFIED":
                 self.modified_files.append(File(path=file.path, content=file.content, status="MODIFIED"))
@@ -119,6 +119,8 @@ class Orchestrator:
                 continue
                 
             lang = self.checker.get_file_language(file_path)
+            if not lang:
+                continue
             file.language = lang
             
             self.code_files.append(file)

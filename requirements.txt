@@ -2,6 +2,8 @@ langchain_huggingface
 python-dotenv
 tree_sitter
 tree_sitter_python
+tree_sitter_java
+tree_sitter_javascript
 pydantic_settings
 langchain_community
 neo4j
