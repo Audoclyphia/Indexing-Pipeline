@@ -251,31 +251,38 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         rows = self.kg.query(cypher, {"uri": node_uri}) or []
         return [self._props_to_node(row["dst_props"]) for row in rows]
     
-    def get_related_nodes_batch(self, node_uris: List[str], relation_type: str = None) -> Dict[str, List[Node]]:
+    def get_related_nodes_batch(self, node_uris: List[str], relation_types: List[str] = None) -> Dict[str, List[Node]]:
         """Get related nodes for multiple URIs in a single query."""
         if not node_uris:
             return {}
         
-        if relation_type:
-            rel_type = self._validate_rel_type(relation_type)
+        if relation_types:
+            validated = [self._validate_rel_type(rt) for rt in relation_types]
+            rel_pattern = "|".join(validated)
             cypher = f"""
             UNWIND $uris AS uri
-            MATCH (src:KGNode {{uri: uri}})-[r:{rel_type}]->(dst:KGNode)
+            MATCH (src:KGNode {{uri: uri}})-[r:{rel_pattern}]-(dst:KGNode)
+            WHERE dst.uri <> uri
             RETURN uri, properties(dst) AS dst_props
             """
         else:
             cypher = """
             UNWIND $uris AS uri
-            MATCH (src:KGNode {uri: uri})-[r]->(dst:KGNode)
+            MATCH (src:KGNode {uri: uri})-[r]-(dst:KGNode)
+            WHERE dst.uri <> uri
             RETURN uri, properties(dst) AS dst_props
             """
         
         rows = self.kg.query(cypher, {"uris": node_uris}) or []
         
         result = {uri: [] for uri in node_uris}
+        seen = {uri: set() for uri in node_uris}
         for row in rows:
             uri = row["uri"]
-            result[uri].append(self._props_to_node(row["dst_props"]))
+            dst_uri = row["dst_props"].get("uri")
+            if dst_uri and dst_uri not in seen[uri]:
+                seen[uri].add(dst_uri)
+                result[uri].append(self._props_to_node(row["dst_props"]))
         
         return result
     
