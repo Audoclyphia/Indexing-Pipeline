@@ -1,5 +1,6 @@
 from src.core.config import Settings
 from typing import List, Dict
+import logging
 
 from src.services.llm.huggingface import HuggingFace
 from src.services.knowledge_graph.neo4j import Neo4jKnowledgeGraph
@@ -31,6 +32,13 @@ from src.components.clustering.strategy import ClusteringStrategy
 from src.core.observability import benchmark, collector, node_count, cluster_count
 import time
 
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
 class Orchestrator:
     def __init__(self, task: DocumentationTask):
         self.settings = Settings()
@@ -58,37 +66,54 @@ class Orchestrator:
         self.clusters: List[Node] = []
         
     def run(self):
-        print(f"Starting orchestration for task")
+        logger.info(f"🚀 Starting orchestration for task.")
         # phase 1: file processing separate added, modified, deleted files
         self.seprate_files()
-        print(f"Total files to process: ", len(self.added_files) + len(self.modified_files) + len(self.deleted_files))
+        logger.info(f"Total files to process:  {len(self.added_files) + len(self.modified_files) + len(self.deleted_files)}")
                 
         # phase 2: process code files separate dependency files and code files
+        logger.info(f"Checking files for dependencies and code files..")
         self.check_files()
-        print(f"Total code files to parse: ", len(self.code_files))
+        logger.info(f"Total dependency files: {len(self.dependencies)}")
+        logger.info(f"Total code files to parse: {len(self.code_files)}")
         
         # phase 3: parsing code files
+        logger.info(f"Parsing..")
         self.parsing_code_files()
-        print(f"Total nodes generated: ", len(self.nodes))
+        logger.info(f"Total nodes generated: {len(self.nodes)}")
+        logger.info(f"Total relations generated: {len(self.relations)}")
 
         # phase 4: generate semantic analysis for nodes
+        logger.info(f"Generating semantic analysis..")
         self.semantic_generation()
-        print(f"Semantic generation completed for nodes.")
+        logger.info(f"Semantic generation completed for nodes.")
 
         # phase 5: generate embeddings
+        logger.info(f"Generating embeddings..")
         self.embedding_generation()
-        print(f"Embedding generation completed for nodes.")
+        logger.info(f"Embedding generation completed for nodes.")
 
         # phase 6: generate clusters
+        logger.info(f"Generating clusters..")
         self.generate_clusters()
-        print(f"Generated {len(self.clusters)} clusters.")
+        logger.info(f"Generated {len(self.clusters)} clusters.")
 
         # phase 7: store nodes and relations to knowledge graph
+        logger.info(f"Writing to knowledge graph..")
         self.kg_write()
-        print(f"Knowledge graph write completed.")
+        logger.info(f"Knowledge graph write completed.")
         
-        # print("Nodes :", self.nodes)
-        # print("Relations :", self.relations)
+        # phase 8: flush LLM token stats for the entire task
+        self._flush_llm_stats()
+    
+    def _flush_llm_stats(self):
+        """Flush accumulated LLM token stats to log file."""
+        llm = self.settings.get_llm()
+        if hasattr(llm, 'flush_stats'):
+            stats = llm.flush_stats()
+            if stats.get("call_count", 0) > 0:
+                logger.info(f"LLM Stats - Calls: {stats['call_count']}, Total Tokens: {stats['total_tokens']}, Total Latency: {stats['latency_ms']}ms")
+        
         
     
     def seprate_files(self):
@@ -98,7 +123,6 @@ class Orchestrator:
             if file.status == "DELETED":
                 self.deleted_files.append(File(path=file.filename, content="", status="DELETED"))
                 
-        print("Files: ", file_status)
         
         for _, file in self.task.file_contents.items():
             if self.task_type == "initialize":
@@ -132,7 +156,7 @@ class Orchestrator:
             
         return
 
-    @benchmark("parsing_code_files")
+    # @benchmark("parsing_code_files")
     def parsing_code_files(self):
         start_time = time.time()
 
@@ -165,19 +189,19 @@ class Orchestrator:
         validator = Validator()
         self.nodes, self.relations, errors = validator.validate(self.nodes, self.relations, URIs)
         if errors:
-            print("Validation errors found:")
+            logger.error("Validation errors found:")
             for error in errors:
-                print(error)
+                logger.error(error)
 
         # Record metrics
-        node_count.add(len(self.nodes), {"type": "parsed"})
-        collector.record("parsing", time.time() - start_time, {
-            "files_count": len(self.code_files),
-            "nodes_generated": len(self.nodes)
-        })       
+        # node_count.add(len(self.nodes), {"type": "parsed"})
+        # collector.record("parsing", time.time() - start_time, {
+        #     "files_count": len(self.code_files),
+        #     "nodes_generated": len(self.nodes)
+        # })       
         return
     
-    @benchmark("semantic_generation")
+    # @benchmark("semantic_generation")
     def semantic_generation(self):
         start_time = time.time()
 
@@ -201,10 +225,10 @@ class Orchestrator:
             if node.uri in results:
                 node.summary = results[node.uri]
         
-        collector.record("semantic_generation", time.time() - start_time, {
-            "nodes_count": len(self.nodes),
-            "engine_type": "SmartBatchSemanticEngine"
-        })
+        # collector.record("semantic_generation", time.time() - start_time, {
+        #     "nodes_count": len(self.nodes),
+        #     "engine_type": "SmartBatchSemanticEngine"
+        # })
     
     def embedding_generation(self):
         """Generate embeddings for nodes with summaries"""
@@ -218,18 +242,18 @@ class Orchestrator:
             if node.code_snippet:
                 node.code_embedding = embed_model.encode(node.code_snippet)
     
-    @benchmark("clustering")
+    # @benchmark("clustering")
     def generate_clusters(self):
         start_time = time.time()
         strategy = ClusteringStrategy(self.settings)
         cluster_nodes, cluster_relations = strategy.process_clustering(self.nodes)
 
-        cluster_count.add(len(cluster_nodes), {"strategy": "adaptive"})
-        collector.record("clustering", time.time() - start_time, {
-            "input_nodes": len(self.nodes),
-            "clusters_created": len(cluster_nodes),
-            "strategy": "adaptive"
-        })
+        # cluster_count.add(len(cluster_nodes), {"strategy": "adaptive"})
+        # collector.record("clustering", time.time() - start_time, {
+        #     "input_nodes": len(self.nodes),
+        #     "clusters_created": len(cluster_nodes),
+        #     "strategy": "adaptive"
+        # })
         
         self.clusters = cluster_nodes
         

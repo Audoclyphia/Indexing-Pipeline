@@ -134,6 +134,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             "file_path": node.file_path,
             "language": node.language,
             "code_snippet": node.code_snippet,
+            "code_hash": node.code_hash,
 
             # Flattened summary
             "summary_purpose": summary.purpose if summary else None,
@@ -185,6 +186,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             file_path=props.get("file_path") or "",
             language=props.get("language"),
             code_snippet=props.get("code_snippet"),
+            code_hash=props.get("code_hash"),
             summary=summary,
             code_embedding=props.get("code_embedding"),
             text_embedding=props.get("text_embedding"),
@@ -220,6 +222,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
           n.file_path = $file_path,
           n.language = $language,
           n.code_snippet = $code_snippet,
+          n.code_hash = $code_hash,
 
           n.summary_purpose = $summary_purpose,
           n.summary_side_effects = $summary_side_effects,

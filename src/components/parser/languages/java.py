@@ -64,7 +64,8 @@ class JavaParser(ParserBase):
 
             nodes.append(Node(
                 uri=file_uri, name=name, kind=NodeKind("FILE"),
-                file_path=file_path, language="java", code_snippet=content
+                file_path=file_path, language="java", code_snippet=content,
+                code_hash=self.compute_code_hash(content)
             ))
 
             # --- Pass 1: Node Discovery & Structural Hierarchy ---
@@ -84,7 +85,8 @@ class JavaParser(ParserBase):
                             
                             nodes.append(Node(
                                 uri=current_uri, name=c_name, kind=NodeKind("CLASS"),
-                                file_path=file_path, language="java", code_snippet=get_text(child)
+                                file_path=file_path, language="java", code_snippet=get_text(child),
+                                code_hash=self.compute_code_hash(get_text(child))
                             ))
                             local_scope[c_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -99,7 +101,8 @@ class JavaParser(ParserBase):
                             
                             nodes.append(Node(
                                 uri=current_uri, name=i_name, kind=NodeKind("INTERFACE"),
-                                file_path=file_path, language="java", code_snippet=get_text(child)
+                                file_path=file_path, language="java", code_snippet=get_text(child),
+                                code_hash=self.compute_code_hash(get_text(child))
                             ))
                             local_scope[i_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -114,7 +117,8 @@ class JavaParser(ParserBase):
                             
                             nodes.append(Node(
                                 uri=current_uri, name=e_name, kind=NodeKind("CLASS"),
-                                file_path=file_path, language="java", code_snippet=get_text(child)
+                                file_path=file_path, language="java", code_snippet=get_text(child),
+                                code_hash=self.compute_code_hash(get_text(child))
                             ))
                             local_scope[e_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -134,7 +138,8 @@ class JavaParser(ParserBase):
                             current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
                             nodes.append(Node(
                                 uri=current_uri, name=disp_name, kind=NodeKind(kind),
-                                file_path=file_path, language="java", code_snippet=get_text(child)
+                                file_path=file_path, language="java", code_snippet=get_text(child),
+                                code_hash=self.compute_code_hash(get_text(child))
                             ))
                             local_scope[m_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -148,7 +153,8 @@ class JavaParser(ParserBase):
                             current_uri = self._make_stable_uri(file_path=file_path, kind="FUNCTION", name=unique_name)
                             nodes.append(Node(
                                 uri=current_uri, name=c_name, kind=NodeKind("FUNCTION"),
-                                file_path=file_path, language="java", code_snippet=get_text(child)
+                                file_path=file_path, language="java", code_snippet=get_text(child),
+                                code_hash=self.compute_code_hash(get_text(child))
                             ))
                             local_scope[c_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))

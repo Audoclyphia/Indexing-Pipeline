@@ -25,7 +25,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-@benchmark("task_processing")
+# @benchmark("task_processing")
 def process_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
     """
     Process a documentation task through the indexing pipeline.
@@ -46,7 +46,7 @@ def process_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
         orchestrator.run()
         
         # Export benchmark results after processing
-        collector.export_results(f"benchmark_{task.task_id}.json")
+        # collector.export_results(f"benchmark_{task.task_id}.json")
         
         logger.info(f"✅ Task {task.task_id} processed successfully")
         

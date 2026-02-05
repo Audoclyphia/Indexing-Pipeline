@@ -54,6 +54,11 @@ class Node(BaseModel):
         # repr=False  # Exclude from string representation (logs) to keep them clean
     )
     
+    code_hash: Optional[str] = Field(
+        None,
+        description="Hash of the code_snippet."
+    )
+    
     # --- 2. Semantics & Enrichment (Step 3 & 4) ---
     # These are Optional because they are None immediately after parsing
     # and populated later in the pipeline.

@@ -14,7 +14,7 @@ class DiffAnalysis:
                 changed = True
                 for old_node in old_nodes.get(file_uri, []):
                     if node.uri == old_node.uri:
-                        if node.code_snippet == old_node.code_snippet:
+                        if node.code_hash == old_node.code_hash:
                             changed = False
                         break
                 

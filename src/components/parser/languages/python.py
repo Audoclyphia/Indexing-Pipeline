@@ -62,7 +62,8 @@ class PythonParser(ParserBase):
             
             nodes.append(Node(
                 uri=file_uri, name=name, kind=NodeKind("FILE"),
-                file_path=file_path, language="python", code_snippet=content
+                file_path=file_path, language="python", code_snippet=content,
+                code_hash=self.compute_code_hash(content)
             ))
 
             # --- Pass 1: Node Discovery & Structural Hierarchy ---
@@ -79,7 +80,8 @@ class PythonParser(ParserBase):
                         
                         nodes.append(Node(
                             uri=current_uri, name=c_name, kind=NodeKind("CLASS"),
-                            file_path=file_path, language="python", code_snippet=get_text(child)
+                            file_path=file_path, language="python", code_snippet=get_text(child),
+                            code_hash=self.compute_code_hash(get_text(child))
                         ))
                         local_scope[c_name] = current_uri
                         relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -96,7 +98,8 @@ class PythonParser(ParserBase):
                         current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
                         nodes.append(Node(
                             uri=current_uri, name=disp_name, kind=NodeKind(kind),
-                            file_path=file_path, language="python", code_snippet=get_text(child)
+                            file_path=file_path, language="python", code_snippet=get_text(child),
+                            code_hash=self.compute_code_hash(get_text(child))
                         ))
                         local_scope[f_name] = current_uri
                         relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))

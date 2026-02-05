@@ -68,8 +68,6 @@ class Validator:
             key = (relation.src, relation.dst, relation.type)
             if key not in unique_relations:
                 unique_relations[key] = relation
-            else:
-                print("Dup Rel: ", relation)
         return list(unique_relations.values())
     
     def remove_duplicate_nodes(self, nodes: List[Node]) -> List[Node]:
@@ -77,8 +75,6 @@ class Validator:
         for node in nodes:
             if node.uri not in unique_nodes:
                 unique_nodes[node.uri] = node
-            else:
-                print("Dup Node: ", node)
         return list(unique_nodes.values())
     
     def validate(self, nodes: List[Node], relations: List[Relation], URIs: List[str]) -> Tuple[List[Node], List[Relation], List[str]]:

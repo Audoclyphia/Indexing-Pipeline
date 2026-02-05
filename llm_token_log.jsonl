@@ -115,6 +115,9 @@
 {"ts": 1770129917.1242676, "model": "deepseek-ai/DeepSeek-V3.1-Terminus", "prompt_tokens": 177, "completion_tokens": 10, "total_tokens": 187, "latency_ms": 2710, "success": true}
 {"ts": 1770137924.0871232, "model": "deepseek-ai/DeepSeek-V3.1-Terminus", "prompt_tokens": 518, "completion_tokens": 66, "total_tokens": 584, "latency_ms": 3872, "success": true}
 {"ts": 1770137951.9012072, "model": "deepseek-ai/DeepSeek-V3.1-Terminus", "prompt_tokens": 1158, "completion_tokens": 217, "total_tokens": 1375, "latency_ms": 8054, "success": true}
-{"ts": 1770251200.3323061, "model": "google/flan-t5-small", "prompt_tokens": 172, "completion_tokens": null, "total_tokens": null, "latency_ms": 4661, "success": false, "error": ""}
-{"ts": 1770251365.3377032, "model": "google/flan-t5-small", "prompt_tokens": 172, "completion_tokens": null, "total_tokens": null, "latency_ms": 992, "success": false, "error": ""}
-{"ts": 1770251616.0553193, "model": "google/flan-t5-small", "prompt_tokens": 172, "completion_tokens": null, "total_tokens": null, "latency_ms": 845, "success": false, "error": ""}
+{"ts": 1770210339.1211953, "model": "deepseek-ai/DeepSeek-V3.1-Terminus", "prompt_tokens": 2037, "completion_tokens": 510, "total_tokens": 2547, "latency_ms": 13789, "success": true}
+{"ts": 1770210350.7633364, "model": "deepseek-ai/DeepSeek-V3.1-Terminus", "prompt_tokens": 1370, "completion_tokens": 444, "total_tokens": 1814, "latency_ms": 11640, "success": true}
+{"ts": 1770210359.928633, "model": "deepseek-ai/DeepSeek-V3.1-Terminus", "prompt_tokens": 651, "completion_tokens": 373, "total_tokens": 1024, "latency_ms": 9163, "success": true}
+{"ts": 1770210372.9509048, "model": "deepseek-ai/DeepSeek-V3.1-Terminus", "prompt_tokens": 166, "completion_tokens": 81, "total_tokens": 247, "latency_ms": 2981, "success": true}
+{"ts": 1770210374.9143362, "model": "deepseek-ai/DeepSeek-V3.1-Terminus", "prompt_tokens": 169, "completion_tokens": 19, "total_tokens": 188, "latency_ms": 1962, "success": true}
+{"ts": 1770211229.6168535, "model": "deepseek-ai/DeepSeek-V3.1-Terminus", "prompt_tokens": 1156, "completion_tokens": 236, "total_tokens": 1392, "latency_ms": 10029, "success": true}

@@ -7,6 +7,8 @@ from src.schemas.relation import Relation
 from src.schemas.relation import UnClearRelation
 from src.core.config import Settings
 
+import hashlib
+
 @dataclass
 class ParserResult:
     nodes: List[Node]
@@ -33,3 +35,6 @@ class ParserBase(ABC):
         # Deterministic stable URI used across re-indexes.
         # URI: repo://<repo_id>/<file_path>#<kind>:<name>
         return f"repo://{self.repo_id}/{file_path}#{kind}:{name}"
+    
+    def compute_code_hash(self, code: str) -> str:
+        return hashlib.md5(code.encode('utf-8')).hexdigest()
