@@ -115,3 +115,6 @@
 {"ts": 1770129917.1242676, "model": "deepseek-ai/DeepSeek-V3.1-Terminus", "prompt_tokens": 177, "completion_tokens": 10, "total_tokens": 187, "latency_ms": 2710, "success": true}
 {"ts": 1770137924.0871232, "model": "deepseek-ai/DeepSeek-V3.1-Terminus", "prompt_tokens": 518, "completion_tokens": 66, "total_tokens": 584, "latency_ms": 3872, "success": true}
 {"ts": 1770137951.9012072, "model": "deepseek-ai/DeepSeek-V3.1-Terminus", "prompt_tokens": 1158, "completion_tokens": 217, "total_tokens": 1375, "latency_ms": 8054, "success": true}
+{"ts": 1770251200.3323061, "model": "google/flan-t5-small", "prompt_tokens": 172, "completion_tokens": null, "total_tokens": null, "latency_ms": 4661, "success": false, "error": ""}
+{"ts": 1770251365.3377032, "model": "google/flan-t5-small", "prompt_tokens": 172, "completion_tokens": null, "total_tokens": null, "latency_ms": 992, "success": false, "error": ""}
+{"ts": 1770251616.0553193, "model": "google/flan-t5-small", "prompt_tokens": 172, "completion_tokens": null, "total_tokens": null, "latency_ms": 845, "success": false, "error": ""}

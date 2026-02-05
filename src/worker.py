@@ -16,6 +16,8 @@ from src.schemas.enums.task_type import TaskStatus
 
 from src.pipeline.orchestrator import Orchestrator
 
+from src.core.observability import benchmark, collector
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -23,7 +25,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-
+@benchmark("task_processing")
 def process_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
     """
     Process a documentation task through the indexing pipeline.
@@ -40,13 +42,11 @@ def process_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
     logger.info(f"   Task type: {task.metadata.task_type}")
     
     try:
-        # TODO: Implement actual indexing pipeline processing
-        # 1. Parse files
-        # 2. Generate embeddings
-        # 3. Write to knowledge graph
-        # 4. Return indexed data for Multi-Agents service
         orchestrator = Orchestrator(task)
         orchestrator.run()
+        
+        # Export benchmark results after processing
+        collector.export_results(f"benchmark_{task.task_id}.json")
         
         logger.info(f"✅ Task {task.task_id} processed successfully")
         

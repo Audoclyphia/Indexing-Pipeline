@@ -14,3 +14,7 @@ langchain_neo4j
 scikit-learn
 hdbscan
 umap-learn
+flask 
+opentelemetry-distro
+opentelemetry-api
+opentelemetry-sdk

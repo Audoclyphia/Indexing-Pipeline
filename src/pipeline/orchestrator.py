@@ -27,6 +27,10 @@ from src.components.graph_writer.writer import Writer
 
 from src.components.clustering.strategy import ClusteringStrategy
 
+# Observability
+from src.core.observability import benchmark, collector, node_count, cluster_count
+import time
+
 class Orchestrator:
     def __init__(self, task: DocumentationTask):
         self.settings = Settings()
@@ -128,8 +132,10 @@ class Orchestrator:
             
         return
 
-
+    @benchmark("parsing_code_files")
     def parsing_code_files(self):
+        start_time = time.time()
+
         modified_files_nodes: Dict[str, List[Node]] = {} # URI -> ParserResult
         modified_files_URIs: List[str] = []
         unclear_relations: List[UnClearRelation] = []
@@ -162,11 +168,19 @@ class Orchestrator:
             print("Validation errors found:")
             for error in errors:
                 print(error)
-                
+
+        # Record metrics
+        node_count.add(len(self.nodes), {"type": "parsed"})
+        collector.record("parsing", time.time() - start_time, {
+            "files_count": len(self.code_files),
+            "nodes_generated": len(self.nodes)
+        })       
         return
     
-    
+    @benchmark("semantic_generation")
     def semantic_generation(self):
+        start_time = time.time()
+
         # Collect existing semantics from related nodes in KG
         existing_semantics: Dict[str, SemanticSummary] = {}
         
@@ -186,6 +200,11 @@ class Orchestrator:
         for node in self.nodes:
             if node.uri in results:
                 node.summary = results[node.uri]
+        
+        collector.record("semantic_generation", time.time() - start_time, {
+            "nodes_count": len(self.nodes),
+            "engine_type": "SmartBatchSemanticEngine"
+        })
     
     def embedding_generation(self):
         """Generate embeddings for nodes with summaries"""
@@ -199,9 +218,19 @@ class Orchestrator:
             if node.code_snippet:
                 node.code_embedding = embed_model.encode(node.code_snippet)
     
+    @benchmark("clustering")
     def generate_clusters(self):
+        start_time = time.time()
         strategy = ClusteringStrategy(self.settings)
         cluster_nodes, cluster_relations = strategy.process_clustering(self.nodes)
+
+        cluster_count.add(len(cluster_nodes), {"strategy": "adaptive"})
+        collector.record("clustering", time.time() - start_time, {
+            "input_nodes": len(self.nodes),
+            "clusters_created": len(cluster_nodes),
+            "strategy": "adaptive"
+        })
+        
         self.clusters = cluster_nodes
         
         self.nodes.extend(self.clusters)
