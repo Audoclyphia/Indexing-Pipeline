@@ -56,8 +56,7 @@ Rules:
 - Keys MUST be exactly the IDs provided
 - Each value must contain:
   - purpose (string)
-  - side_effects (string or null)
-  - complexity_score ("High" | "Medium" | "Low")
+  - feature_domain (string - the high-level user-facing feature this code contributes to (e.g., 'Authentication', 'Payment Processing', 'Data Export')) 
 - Use null if unknown
 - Do NOT add or remove keys
 
@@ -83,10 +82,11 @@ Input:
             node = nodes[int(idx)]
             results[node.uri] = SemanticSummary(
                 purpose=summary.get("purpose", ""),
-                side_effects=summary.get("side_effects"),
-                complexity_score=summary.get("complexity_score"),
-                technical_tags=[],
-                extracted_claims=[]
+                feature_domain=summary.get("feature_domain", ""),
+                # side_effects=summary.get("side_effects"),
+                # complexity_score=summary.get("complexity_score"),
+                # technical_tags=[],
+                # extracted_claims=[]
             )
 
         return results

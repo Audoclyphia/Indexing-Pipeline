@@ -13,6 +13,10 @@ class Embedder:
         
         
     def seemantic_embed(self, node: Node):
-        semantic_content = node.summary
-        embedding = self.embed_model.encode(semantic_content)
+        feature = node.summary.feature_domain or ""
+        purpose = node.summary.purpose
+        
+        # Feature domain repeated to increase its weight in the embedding
+        composite = f"{feature}. {feature}. {purpose}"
+        embedding = self.embed_model.encode(composite)
         return embedding

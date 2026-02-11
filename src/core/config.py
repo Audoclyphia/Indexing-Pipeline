@@ -62,15 +62,15 @@ class Settings(BaseSettings):
     
     # Configuration
     supported_languages: dict = {"python": ["py"], "java": ["java"], "javascript": ["js", "jsx", "mjs", "cjs"]}
-    dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml"]
+    dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml", "pom.xml"]
     irrelevant_directories: list = ["__pycache__", ".venv", "venv", ".git"]
 
     repository: Optional[Repository] = None
     # Hugging Face models (comma-separated in env or list)
-    huggingface_models: List[str] = Field(default_factory=lambda: [
-        "google/flan-t5-small",
-        "google/flan-t5-base",
-    ])
+    # huggingface_models: List[str] = Field(default_factory=lambda: [
+    #     "google/flan-t5-small",
+    #     "google/flan-t5-base",
+    # ])
     
     class Config:
         arbitrary_types_allowed = True
@@ -78,9 +78,12 @@ class Settings(BaseSettings):
     def get_llm(self) -> "LLMBase":
         """Lazy-load LLM service."""
         if self._llm_model is None:
-            from src.services.llm.huggingface import HuggingFace
-            # Pass configured model list to the HuggingFace wrapper
-            self._llm_model = HuggingFace(model_list=self.huggingface_models)
+            # from src.services.llm.huggingface import HuggingFace
+            # self._llm_model = HuggingFace()
+            from src.services.llm.openrouter import OpenRouter
+            self._llm_model = OpenRouter()
+            # from src.services.llm.gemini import Gemini
+            # self._llm_model = Gemini()
         return self._llm_model
     
     def get_embed_model(self) -> "EmbeddingBase":

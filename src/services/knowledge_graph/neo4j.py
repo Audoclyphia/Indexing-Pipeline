@@ -138,10 +138,11 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
 
             # Flattened summary
             "summary_purpose": summary.purpose if summary else None,
-            "summary_side_effects": summary.side_effects if summary else None,
-            "summary_complexity_score": summary.complexity_score if summary else None,
-            "summary_technical_tags": summary.technical_tags if summary else [],
-            "summary_extracted_claims": summary.extracted_claims if summary else [],
+            "summary_feature_domain": summary.feature_domain if summary else None,
+            # "summary_side_effects": summary.side_effects if summary else None,
+            # "summary_complexity_score": summary.complexity_score if summary else None,
+            # "summary_technical_tags": summary.technical_tags if summary else [],
+            # "summary_extracted_claims": summary.extracted_claims if summary else [],
 
             # Embeddings
             "code_embedding": node.code_embedding,
@@ -167,10 +168,11 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         if summary_purpose is not None:
             summary = SemanticSummary(
                 purpose=summary_purpose,
-                side_effects=props.get("summary_side_effects"),
-                complexity_score=props.get("summary_complexity_score"),
-                technical_tags=props.get("summary_technical_tags") or [],
-                extracted_claims=props.get("summary_extracted_claims") or [],
+                feature_domain=props.get("summary_feature_domain"),
+                # side_effects=props.get("summary_side_effects"),
+                # complexity_score=props.get("summary_complexity_score"),
+                # technical_tags=props.get("summary_technical_tags") or [],
+                # extracted_claims=props.get("summary_extracted_claims") or [],
             )
 
         kind_val = props.get("kind")
@@ -225,10 +227,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
           n.code_hash = $code_hash,
 
           n.summary_purpose = $summary_purpose,
-          n.summary_side_effects = $summary_side_effects,
-          n.summary_complexity_score = $summary_complexity_score,
-          n.summary_technical_tags = $summary_technical_tags,
-          n.summary_extracted_claims = $summary_extracted_claims,
+          n.summary_feature_domain = $summary_feature_domain,
 
           n.code_embedding = $code_embedding,
           n.text_embedding = $text_embedding,

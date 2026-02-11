@@ -18,3 +18,5 @@ flask
 opentelemetry-distro
 opentelemetry-api
 opentelemetry-sdk
+openai
+google-genai

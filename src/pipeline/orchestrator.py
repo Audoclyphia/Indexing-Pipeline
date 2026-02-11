@@ -2,7 +2,6 @@ from src.core.config import Settings
 from typing import List, Dict
 import logging
 
-from src.services.llm.huggingface import HuggingFace
 from src.services.knowledge_graph.neo4j import Neo4jKnowledgeGraph
 from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
 
@@ -43,9 +42,6 @@ class Orchestrator:
     def __init__(self, task: DocumentationTask):
         self.settings = Settings()
         self.settings.repository = task.repository
-        self.settings._embed_model = SentenceTransformerEmbedding()
-        self.settings._llm_model = HuggingFace()
-        self.settings._knowledge_graph = Neo4jKnowledgeGraph()
         
         self.checker = FileChecker(self.settings)
         self.kg_writer = Writer(self.settings)

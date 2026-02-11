@@ -25,20 +25,28 @@ class ClusterGenerator:
         n_neighbors = min(15, max(2, n_samples - 1))
         
         reducer = umap.UMAP(
-            n_neighbors=n_neighbors,
-            n_components=n_components,
+            n_neighbors=min(30, max(5, n_samples - 1)),  # larger = more global structure
+            n_components=min(15, max(2, n_samples - 2)),   # more room for nuance
             metric="cosine",
+            min_dist=0.0,        # pack clusters tight (critical for HDBSCAN)
             random_state=42,
         )
         
         # Extract embeddings and L2-normalize for cosine-equivalent distance
         embeddings = np.array([n.text_embedding for n in nodes_with_embeddings])
-        embeddings = self._l2_normalize(embeddings)
+        embeddings = self._l2_normalize(embeddings)  # normalize INPUT (good)
         embeddings = reducer.fit_transform(embeddings)
-        embeddings = self._l2_normalize(embeddings)  # Normalize UMAP output for cosine-equivalent euclidean
+        # DO NOT L2-normalize UMAP output — let HDBSCAN use euclidean directly
+        # embeddings = self._l2_normalize(embeddings)  # Normalize UMAP output for cosine-equivalent euclidean
         
         # Cluster using HDBSCAN with euclidean on normalized embeddings (equivalent to cosine)
-        clusterer = hdbscan.HDBSCAN(min_cluster_size=4, min_samples=3, metric='euclidean', cluster_selection_method='eom')
+        clusterer = hdbscan.HDBSCAN(
+            min_cluster_size=3,          # allow smaller feature groups
+            min_samples=2,               # lower density threshold
+            metric='euclidean',          # native on UMAP output
+            cluster_selection_method='eom',
+            cluster_selection_epsilon=0.3,  # merge very close clusters
+        )
         labels = clusterer.fit_predict(embeddings)
         probs = getattr(clusterer, 'membership_vector_', None)
         
