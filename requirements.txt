@@ -20,3 +20,4 @@ opentelemetry-api
 opentelemetry-sdk
 openai
 google-genai
+mcp[cli]

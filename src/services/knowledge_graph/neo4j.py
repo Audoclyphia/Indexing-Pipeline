@@ -30,7 +30,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         password: str = None,
         database: str = None,
         ensure_schema: bool = True,
-        embedding_dimensions: Optional[int] = 1536,
+        embedding_dimensions: Optional[int] = 768,
         embedding_similarity: str = "cosine",
     ):
         self.uri = uri or os.getenv("NEO4J_URI")
