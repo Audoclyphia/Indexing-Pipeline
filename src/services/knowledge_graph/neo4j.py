@@ -252,6 +252,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             """
         rows = self.kg.query(cypher, {"uri": node_uri}) or []
         return [self._props_to_node(row["dst_props"]) for row in rows]
+
     
     def get_related_nodes_batch(self, node_uris: List[str], relation_types: List[str] = None) -> Dict[str, List[Node]]:
         """Get related nodes for multiple URIs in a single query."""
@@ -339,6 +340,14 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         RETURN n.uri
         """
         rows = self.kg.query(cypher, {"repo_name": repo_name})
+        return [row["n.uri"] for row in rows]
+
+    def get_all_nodes(self) -> List[str]:
+        cypher = """
+        MATCH (n:KGNode)
+        RETURN n.uri 
+        """
+        rows = self.kg.query(cypher) or []
         return [row["n.uri"] for row in rows]
     
     def delete_file_and_contents(self, file_uri: str):

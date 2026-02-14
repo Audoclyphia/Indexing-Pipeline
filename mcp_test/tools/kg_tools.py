@@ -1,115 +1,77 @@
+import json
+import os
+from datetime import datetime
 from typing import Any, Dict, Optional, List
 
 from mcp_test.config import MCPTestConfig
 from mcp_test.fixtures.factory import NodeFactory
 
+# Default benchmark file path
+BENCHMARK_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "benchmark.json")
+
 def register(mcp):
 
     @mcp.tool()
-    def get_vector_index_info() -> Dict[str, Any]:
-        """
-        Get information about vector indexes in Neo4j including dimensions.
-        Use this to diagnose dimension mismatches.
-        """
+    def get_all_nodes() -> Dict[str, Any]:
+        """Fetch all nodes in the knowledge graph."""
         try:
             kg = MCPTestConfig.get_knowledge_graph()
-            result = kg.kg.query(
-                """
-                SHOW INDEXES
-                YIELD name, type, labelsOrTypes, properties, options
-                WHERE type = 'VECTOR'
-                RETURN name, labelsOrTypes, properties, options
-                """
-            )
-            indexes = []
-            for r in result:
-                opts = r.get("options", {}) or {}
-                index_config = opts.get("indexConfig", {}) or {}
-                indexes.append({
-                    "name": r["name"],
-                    "labels": r["labelsOrTypes"],
-                    "properties": r["properties"],
-                    "dimensions": index_config.get("vector.dimensions"),
-                    "similarity": index_config.get("vector.similarity_function"),
-                })
-            return {"status": "pass", "indexes": indexes}
+            nodes = kg.get_all_nodes()
+            return {
+                "status": "pass",
+                "count": len(nodes),
+                "nodes": [{"uri": node} for node in nodes],
+            }
         except Exception as e:
             return {"status": "fail", "error": str(e)}
 
     @mcp.tool()
-    def recreate_vector_index(index_name: str, dimensions: int = 768) -> Dict[str, Any]:
+    def get_node_details(node_uris: List[str]) -> Dict[str, Any]:
         """
-        Drop and recreate a vector index with correct dimensions.
-        This does NOT delete embeddings - only rebuilds the index structure.
+        Fetch full details of one or more nodes by their URIs.
+        Returns each node's name, kind, file_path, summary (purpose + feature_domain).
         
         Args:
-            index_name: Name of the index (e.g. 'kg_text_embedding_vector_idx' or 'kg_code_embedding_vector_idx')
-            dimensions: Vector dimensions (default 768)
-        """
-        try:
-            kg = MCPTestConfig.get_knowledge_graph()
-            
-            # Map index name to property
-            index_to_prop = {
-                "kg_text_embedding_vector_idx": "text_embedding",
-                "kg_code_embedding_vector_idx": "code_embedding",
-            }
-            prop = index_to_prop.get(index_name)
-            if not prop:
-                return {"status": "fail", "error": f"Unknown index: {index_name}"}
-            
-            # Drop existing index
-            kg.kg.query(f"DROP INDEX {index_name} IF EXISTS")
-            
-            # Recreate with correct dimensions
-            kg._create_vector_index(
-                index_name=index_name,
-                label="KGNode",
-                property_name=prop,
-                dimensions=dimensions,
-                similarity="cosine",
-            )
-            
-            return {
-                "status": "pass",
-                "message": f"Recreated {index_name} with {dimensions} dimensions",
-            }
-        except Exception as e:
-            return {"status": "fail", "error": str(e)}
-
-    @mcp.tool()
-    def check_stored_embedding_dims() -> Dict[str, Any]:
-        """
-        Check the actual dimensions of embeddings stored in KGNode properties.
-        Use this to determine what dimensions the vector index should have.
+            node_uris: A list of URIs of the nodes to retrieve.
         """
         try:
             kg = MCPTestConfig.get_knowledge_graph()
             result = kg.kg.query(
                 """
-                MATCH (n:KGNode)
-                WHERE n.text_embedding IS NOT NULL OR n.code_embedding IS NOT NULL
-                WITH n LIMIT 5
-                RETURN 
-                    n.uri AS uri,
-                    size(n.text_embedding) AS text_dims,
-                    size(n.code_embedding) AS code_dims
-                """
+                MATCH (n) WHERE n.uri IN $uris
+                RETURN n.uri AS uri, n.name AS name, n.kind AS kind,
+                       n.file_path AS file_path,
+                       n.summary_purpose AS summary_purpose,
+                       n.summary_feature_domain AS summary_feature_domain
+                """,
+                params={"uris": node_uris},
             )
-            return {
+            if not result:
+                return {"status": "fail", "error": f"No nodes found for: {node_uris}"}
+            found_uris = {r["uri"] for r in result}
+            missing_uris = [u for u in node_uris if u not in found_uris]
+            nodes = [
+                {
+                    "uri": r["uri"],
+                    "name": r["name"],
+                    "kind": r["kind"],
+                    "file_path": r["file_path"],
+                    "summary_purpose": r["summary_purpose"],
+                    "summary_feature_domain": r["summary_feature_domain"],
+                }
+                for r in result
+            ]
+            response = {
                 "status": "pass",
-                "samples": [
-                    {
-                        "uri": r["uri"],
-                        "text_embedding_dims": r["text_dims"],
-                        "code_embedding_dims": r["code_dims"],
-                    }
-                    for r in result
-                ],
+                "count": len(nodes),
+                "nodes": nodes,
             }
+            if missing_uris:
+                response["missing_uris"] = missing_uris
+            return response
         except Exception as e:
             return {"status": "fail", "error": str(e)}
- 
+
     @mcp.tool()
     def kg_vector_search(query_text: str, top_k: int = 5) -> Dict[str, Any]:
         """
@@ -132,7 +94,7 @@ def register(mcp):
             )
             return {
                 "status": "pass",
-                "query": query_text[:50],
+                "query": query_text,
                 "count": len(result),
                 "results": [
                     {"uri": r["uri"], "name": r["name"], "score": round(r["score"], 4), "summary": r["summary"]}
@@ -189,3 +151,87 @@ def register(mcp):
             "retrieved_count": len(retrieved),
             "relevant_count": len(relevant),
         }
+
+    @mcp.tool()
+    def get_related_nodes(node_uri: str, relation_type: str = None) -> Dict[str, Any]:
+        """
+        Get nodes related to a given node via graph relationships.
+        
+        Args:
+            node_uri: The URI of the node to find relations for
+            relation_type: Optional specific relation type (CONTAINS, USES, DEPENDS, INHERITS, BELONGS_TO, IMPLEMENTS)
+        """
+        try:
+            kg = MCPTestConfig.get_knowledge_graph()
+            related = kg.get_all_related_nodes(node_uri, relation_type)
+            
+            return {
+                "status": "pass",
+                "source_uri": node_uri,
+                "relation_type": relation_type or "ALL",
+                "count": len(related),
+                "related_nodes": [
+                    {
+                        "uri": node.uri,
+                        "name": node.name,
+                        "kind": node.kind.value if hasattr(node.kind, 'value') else str(node.kind),
+                        "summary": node.summary.purpose if node.summary else None
+                    }
+                    for node in related
+                ]
+            }
+        except Exception as e:
+            return {"status": "fail", "error": str(e)}
+
+    @mcp.tool()
+    def save_benchmark_result(benchmark_data: Dict[str, Any], file_path: str = None) -> Dict[str, Any]:
+        """
+        Append a benchmark result to the benchmark.json file.
+        
+        Args:
+            benchmark_data: The benchmark result JSON structure containing:
+                - query: The search query
+                - timestamp: ISO format timestamp (auto-generated if not provided)
+                - search_results: List of retrieved nodes with scores
+                - related_nodes: List of actual related nodes
+                - evaluation_metrics: Precision, recall, F1, MRR, etc.
+                - status: success/partial/failed
+                - notes: Optional observations
+            file_path: Optional custom file path (defaults to benchmark.json in project root)
+        """
+        try:
+            target_file = file_path or BENCHMARK_FILE
+            
+            # Ensure timestamp is present
+            if "timestamp" not in benchmark_data:
+                benchmark_data["timestamp"] = datetime.utcnow().isoformat() + "Z"
+            
+            # Load existing data or initialize empty list
+            existing_data = []
+            if os.path.exists(target_file):
+                try:
+                    with open(target_file, 'r', encoding='utf-8') as f:
+                        content = f.read().strip()
+                        if content:
+                            existing_data = json.loads(content)
+                            if not isinstance(existing_data, list):
+                                existing_data = [existing_data]
+                except (json.JSONDecodeError, IOError):
+                    existing_data = []
+            
+            # Append new benchmark result
+            existing_data.append(benchmark_data)
+            
+            # Write back to file
+            with open(target_file, 'w', encoding='utf-8') as f:
+                json.dump(existing_data, f, indent=2, ensure_ascii=False)
+            
+            return {
+                "status": "pass",
+                "message": f"Benchmark result appended successfully",
+                "file_path": target_file,
+                "total_benchmarks": len(existing_data),
+                "benchmark_id": len(existing_data) - 1
+            }
+        except Exception as e:
+            return {"status": "fail", "error": str(e)}

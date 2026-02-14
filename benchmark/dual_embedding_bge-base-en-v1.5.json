@@ -1,0 +1,2602 @@
+[
+  {
+    "query": "What is the use case of the project?",
+    "reformulated_query": "project use case purpose application domain functionality",
+    "timestamp": "2026-02-14T12:00:00Z",
+    "total_graph_nodes": 190,
+    "search_results": [
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FILE:WeightInitializer.java",
+        "name": "WeightInitializer.java",
+        "score": 0.7925,
+        "summary": "Define interface for weight initialization strategies"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+        "name": "WeightInitializer",
+        "score": 0.7915,
+        "summary": "Defines interface for weight initialization strategies"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+        "name": "forward",
+        "score": 0.7914,
+        "summary": "Defines the forward method signature for activation functions"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+        "name": "ActivationFunction",
+        "score": 0.7913,
+        "summary": "Defines interface for activation functions with forward and derivative methods"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#CLASS:NeuralNetwork",
+        "name": "NeuralNetwork",
+        "score": 0.7895,
+        "summary": "Manages neural network model lifecycle including compilation, training, prediction, and evaluation"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FILE:PreprocessingState.java",
+        "name": "PreprocessingState.java",
+        "score": 0.779,
+        "summary": "Stores preprocessing state including category mappings, normalization values, and feature names"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+        "name": "Layer",
+        "score": 0.7769,
+        "summary": "Defines interface for neural network layers with forward/backward propagation methods"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FUNCTION:Optimizer.update",
+        "name": "update",
+        "score": 0.7766,
+        "summary": "Defines the method signature for updating neural network parameters during optimization"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FILE:Layer.java",
+        "name": "Layer.java",
+        "score": 0.7752,
+        "summary": "Defines the interface for neural network layers."
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FILE:Optimizer.java",
+        "name": "Optimizer.java",
+        "score": 0.7733,
+        "summary": "Defines the interface for optimization algorithms used in neural network training"
+      }
+    ],
+    "llm_judgement": {
+      "model": "claude",
+      "screening": {
+        "suspected_uris": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FILE:Main.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#CLASS:Main",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FILE:WeightInitializer.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#CLASS:NeuralNetwork",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FILE:PreprocessingState.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FUNCTION:Optimizer.update",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FILE:Layer.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FILE:Optimizer.java"
+        ],
+        "dismissed_count": 178
+      },
+      "confirmed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FILE:Main.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#CLASS:Main"
+      ],
+      "downgraded_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FILE:WeightInitializer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#CLASS:NeuralNetwork",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FILE:PreprocessingState.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FUNCTION:Optimizer.update",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FILE:Layer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FILE:Optimizer.java"
+      ],
+      "relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FILE:Main.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#CLASS:Main"
+      ],
+      "irrelevant_uris_from_search": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FILE:WeightInitializer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#CLASS:NeuralNetwork",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FILE:PreprocessingState.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FUNCTION:Optimizer.update",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FILE:Layer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FILE:Optimizer.java"
+      ],
+      "missed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#CLASS:Main"
+      ],
+      "judgements": [
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FILE:Main.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Directly describes the project's use case as Egypt housing price prediction application"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#CLASS:Main",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Main application class for the housing price prediction use case with training and evaluation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FILE:WeightInitializer.java",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Technical interface for weight initialization strategies, not a use case description"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Strategy pattern for initialization, describes framework not application domain"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Activation function method signature, technical component not use case"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Neural network activation interface, framework component not application purpose"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#CLASS:NeuralNetwork",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Framework core class managing model lifecycle, not the specific use case or application domain"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FILE:PreprocessingState.java",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Data preprocessing state storage component, not the overall use case description"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Neural network layer interface defining propagation methods, framework detail not use case"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FUNCTION:Optimizer.update",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Optimization method signature for parameter updates, technical detail not application purpose"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FILE:Layer.java",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Layer interface definition file, neural network framework component not use case"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FILE:Optimizer.java",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Optimizer interface definition for training algorithms, framework infrastructure not application domain"
+        }
+      ]
+    },
+    "evaluation_metrics": {
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "mrr": 0,
+      "precision_at_k": {
+        "P@1": 0,
+        "P@3": 0,
+        "P@5": 0,
+        "P@10": 0
+      },
+      "true_positives": 0,
+      "false_negatives": 2,
+      "retrieved_count": 10,
+      "relevant_count": 2
+    },
+    "status": "failed",
+    "notes": "Vector search completely failed to retrieve relevant nodes for use case query. All 10 retrieved nodes were technical framework components (interfaces, layers, optimizers) rather than application-level use case descriptions. The search query 'project use case purpose application domain functionality' matched generic framework terminology instead of the actual use case implementation in Main.java. Critical failure: 0% precision, 0% recall - the search did not find a single relevant node despite two nodes (Main.java FILE and CLASS) clearly describing the Egypt housing price prediction use case."
+  },
+  {
+    "query": "What is the difference between CrossEntropy and MeanSquaredError loss?",
+    "reformulated_query": "CrossEntropy MeanSquaredError loss function difference",
+    "timestamp": "2026-02-14T12:00:00Z",
+    "total_graph_nodes": 190,
+    "search_results": [
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#CLASS:MeanSquaredError",
+        "name": "MeanSquaredError",
+        "score": 0.8809,
+        "summary": "Computes mean squared error loss between predicted and target tensors"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FUNCTION:MeanSquaredError.computeError",
+        "name": "computeError",
+        "score": 0.8773,
+        "summary": "Computes mean squared error loss between predicted and target values"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FILE:MeanSquaredError.java",
+        "name": "MeanSquaredError.java",
+        "score": 0.8663,
+        "summary": "Computes mean squared error loss for neural network training."
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
+        "name": "LossFunction",
+        "score": 0.8631,
+        "summary": "Defines interface for loss functions to compute error between predicted and target tensors"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FUNCTION:CrossEntropy.computeError",
+        "name": "computeError",
+        "score": 0.8619,
+        "summary": "Calculates cross-entropy loss between predicted and target values"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FILE:CrossEntropy.java",
+        "name": "CrossEntropy.java",
+        "score": 0.8612,
+        "summary": "Computes cross-entropy loss for neural network training."
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy",
+        "name": "CrossEntropy",
+        "score": 0.8603,
+        "summary": "Implements cross-entropy loss calculation for neural network training"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.evaluateMSE",
+        "name": "evaluateMSE",
+        "score": 0.859,
+        "summary": "Evaluates mean squared error loss for neural network predictions"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FILE:LossFunction.java",
+        "name": "LossFunction.java",
+        "score": 0.8501,
+        "summary": "Defines the interface for loss functions used to compute prediction error"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FILE:DimensionMismatchException.java",
+        "name": "DimensionMismatchException.java",
+        "score": 0.8437,
+        "summary": "Exception class for handling dimension mismatch errors in neural networks"
+      }
+    ],
+    "llm_judgement": {
+      "model": "claude-sonnet-4.5",
+      "screening": {
+        "suspected_uris": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#CLASS:MeanSquaredError",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FUNCTION:MeanSquaredError.computeError",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FILE:MeanSquaredError.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FUNCTION:CrossEntropy.computeError",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FILE:CrossEntropy.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.evaluateMSE",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FILE:LossFunction.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FILE:DimensionMismatchException.java"
+        ],
+        "dismissed_count": 180
+      },
+      "confirmed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FILE:MeanSquaredError.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#CLASS:MeanSquaredError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FUNCTION:MeanSquaredError.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FILE:CrossEntropy.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FUNCTION:CrossEntropy.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FILE:LossFunction.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.evaluateMSE"
+      ],
+      "downgraded_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FILE:DimensionMismatchException.java"
+      ],
+      "relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FILE:MeanSquaredError.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#CLASS:MeanSquaredError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FUNCTION:MeanSquaredError.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FILE:CrossEntropy.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FUNCTION:CrossEntropy.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FILE:LossFunction.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.evaluateMSE"
+      ],
+      "irrelevant_uris_from_search": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FILE:DimensionMismatchException.java"
+      ],
+      "missed_relevant_uris": [],
+      "judgements": [
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FILE:MeanSquaredError.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Contains the implementation of MSE loss function, one of the two loss functions in the query"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#CLASS:MeanSquaredError",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "The class that implements MSE loss computation, directly addressing one half of the query"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FUNCTION:MeanSquaredError.computeError",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "The specific method that computes MSE loss, showing how MSE works"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FILE:CrossEntropy.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Contains the implementation of CrossEntropy loss function, the other loss function in the query"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "The class that implements cross-entropy loss computation, directly addressing the other half of the query"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FUNCTION:CrossEntropy.computeError",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "The specific method that computes cross-entropy loss, showing how it works"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FILE:LossFunction.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Defines the common interface both loss functions implement, providing context for their relationship"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "The interface contract that both CrossEntropy and MeanSquaredError implement, showing their commonality"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.evaluateMSE",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Shows how MSE is used in practice within the neural network framework"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FILE:DimensionMismatchException.java",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Exception class for validation errors, not related to the differences between loss functions"
+        }
+      ]
+    },
+    "evaluation_metrics": {
+      "precision": 0.9,
+      "recall": 1,
+      "f1": 0.9474,
+      "mrr": 1,
+      "precision_at_k": {
+        "P@1": 1,
+        "P@3": 1,
+        "P@5": 1,
+        "P@10": 0.9
+      },
+      "true_positives": 9,
+      "false_negatives": 0,
+      "retrieved_count": 10,
+      "relevant_count": 9
+    },
+    "status": "success",
+    "notes": "Excellent retrieval performance. All 9 relevant nodes were retrieved in top 10 results. Only 1 false positive (DimensionMismatchException). Vector search successfully identified both loss function implementations (CrossEntropy and MeanSquaredError) along with their interface and usage context."
+  },
+  {
+    "query": "What configuration options exist for setting up a neural network?",
+    "reformulated_query": "neural network configuration options setup parameters layers activation",
+    "timestamp": "2026-02-14T00:00:00Z",
+    "total_graph_nodes": 190,
+    "search_results": [
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig",
+        "name": "TrainingConfig",
+        "score": 0.9377,
+        "summary": "Configuration class for neural network training parameters"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/NetworkConfig.java#CLASS:NetworkConfig",
+        "name": "NetworkConfig",
+        "score": 0.9373,
+        "summary": "Configuration class for neural network setup including layers, initializer, loss function, and optimizer"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.compile",
+        "name": "compile",
+        "score": 0.9301,
+        "summary": "Validates and initializes neural network layers configuration"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#FILE:TrainingConfig.java",
+        "name": "TrainingConfig.java",
+        "score": 0.9179,
+        "summary": "Defines configuration parameters for neural network training such as epochs, batch size, and learning rate"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/NetworkConfig.java#FILE:NetworkConfig.java",
+        "name": "NetworkConfig.java",
+        "score": 0.9126,
+        "summary": "Defines the configuration structure for a neural network including layers, weight initialization, loss function, and optimizer"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#CLASS:Xavier",
+        "name": "Xavier",
+        "score": 0.8948,
+        "summary": "Implements Xavier and He weight initialization methods for neural network layers"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FILE:InvalidConfigurationException.java",
+        "name": "InvalidConfigurationException.java",
+        "score": 0.8914,
+        "summary": "Handle invalid neural network configuration errors"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+        "name": "Layer",
+        "score": 0.8883,
+        "summary": "Defines interface for neural network layers with forward/backward propagation methods"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.initialize",
+        "name": "initialize",
+        "score": 0.8859,
+        "summary": "Initializes neural network layer weights using Xavier/He initialization method for better training convergence"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#INTERFACE:Optimizer",
+        "name": "Optimizer",
+        "score": 0.8859,
+        "summary": "Defines interface for optimization algorithms to update neural network parameters"
+      }
+    ],
+    "llm_judgement": {
+      "model": "claude-sonnet-4.5",
+      "screening": {
+        "suspected_uris": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/NetworkConfig.java#CLASS:NetworkConfig",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.compile",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#CLASS:Sigmoid",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#CLASS:Xavier",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#CLASS:MeanSquaredError",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#INTERFACE:Optimizer",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#CLASS:GradientDescent",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#CLASS:DenseLayer",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FILE:InvalidConfigurationException.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.initialize"
+        ],
+        "dismissed_count": 169
+      },
+      "confirmed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/NetworkConfig.java#CLASS:NetworkConfig",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.compile",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#CLASS:Sigmoid",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#CLASS:Xavier",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#CLASS:MeanSquaredError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#INTERFACE:Optimizer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#CLASS:GradientDescent",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#CLASS:DenseLayer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FILE:InvalidConfigurationException.java"
+      ],
+      "downgraded_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.initialize"
+      ],
+      "relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/NetworkConfig.java#CLASS:NetworkConfig",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.compile",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#CLASS:Sigmoid",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#CLASS:Xavier",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#CLASS:MeanSquaredError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#INTERFACE:Optimizer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#CLASS:GradientDescent",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#CLASS:DenseLayer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FILE:InvalidConfigurationException.java"
+      ],
+      "irrelevant_uris_from_search": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#FILE:TrainingConfig.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/NetworkConfig.java#FILE:NetworkConfig.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.initialize"
+      ],
+      "missed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#CLASS:Sigmoid",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#CLASS:MeanSquaredError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#CLASS:GradientDescent",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#CLASS:DenseLayer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer"
+      ],
+      "judgements": [
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/NetworkConfig.java#CLASS:NetworkConfig",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Directly defines configuration options for neural network setup including layers, initializer, loss, optimizer"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Defines training configuration parameters like epochs, batch size, learning rate"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.compile",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Validates and initializes network configuration"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Defines activation function interface which is a configuration choice"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Activation function option for network configuration"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#CLASS:Sigmoid",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Activation function option for network configuration"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Activation function option for network configuration"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Activation function option for network configuration"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Defines weight initialization strategy interface"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#CLASS:Xavier",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Weight initialization option for network configuration"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Weight initialization option for network configuration"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Defines loss function interface which is a configuration choice"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#CLASS:MeanSquaredError",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Loss function option for network configuration"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Loss function option for network configuration"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#INTERFACE:Optimizer",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Defines optimizer interface which is a configuration choice"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#CLASS:GradientDescent",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Optimizer option for network configuration"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Defines layer interface for building network architecture"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#CLASS:DenseLayer",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Layer type option for network architecture configuration"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Layer type option for network architecture configuration"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FILE:InvalidConfigurationException.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Handles configuration validation errors"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#FILE:TrainingConfig.java",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Duplicate FILE node of TrainingConfig CLASS which is already counted"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/NetworkConfig.java#FILE:NetworkConfig.java",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Duplicate FILE node of NetworkConfig CLASS which is already counted"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.initialize",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Implementation detail of Xavier class, not a distinct configuration option"
+        }
+      ]
+    },
+    "evaluation_metrics": {
+      "precision": 0.7,
+      "recall": 0.35,
+      "f1": 0.4667,
+      "mrr": 1,
+      "precision_at_k": {
+        "P@1": 1,
+        "P@3": 1,
+        "P@5": 0.6,
+        "P@10": 0.7
+      },
+      "true_positives": 7,
+      "false_negatives": 13,
+      "retrieved_count": 10,
+      "relevant_count": 20
+    },
+    "status": "partial",
+    "notes": "Vector search achieved perfect MRR (1.0) and high precision at top-3 (1.0), indicating excellent ranking of the most relevant results. However, recall was low at 35% - the search missed 13 out of 20 relevant nodes, particularly activation functions (ReLU, Sigmoid, Tanh, Linear), loss functions (MSE, CrossEntropy), and layer implementations (DenseLayer, InputLayer). The search successfully retrieved core configuration classes (NetworkConfig, TrainingConfig) but failed to surface the concrete implementation options that users can actually configure."
+  },
+  {
+    "query": "How does backpropagation work in the neural network training process?",
+    "reformulated_query": "backpropagation neural network training gradient descent optimization",
+    "timestamp": "2026-02-14T12:00:00Z",
+    "total_graph_nodes": 190,
+    "search_results": [
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FILE:GradientDescent.java",
+        "name": "GradientDescent.java",
+        "score": 0.9399,
+        "summary": "Implement gradient descent optimization algorithm for neural network training"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+        "name": "train",
+        "score": 0.9251,
+        "summary": "Train neural network using forward/backward propagation"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FUNCTION:GradientDescent.update",
+        "name": "update",
+        "score": 0.9189,
+        "summary": "Updates neural network parameters using gradient descent optimization algorithm"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+        "name": "backward",
+        "score": 0.8953,
+        "summary": "Performs backward propagation for neural network layer"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FILE:NeuralNetwork.java",
+        "name": "NeuralNetwork.java",
+        "score": 0.891,
+        "summary": "Core neural network implementation including training, prediction, and evaluation"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+        "name": "backward",
+        "score": 0.8906,
+        "summary": "Performs backward propagation for dense layer by computing gradients for weights, biases, and input"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FILE:MeanSquaredError.java",
+        "name": "MeanSquaredError.java",
+        "score": 0.8887,
+        "summary": "Computes mean squared error loss for neural network training."
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+        "name": "forward",
+        "score": 0.8886,
+        "summary": "Computes the sigmoid activation function for neural network forward propagation"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig",
+        "name": "TrainingConfig",
+        "score": 0.888,
+        "summary": "Configuration class for neural network training parameters"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FILE:DenseLayer.java",
+        "name": "DenseLayer.java",
+        "score": 0.8858,
+        "summary": "Implements a dense neural network layer with forward/backward propagation and parameter updates"
+      }
+    ],
+    "llm_judgement": {
+      "model": "claude-sonnet-4",
+      "screening": {
+        "suspected_uris": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FILE:GradientDescent.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FUNCTION:GradientDescent.update",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FILE:NeuralNetwork.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FILE:MeanSquaredError.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FILE:DenseLayer.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.derivative",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.derivative",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.derivative",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.derivative",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.derivative",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.backward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.updateParameters",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.updateParameters",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.updateParameters",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FUNCTION:LossFunction.computeError",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FUNCTION:MeanSquaredError.computeError",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FUNCTION:CrossEntropy.computeError",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.compile",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FUNCTION:Optimizer.update",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#CLASS:GradientDescent",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FILE:CrossEntropy.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FILE:LossFunction.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FILE:Optimizer.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FILE:Layer.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FILE:ActivationFunction.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FILE:Sigmoid.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FILE:ReLU.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FILE:Linear.java"
+        ],
+        "dismissed_count": 153
+      },
+      "confirmed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.updateParameters",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.updateParameters",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FUNCTION:GradientDescent.update",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FUNCTION:Optimizer.update",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FUNCTION:LossFunction.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FUNCTION:MeanSquaredError.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FUNCTION:CrossEntropy.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FILE:GradientDescent.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FILE:NeuralNetwork.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FILE:DenseLayer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FILE:Layer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FILE:LossFunction.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FILE:MeanSquaredError.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FILE:Optimizer.java"
+      ],
+      "downgraded_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.compile",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.updateParameters",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#CLASS:GradientDescent",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FILE:CrossEntropy.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FILE:ActivationFunction.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FILE:Sigmoid.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FILE:ReLU.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FILE:Linear.java"
+      ],
+      "relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.updateParameters",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.updateParameters",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FUNCTION:GradientDescent.update",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FUNCTION:Optimizer.update",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FUNCTION:LossFunction.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FUNCTION:MeanSquaredError.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FUNCTION:CrossEntropy.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FILE:GradientDescent.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FILE:NeuralNetwork.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FILE:DenseLayer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FILE:Layer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FILE:LossFunction.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FILE:MeanSquaredError.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FILE:Optimizer.java"
+      ],
+      "irrelevant_uris_from_search": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig"
+      ],
+      "missed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.updateParameters",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.updateParameters",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FUNCTION:Optimizer.update",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FUNCTION:LossFunction.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FUNCTION:MeanSquaredError.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FUNCTION:CrossEntropy.computeError",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FILE:Layer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FILE:LossFunction.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FILE:Optimizer.java"
+      ],
+      "judgements": [
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Orchestrates the training loop with forward and backward propagation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Defines the backward propagation interface for all layers"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Implements gradient computation for weights, biases, and inputs in backpropagation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.backward",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Implements gradient pass-through during backpropagation for input layers"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.derivative",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Computes activation function derivatives needed for backpropagation chain rule"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.derivative",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Computes sigmoid derivative for backpropagation gradient flow"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.derivative",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Computes ReLU derivative for backpropagation gradient flow"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.derivative",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Computes tanh derivative for backpropagation gradient flow"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.derivative",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Computes linear activation derivative for backpropagation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.updateParameters",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Defines interface for applying computed gradients to update parameters"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.updateParameters",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Applies optimizer to update weights and biases using backprop gradients"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FUNCTION:GradientDescent.update",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Implements gradient descent parameter update using backprop gradients"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FUNCTION:Optimizer.update",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Defines interface for optimization algorithms that apply backprop gradients"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FUNCTION:LossFunction.computeError",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Computes error signal that initiates backpropagation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FUNCTION:MeanSquaredError.computeError",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Computes MSE loss and gradient for backpropagation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FUNCTION:CrossEntropy.computeError",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Computes cross-entropy loss and gradient for backpropagation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FILE:GradientDescent.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Contains the gradient descent optimizer implementation for backprop"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FILE:NeuralNetwork.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Contains the training loop that executes forward/backward propagation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FILE:DenseLayer.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Contains forward and backward propagation implementations for dense layers"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FILE:Layer.java",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Defines the layer interface including backward propagation method"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FILE:LossFunction.java",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Defines loss function interface that initiates backpropagation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FILE:MeanSquaredError.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Implements MSE loss computation for neural network training"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FILE:Optimizer.java",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Defines optimizer interface for applying backprop gradients to parameters"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Configuration class that stores parameters but doesn't implement backpropagation logic"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Forward activation function only, not the derivative needed for backpropagation"
+        }
+      ]
+    },
+    "evaluation_metrics": {
+      "precision": 0.8,
+      "recall": 0.3478,
+      "f1": 0.4848,
+      "mrr": 1,
+      "precision_at_k": {
+        "P@1": 1,
+        "P@3": 1,
+        "P@5": 1,
+        "P@10": 0.8
+      },
+      "true_positives": 8,
+      "false_negatives": 15,
+      "retrieved_count": 10,
+      "relevant_count": 23
+    },
+    "status": "partial",
+    "notes": "The vector search performed well in precision (80%) with high-quality top results, but recall was low (34.78%) as it missed 15 critical backpropagation components including activation derivatives, parameter update functions, loss computation methods, and key interface files. The search captured the main training loop and backward methods but failed to retrieve the granular functions essential for understanding the complete backpropagation mechanism."
+  },
+  {
+    "query": "What activation functions are available and how do they compute gradients?",
+    "reformulated_query": "activation functions gradient computation backpropagation derivative",
+    "timestamp": "2026-02-14T12:00:00Z",
+    "total_graph_nodes": 190,
+    "search_results": [
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.derivative",
+        "name": "derivative",
+        "score": 0.9526,
+        "summary": "Calculates the derivative of an activation function for use in backpropagation"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.derivative",
+        "name": "derivative",
+        "score": 0.9516,
+        "summary": "Calculate derivative of ReLU activation function for backpropagation"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.derivative",
+        "name": "derivative",
+        "score": 0.9226,
+        "summary": "Computes derivative of sigmoid activation function"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+        "name": "forward",
+        "score": 0.9207,
+        "summary": "Computes the sigmoid activation function for neural network forward propagation"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java",
+        "name": "Tanh.java",
+        "score": 0.9183,
+        "summary": "Implements the hyperbolic tangent activation function and its derivative for neural networks"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FILE:ReLU.java",
+        "name": "ReLU.java",
+        "score": 0.9165,
+        "summary": "Implement ReLU activation function with forward pass and derivative"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+        "name": "backward",
+        "score": 0.9113,
+        "summary": "Performs backward propagation for dense layer by computing gradients for weights, biases, and input"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.derivative",
+        "name": "derivative",
+        "score": 0.9,
+        "summary": "Calculates the derivative of the linear activation function."
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FILE:Sigmoid.java",
+        "name": "Sigmoid.java",
+        "score": 0.8991,
+        "summary": "Implements the sigmoid activation function for neural networks."
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+        "name": "backward",
+        "score": 0.8973,
+        "summary": "Performs backward propagation for neural network layer"
+      }
+    ],
+    "llm_judgement": {
+      "model": "claude-sonnet-4.5",
+      "screening": {
+        "suspected_uris": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FILE:ActivationFunction.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.derivative",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FILE:Linear.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.derivative",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FILE:ReLU.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.derivative",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FILE:Sigmoid.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#CLASS:Sigmoid",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.derivative",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.derivative",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward"
+        ],
+        "dismissed_count": 168
+      },
+      "confirmed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FILE:ActivationFunction.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FILE:Linear.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FILE:ReLU.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FILE:Sigmoid.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#CLASS:Sigmoid",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.derivative"
+      ],
+      "downgraded_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward"
+      ],
+      "relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FILE:ActivationFunction.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FILE:Linear.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FILE:ReLU.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FILE:Sigmoid.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#CLASS:Sigmoid",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.derivative"
+      ],
+      "irrelevant_uris_from_search": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward"
+      ],
+      "missed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FILE:ActivationFunction.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FILE:Linear.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#CLASS:Sigmoid",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.derivative"
+      ],
+      "judgements": [
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FILE:ActivationFunction.java",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Defines the interface for activation functions - directly answers what activation functions are available"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Core interface with forward and derivative methods - defines the gradient computation contract"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Method signature for forward pass computation in activation functions"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.derivative",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Method signature for gradient computation - directly answers how gradients are computed"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FILE:Linear.java",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Implements Linear activation function - one of the available activation functions"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Linear activation class implementation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.forward",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Implements linear activation forward pass (identity function)"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.derivative",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Computes gradient for Linear activation function"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FILE:ReLU.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Implements ReLU activation function - one of the available activation functions"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "ReLU activation class implementation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.forward",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Implements ReLU forward pass (max(0, x))"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.derivative",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Computes gradient for ReLU activation function"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FILE:Sigmoid.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Implements Sigmoid activation function - one of the available activation functions"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#CLASS:Sigmoid",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Sigmoid activation class implementation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Implements Sigmoid forward pass computation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.derivative",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Computes gradient for Sigmoid activation function"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Implements Tanh activation function - one of the available activation functions"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Tanh activation class implementation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.forward",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Implements Tanh forward pass computation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.derivative",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Computes gradient for Tanh activation function"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Layer-level backpropagation, not specific to activation function gradient computation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Abstract layer backpropagation interface, not specific to activation function gradients"
+        }
+      ]
+    },
+    "evaluation_metrics": {
+      "precision": 0.8,
+      "recall": 0.4,
+      "f1": 0.5333,
+      "mrr": 1,
+      "precision_at_k": {
+        "P@1": 1,
+        "P@3": 1,
+        "P@5": 1,
+        "P@10": 0.8
+      },
+      "true_positives": 8,
+      "false_negatives": 12,
+      "retrieved_count": 10,
+      "relevant_count": 20
+    },
+    "status": "success",
+    "notes": "Vector search performed well on derivative-related nodes (high precision) but missed many forward pass methods and class/interface definitions. The search heavily favored derivative/gradient-related terms, missing broader activation function structure. Recall of 0.4 indicates significant gaps in retrieval coverage."
+  },
+  {
+    "query": "How is the Xavier weight initialization implemented?",
+    "reformulated_query": "Xavier weight initialization implementation Glorot uniform normal distribution",
+    "timestamp": "2026-02-14T00:00:00Z",
+    "total_graph_nodes": 190,
+    "search_results": [
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FILE:RandomUniform.java",
+        "name": "RandomUniform.java",
+        "score": 0.9271,
+        "summary": "Weight initializer implementation using uniform random distribution"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FILE:Xavier.java",
+        "name": "Xavier.java",
+        "score": 0.9226,
+        "summary": "Implement Xavier/He weight initialization for neural networks"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#CLASS:Xavier",
+        "name": "Xavier",
+        "score": 0.9132,
+        "summary": "Implements Xavier and He weight initialization methods for neural network layers"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.initialize",
+        "name": "initialize",
+        "score": 0.9022,
+        "summary": "Initializes neural network layer weights using Xavier/He initialization method for better training convergence"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FUNCTION:RandomUniform.initialize",
+        "name": "initialize",
+        "score": 0.8882,
+        "summary": "Initializes neural network layer weights with random uniform distribution and optionally initializes biases to zero"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.Xavier",
+        "name": "Xavier",
+        "score": 0.8842,
+        "summary": "Initializes Xavier weight initialization with optional He variant"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FUNCTION:RandomUniform.RandomUniform",
+        "name": "RandomUniform",
+        "score": 0.883,
+        "summary": "Constructor for random uniform weight initializer with specified range and seed"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform",
+        "name": "RandomUniform",
+        "score": 0.8814,
+        "summary": "Initializes layer weights with random uniform distribution and optionally biases to zero"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FUNCTION:WeightInitializer.initialize",
+        "name": "initialize",
+        "score": 0.8734,
+        "summary": "Interface method for initializing layer weights and biases"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java",
+        "name": "Tanh.java",
+        "score": 0.8428,
+        "summary": "Implements the hyperbolic tangent activation function and its derivative for neural networks"
+      }
+    ],
+    "llm_judgement": {
+      "model": "claude-sonnet-4.5",
+      "screening": {
+        "suspected_uris": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FILE:RandomUniform.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FILE:Xavier.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#CLASS:Xavier",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.initialize",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FUNCTION:RandomUniform.initialize",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.Xavier",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FUNCTION:RandomUniform.RandomUniform",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FUNCTION:WeightInitializer.initialize",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FILE:WeightInitializer.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer"
+        ],
+        "dismissed_count": 178
+      },
+      "confirmed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FILE:Xavier.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#CLASS:Xavier",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.initialize",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.Xavier",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FILE:WeightInitializer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FUNCTION:WeightInitializer.initialize",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FILE:RandomUniform.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FUNCTION:RandomUniform.RandomUniform",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FUNCTION:RandomUniform.initialize"
+      ],
+      "downgraded_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java"
+      ],
+      "relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FILE:Xavier.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#CLASS:Xavier",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.initialize",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.Xavier",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FILE:WeightInitializer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FUNCTION:WeightInitializer.initialize",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FILE:RandomUniform.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FUNCTION:RandomUniform.RandomUniform",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FUNCTION:RandomUniform.initialize"
+      ],
+      "irrelevant_uris_from_search": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java"
+      ],
+      "missed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FILE:WeightInitializer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer"
+      ],
+      "judgements": [
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FILE:Xavier.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Directly implements Xavier weight initialization for neural networks"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#CLASS:Xavier",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Contains the Xavier class implementation with both Xavier and He initialization methods"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.initialize",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "The actual initialization method that implements Xavier/He weight initialization algorithm"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.Xavier",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Constructor that configures Xavier initialization with optional He variant"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FILE:WeightInitializer.java",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Defines the interface contract that Xavier implements for weight initialization"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Interface that establishes the weight initialization pattern used by Xavier"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FUNCTION:WeightInitializer.initialize",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Interface method signature that Xavier.initialize implements"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FILE:RandomUniform.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Alternative weight initialization implementation providing context for initialization strategies"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Implements alternative uniform random initialization strategy in the same module"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FUNCTION:RandomUniform.RandomUniform",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Constructor for alternative initialization approach in the same domain"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FUNCTION:RandomUniform.initialize",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Implementation of alternative initialization method providing comparison context"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Activation function unrelated to weight initialization implementation"
+        }
+      ]
+    },
+    "evaluation_metrics": {
+      "precision": 0.9,
+      "recall": 0.8182,
+      "f1": 0.8571,
+      "mrr": 1,
+      "precision_at_k": {
+        "P@1": 1,
+        "P@3": 1,
+        "P@5": 1,
+        "P@10": 0.9
+      },
+      "true_positives": 9,
+      "false_negatives": 2,
+      "retrieved_count": 10,
+      "relevant_count": 11
+    },
+    "status": "success",
+    "notes": "Vector search performed excellently with 90% precision and 81.8% recall. Missed only 2 relevant nodes (WeightInitializer interface file and interface definition) which were not in top 10 results. The search correctly prioritized Xavier-specific implementation nodes and ranked them highest. One false positive (Tanh.java) suggests some semantic similarity confusion between neural network components."
+  },
+  {
+    "query": "How are tensor operations and matrix multiplication handled?",
+    "reformulated_query": "tensor operations matrix multiplication computation linear algebra",
+    "timestamp": "2026-02-14T12:00:00Z",
+    "total_graph_nodes": 190,
+    "search_results": [
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.dot",
+        "name": "dot",
+        "score": 0.9151,
+        "summary": "Performs matrix dot product operation between two tensors"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#CLASS:Tensor",
+        "name": "Tensor",
+        "score": 0.9143,
+        "summary": "Represents a mathematical tensor with operations for neural network computations including dot product, addition, subtraction, multiplication, and transposition"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.transpose",
+        "name": "transpose",
+        "score": 0.9088,
+        "summary": "Performs matrix transpose operation on a tensor"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.multiply",
+        "name": "multiply",
+        "score": 0.9065,
+        "summary": "Performs element-wise multiplication between two tensors"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FILE:Tensor.java",
+        "name": "Tensor.java",
+        "score": 0.9028,
+        "summary": "Provides tensor operations for neural network computations."
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.add",
+        "name": "add",
+        "score": 0.8803,
+        "summary": "Performs element-wise addition of tensors with broadcasting support"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.subtract",
+        "name": "subtract",
+        "score": 0.8793,
+        "summary": "Performs element-wise subtraction of tensors"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.get",
+        "name": "get",
+        "score": 0.8572,
+        "summary": "Access element in 2D tensor/matrix"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
+        "name": "DimensionMismatchException",
+        "score": 0.8472,
+        "summary": "Exception thrown when tensor dimensions are incompatible for operations"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.Tensor",
+        "name": "Tensor",
+        "score": 0.8459,
+        "summary": "Constructor for creating a new tensor with specified dimensions"
+      }
+    ],
+    "llm_judgement": {
+      "model": "claude-sonnet-4.5",
+      "screening": {
+        "suspected_uris": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.dot",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#CLASS:Tensor",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.transpose",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.multiply",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FILE:Tensor.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.add",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.subtract",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.get",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.Tensor"
+        ],
+        "dismissed_count": 180
+      },
+      "confirmed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.dot",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#CLASS:Tensor",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.transpose",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.multiply",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FILE:Tensor.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.add",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.subtract",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.get",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.Tensor"
+      ],
+      "downgraded_uris": [],
+      "relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.dot",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#CLASS:Tensor",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.transpose",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.multiply",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FILE:Tensor.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.add",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.subtract",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.get",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.Tensor"
+      ],
+      "irrelevant_uris_from_search": [],
+      "missed_relevant_uris": [],
+      "judgements": [
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.dot",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Directly implements matrix multiplication (dot product) between tensors"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#CLASS:Tensor",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Core class that encapsulates all tensor operations including matrix multiplication, addition, subtraction, and transpose"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.transpose",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Matrix transpose is a fundamental tensor operation used in linear algebra computations"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.multiply",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Performs element-wise multiplication, a key tensor operation distinct from matrix multiplication"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FILE:Tensor.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Contains all implementations of tensor operations including matrix multiplication"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.add",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Element-wise addition is a fundamental tensor operation with broadcasting support"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.subtract",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Element-wise subtraction is a fundamental tensor operation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.get",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Provides element access for 2D tensors/matrices, essential for tensor operations"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Validates dimension compatibility for tensor operations including matrix multiplication"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.Tensor",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Constructor that creates tensor instances with specified dimensions for operations"
+        }
+      ]
+    },
+    "evaluation_metrics": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "mrr": 1,
+      "precision_at_k": {
+        "P@1": 1,
+        "P@3": 1,
+        "P@5": 1,
+        "P@10": 1
+      },
+      "true_positives": 10,
+      "false_negatives": 0,
+      "retrieved_count": 10,
+      "relevant_count": 10
+    },
+    "status": "success",
+    "notes": "Perfect retrieval performance: all 10 retrieved nodes were relevant, and no relevant nodes were missed. The vector search correctly identified the Tensor class and all its key operations (dot product for matrix multiplication, transpose, add, subtract, multiply, get) along with the dimension validation exception. The reformulated query successfully matched tensor operations and matrix multiplication concepts."
+  },
+  {
+    "query": "How do layers connect and pass data during forward propagation?",
+    "reformulated_query": "forward propagation layer connection data flow neural network",
+    "timestamp": "2026-02-14T12:00:00Z",
+    "total_graph_nodes": 190,
+    "search_results": [
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.predict",
+        "name": "predict",
+        "score": 0.9194,
+        "summary": "Performs forward propagation through neural network layers"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+        "name": "train",
+        "score": 0.9097,
+        "summary": "Train neural network using forward/backward propagation"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.forward",
+        "name": "forward",
+        "score": 0.9089,
+        "summary": "Performs forward propagation through a dense neural network layer by applying weights, biases, and activation function"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.forward",
+        "name": "forward",
+        "score": 0.9088,
+        "summary": "Interface method defining forward propagation for neural network layers"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FILE:DenseLayer.java",
+        "name": "DenseLayer.java",
+        "score": 0.9044,
+        "summary": "Implements a dense neural network layer with forward/backward propagation and parameter updates"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+        "name": "forward",
+        "score": 0.9,
+        "summary": "Computes the sigmoid activation function for neural network forward propagation"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#CLASS:DenseLayer",
+        "name": "DenseLayer",
+        "score": 0.8956,
+        "summary": "Fully connected neural network layer that applies linear transformation followed by activation function and handles forward/backward propagation"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+        "name": "Layer",
+        "score": 0.888,
+        "summary": "Defines interface for neural network layers with forward/backward propagation methods"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+        "name": "backward",
+        "score": 0.884,
+        "summary": "Performs backward propagation for neural network layer"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+        "name": "backward",
+        "score": 0.8774,
+        "summary": "Performs backward propagation for dense layer by computing gradients for weights, biases, and input"
+      }
+    ],
+    "llm_judgement": {
+      "model": "claude-sonnet-4.5",
+      "screening": {
+        "suspected_uris": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.predict",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FILE:DenseLayer.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#CLASS:DenseLayer",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FILE:InputLayer.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getInputData",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getOutputData",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getInputData",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getOutputData",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getInputData",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getOutputData",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FILE:Tensor.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#CLASS:Tensor"
+        ],
+        "dismissed_count": 174
+      },
+      "confirmed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.predict",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FILE:DenseLayer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#CLASS:DenseLayer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FILE:InputLayer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getInputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getOutputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getInputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getOutputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getInputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getOutputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#CLASS:Tensor"
+      ],
+      "downgraded_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FILE:Tensor.java"
+      ],
+      "relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.predict",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FILE:DenseLayer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#CLASS:DenseLayer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FILE:InputLayer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getInputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getOutputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getInputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getOutputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getInputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getOutputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#CLASS:Tensor"
+      ],
+      "irrelevant_uris_from_search": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward"
+      ],
+      "missed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FILE:InputLayer.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getInputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getOutputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getInputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getOutputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getInputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getOutputData",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#CLASS:Tensor"
+      ],
+      "judgements": [
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.predict",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Orchestrates forward propagation by calling forward() on each layer sequentially"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Contains forward propagation logic as part of training loop"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.forward",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Core implementation of forward propagation for dense layers (weights × input + bias → activation)"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.forward",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Interface contract defining forward propagation for all layers"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FILE:DenseLayer.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Contains complete forward propagation implementation for dense layers"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#CLASS:DenseLayer",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Implements forward propagation with linear transformation and activation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Defines the forward propagation contract that connects layers"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.forward",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Forward pass implementation for the input layer (first connection point)"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Represents the starting point of data flow in forward propagation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FILE:InputLayer.java",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Input layer implementation that initiates forward data flow"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getInputData",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Retrieves input data, essential for understanding data flow between layers"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getOutputData",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Retrieves output data, showing how data passes to next layer"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getInputData",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Shows input data flow into dense layers"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getOutputData",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Shows output data flow from dense layers to subsequent layers"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getInputData",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Input data retrieval for the first layer"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getOutputData",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Output from input layer that feeds into subsequent layers"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#CLASS:Tensor",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Provides the data structure and operations used during forward propagation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Activation function detail, not layer connection mechanism"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Backward propagation, not forward propagation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Backward propagation, not forward propagation"
+        }
+      ]
+    },
+    "evaluation_metrics": {
+      "precision": 0.7,
+      "recall": 0.4118,
+      "f1": 0.5185,
+      "mrr": 1,
+      "precision_at_k": {
+        "P@1": 1,
+        "P@3": 1,
+        "P@5": 1,
+        "P@10": 0.7
+      },
+      "true_positives": 7,
+      "false_negatives": 10,
+      "retrieved_count": 10,
+      "relevant_count": 17
+    },
+    "status": "success",
+    "notes": "Vector search successfully retrieved the most obvious forward propagation nodes (predict, train, DenseLayer.forward, Layer.forward) but missed InputLayer components and data accessor methods (getInputData/getOutputData) that are critical for understanding layer-to-layer data flow. Also incorrectly included backward propagation nodes and activation function details. Recall is moderate (41.18%) - search focused on 'forward' keyword but missed 'data flow' and 'connection' aspects."
+  },
+  {
+    "query": "What exceptions can be thrown during training and why?",
+    "reformulated_query": "training exceptions error handling throw raise",
+    "timestamp": "2026-02-14T00:00:00Z",
+    "total_graph_nodes": 190,
+    "search_results": [
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#CLASS:TrainingException",
+        "name": "TrainingException",
+        "score": 0.9432,
+        "summary": "Handle training-related exceptions"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FUNCTION:TrainingException.TrainingException",
+        "name": "TrainingException",
+        "score": 0.9054,
+        "summary": "Custom exception for neural network training errors"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FILE:TrainingException.java",
+        "name": "TrainingException.java",
+        "score": 0.8908,
+        "summary": "Handle neural network training errors"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#CLASS:InvalidConfigurationException",
+        "name": "InvalidConfigurationException",
+        "score": 0.8781,
+        "summary": "Exception class for invalid neural network configurations"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FUNCTION:InvalidConfigurationException.InvalidConfigurationException",
+        "name": "InvalidConfigurationException",
+        "score": 0.878,
+        "summary": "Handle invalid neural network configuration exceptions"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FILE:DimensionMismatchException.java",
+        "name": "DimensionMismatchException.java",
+        "score": 0.8779,
+        "summary": "Exception class for handling dimension mismatch errors in neural networks"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FILE:InvalidConfigurationException.java",
+        "name": "InvalidConfigurationException.java",
+        "score": 0.858,
+        "summary": "Handle invalid neural network configuration errors"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.readInt",
+        "name": "readInt",
+        "score": 0.8538,
+        "summary": "Reads and validates integer input from user with error handling"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
+        "name": "DimensionMismatchException",
+        "score": 0.8401,
+        "summary": "Exception thrown when tensor dimensions are incompatible for operations"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FUNCTION:DimensionMismatchException.DimensionMismatchException",
+        "name": "DimensionMismatchException",
+        "score": 0.8298,
+        "summary": "Constructor for dimension mismatch exception"
+      }
+    ],
+    "llm_judgement": {
+      "model": "claude-sonnet-4.5",
+      "screening": {
+        "suspected_uris": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#CLASS:TrainingException",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FUNCTION:TrainingException.TrainingException",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FILE:TrainingException.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#CLASS:InvalidConfigurationException",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FUNCTION:InvalidConfigurationException.InvalidConfigurationException",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FILE:InvalidConfigurationException.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FILE:DimensionMismatchException.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FUNCTION:DimensionMismatchException.DimensionMismatchException",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.readInt",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.compile",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.forward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.dot",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig"
+        ],
+        "dismissed_count": 174
+      },
+      "confirmed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#CLASS:TrainingException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FUNCTION:TrainingException.TrainingException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FILE:TrainingException.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#CLASS:InvalidConfigurationException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FUNCTION:InvalidConfigurationException.InvalidConfigurationException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FILE:InvalidConfigurationException.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FUNCTION:DimensionMismatchException.DimensionMismatchException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FILE:DimensionMismatchException.java"
+      ],
+      "downgraded_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.readInt",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.compile",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.dot",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig"
+      ],
+      "relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#CLASS:TrainingException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FUNCTION:TrainingException.TrainingException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FILE:TrainingException.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#CLASS:InvalidConfigurationException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FUNCTION:InvalidConfigurationException.InvalidConfigurationException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FILE:InvalidConfigurationException.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FUNCTION:DimensionMismatchException.DimensionMismatchException",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FILE:DimensionMismatchException.java"
+      ],
+      "irrelevant_uris_from_search": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.readInt"
+      ],
+      "missed_relevant_uris": [],
+      "judgements": [
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#CLASS:TrainingException",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Directly defines the TrainingException class for handling training-related errors"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FUNCTION:TrainingException.TrainingException",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Constructor for custom exception specifically for neural network training errors"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FILE:TrainingException.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "File containing the TrainingException definition for handling neural network training errors"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#CLASS:InvalidConfigurationException",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Exception class for invalid neural network configurations which can occur during training setup"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FUNCTION:InvalidConfigurationException.InvalidConfigurationException",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Constructor for handling invalid neural network configuration exceptions"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FILE:InvalidConfigurationException.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "File containing InvalidConfigurationException for handling configuration errors"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Exception thrown when tensor dimensions are incompatible, commonly occurs during training operations"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FUNCTION:DimensionMismatchException.DimensionMismatchException",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Constructor for dimension mismatch exception that can occur during training"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FILE:DimensionMismatchException.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "File containing DimensionMismatchException class for handling dimension errors in neural networks"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.readInt",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "User input validation function, not related to training exception definitions"
+        }
+      ]
+    },
+    "evaluation_metrics": {
+      "precision": 0.9,
+      "recall": 1,
+      "f1": 0.9474,
+      "mrr": 1,
+      "precision_at_k": {
+        "P@1": 1,
+        "P@3": 1,
+        "P@5": 1,
+        "P@10": 0.9
+      },
+      "true_positives": 9,
+      "false_negatives": 0,
+      "retrieved_count": 10,
+      "relevant_count": 9
+    },
+    "status": "success",
+    "notes": "Excellent retrieval performance. All 9 relevant exception definition nodes were successfully retrieved in the top-10 results with perfect recall (1.0) and high precision (0.9). The only false positive was Main.readInt which relates to user input error handling rather than training exceptions. The search successfully identified all three exception types that can be thrown during training: TrainingException, InvalidConfigurationException, and DimensionMismatchException."
+  },
+  {
+    "query": "How to split data into training and test sets with preprocessing?",
+    "reformulated_query": "data split training test preprocessing pipeline feature scaling",
+    "timestamp": "2026-02-14T12:00:00Z",
+    "total_graph_nodes": 190,
+    "search_results": [
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.fit",
+        "name": "fit",
+        "score": 0.9141,
+        "summary": "Preprocess and normalize dataset features for training"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FUNCTION:Split.trainTestSplit",
+        "name": "trainTestSplit",
+        "score": 0.8828,
+        "summary": "Splits dataset into training and testing sets with random shuffling for model evaluation"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#CLASS:Split",
+        "name": "Split",
+        "score": 0.8828,
+        "summary": "Splits dataset into training and testing sets with random shuffling for model evaluation"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FILE:Split.java",
+        "name": "Split.java",
+        "score": 0.882,
+        "summary": "Splits dataset into training and testing sets with random shuffling"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#CLASS:ProcessedDataset",
+        "name": "ProcessedDataset",
+        "score": 0.8819,
+        "summary": "Container for preprocessed dataset with features and labels"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.transform",
+        "name": "transform",
+        "score": 0.8757,
+        "summary": "Transforms raw dataset into processed dataset by applying normalization and encoding"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FUNCTION:ProcessedDataset.ProcessedDataset",
+        "name": "ProcessedDataset",
+        "score": 0.8696,
+        "summary": "Constructor for processed dataset containing features, labels, and preprocessing state"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#CLASS:PreprocessingState",
+        "name": "PreprocessingState",
+        "score": 0.8653,
+        "summary": "Stores preprocessing state including category encodings, normalization ranges, and feature names"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.normalizeNumeric",
+        "name": "normalizeNumeric",
+        "score": 0.8639,
+        "summary": "Normalizes numeric values to [0,1] range using min-max scaling for data preprocessing"
+      },
+      {
+        "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FILE:PreprocessingState.java",
+        "name": "PreprocessingState.java",
+        "score": 0.863,
+        "summary": "Stores preprocessing state including category mappings, normalization values, and feature names"
+      }
+    ],
+    "llm_judgement": {
+      "model": "claude-sonnet-4.5",
+      "screening": {
+        "suspected_uris": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.fit",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FUNCTION:Split.trainTestSplit",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#CLASS:Split",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FILE:Split.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#CLASS:ProcessedDataset",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.transform",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FUNCTION:ProcessedDataset.ProcessedDataset",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#CLASS:PreprocessingState",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.normalizeNumeric",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FILE:PreprocessingState.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FILE:Preprocessor.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#CLASS:Preprocessor",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.deNormalization",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FILE:ProcessedDataset.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/RawDataset.java#CLASS:RawDataset",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataLoader.java#FUNCTION:DataLoader.load",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.main"
+        ],
+        "dismissed_count": 173
+      },
+      "confirmed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FUNCTION:Split.trainTestSplit",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#CLASS:Split",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FILE:Split.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.fit",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.transform",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#CLASS:Preprocessor",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FILE:Preprocessor.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#CLASS:ProcessedDataset",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FILE:ProcessedDataset.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#CLASS:PreprocessingState",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FILE:PreprocessingState.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.normalizeNumeric",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.main"
+      ],
+      "downgraded_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FUNCTION:ProcessedDataset.ProcessedDataset",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.deNormalization",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/RawDataset.java#CLASS:RawDataset",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataLoader.java#FUNCTION:DataLoader.load"
+      ],
+      "relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FUNCTION:Split.trainTestSplit",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#CLASS:Split",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FILE:Split.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.fit",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.transform",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#CLASS:Preprocessor",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FILE:Preprocessor.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#CLASS:ProcessedDataset",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FILE:ProcessedDataset.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#CLASS:PreprocessingState",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FILE:PreprocessingState.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.normalizeNumeric",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.main"
+      ],
+      "irrelevant_uris_from_search": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FUNCTION:ProcessedDataset.ProcessedDataset"
+      ],
+      "missed_relevant_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#CLASS:Preprocessor",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FILE:Preprocessor.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FILE:ProcessedDataset.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.main"
+      ],
+      "judgements": [
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FUNCTION:Split.trainTestSplit",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Directly implements the train-test split functionality requested in the query"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#CLASS:Split",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Contains the split method that performs train-test splitting"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FILE:Split.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "File containing the train-test split implementation"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.fit",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Fits preprocessing transformations on training data, essential for preprocessing workflow"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.transform",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Applies preprocessing transformations to data before splitting"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#CLASS:Preprocessor",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Main preprocessing class coordinating normalization and encoding - MISSED by search"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FILE:Preprocessor.java",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "File containing preprocessing logic - MISSED by search"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#CLASS:ProcessedDataset",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Container holding preprocessed features and labels used in splitting"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FILE:ProcessedDataset.java",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "File defining processed dataset structure - MISSED by search"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#CLASS:PreprocessingState",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Stores preprocessing state (encodings, normalization ranges) essential for consistent preprocessing"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FILE:PreprocessingState.java",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "File for preprocessing state management"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.normalizeNumeric",
+          "relevant": true,
+          "retrieved": true,
+          "reason": "Implements min-max normalization, a key preprocessing step"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.main",
+          "relevant": true,
+          "retrieved": false,
+          "reason": "Orchestrates the entire pipeline including data loading, preprocessing, and splitting - MISSED by search"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FUNCTION:ProcessedDataset.ProcessedDataset",
+          "relevant": false,
+          "retrieved": true,
+          "reason": "Constructor is implementation detail, doesn't explain preprocessing or splitting methodology"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.deNormalization",
+          "relevant": false,
+          "retrieved": false,
+          "reason": "Reverses normalization for output display, not part of preprocessing/splitting workflow"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/RawDataset.java#CLASS:RawDataset",
+          "relevant": false,
+          "retrieved": false,
+          "reason": "Represents raw data before preprocessing, doesn't contribute to splitting methodology"
+        },
+        {
+          "uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataLoader.java#FUNCTION:DataLoader.load",
+          "relevant": false,
+          "retrieved": false,
+          "reason": "Loads data from file, precedes preprocessing/splitting but doesn't explain the methodology"
+        }
+      ]
+    },
+    "evaluation_metrics": {
+      "precision": 0.9,
+      "recall": 0.6923,
+      "f1": 0.7826,
+      "mrr": 1,
+      "precision_at_k": {
+        "P@1": 1,
+        "P@3": 1,
+        "P@5": 1,
+        "P@10": 0.9
+      },
+      "true_positives": 9,
+      "false_negatives": 4,
+      "retrieved_count": 10,
+      "relevant_count": 13
+    },
+    "status": "success",
+    "notes": "Vector search performed well with 90% precision and rank-1 relevance. However, recall was moderate at 69.2%, missing 4 relevant nodes including the main Preprocessor class/file and the orchestrating Main.main function. The search successfully retrieved the core Split functionality and most preprocessing components. Missing FILE-level and CLASS-level nodes suggests the embeddings may favor FUNCTION-level granularity for this query type."
+  }
+]

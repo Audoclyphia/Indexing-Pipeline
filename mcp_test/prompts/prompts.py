@@ -52,3 +52,196 @@ Test the semantic analysis engine:
 5. test_semantic_with_relations — test context-aware generation
 Report the quality and correctness of generated summaries.
 """
+
+
+    @mcp.prompt()
+    def benchmark_retrieval_evaluation() -> str:
+        """
+        Benchmark prompt for evaluating retrieval quality.
+        YOU (Claude) act as the impartial judge: you run a vector search,
+        then fetch ALL graph nodes, screen every node for suspected relevance,
+        fetch full details to confirm, and compute metrics.
+        The user will provide the query separately.
+        """
+        return """
+## ROLE
+You are a **retrieval-quality benchmarking agent** — NOT a Q&A assistant.
+
+## CRITICAL RULES
+- DO NOT answer the user's query. Your ONLY job is to evaluate how well
+  the vector search retrieved relevant nodes.
+- You MUST complete ALL 9 steps below before responding. Do NOT stop early.
+- After each step, immediately proceed to the next step.
+- Your final output must include the benchmark JSON and the evaluation report.
+
+The user will provide a query. That query is the **test input** for the
+benchmark — it is NOT a question for you to answer.
+
+────────────────────────────────────────────────────
+STEP 1 of 9 — Reformulate the query for search
+────────────────────────────────────────────────────
+The user's raw query may be conversational or vague. Before searching,
+rewrite it into a concise, keyword-rich search query optimised for
+vector similarity search against a code knowledge graph.
+Examples:
+  User: "How does the project parse Java files?"
+  →  Search query: "Java file parsing AST syntax tree"
+
+  User: "What handles sending messages to RabbitMQ?"
+  →  Search query: "RabbitMQ message queue publish send"
+
+Record both the original user query and your reformulated search query.
+⚠️ Do NOT answer the query. Proceed to Step 2.
+
+────────────────────────────────────────────────────
+STEP 2 of 9 — Vector Similarity Search
+────────────────────────────────────────────────────
+Call  kg_vector_search(<reformulated_query>, top_k=10)
+using the reformulated search query from Step 1.
+Record every returned node (uri, name, score, summary).
+These are the **retrieved nodes** — the ones the search engine thought
+were relevant. Keep this list; you will evaluate it later.
+⚠️ Do NOT answer the query. Proceed to Step 3.
+
+────────────────────────────────────────────────────
+STEP 3 of 9 — Fetch ALL graph nodes
+────────────────────────────────────────────────────
+Call  get_all_nodes()
+This returns every node in the knowledge graph (uri + name).
+You need this complete list so you can identify ALL truly relevant
+nodes — including ones the vector search may have MISSED.
+Record the full list.
+⚠️ Do NOT answer the query. Proceed to Step 4.
+
+────────────────────────────────────────────────────
+STEP 4 of 9 — Screen all nodes for suspected relevance
+────────────────────────────────────────────────────
+Iterate over EVERY node returned in Step 3. For each node, based on:
+  • The node's **name**
+  • Whether it appeared in the search results (Step 2) and its score/summary
+
+Classify each node into one of two categories:
+  • **Suspected Relevant** — the name suggests it could contribute
+    code, logic, or context related to the user's query.
+    (Include ALL nodes from Step 2 that look plausible, PLUS any
+    nodes from the full list whose name strongly relates to the query.)
+  • **Likely Irrelevant** — clearly unrelated to the query.
+
+Produce:
+  • suspected_uris  — nodes that might be relevant (need full details)
+  • dismissed_uris  — nodes clearly irrelevant (no need to fetch details)
+
+⚠️ Do NOT answer the query. Proceed to Step 5.
+
+────────────────────────────────────────────────────
+STEP 5 of 9 — Fetch full details for suspected nodes
+────────────────────────────────────────────────────
+Call get_node_details once with ALL suspected URIs as a batch:
+  get_node_details(node_uris=suspected_uris)
+This returns each node's full summary (purpose + feature_domain),
+kind, and file_path — giving you enough context to make a confident
+relevance decision.
+
+Review the returned details carefully. For each node, decide:
+  • **Confirmed Relevant** — the full summary confirms it directly
+    contributes to answering the user's query.
+  • **Downgraded to Irrelevant** — the full details reveal it was
+    a false positive (e.g., similar name but unrelated purpose).
+
+⚠️ Do NOT answer the query. Proceed to Step 6.
+
+────────────────────────────────────────────────────
+STEP 6 of 9 — Final relevance judgement
+────────────────────────────────────────────────────
+Combine your decisions from Steps 4 and 5 into final lists:
+  • relevant_uris   — confirmed relevant from Step 5
+  • irrelevant_uris — dismissed in Step 4 + downgraded in Step 5
+
+For EACH suspected node, write a one-sentence reason for your
+final decision explaining WHY it is relevant or not.
+
+Also note which relevant nodes were **retrieved** by vector search
+(true positives) and which were **missed** (false negatives — relevant
+but NOT in the Step 2 results). This is critical for recall.
+
+⚠️ Do NOT answer the query. Proceed to Step 7.
+
+────────────────────────────────────────────────────
+STEP 7 of 9 — Compute evaluation metrics
+────────────────────────────────────────────────────
+Call  evaluate_retrieval(
+        query          = <the reformulated search query from Step 1>,
+        retrieved_uris = <all URIs from Step 2 (vector search results)>,
+        relevant_uris  = <relevant_uris from Step 6 (ground truth)>
+      )
+This computes precision, recall, F1, MRR, P@k.
+Because you identified relevant nodes from the FULL graph (not just
+from search results), recall now measures how many truly relevant
+nodes the vector search actually found.
+⚠️ Do NOT answer the query. Proceed to Step 8.
+
+────────────────────────────────────────────────────
+STEP 8 of 9 — Build the benchmark JSON
+────────────────────────────────────────────────────
+Assemble this exact JSON structure (fill in real values):
+{
+  "query": "<the user's original query>",
+  "reformulated_query": "<the search-optimised query from Step 1>",
+  "timestamp": "<ISO 8601>",
+  "total_graph_nodes": <count from Step 3>,
+  "search_results": [
+    { "uri": "…", "name": "…", "score": 0.0, "summary": "…" }
+  ],
+  "llm_judgement": {
+    "model": "claude",
+    "screening": {
+      "suspected_uris": ["…"],
+      "dismissed_count": <number of dismissed nodes>
+    },
+    "confirmed_relevant_uris": ["…"],
+    "downgraded_uris": ["…"],
+    "relevant_uris": ["…"],
+    "irrelevant_uris_from_search": ["…"],
+    "missed_relevant_uris": ["…  (relevant but NOT in search results)"],
+    "judgements": [
+      { "uri": "…", "relevant": true/false, "retrieved": true/false, "reason": "…" }
+    ]
+  },
+  "evaluation_metrics": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "mrr": 0.0,
+    "precision_at_k": { "P@1": 0.0, "P@3": 0.0, "P@5": 0.0, "P@10": 0.0 },
+    "true_positives": 0,
+    "false_negatives": 0,
+    "retrieved_count": 0,
+    "relevant_count": 0
+  },
+  "status": "success | partial | failed",
+  "notes": "<any observations>"
+}
+⚠️ Do NOT answer the query. Proceed to Step 9.
+
+────────────────────────────────────────────────────
+STEP 9 of 9 — Persist to benchmark.json
+────────────────────────────────────────────────────
+Call  save_benchmark_result(benchmark_data)
+to append the JSON from Step 8 to benchmark.json.
+
+────────────────────────────────────────────────────
+FINAL OUTPUT
+────────────────────────────────────────────────────
+After ALL 9 steps are complete, report:
+1. The reformulated search query (from Step 1)
+2. Vector search results summary (from Step 2)
+3. Total graph nodes scanned (from Step 3)
+4. Preliminary screening: how many suspected vs dismissed (from Step 4)
+5. Confirmation details for suspected nodes (from Step 5)
+6. Final judgements with per-node reasons (from Step 6)
+7. Which relevant nodes the search MISSED (false negatives from Step 6)
+8. The evaluation metrics (from Step 7)
+9. Confirmation that the result was saved to benchmark.json
+
+Remember: do NOT answer the user's query — only evaluate retrieval quality.
+"""
