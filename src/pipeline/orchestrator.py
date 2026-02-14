@@ -19,6 +19,7 @@ from src.components.parser.base import ParserResult
 from src.components.diff_analysis.diff_analysis import DiffAnalysis
 from src.components.parser.linker import Linker
 from src.components.parser.validator import Validator
+from src.components.embedder.embedder import Embedder
 
 from src.components.semantic_engine.generator import SemanticEngine
 from src.components.semantic_engine.batch_generator import BatchSemanticEngine
@@ -45,6 +46,7 @@ class Orchestrator:
         
         self.checker = FileChecker(self.settings)
         self.kg_writer = Writer(self.settings)
+        self.embedder = Embedder(self.settings)
         
         self.task = task
         self.task_type = task.metadata.task_type
@@ -228,15 +230,10 @@ class Orchestrator:
     
     def embedding_generation(self):
         """Generate embeddings for nodes with summaries"""
-        embed_model = self.settings.get_embed_model()
         for node in self.nodes:
             # Generate text embedding from semantic summary
             if node.summary and node.summary.purpose:
-                node.text_embedding = embed_model.encode(node.summary.purpose)
-            
-            # Generate code embedding from code snippet
-            if node.code_snippet:
-                node.code_embedding = embed_model.encode(node.code_snippet)
+                node.text_embedding = self.embedder.embed(node)
     
     # @benchmark("clustering")
     def generate_clusters(self):

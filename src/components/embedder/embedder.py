@@ -20,3 +20,22 @@ class Embedder:
         composite = f"{feature}. {feature}. {purpose}"
         embedding = self.embed_model.encode(composite)
         return embedding
+    
+    def embed(self, node: Node):
+        composite = f"""
+Name: {node.name}
+URI: {node.uri}
+Kind: {node.kind}
+Path: {node.file_path}
+
+Summary: {node.summary.purpose}
+
+
+Feature Domain: {node.summary.feature_domain}
+
+
+Code Snippet: {node.code_snippet}
+        """
+        
+        embedding = self.embed_model.encode(composite)
+        return embedding
