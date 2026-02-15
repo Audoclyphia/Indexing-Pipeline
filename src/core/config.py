@@ -59,6 +59,7 @@ class Settings(BaseSettings):
     _llm_model: Optional["LLMBase"] = None
     _embed_model: Optional["EmbeddingBase"] = None
     _knowledge_graph: Optional["KnowledgeGraphBase"] = None
+    _code_embed_model: Optional["EmbeddingBase"] = None
     
     # Configuration
     supported_languages: dict = {"python": ["py"], "java": ["java"], "javascript": ["js", "jsx", "mjs", "cjs"]}
@@ -92,6 +93,13 @@ class Settings(BaseSettings):
             from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
             self._embed_model = SentenceTransformerEmbedding()
         return self._embed_model
+    
+    def get_code_embed_model(self) -> "EmbeddingBase":
+        """Lazy-load code embedding service."""
+        if self._code_embed_model is None:
+            from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
+            self._code_embed_model = SentenceTransformerEmbedding(model_name=os.getenv("CODE_EMBEDDING_MODEL_NAME", "microsoft/codebert-base"))
+        return self._code_embed_model
     
     def get_knowledge_graph(self) -> "KnowledgeGraphBase":
         """Lazy-load knowledge graph service."""

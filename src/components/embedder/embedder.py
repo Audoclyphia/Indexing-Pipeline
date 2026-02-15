@@ -5,10 +5,11 @@ class Embedder:
     def __init__(self, config: Settings = None):
         self.config = config if config else Settings()
         self.embed_model = self.config.get_embed_model()
+        self.code_embed_model = self.config.get_code_embed_model()
         
     def code_embedding(self, node: Node):
         code_content = node.code_snippet
-        embedding = self.embed_model.encode(code_content)
+        embedding = self.code_embed_model.encode(code_content)
         return embedding
         
         

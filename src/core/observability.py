@@ -1,15 +1,32 @@
 from opentelemetry import trace, metrics
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.metrics import MeterProvider
+from opentelemetry.sdk.resources import Resource, ResourceAttributes
 from opentelemetry.sdk.trace.export import BatchSpanProcessor, ConsoleSpanExporter
 from opentelemetry.sdk.metrics.export import ConsoleMetricExporter, PeriodicExportingMetricReader
+from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
+from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import OTLPMetricExporter
 import time
 from functools import wraps
 from typing import Dict, Any
 import json
+import os
+
+resource = Resource.create({
+    ResourceAttributes.SERVICE_NAME: "indexing-pipeline",
+    ResourceAttributes.SERVICE_VERSION: "1.0.0",
+    ResourceAttributes.DEPLOYMENT_ENVIRONMENT: os.getenv("ENVIRONMENT", "development"),
+})
+
+tracer_provider = TracerProvider(resource=resource)
+
+
+OTEL_ENDPOINT = os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT")
+tracer_provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(endpoint=OTEL_ENDPOINT)))
+metric_exporter = OTLPMetricExporter(endpoint=OTEL_ENDPOINT)
 
 # Initialize OpenTelemetry
-trace.set_tracer_provider(TracerProvider())
+trace.set_tracer_provider(tracer_provider)
 metrics.set_meter_provider(MeterProvider(
     metric_readers=[PeriodicExportingMetricReader(ConsoleMetricExporter(), export_interval_millis=5000)]
 ))

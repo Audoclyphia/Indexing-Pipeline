@@ -43,3 +43,7 @@ class KnowledgeGraphBase(ABC):
     @abstractmethod
     def delete_outgoing_relations(self, node_uris: List[str]):
         pass
+
+    @abstractmethod
+    def get_all_nodes(self) -> List[str]:
+        pass

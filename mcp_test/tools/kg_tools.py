@@ -73,6 +73,51 @@ def register(mcp):
             return {"status": "fail", "error": str(e)}
 
     @mcp.tool()
+    def get_node_code_details(node_uris: List[str]) -> Dict[str, Any]:
+        """
+        Fetch full details of one or more nodes by their URIs.
+        Returns each node's name, kind, file_path, code snippet.
+        
+        Args:
+            node_uris: A list of URIs of the nodes to retrieve.
+        """
+        try:
+            kg = MCPTestConfig.get_knowledge_graph()
+            result = kg.kg.query(
+                """
+                MATCH (n) WHERE n.uri IN $uris
+                RETURN n.uri AS uri, n.name AS name, n.kind AS kind,
+                       n.file_path AS file_path,
+                       n.code_snippet AS code_snippet
+                """,
+                params={"uris": node_uris},
+            )
+            if not result:
+                return {"status": "fail", "error": f"No nodes found for: {node_uris}"}
+            found_uris = {r["uri"] for r in result}
+            missing_uris = [u for u in node_uris if u not in found_uris]
+            nodes = [
+                {
+                    "uri": r["uri"],
+                    "name": r["name"],
+                    "kind": r["kind"],
+                    "file_path": r["file_path"],
+                    "code_snippet": r["code_snippet"],
+                }
+                for r in result
+            ]
+            response = {
+                "status": "pass",
+                "count": len(nodes),
+                "nodes": nodes,
+            }
+            if missing_uris:
+                response["missing_uris"] = missing_uris
+            return response
+        except Exception as e:
+            return {"status": "fail", "error": str(e)}
+
+    @mcp.tool()
     def kg_vector_search(query_text: str, top_k: int = 5) -> Dict[str, Any]:
         """
         Vector similarity search against kg_text_embedding_vector_idx.
@@ -104,6 +149,50 @@ def register(mcp):
         except Exception as e:
             return {"status": "fail", "error": str(e)}
         
+    @mcp.tool()
+    def kg_code_vector_search(query_code: str, top_k: int = 5) -> Dict[str, Any]:
+        """
+        Vector similarity search against kg_code_embedding_vector_idx using the code embedding model (microsoft/codebert-base).
+        Use this for code-related queries where you want to match against raw code embeddings.
+
+        Args:
+            query_code: The code snippet or code-related query to search for.
+            top_k: Number of top results to return (default 5).
+        """
+        try:
+            code_model = MCPTestConfig.get_code_embed_model()
+            vector = code_model.encode(query_code)
+            kg = MCPTestConfig.get_knowledge_graph()
+
+            result = kg.kg.query(
+                """
+                CALL db.index.vector.queryNodes('kg_code_embedding_vector_idx', $topK, $vec)
+                YIELD node, score
+                RETURN node.uri AS uri, node.name AS name, score,
+                       node.summary_purpose AS summary, node.code_snippet AS code_snippet
+                ORDER BY score DESC
+                """,
+                params={"topK": top_k, "vec": vector},
+            )
+            return {
+                "status": "pass",
+                "query": query_code,
+                "model": code_model.model_name,
+                "count": len(result),
+                "results": [
+                    {
+                        "uri": r["uri"],
+                        "name": r["name"],
+                        "score": round(r["score"], 4),
+                        "summary": r["summary"],
+                        "code_snippet": r["code_snippet"][:200] if r["code_snippet"] else None,
+                    }
+                    for r in result[:top_k]
+                ],
+            }
+        except Exception as e:
+            return {"status": "fail", "error": str(e)}
+
     @mcp.tool()
     def evaluate_retrieval(query: str, retrieved_uris: List[str], relevant_uris: List[str]) -> Dict[str, Any]:
         """
@@ -179,6 +268,54 @@ def register(mcp):
                     }
                     for node in related
                 ]
+            }
+        except Exception as e:
+            return {"status": "fail", "error": str(e)}
+    @mcp.tool()
+    def save_code_benchmark_result(query: str, metrics: Dict[str, Any], file_path: str = None) -> Dict[str, Any]:
+        """
+        Append a lightweight code benchmark result (query + metrics only) to code_benchmark.json.
+
+        Args:
+            query: The code query that was benchmarked.
+            metrics: The evaluation metrics dict (precision, recall, f1, mrr, precision_at_k, etc.).
+            file_path: Optional custom file path (defaults to code_benchmark.json in project root).
+        """
+        try:
+            default_file = os.path.join(
+                os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                "code_benchmark.json",
+            )
+            target_file = file_path or default_file
+
+            entry = {
+                "query": query,
+                "timestamp": datetime.utcnow().isoformat() + "Z",
+                "metrics": metrics,
+            }
+
+            existing_data = []
+            if os.path.exists(target_file):
+                try:
+                    with open(target_file, 'r', encoding='utf-8') as f:
+                        content = f.read().strip()
+                        if content:
+                            existing_data = json.loads(content)
+                            if not isinstance(existing_data, list):
+                                existing_data = [existing_data]
+                except (json.JSONDecodeError, IOError):
+                    existing_data = []
+
+            existing_data.append(entry)
+
+            with open(target_file, 'w', encoding='utf-8') as f:
+                json.dump(existing_data, f, indent=2, ensure_ascii=False)
+
+            return {
+                "status": "pass",
+                "message": "Code benchmark result saved",
+                "file_path": target_file,
+                "total_benchmarks": len(existing_data),
             }
         except Exception as e:
             return {"status": "fail", "error": str(e)}

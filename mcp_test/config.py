@@ -38,12 +38,22 @@ class MCPTestConfig:
         from src.core.config import Settings
         return Settings()
 
+    # Code Embedding
+    CODE_EMBEDDING_MODEL: str = os.getenv("CODE_EMBEDDING_MODEL_NAME", "microsoft/codebert-base")
+
     @staticmethod
     @lru_cache()
     def get_embedding_model():
         """Return a cached SentenceTransformerEmbedding instance."""
         from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
         return SentenceTransformerEmbedding(model_name=MCPTestConfig.EMBEDDING_MODEL)
+
+    @staticmethod
+    @lru_cache()
+    def get_code_embed_model():
+        """Return a cached SentenceTransformerEmbedding instance for code embeddings (microsoft/codebert-base)."""
+        from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
+        return SentenceTransformerEmbedding(model_name=MCPTestConfig.CODE_EMBEDDING_MODEL)
 
     @staticmethod
     @lru_cache()
