@@ -58,7 +58,7 @@ Report the quality and correctness of generated summaries.
     def benchmark_code_retrieval_evaluation() -> str:
         """
         Benchmark prompt for evaluating CODE retrieval quality.
-        Uses code_embedding (microsoft/codebert-base) vector search
+        Uses code_embedding vector search
         instead of text_embedding search. Saves only query + metrics.
         """
         return """
@@ -80,7 +80,7 @@ STEP 1 of 9 — Reformulate the query for code search
 ────────────────────────────────────────────────────
 The user's raw query may be conversational. Rewrite it into a concise,
 code-oriented search query optimised for vector similarity search
-against code embeddings (microsoft/codebert-base).
+against code embeddings.
 Examples:
   User: "How does the project parse Java files?"
   →  Search query: "class JavaParser parse file AST tree-sitter"

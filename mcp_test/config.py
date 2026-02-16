@@ -39,7 +39,7 @@ class MCPTestConfig:
         return Settings()
 
     # Code Embedding
-    CODE_EMBEDDING_MODEL: str = os.getenv("CODE_EMBEDDING_MODEL_NAME", "microsoft/codebert-base")
+    CODE_EMBEDDING_MODEL: str = os.getenv("CODE_EMBEDDING_MODEL_NAME", "flax-sentence-embeddings/st-codesearch-distilroberta-base")
 
     @staticmethod
     @lru_cache()
@@ -51,7 +51,7 @@ class MCPTestConfig:
     @staticmethod
     @lru_cache()
     def get_code_embed_model():
-        """Return a cached SentenceTransformerEmbedding instance for code embeddings (microsoft/codebert-base)."""
+        """Return a cached SentenceTransformerEmbedding instance for code embeddings."""
         from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
         return SentenceTransformerEmbedding(model_name=MCPTestConfig.CODE_EMBEDDING_MODEL)
 

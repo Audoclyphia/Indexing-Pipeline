@@ -152,7 +152,7 @@ def register(mcp):
     @mcp.tool()
     def kg_code_vector_search(query_code: str, top_k: int = 5) -> Dict[str, Any]:
         """
-        Vector similarity search against kg_code_embedding_vector_idx using the code embedding model (microsoft/codebert-base).
+        Vector similarity search against kg_code_embedding_vector_idx using the code embedding model.
         Use this for code-related queries where you want to match against raw code embeddings.
 
         Args:

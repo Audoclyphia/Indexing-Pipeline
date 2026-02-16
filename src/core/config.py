@@ -98,7 +98,7 @@ class Settings(BaseSettings):
         """Lazy-load code embedding service."""
         if self._code_embed_model is None:
             from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
-            self._code_embed_model = SentenceTransformerEmbedding(model_name=os.getenv("CODE_EMBEDDING_MODEL_NAME", "microsoft/codebert-base"))
+            self._code_embed_model = SentenceTransformerEmbedding(model_name=os.getenv("CODE_EMBEDDING_MODEL_NAME", "flax-sentence-embeddings/st-codesearch-distilroberta-base"))
         return self._code_embed_model
     
     def get_knowledge_graph(self) -> "KnowledgeGraphBase":
