@@ -1,0 +1,111 @@
+{
+  "run_id": "20260219_234538_1791",
+  "timestamp": "2026-02-19T23:47:44.943274",
+  "query": "What metrics are supported in ragas 0.3?",
+  "result": {
+    "answer": "Error generating response: 'NoneType' object is not subscriptable",
+    "run_id": "20260219_234538_1791"
+  },
+  "num_documents": 5,
+  "traces": [
+    {
+      "event_type": "query_start",
+      "component": "rag_system",
+      "data": {
+        "run_id": "20260219_234538_1791",
+        "question": "What metrics are supported in ragas 0.3?",
+        "question_length": 40,
+        "top_k": 3,
+        "total_documents": 5
+      }
+    },
+    {
+      "event_type": "retrieval",
+      "component": "retriever",
+      "data": {
+        "operation": "retrieve_start",
+        "query": "What metrics are supported in ragas 0.3?",
+        "query_length": 40,
+        "top_k": 3,
+        "total_documents": 5
+      }
+    },
+    {
+      "event_type": "retrieval",
+      "component": "retriever",
+      "data": {
+        "operation": "retrieve_complete",
+        "num_retrieved": 3,
+        "scores": [
+          3,
+          3,
+          1
+        ],
+        "document_ids": [
+          0,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "event_type": "retrieval",
+      "component": "retriever",
+      "data": {
+        "operation": "retrieve_start",
+        "query": "What metrics are supported in ragas 0.3?",
+        "query_length": 40,
+        "top_k": 3,
+        "total_documents": 5
+      }
+    },
+    {
+      "event_type": "retrieval",
+      "component": "retriever",
+      "data": {
+        "operation": "retrieve_complete",
+        "num_retrieved": 3,
+        "scores": [
+          3,
+          3,
+          1
+        ],
+        "document_ids": [
+          0,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "event_type": "llm_call",
+      "component": "openai_api",
+      "data": {
+        "operation": "generate_response",
+        "model": "deepseek/deepseek-r1-0528:free",
+        "query": "What metrics are supported in ragas 0.3?",
+        "prompt_length": 513,
+        "context_length": 223,
+        "num_context_docs": 3
+      }
+    },
+    {
+      "event_type": "error",
+      "component": "openai_api",
+      "data": {
+        "operation": "generate_response",
+        "error": "'NoneType' object is not subscriptable"
+      }
+    },
+    {
+      "event_type": "query_complete",
+      "component": "rag_system",
+      "data": {
+        "run_id": "20260219_234538_1791",
+        "success": true,
+        "response_length": 65,
+        "num_retrieved": 3
+      }
+    }
+  ]
+}

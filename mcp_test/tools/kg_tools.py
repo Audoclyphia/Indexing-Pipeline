@@ -9,9 +9,7 @@ from mcp_test.fixtures.factory import NodeFactory
 # Default benchmark file path
 BENCHMARK_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "benchmark.json")
 
-def register(mcp):
-
-    @mcp.tool()
+class KG_tools:
     def get_all_nodes() -> Dict[str, Any]:
         """Fetch all nodes in the knowledge graph."""
         try:
@@ -23,9 +21,8 @@ def register(mcp):
                 "nodes": [{"uri": node} for node in nodes],
             }
         except Exception as e:
-            return {"status": "fail", "error": str(e)}
-
-    @mcp.tool()
+            return {"status": "fail", "error": str(e)}    
+    
     def get_node_details(node_uris: List[str]) -> Dict[str, Any]:
         """
         Fetch full details of one or more nodes by their URIs.
@@ -71,8 +68,7 @@ def register(mcp):
             return response
         except Exception as e:
             return {"status": "fail", "error": str(e)}
-
-    @mcp.tool()
+    
     def get_node_code_details(node_uris: List[str]) -> Dict[str, Any]:
         """
         Fetch full details of one or more nodes by their URIs.
@@ -116,8 +112,7 @@ def register(mcp):
             return response
         except Exception as e:
             return {"status": "fail", "error": str(e)}
-
-    @mcp.tool()
+    
     def kg_vector_search(query_text: str, top_k: int = 5) -> Dict[str, Any]:
         """
         Vector similarity search against kg_text_embedding_vector_idx.
@@ -148,8 +143,7 @@ def register(mcp):
             }
         except Exception as e:
             return {"status": "fail", "error": str(e)}
-        
-    @mcp.tool()
+    
     def kg_code_vector_search(query_code: str, top_k: int = 5) -> Dict[str, Any]:
         """
         Vector similarity search against kg_code_embedding_vector_idx using the code embedding model.
@@ -192,8 +186,7 @@ def register(mcp):
             }
         except Exception as e:
             return {"status": "fail", "error": str(e)}
-
-    @mcp.tool()
+    
     def evaluate_retrieval(query: str, retrieved_uris: List[str], relevant_uris: List[str]) -> Dict[str, Any]:
         """
         Evaluate retrieval quality using precision, recall, and MRR.
@@ -240,8 +233,7 @@ def register(mcp):
             "retrieved_count": len(retrieved),
             "relevant_count": len(relevant),
         }
-
-    @mcp.tool()
+    
     def get_related_nodes(node_uri: str, relation_type: str = None) -> Dict[str, Any]:
         """
         Get nodes related to a given node via graph relationships.
@@ -271,7 +263,7 @@ def register(mcp):
             }
         except Exception as e:
             return {"status": "fail", "error": str(e)}
-    @mcp.tool()
+    
     def save_code_benchmark_result(query: str, metrics: Dict[str, Any], file_path: str = None) -> Dict[str, Any]:
         """
         Append a lightweight code benchmark result (query + metrics only) to code_benchmark.json.
@@ -319,8 +311,7 @@ def register(mcp):
             }
         except Exception as e:
             return {"status": "fail", "error": str(e)}
-
-    @mcp.tool()
+    
     def save_benchmark_result(benchmark_data: Dict[str, Any], file_path: str = None) -> Dict[str, Any]:
         """
         Append a benchmark result to the benchmark.json file.
@@ -372,3 +363,41 @@ def register(mcp):
             }
         except Exception as e:
             return {"status": "fail", "error": str(e)}
+
+def register(mcp):
+
+    @mcp.tool()
+    def get_all_nodes() -> Dict[str, Any]:
+        return KG_tools.get_all_nodes()
+
+    @mcp.tool()
+    def get_node_details(node_uris: List[str]) -> Dict[str, Any]:
+        return KG_tools.get_node_details(node_uris)
+
+    @mcp.tool()
+    def get_node_code_details(node_uris: List[str]) -> Dict[str, Any]:
+        return KG_tools.get_node_code_details(node_uris)
+
+    @mcp.tool()
+    def kg_vector_search(query_text: str, top_k: int = 5) -> Dict[str, Any]:
+        return KG_tools.kg_vector_search(query_text, top_k)
+        
+    @mcp.tool()
+    def kg_code_vector_search(query_code: str, top_k: int = 5) -> Dict[str, Any]:
+        return KG_tools.kg_code_vector_search(query_code, top_k)
+
+    @mcp.tool()
+    def evaluate_retrieval(query: str, retrieved_uris: List[str], relevant_uris: List[str]) -> Dict[str, Any]:
+        return KG_tools.evaluate_retrieval(query, retrieved_uris, relevant_uris)
+
+    @mcp.tool()
+    def get_related_nodes(node_uri: str, relation_type: str = None) -> Dict[str, Any]:
+        return KG_tools.get_related_nodes(node_uri, relation_type)
+
+    @mcp.tool()
+    def save_code_benchmark_result(query: str, metrics: Dict[str, Any], file_path: str = None) -> Dict[str, Any]:
+        return KG_tools.save_code_benchmark_result(query, metrics, file_path)
+
+    @mcp.tool()
+    def save_benchmark_result(benchmark_data: Dict[str, Any], file_path: str = None) -> Dict[str, Any]:
+        return KG_tools.save_benchmark_result(benchmark_data, file_path)
