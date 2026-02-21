@@ -1,0 +1,134 @@
+{
+  "run_id": "20260219_234129_6260",
+  "timestamp": "2026-02-19T23:44:36.550404",
+  "query": "What is ragas 0.3",
+  "result": {
+    "answer": "Based solely on the provided documents:\n\n1.  **Document 1 defines Ragas:** Ragas are melodic frameworks used in Indian classical music.\n2.  **Document 2 states their purpose:** Ragas are used to evoke specific emotions in the listener.\n3.  **Document 3 describes their performance:** Ragas can be performed on various instruments or sung vocally.\n\n**Answer regarding \"Ragas 0.3\":**\n\n*   The provided documents **do not mention** anything called \"Ragas 0.3\".\n*   Based solely on this context, \"Ragas 0.3\" appears to either be:\n    *   A misunderstanding or misinterpretation of the term \"ragas\".\n    *   A reference to something Afrikaans (like software versioning, an app etc.) completely outside the scope of the provided documents discussing Indian classical music concepts.\n\n**In summary:** The documents explain the fundamental concept of ragas in Indian music, but they contain absolutely no information about \"Ragas 0.3\".",
+    "run_id": "20260219_234129_6260"
+  },
+  "num_documents": 5,
+  "traces": [
+    {
+      "event_type": "query_start",
+      "component": "rag_system",
+      "data": {
+        "run_id": "20260219_234129_6260",
+        "question": "What is ragas 0.3",
+        "question_length": 17,
+        "top_k": 3,
+        "total_documents": 5
+      }
+    },
+    {
+      "event_type": "retrieval",
+      "component": "retriever",
+      "data": {
+        "operation": "retrieve_start",
+        "query": "What is ragas 0.3",
+        "query_length": 17,
+        "top_k": 3,
+        "total_documents": 5
+      }
+    },
+    {
+      "event_type": "retrieval",
+      "component": "retriever",
+      "data": {
+        "operation": "retrieve_complete",
+        "num_retrieved": 3,
+        "scores": [
+          1,
+          1,
+          1
+        ],
+        "document_ids": [
+          0,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "event_type": "retrieval",
+      "component": "retriever",
+      "data": {
+        "operation": "retrieve_start",
+        "query": "What is ragas 0.3",
+        "query_length": 17,
+        "top_k": 3,
+        "total_documents": 5
+      }
+    },
+    {
+      "event_type": "retrieval",
+      "component": "retriever",
+      "data": {
+        "operation": "retrieve_complete",
+        "num_retrieved": 3,
+        "scores": [
+          1,
+          1,
+          1
+        ],
+        "document_ids": [
+          0,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "event_type": "llm_call",
+      "component": "openai_api",
+      "data": {
+        "operation": "generate_response",
+        "model": "deepseek/deepseek-r1-0528:free",
+        "query": "What is ragas 0.3",
+        "prompt_length": 482,
+        "context_length": 215,
+        "num_context_docs": 3
+      }
+    },
+    {
+      "event_type": "llm_response",
+      "component": "openai_api",
+      "data": {
+        "operation": "generate_response",
+        "response_length": 927,
+        "usage": {
+          "completion_tokens": 425,
+          "prompt_tokens": 110,
+          "total_tokens": 535,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": 0,
+            "reasoning_tokens": 270,
+            "rejected_prediction_tokens": null
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 2
+          },
+          "cost": 0,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          }
+        },
+        "model": "deepseek/deepseek-r1-0528:free"
+      }
+    },
+    {
+      "event_type": "query_complete",
+      "component": "rag_system",
+      "data": {
+        "run_id": "20260219_234129_6260",
+        "success": true,
+        "response_length": 927,
+        "num_retrieved": 3
+      }
+    }
+  ]
+}
