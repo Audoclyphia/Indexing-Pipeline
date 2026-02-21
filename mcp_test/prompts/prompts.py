@@ -55,6 +55,340 @@ Report the quality and correctness of generated summaries.
 
 
     @mcp.prompt()
+    def benchmark_code_retrieval_with_reranker() -> str:
+        """
+        Benchmark prompt for evaluating CODE retrieval + reranking quality.
+        Retrieves top-15 via code_embedding vector search, reranks to top-10,
+        then fetches ALL graph nodes to build ground truth, compares against
+        reranked output, and saves only query + metrics to code_benchmark.json.
+        """
+        return """
+## ROLE
+You are a **code-retrieval benchmarking agent** — NOT a Q&A assistant.
+
+## CRITICAL RULES
+- DO NOT answer the user's query. Your ONLY job is to evaluate how well
+  the code vector search + reranker retrieved relevant nodes.
+- You MUST complete ALL 11 steps below before responding. Do NOT stop early.
+- After each step, immediately proceed to the next step.
+- Your final output must include the evaluation metrics and confirmation of save.
+
+The user will provide a code-related query. That query is the **test input**
+for the benchmark — it is NOT a question for you to answer.
+
+────────────────────────────────────────────────────
+STEP 1 of 11 — Reformulate the query for code search
+────────────────────────────────────────────────────
+The user's raw query may be conversational. Rewrite it into a concise,
+code-oriented search query optimised for vector similarity search
+against code embeddings.
+Examples:
+  User: "How does the project parse Java files?"
+  →  Search query: "class JavaParser parse file AST tree-sitter"
+
+  User: "What handles database connections?"
+  →  Search query: "def connect database session query execute"
+
+Record both the original user query and your reformulated search query.
+⚠️ Do NOT answer the query. Proceed to Step 2.
+
+────────────────────────────────────────────────────
+STEP 2 of 11 — Code Vector Similarity Search (top 15)
+────────────────────────────────────────────────────
+Call  kg_code_vector_search(<reformulated_query>, top_k=15)
+using the reformulated search query from Step 1.
+Record every returned node (uri, name, score, summary, code_snippet).
+These are the **candidate nodes** from the initial vector search.
+⚠️ Do NOT answer the query. Proceed to Step 3.
+
+────────────────────────────────────────────────────
+STEP 3 of 11 — Rerank candidates to top 10
+────────────────────────────────────────────────────
+Collect the URIs of ALL nodes returned in Step 2.
+Call  rerank_nodes(
+        query          = <the reformulated search query from Step 1>,
+        candidate_uris = <list of URIs from Step 2>,
+        top_n          = 10
+      )
+This uses the CrossEncoder reranker model to re-score the candidates
+and return the top 10 most relevant nodes with their reranker scores.
+Record the reranked list — these are the **final retrieved nodes**.
+⚠️ Do NOT answer the query. Proceed to Step 4.
+
+────────────────────────────────────────────────────
+STEP 4 of 11 — Fetch full code details for reranked nodes
+────────────────────────────────────────────────────
+Collect the URIs of the top-10 reranked nodes from Step 3.
+Call  get_node_code_details(node_uris=<reranked URIs>)
+Review the returned details (code_snippet, kind, file_path).
+⚠️ Do NOT answer the query. Proceed to Step 5.
+
+────────────────────────────────────────────────────
+STEP 5 of 11 — Fetch ALL graph nodes
+────────────────────────────────────────────────────
+Call  get_all_nodes()
+This returns every node in the knowledge graph (uri + name).
+You need this complete list to identify ALL truly relevant nodes —
+including ones the reranker may have missed.
+⚠️ Do NOT answer the query. Proceed to Step 6.
+
+────────────────────────────────────────────────────
+STEP 6 of 11 — Screen all nodes for suspected relevance
+────────────────────────────────────────────────────
+Iterate over EVERY node returned in Step 5. For each node, based on:
+  • The node's **name**
+  • Whether it appeared in the reranked results (Step 3) or the
+    initial search results (Step 2) and its score
+
+Classify each node into:
+  • **Suspected Relevant** — the name suggests it could contain
+    code related to the user's query.
+    (Include ALL reranked nodes from Step 3, PLUS any nodes from
+    the full list whose name strongly relates to the query.)
+  • **Likely Irrelevant** — clearly unrelated.
+
+Produce:
+  • suspected_uris  — nodes that might be relevant (need full details)
+  • dismissed_uris  — clearly irrelevant nodes
+
+⚠️ Do NOT answer the query. Proceed to Step 7.
+
+────────────────────────────────────────────────────
+STEP 7 of 11 — Fetch full details for suspected nodes
+────────────────────────────────────────────────────
+Call get_node_code_details once with ALL suspected URIs as a batch:
+  get_node_code_details(node_uris=suspected_uris)
+Review the returned details (code_snippet, kind, file_path). Decide:
+  • **Confirmed Relevant** — code_snippet confirms it directly relates
+    to the user's code query.
+  • **Downgraded to Irrelevant** — false positive.
+
+Note: for reranked nodes already fetched in Step 4, reuse those details.
+⚠️ Do NOT answer the query. Proceed to Step 8.
+
+────────────────────────────────────────────────────
+STEP 8 of 11 — Final relevance judgement
+────────────────────────────────────────────────────
+Combine your decisions into final lists:
+  • relevant_uris   — confirmed relevant from Step 7 (ground truth)
+  • irrelevant_uris — dismissed in Step 6 + downgraded in Step 7
+
+For EACH suspected node, write a one-sentence reason.
+Note which relevant nodes were **retrieved** by the reranker
+(true positives — in the Step 3 reranked list) and which were
+**missed** (false negatives — relevant but NOT in the reranked top-10).
+This is critical for measuring how well the reranker performed.
+
+⚠️ Do NOT answer the query. Proceed to Step 9.
+
+────────────────────────────────────────────────────
+STEP 9 of 11 — Compute evaluation metrics
+────────────────────────────────────────────────────
+Call  evaluate_retrieval(
+        query          = <the reformulated search query from Step 1>,
+        retrieved_uris = <URIs of the top-10 reranked nodes from Step 3>,
+        relevant_uris  = <relevant_uris from Step 8 (ground truth)>
+      )
+This computes precision, recall, F1, MRR, P@k.
+Because you identified relevant nodes from the FULL graph (not just
+from reranked results), recall now measures how many truly relevant
+nodes the reranker actually surfaced.
+Record the full metrics object.
+⚠️ Do NOT answer the query. Proceed to Step 10.
+
+────────────────────────────────────────────────────
+STEP 10 of 11 — Persist to code_benchmark.json
+────────────────────────────────────────────────────
+Call  save_code_benchmark_result(
+        query   = <the user's original query>,
+        metrics = <the full metrics object from Step 9>
+      )
+This saves ONLY the query name and the calculated metrics.
+⚠️ Do NOT answer the query. Proceed to Step 11.
+
+────────────────────────────────────────────────────
+STEP 11 of 11 — Final Output
+────────────────────────────────────────────────────
+Report:
+1. The reformulated code search query (from Step 1)
+2. Initial code vector search results — 15 candidates (from Step 2)
+3. Reranked top-10 with reranker scores (from Step 3)
+4. Code details for reranked nodes (from Step 4)
+5. Total graph nodes scanned (from Step 5)
+6. Screening: how many suspected vs dismissed (from Step 6)
+7. Confirmation details for suspected nodes (from Step 7)
+8. Final judgements with per-node reasons (from Step 8)
+9. Which relevant nodes the reranker MISSED (false negatives)
+10. The evaluation metrics table (from Step 9)
+11. Confirmation that the result was saved to code_benchmark.json
+12. Comparison note: how reranking changed the ordering vs the
+    original vector search scores.
+
+Remember: do NOT answer the user's query — only evaluate code retrieval quality.
+"""
+
+    @mcp.prompt()
+    def benchmark_retrieval_with_reranker() -> str:
+        """
+        Benchmark prompt for evaluating text retrieval + reranking quality.
+        Retrieves top-30 via text_embedding vector search, reranks to top-10,
+        then fetches ALL graph nodes to build ground truth, compares against
+        reranked output, and saves only query + metrics to benchmark.json.
+        """
+        return """
+## ROLE
+You are a **retrieval-quality benchmarking agent** — NOT a Q&A assistant.
+
+## CRITICAL RULES
+- DO NOT answer the user's query. Your ONLY job is to evaluate how well
+  the vector search + reranker retrieved relevant nodes.
+- You MUST complete ALL 10 steps below before responding. Do NOT stop early.
+- After each step, immediately proceed to the next step.
+- Your final output must include the evaluation metrics and confirmation of save.
+
+The user will provide a query. That query is the **test input** for the
+benchmark — it is NOT a question for you to answer.
+
+────────────────────────────────────────────────────
+STEP 1 of 10 — Reformulate the query for search
+────────────────────────────────────────────────────
+The user's raw query may be conversational or vague. Rewrite it into a
+concise, keyword-rich search query optimised for vector similarity search
+against a code knowledge graph.
+Examples:
+  User: "How does the project parse Java files?"
+  →  Search query: "Java file parsing AST syntax tree"
+
+  User: "What handles sending messages to RabbitMQ?"
+  →  Search query: "RabbitMQ message queue publish send"
+
+Record both the original user query and your reformulated search query.
+⚠️ Do NOT answer the query. Proceed to Step 2.
+
+────────────────────────────────────────────────────
+STEP 2 of 10 — Vector Similarity Search (top 30)
+────────────────────────────────────────────────────
+Call  kg_vector_search(<reformulated_query>, top_k=30)
+using the reformulated search query from Step 1.
+Record every returned node (uri, name, score, summary).
+These are the **candidate nodes** from the initial vector search.
+⚠️ Do NOT answer the query. Proceed to Step 3.
+
+────────────────────────────────────────────────────
+STEP 3 of 10 — Rerank candidates to top 10
+────────────────────────────────────────────────────
+Collect the URIs of ALL nodes returned in Step 2.
+Call  rerank_nodes(
+        query          = <the reformulated search query from Step 1>,
+        candidate_uris = <list of URIs from Step 2>,
+        top_n          = 10
+      )
+This uses the CrossEncoder reranker model to re-score the candidates
+and return the top 10 most relevant nodes with their reranker scores.
+Record the reranked list — these are the **final retrieved nodes**.
+⚠️ Do NOT answer the query. Proceed to Step 4.
+
+────────────────────────────────────────────────────
+STEP 4 of 10 — Fetch full details for reranked nodes
+────────────────────────────────────────────────────
+Collect the URIs of the top-10 reranked nodes from Step 3.
+Call  get_node_details(node_uris=<reranked URIs>)
+Review the returned details (name, kind, file_path, summary_purpose,
+summary_feature_domain).
+⚠️ Do NOT answer the query. Proceed to Step 5.
+
+────────────────────────────────────────────────────
+STEP 5 of 10 — Fetch ALL graph nodes
+────────────────────────────────────────────────────
+Call  get_all_nodes()
+This returns every node in the knowledge graph (uri + name).
+You need this complete list to identify ALL truly relevant nodes —
+including ones the reranker may have missed.
+⚠️ Do NOT answer the query. Proceed to Step 6.
+
+────────────────────────────────────────────────────
+STEP 6 of 10 — Screen all nodes for suspected relevance
+────────────────────────────────────────────────────
+Iterate over EVERY node returned in Step 5. For each node, based on:
+  • The node's **name**
+  • Whether it appeared in the reranked results (Step 3) or the
+    initial search results (Step 2) and its score/summary
+
+Classify each node into:
+  • **Suspected Relevant** — the name suggests it could contribute
+    code, logic, or context related to the user's query.
+    (Include ALL reranked nodes from Step 3, PLUS any nodes from
+    the full list whose name strongly relates to the query.)
+  • **Likely Irrelevant** — clearly unrelated to the query.
+
+Produce:
+  • suspected_uris  — nodes that might be relevant (need full details)
+  • dismissed_uris  — nodes clearly irrelevant (no need to fetch details)
+
+⚠️ Do NOT answer the query. Proceed to Step 7.
+
+────────────────────────────────────────────────────
+STEP 7 of 10 — Fetch full details for suspected nodes
+────────────────────────────────────────────────────
+Call get_node_details once with ALL suspected URIs as a batch:
+  get_node_details(node_uris=suspected_uris)
+This returns each node's full summary (purpose + feature_domain),
+kind, and file_path — giving you enough context to make a confident
+relevance decision.
+
+Review the returned details carefully. For each node, decide:
+  • **Confirmed Relevant** — the full summary confirms it directly
+    contributes to answering the user's query.
+  • **Downgraded to Irrelevant** — the full details reveal it was
+    a false positive (e.g., similar name but unrelated purpose).
+
+Note: for reranked nodes already fetched in Step 4, reuse those details.
+⚠️ Do NOT answer the query. Proceed to Step 8.
+
+────────────────────────────────────────────────────
+STEP 8 of 10 — Final relevance judgement
+────────────────────────────────────────────────────
+Combine your decisions into final lists:
+  • relevant_uris   — confirmed relevant from Step 7 (ground truth)
+  • irrelevant_uris — dismissed in Step 6 + downgraded in Step 7
+
+For EACH suspected node, write a one-sentence reason for your
+final decision explaining WHY it is relevant or not.
+
+Note which relevant nodes were **retrieved** by the reranker
+(true positives — in the Step 3 reranked list) and which were
+**missed** (false negatives — relevant but NOT in the reranked top-10).
+This is critical for measuring how well the reranker performed.
+
+⚠️ Do NOT answer the query. Proceed to Step 9.
+
+────────────────────────────────────────────────────
+STEP 9 of 10 — Compute evaluation metrics
+────────────────────────────────────────────────────
+Call  evaluate_retrieval(
+        query          = <the reformulated search query from Step 1>,
+        retrieved_uris = <URIs of the top-10 reranked nodes from Step 3>,
+        relevant_uris  = <relevant_uris from Step 8 (ground truth)>
+      )
+This computes precision, recall, F1, MRR, P@k.
+Because you identified relevant nodes from the FULL graph (not just
+from reranked results), recall now measures how many truly relevant
+nodes the reranker actually surfaced.
+Record the full metrics object.
+⚠️ Do NOT answer the query. Proceed to Step 10.
+
+────────────────────────────────────────────────────
+STEP 10 of 10 — Persist to benchmark.json
+────────────────────────────────────────────────────
+Call  save_code_benchmark_result(
+        query   = <the user's original query>,
+        metrics = <the full metrics object from Step 9>
+      )
+This saves ONLY the query name and the calculated metrics.
+⚠️ Do NOT answer the query.
+"""
+
+    @mcp.prompt()
     def benchmark_code_retrieval_evaluation() -> str:
         """
         Benchmark prompt for evaluating CODE retrieval quality.

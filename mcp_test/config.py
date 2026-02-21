@@ -28,6 +28,9 @@ class MCPTestConfig:
     EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL_NAME", "BAAI/bge-base-en-v1.5")
     EMBEDDING_DIMS: int = int(os.getenv("EMBEDDING_DIMENSIONS", "768"))
 
+    # Reranker model
+    RERANKER_MODEL: str = os.getenv("RERANKER_MODEL_NAME", "BAAI/bge-reranker-v2-m3")
+
     # # Test isolation
     # TEST_PREFIX: str = os.getenv("MCP_TEST_PREFIX", "mcp_test_")
 
@@ -61,3 +64,10 @@ class MCPTestConfig:
         """Return a cached Neo4jKnowledgeGraph instance."""
         from src.services.knowledge_graph.neo4j import Neo4jKnowledgeGraph
         return Neo4jKnowledgeGraph(embedding_dimensions=MCPTestConfig.EMBEDDING_DIMS)
+    
+    @staticmethod
+    @lru_cache()
+    def get_reranker():
+        """Return a cached CrossEncoderReranker instance."""
+        from src.services.reranker.cross_encoder_reranker import CrossEncoderReranker
+        return CrossEncoderReranker(model_name=MCPTestConfig.RERANKER_MODEL)

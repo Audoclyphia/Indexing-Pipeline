@@ -83,7 +83,9 @@ class IndexingPipelineRetriever:
         if self.use_code_search:
             result = KG_tools.kg_code_vector_search(query, top_k=top_k)
         else:
-            result = KG_tools.kg_vector_search(query, top_k=top_k)
+            result = KG_tools.kg_vector_search(query, top_k=30)
+            uris = [r["uri"] for r in result["results"]]
+            # reranked_result = KG_tools.rerank_nodes(query, uris, top_n=top_k)
         
         if result["status"] == "fail":
             raise RuntimeError(f"Retrieval failed: {result['error']}")
