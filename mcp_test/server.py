@@ -13,11 +13,13 @@ MCPTestConfig.get_embedding_model()
 from mcp_test.tools.embedding_tools import register as register_embedding_tools
 # from mcp_test.tools.semantic_tools import register as register_semantic_tools
 from mcp_test.tools.kg_tools import register as register_kg_tools
+from mcp_test.tools.cluster_tools import register as register_cluster_tools
 # from mcp_test.tools.pipeline_tools import register as register_pipeline_tools
 
 register_embedding_tools(mcp)
 # register_semantic_tools(mcp)
 register_kg_tools(mcp)
+register_cluster_tools(mcp)
 # register_pipeline_tools(mcp)
 
 # Register resources
