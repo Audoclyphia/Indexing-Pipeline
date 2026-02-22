@@ -15,6 +15,10 @@ data_samples = [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#CLASS:Main",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction#MODULE:EgyptHousingPricesPrediction"
         ],
+        "ground_truth_summaries": [
+            "Main application for Egypt housing price prediction using neural networks",
+            "Main application class for Egypt housing price prediction with training, evaluation, and interactive prediction menu"
+        ],
         "grading_notes": "The project use case is Egypt housing price prediction using neural networks"
     },
     {
@@ -24,8 +28,14 @@ data_samples = [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
-            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
-            "repo://AbanobEssam19/test#CLUSTER:2"
+            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction"
+        ],
+        "ground_truth_summaries": [
+            "Implements sigmoid activation function for binary classification",
+            "Implements Rectified Linear Unit (ReLU) activation function",
+            "Implements hyperbolic tangent (tanh) activation function",
+            "Implements linear activation function (identity function)",
+            "Defines the contract for activation functions used in neural networks"
         ],
         "grading_notes": "Available activation functions include Sigmoid, ReLU, Tanh, and Linear, all implementing the ActivationFunction interface"
     },
@@ -35,8 +45,13 @@ data_samples = [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#CLASS:Preprocessor",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.fit",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.transform",
-            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#CLASS:PreprocessingState",
-            "repo://AbanobEssam19/test#CLUSTER:0"
+            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#CLASS:PreprocessingState"
+        ],
+        "ground_truth_summaries": [
+            "Preprocess raw housing data by normalizing numeric features, encoding categorical variables, and applying log transformation to price labels",
+            "Preprocesses and normalizes raw housing dataset for neural network training",
+            "Transform raw housing dataset by normalizing numeric features and encoding categorical variables for machine learning",
+            "Store preprocessing state including category mappings and normalization values"
         ],
         "grading_notes": "Preprocessing includes normalization of numeric features, encoding categorical variables, and log transformation of price labels, with state stored for later use"
     },
@@ -45,8 +60,12 @@ data_samples = [
         "ground_truth_uris": [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#CLASS:MeanSquaredError",
-            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy",
-            "repo://AbanobEssam19/test#CLUSTER:7"
+            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy"
+        ],
+        "ground_truth_summaries": [
+            "Defines an interface for loss functions to compute prediction error",
+            "Implements mean squared error loss function for regression tasks",
+            "Implements cross-entropy loss function for neural network training"
         ],
         "grading_notes": "The library implements Mean Squared Error for regression and Cross Entropy for classification tasks"
     },
@@ -55,8 +74,12 @@ data_samples = [
         "ground_truth_uris": [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#CLASS:NeuralNetwork",
-            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig",
-            "repo://AbanobEssam19/test#CLUSTER:12"
+            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig"
+        ],
+        "ground_truth_summaries": [
+            "Train neural network using forward propagation, loss calculation, and backpropagation with gradient descent",
+            "Core neural network class handling training, prediction, and evaluation",
+            "Configures training parameters like epochs, batch size, and learning rate"
         ],
         "grading_notes": "Training uses forward propagation, loss calculation, and backpropagation with gradient descent, configured by TrainingConfig parameters"
     },
@@ -65,8 +88,12 @@ data_samples = [
         "ground_truth_uris": [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#CLASS:Xavier",
-            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform",
-            "repo://AbanobEssam19/test#CLUSTER:5"
+            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform"
+        ],
+        "ground_truth_summaries": [
+            "Defines an interface for weight initialization strategies in neural networks",
+            "Implements Xavier/He weight initialization for neural network layers",
+            "Initializes neural network weights using uniform random distribution"
         ],
         "grading_notes": "Weight initialization strategies include Xavier/He initialization and Random Uniform distribution"
     },
@@ -77,6 +104,11 @@ data_samples = [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataLoader.java#FUNCTION:DataLoader.load",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/RawDataset.java#CLASS:RawDataset"
         ],
+        "ground_truth_summaries": [
+            "Load and parse housing dataset from CSV file with automatic header detection and schema validation",
+            "Loads and parses dataset from file for housing price prediction",
+            "Data structure for storing raw dataset with headers, schema, and rows"
+        ],
         "grading_notes": "DataLoader loads and parses CSV files with automatic header detection and data type conversion into RawDataset structure"
     },
     {
@@ -84,8 +116,12 @@ data_samples = [
         "ground_truth_uris": [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#CLASS:DenseLayer",
-            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer",
-            "repo://AbanobEssam19/test#CLUSTER:3"
+            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer"
+        ],
+        "ground_truth_summaries": [
+            "Defines the core layer interface for neural network operations",
+            "Fully connected neural network layer with weights, biases, activation functions, and backpropagation capabilities",
+            "Neural network input layer that passes data through without transformation"
         ],
         "grading_notes": "The library supports Dense (fully connected) layers and Input layers, both implementing the Layer interface"
     },
@@ -96,8 +132,14 @@ data_samples = [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.dot",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.add",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.multiply",
-            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.transpose",
-            "repo://AbanobEssam19/test#CLUSTER:8"
+            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.transpose"
+        ],
+        "ground_truth_summaries": [
+            "Represents a mathematical tensor with operations for neural network computations",
+            "Performs matrix dot product operation between two tensors",
+            "Performs element-wise addition of two tensors with broadcasting support",
+            "Performs element-wise multiplication of two tensors",
+            "Transposes a tensor by swapping its rows and columns"
         ],
         "grading_notes": "Tensor class provides operations like dot product, element-wise addition, multiplication, subtraction, and transpose"
     },
@@ -105,8 +147,11 @@ data_samples = [
         "question": "How is the dataset split for training and testing?",
         "ground_truth_uris": [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#CLASS:Split",
-            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FUNCTION:Split.trainTestSplit",
-            "repo://AbanobEssam19/test#CLUSTER:1"
+            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FUNCTION:Split.trainTestSplit"
+        ],
+        "ground_truth_summaries": [
+            "Split dataset into training and testing sets with random shuffling for model evaluation",
+            "Splits dataset into training and testing subsets for model evaluation"
         ],
         "grading_notes": "The Split class provides trainTestSplit function that randomly shuffles and divides data into training and testing sets"
     },
@@ -115,8 +160,12 @@ data_samples = [
         "ground_truth_uris": [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#INTERFACE:Optimizer",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#CLASS:GradientDescent",
-            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FUNCTION:GradientDescent.update",
-            "repo://AbanobEssam19/test#CLUSTER:6"
+            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FUNCTION:GradientDescent.update"
+        ],
+        "ground_truth_summaries": [
+            "Defines the interface for optimization algorithms used in neural network training",
+            "Implements gradient descent optimization algorithm",
+            "Updates neural network parameters using gradient descent optimization"
         ],
         "grading_notes": "The library implements Gradient Descent optimizer with learning rate configuration for parameter updates"
     },
@@ -125,9 +174,12 @@ data_samples = [
         "ground_truth_uris": [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#CLASS:InvalidConfigurationException",
-            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#CLASS:TrainingException",
-            "repo://AbanobEssam19/test#CLUSTER:4",
-            "repo://AbanobEssam19/test#CLUSTER:9"
+            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#CLASS:TrainingException"
+        ],
+        "ground_truth_summaries": [
+            "Handles dimension mismatch errors in tensor operations",
+            "Defines an exception class for invalid neural network configuration errors",
+            "Provides exception handling for training-related errors in neural network operations"
         ],
         "grading_notes": "Custom exceptions include DimensionMismatchException for tensor operations, InvalidConfigurationException for network setup, and TrainingException for training errors"
     },
@@ -138,6 +190,11 @@ data_samples = [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.readInt",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.readCategory"
         ],
+        "ground_truth_summaries": [
+            "Interactive menu system for users to input house features and get price predictions",
+            "Reads and validates integer input from user with error handling",
+            "Reads and validates user input for category selection from available options"
+        ],
         "grading_notes": "The prediction menu allows users to input house features interactively with validation, then returns predicted prices"
     },
     {
@@ -147,14 +204,22 @@ data_samples = [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.mseDenormalized",
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.maeDenormalized"
         ],
+        "ground_truth_summaries": [
+            "Calculates mean squared error between predicted and true values",
+            "Calculate Mean Squared Error in denormalized EGP currency by reversing preprocessing transformations",
+            "Calculate Mean Absolute Error in denormalized EGP currency by reversing preprocessing transformations"
+        ],
         "grading_notes": "Model evaluation uses MSE (Mean Squared Error) and MAE (Mean Absolute Error) metrics, with denormalization to show results in original EGP currency"
     },
     {
         "question": "How does backpropagation work in dense layers?",
         "ground_truth_uris": [
             "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
-            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.updateParameters",
-            "repo://AbanobEssam19/test#CLUSTER:3"
+            "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.updateParameters"
+        ],
+        "ground_truth_summaries": [
+            "Performs backward propagation to compute gradients for dense layer parameters",
+            "Updates layer parameters (weights and biases) using an optimizer"
         ],
         "grading_notes": "Backpropagation computes gradients for weights and biases, then updates parameters using an optimizer"
     }
@@ -186,10 +251,10 @@ def main():
         print("Failed to perform vector search:", query_result["error"])
         return
     
-    print("=======QUERY RESULT======")
-    print(query_result["results"])
-    # for node in query_result["results"]:
-        # print(node)
+    print("=======QUERY Summary RESULT======")
+    # print(query_result["results"]["summary_purpose"])
+    for node in query_result["results"]:
+        print(node['uri']+": "+node['summary'])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,19 @@
+query,precision@1,precision@5,precision@10,precision@20,recall@1,recall@5,recall@10,recall@20,mrr,ndcg@10,hit_rate@10,ragas_id_precision,ragas_id_recall,ctx_precision,ctx_recall,ctx_entity_recall,faithfulness,response_relevancy,factual_correctness,num_retrieved,num_ground_truth
+What is the project use case?,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,,,,,20,3
+What activation functions are available in the neural network library?,0.0,0.2,0.1,0.15,0.0,0.2,0.2,0.6,0.5,0.21398626473452756,1.0,0.15,0.6,,,,,,,20,5
+How does the data preprocessing work for housing price prediction?,0.0,0.2,0.2,0.2,0.0,0.25,0.5,1.0,0.25,0.3071837157818931,1.0,0.2,1.0,,,,,,,20,4
+What loss functions are implemented in the library?,0.0,0.4,0.3,0.15,0.0,0.6666666666666666,1.0,1.0,0.5,0.6546154994739983,1.0,0.15,1.0,,,,,,,20,3
+How is the neural network trained?,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.3333333333333333,0.07142857142857142,0.0,0.0,0.05,0.3333333333333333,,,,,,,20,3
+What weight initialization strategies are available?,0.0,0.2,0.2,0.15,0.0,0.3333333333333333,0.6666666666666666,1.0,0.5,0.4632423659320675,1.0,0.15,1.0,,,,,,,20,3
+How does the dataset loading work?,0.0,0.4,0.3,0.15,0.0,0.6666666666666666,1.0,1.0,0.5,0.6787622294601761,1.0,0.15,1.0,,,,,,,20,3
+What types of layers are supported in the neural network?,1.0,0.2,0.1,0.15,0.3333333333333333,0.3333333333333333,0.3333333333333333,1.0,1.0,0.46927872602275644,1.0,0.15,1.0,,,,,,,20,3
+How are tensor operations performed?,1.0,0.6,0.5,0.25,0.2,0.6,1.0,1.0,1.0,0.9330795243082165,1.0,0.25,1.0,,,,,,,20,5
+How is the dataset split for training and testing?,0.0,0.4,0.2,0.1,0.0,1.0,1.0,1.0,0.5,0.6934264036172708,1.0,0.1,1.0,,,,,,,20,2
+What optimization algorithms are available?,1.0,0.2,0.3,0.15,0.3333333333333333,0.3333333333333333,1.0,1.0,1.0,0.7737459235132744,1.0,0.15,1.0,,,,,,,20,3
+What exceptions can be thrown during neural network operations?,1.0,0.4,0.2,0.15,0.3333333333333333,0.6666666666666666,0.6666666666666666,1.0,1.0,0.6713860725233041,1.0,0.15,1.0,,,,,,,20,3
+How does the interactive prediction menu work?,1.0,0.2,0.2,0.1,0.3333333333333333,0.3333333333333333,0.6666666666666666,0.6666666666666666,1.0,0.6049306994552042,1.0,0.1,0.6666666666666666,,,,,,,20,3
+How is model evaluation performed?,1.0,0.6,0.3,0.15,0.3333333333333333,1.0,1.0,1.0,1.0,0.9060254355346823,1.0,0.15,1.0,,,,,,,20,3
+How does backpropagation work in dense layers?,0.0,0.2,0.1,0.05,0.0,0.5,0.5,0.5,0.2,0.23719771276929622,1.0,0.05,0.5,,,,,,,20,2
+
+=== AGGREGATED METRICS ===
+MEAN,0.4,0.28,0.2,0.13,0.12444444444444444,0.45888888888888885,0.6355555555555555,0.8066666666666666,0.6014285714285715,0.5071240382084444,0.8666666666666667,0.13,0.8066666666666666,,,,,,

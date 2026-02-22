@@ -1,21 +1,44 @@
 """
 Retrieval metrics for evaluating indexing pipeline's node retrieval quality.
 
-Uses both:
-- ID-based metrics (Ragas): Compare retrieved URIs vs ground truth URIs
-- Custom metrics: Precision@k, Recall@k, MRR for k=1,5,10,20
+Uses:
+- Deterministic IR metrics: Precision@k, Recall@k, MRR, NDCG, Hit Rate
+- Ragas ID-based metrics: IDBasedContextPrecision, IDBasedContextRecall (cross-validation)
+- Ragas semantic summary metrics: ContextPrecision, ContextRecall, ContextEntityRecall
+  (LLM-based evaluation of retrieved summaries vs ground truth summaries)
 """
 
+import asyncio
+import logging
+import math
+import os
 import sys
-from pathlib import Path
-from typing import List, Dict, Any
 from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+# Ragas imports
+from ragas import SingleTurnSample
+from ragas.metrics import (
+    IDBasedContextPrecision,
+    IDBasedContextRecall,
+    LLMContextPrecisionWithoutReference,
+    LLMContextRecall,
+    NonLLMContextRecall,
+)
+from ragas.llms import LangchainLLMWrapper
+
+from langchain_openai import ChatOpenAI
+from openai import AsyncOpenAI
+from datetime import datetime, timezone
 
 # Add project root to path
 project_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project_root))
 
 from mcp_test.tools.kg_tools import KG_tools
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -30,20 +53,25 @@ class RetrievalResult:
 
 @dataclass
 class RetrievalMetrics:
-    """Container for computed retrieval metrics."""
-    precision_at_1: float
-    precision_at_5: float
-    precision_at_10: float
-    precision_at_20: float
-    recall_at_1: float
-    recall_at_5: float
-    recall_at_10: float
-    recall_at_20: float
-    mrr: float
-    ndcg_at_10: float
-    hit_rate_at_10: float
-    
-    def to_dict(self) -> Dict[str, float]:
+    """Container for deterministic IR metrics + Ragas ID-based cross-validation."""
+    # Deterministic IR metrics (custom implementations)
+    precision_at_1: Optional[float] = None
+    precision_at_5: Optional[float] = None
+    precision_at_10: Optional[float] = None
+    precision_at_20: Optional[float] = None
+    recall_at_1: Optional[float] = None
+    recall_at_5: Optional[float] = None
+    recall_at_10: Optional[float] = None
+    recall_at_20: Optional[float] = None
+    mrr: Optional[float] = None
+    ndcg_at_10: Optional[float] = None
+    hit_rate_at_10: Optional[float] = None
+
+    # Ragas ID-based metrics (cross-validation against custom metrics)
+    ragas_id_precision: Optional[float] = None
+    ragas_id_recall: Optional[float] = None
+
+    def to_dict(self) -> Dict[str, Optional[float]]:
         return {
             "precision@1": self.precision_at_1,
             "precision@5": self.precision_at_5,
@@ -56,6 +84,27 @@ class RetrievalMetrics:
             "mrr": self.mrr,
             "ndcg@10": self.ndcg_at_10,
             "hit_rate@10": self.hit_rate_at_10,
+            "ragas_id_precision": self.ragas_id_precision,
+            "ragas_id_recall": self.ragas_id_recall,
+        }
+
+
+@dataclass
+class SummaryRetrievalMetrics:
+    """Container for Ragas semantic metrics on retrieved summaries.
+
+    These evaluate the *content quality* of retrieved node summaries
+    against ground-truth summaries, using LLM-based Ragas metrics.
+    """
+    context_precision: Optional[float] = None
+    context_recall: Optional[float] = None
+    nonllm_context_recall: Optional[float] = None
+
+    def to_dict(self) -> Dict[str, Optional[float]]:
+        return {
+            "context_precision": self.context_precision,
+            "context_recall": self.context_recall,
+            "nonllm_context_recall": self.nonllm_context_recall,
         }
 
 
@@ -80,10 +129,13 @@ class IndexingPipelineRetriever:
         Returns:
             RetrievalResult with URIs, names, scores, and summaries
         """
-        if self.use_code_search:
-            result = KG_tools.kg_code_vector_search(query, top_k=top_k)
-        else:
-            result = KG_tools.kg_vector_search(query, top_k=top_k)
+        try:
+            if self.use_code_search:
+                result = KG_tools.kg_code_vector_search(query, top_k=top_k)
+            else:
+                result = KG_tools.kg_vector_search(query, top_k=top_k)
+        except Exception as e:
+            raise RuntimeError(f"Neo4j connection failed with Retrieval error: {e}")
         
         if result["status"] == "fail":
             raise RuntimeError(f"Retrieval failed: {result['error']}")
@@ -176,8 +228,6 @@ def compute_ndcg_at_k(retrieved_uris: List[str], relevant_uris: List[str], k: in
     Returns:
         NDCG@k value between 0 and 1
     """
-    import math
-    
     if not relevant_uris or k == 0:
         return 0.0
     
@@ -216,19 +266,49 @@ def compute_hit_rate_at_k(retrieved_uris: List[str], relevant_uris: List[str], k
     return 1.0 if top_k & relevant_set else 0.0
 
 
+async def compute_ragas_id_metrics(
+    retrieved_uris: List[str],
+    relevant_uris: List[str],
+) -> Dict[str, Optional[float]]:
+    """
+    Compute Ragas ID-based Context Precision and Recall for cross-validation
+    against the custom deterministic metrics.
+
+    Uses retrieved_context_ids / reference_context_ids on a
+    SingleTurnSample - no LLM needed.
+    """
+    sample = SingleTurnSample(
+        retrieved_context_ids=retrieved_uris,
+        reference_context_ids=relevant_uris,
+    )
+
+    id_precision_scorer = IDBasedContextPrecision()
+    id_recall_scorer = IDBasedContextRecall()
+
+    try:
+        precision = await id_precision_scorer.single_turn_ascore(sample)
+    except Exception as e:
+        logger.warning(f"Ragas IDBasedContextPrecision failed: {e}")
+        precision = None
+
+    try:
+        recall = await id_recall_scorer.single_turn_ascore(sample)
+    except Exception as e:
+        logger.warning(f"Ragas IDBasedContextRecall failed: {e}")
+        recall = None
+
+    return {"ragas_id_precision": precision, "ragas_id_recall": recall}
+
+
 def compute_all_retrieval_metrics(
     retrieved_uris: List[str], 
     relevant_uris: List[str]
 ) -> RetrievalMetrics:
     """
-    Compute all retrieval metrics for a single query.
-    
-    Args:
-        retrieved_uris: Ordered list of retrieved URIs
-        relevant_uris: List of ground truth relevant URIs
-    
-    Returns:
-        RetrievalMetrics dataclass with all computed metrics
+    Compute all deterministic retrieval metrics for a single query.
+
+    Ragas ID-based metrics are computed separately via
+    compute_ragas_id_metrics (async) and merged by the caller.
     """
     return RetrievalMetrics(
         precision_at_1=compute_precision_at_k(retrieved_uris, relevant_uris, 1),
@@ -246,64 +326,174 @@ def compute_all_retrieval_metrics(
 
 
 def aggregate_metrics(all_metrics: List[RetrievalMetrics]) -> Dict[str, float]:
-    """
-    Aggregate metrics across multiple queries (mean values).
-    
-    Args:
-        all_metrics: List of RetrievalMetrics from individual queries
-    
-    Returns:
-        Dictionary with mean values for each metric
-    """
+    """Aggregate retrieval metrics across multiple queries (mean values)."""
     if not all_metrics:
         return {}
     
     metric_names = [
         "precision_at_1", "precision_at_5", "precision_at_10", "precision_at_20",
         "recall_at_1", "recall_at_5", "recall_at_10", "recall_at_20",
-        "mrr", "ndcg_at_10", "hit_rate_at_10"
+        "mrr", "ndcg_at_10", "hit_rate_at_10",
+        "ragas_id_precision", "ragas_id_recall",
     ]
     
     aggregated = {}
     for name in metric_names:
-        values = [getattr(m, name) for m in all_metrics]
-        aggregated[f"mean_{name}"] = sum(values) / len(values)
+        values = [getattr(m, name) for m in all_metrics if getattr(m, name) is not None]
+        aggregated[f"mean_{name}"] = sum(values) / len(values) if values else None
     
     return aggregated
 
 
+def aggregate_summary_metrics(
+    all_metrics: List[SummaryRetrievalMetrics],
+) -> Dict[str, Optional[float]]:
+    """Aggregate summary-based retrieval metrics across multiple queries."""
+    if not all_metrics:
+        return {}
+
+    metric_names = ["context_precision", "context_recall", "nonllm_context_recall"]
+    aggregated: Dict[str, Optional[float]] = {}
+
+    for name in metric_names:
+        values = [getattr(m, name) for m in all_metrics if getattr(m, name) is not None]
+        aggregated[f"mean_{name}"] = sum(values) / len(values) if values else None
+
+    return aggregated
+
+
 # ============================================================================
-# Ragas ID-Based Metrics Integration (for reference/comparison)
+# Ragas Semantic Summary Metrics (using SingleTurnSample API)
 # ============================================================================
 
-def create_ragas_retrieval_sample(
+
+def _build_ragas_llm(model_override: Optional[str] = None):
+    """Build a LangchainLLMWrapper for Ragas metrics.
+
+    Uses OPENROUTER_EVAL_MODEL so evaluation doesn't bottleneck on a
+    slow reasoning model.
+    """
+    model = model_override or os.environ.get(
+        "OPENROUTER_EVAL_MODEL",
+        os.environ.get("OPENROUTER_MODEL", "nvidia/nemotron-nano-9b-v2:free"),
+    )
+    logger.info(f"Ragas eval LLM: {model}")
+
+    langchain_llm = ChatOpenAI(
+        model=model,
+        openai_api_key=os.environ.get("OPENROUTER_API_KEY"),
+        openai_api_base="https://openrouter.ai/api/v1",
+        timeout=120,
+        max_retries=3,
+    )
+    return LangchainLLMWrapper(langchain_llm)
+
+
+async def compute_all_summary_metrics(
     query: str,
-    retrieved_uris: List[str],
-    relevant_uris: List[str]
-) -> Dict[str, Any]:
+    retrieved_summaries: List[str],
+    reference: str,
+    max_contexts: int = 5,
+) -> SummaryRetrievalMetrics:
     """
-    Create a sample dict compatible with Ragas ID-based metrics.
-    
-    Ragas expects:
-    - user_input: the query
-    - retrieved_contexts: list of context strings (we use URIs)
-    - reference_contexts: list of ground truth strings (we use URIs)
-    
-    For ID-based comparison, we treat URIs as the "context IDs".
+    Evaluate retrieved node summaries using Ragas context-level metrics.
+
+    Uses the SingleTurnSample API which is the stable, documented approach.
+
+    Metrics computed:
+      - LLMContextPrecisionWithoutReference: Are the top-ranked retrieved
+        summaries more useful for answering the query? (1 LLM call total,
+        not per-context). Does NOT need a reference.
+      - LLMContextRecall: Do the retrieved summaries cover all claims in
+        the reference? Decomposes reference into claims, checks each.
+      - NonLLMContextRecall: Word-overlap recall between retrieved contexts
+        and reference (no LLM needed, fast baseline).
+
+    Args:
+        query: The user question.
+        retrieved_summaries: Summaries of the retrieved nodes.
+        reference: Ground-truth reference text.
+        max_contexts: Max number of contexts to evaluate (limits LLM cost).
+                      Top-ranked contexts are kept. Default 5.
+
+    Returns:
+        SummaryRetrievalMetrics with scores.
     """
-    return {
-        "user_input": query,
-        "retrieved_contexts": retrieved_uris,  # These are our "context IDs"
-        "reference_contexts": relevant_uris,   # Ground truth "context IDs"
-    }
+    if not retrieved_summaries:
+        return SummaryRetrievalMetrics()
+
+    # Limit contexts to control LLM calls
+    truncated = retrieved_summaries[:max_contexts]
+
+    # Build the sample with the fields each metric needs
+    sample = SingleTurnSample(
+        user_input=query,
+        retrieved_contexts=truncated,
+        reference=reference,
+        reference_contexts=[reference],
+        # response is required by some metrics; use empty string since we're
+        # evaluating retrieval, not generation
+        response="",
+    )
+
+    llm = _build_ragas_llm()
+    result = SummaryRetrievalMetrics()
+
+    # --- LLMContextPrecisionWithoutReference --------------------------------
+    # Judges whether retrieved contexts are useful for the query.
+    # Single LLM call that returns a verdict per context, then computes
+    # average precision score. Does NOT need reference.
+    try:
+        scorer = LLMContextPrecisionWithoutReference(llm=llm)
+        score = await scorer.single_turn_ascore(sample)
+        result.context_precision = float(score)
+        logger.info(f"  ContextPrecision: {score:.4f}")
+    except Exception as e:
+        logger.warning(f"LLMContextPrecisionWithoutReference failed: {str(e)[:200]}")
+
+    # Small delay to avoid rate limits
+    await asyncio.sleep(2)
+
+    # --- LLMContextRecall ---------------------------------------------------
+    # Decomposes reference into claims, checks if each claim is supported
+    # by the retrieved contexts. Typically 1-2 LLM calls.
+    try:
+        scorer = LLMContextRecall(llm=llm)
+        score = await scorer.single_turn_ascore(sample)
+        result.context_recall = float(score)
+        logger.info(f"  ContextRecall: {score:.4f}")
+    except Exception as e:
+        logger.warning(f"LLMContextRecall failed: {str(e)[:200]}")
+
+    # --- NonLLMContextRecall ------------------------------------------------
+    # Word-overlap based recall (no LLM needed). Fast baseline.
+    try:
+        scorer = NonLLMContextRecall()
+        score = await scorer.single_turn_ascore(sample)
+        result.nonllm_context_recall = float(score)
+        logger.info(f"  NonLLMContextRecall: {score:.4f}")
+    except Exception as e:
+        logger.warning(f"NonLLMContextRecall failed: {str(e)[:200]}")
+
+    return result
 
 
 if __name__ == "__main__":
-    # Quick test
+    # Quick deterministic-metrics test
     retrieved = ["uri1", "uri2", "uri3", "uri4", "uri5"]
     relevant = ["uri2", "uri4", "uri6"]
-    
+
     metrics = compute_all_retrieval_metrics(retrieved, relevant)
-    print("Test metrics:")
+    print("Deterministic IR metrics:")
     for k, v in metrics.to_dict().items():
-        print(f"  {k}: {v:.4f}")
+        if v is not None:
+            print(f"  {k}: {v:.4f}")
+
+    # Quick Ragas ID-based test
+    async def _test_ragas_id():
+        id_metrics = await compute_ragas_id_metrics(retrieved, relevant)
+        print("\nRagas ID-based (cross-validation):")
+        for k, v in id_metrics.items():
+            print(f"  {k}: {v}")
+
+    asyncio.run(_test_ragas_id())

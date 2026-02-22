@@ -20,17 +20,17 @@ load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
 
 # Ragas imports
 from ragas import SingleTurnSample
-from ragas.metrics import (
+from ragas.metrics.collections import (
     Faithfulness,
-    ResponseRelevancy, 
+    # ResponseRelevancy, 
     FactualCorrectness,
     SemanticSimilarity,
 )
 from ragas.llms import LangchainLLMWrapper
-from ragas.embeddings import LangchainEmbeddingsWrapper
+# from ragas.embeddings import LangchainEmbeddingsWrapper
 
 # LangChain for Ragas integration
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_openai import ChatOpenAI
 
 from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
 
@@ -85,7 +85,7 @@ class GenerationMetricsEvaluator:
         
         # Initialize metrics
         self.faithfulness = Faithfulness(llm=self.llm)
-        self.response_relevancy = ResponseRelevancy(llm=self.llm, embeddings=self.embeddings) if self.embeddings else None
+        # self.response_relevancy = ResponseRelevancy(llm=self.llm, embeddings=self.embeddings) if self.embeddings else None
         self.factual_correctness = FactualCorrectness(llm=self.llm)
         self.semantic_similarity = SemanticSimilarity(embeddings=self.embeddings) if self.embeddings else None
     

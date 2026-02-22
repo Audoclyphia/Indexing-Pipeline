@@ -24,3 +24,14 @@ py-modules = []
 managed = true
 # Note: When developing locally, use:
 # uv sync --override ragas@path/to/ragas
+
+
+dependencies = [
+    "ragas[all]>=0.3.0",
+    "openai>=1.0.0",
+    "langchain-openai>=0.1.0",
+    "sentence-transformers>=2.2.0",
+    "neo4j>=5.0.0",
+    "python-dotenv>=1.0.0",
+    "rapidfuzz>=3.0.0",
+]

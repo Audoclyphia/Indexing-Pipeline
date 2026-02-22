@@ -28,8 +28,12 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from retrieval_metrics import (
     IndexingPipelineRetriever,
     compute_all_retrieval_metrics,
+    compute_all_summary_metrics,
+    compute_ragas_id_metrics,
     aggregate_metrics,
+    aggregate_summary_metrics,
     RetrievalMetrics,
+    SummaryRetrievalMetrics,
 )
 from generation_pipeline import RAGGenerator, build_context_strings
 from generation_metrics import GenerationMetricsEvaluator, aggregate_generation_metrics
@@ -55,6 +59,9 @@ class EvaluationResult:
     retrieved_uris: List[str]
     retrieval_scores: List[float]
     retrieval_metrics: Dict[str, float]
+    
+    # Retrieval summary metrics (Ragas semantic evaluation)
+    retrieval_summary_metrics: Dict[str, Optional[float]]
     
     # Generation results
     generated_answer: str
@@ -104,6 +111,7 @@ class PipelineEvaluator:
         """
         query = sample["question"]
         ground_truth_uris = sample["ground_truth_uris"]
+        ground_truth_summaries = sample["ground_truth_summaries"]
         grading_notes = sample["grading_notes"]
         
         logger.info(f"Evaluating: {query[:50]}...")
@@ -113,14 +121,37 @@ class PipelineEvaluator:
             retrieval_result = self.retriever.retrieve(query, top_k=self.top_k)
             retrieved_uris = retrieval_result.retrieved_uris
             retrieval_scores = retrieval_result.scores
+            retrieved_summaries = retrieval_result.summaries
         except Exception as e:
             logger.error(f"Retrieval failed: {e}")
             retrieved_uris = []
             retrieval_scores = []
+            retrieved_summaries = []
         
         # Step 2: Compute retrieval metrics
+        # Deterministic using URIs only
         retrieval_metrics = compute_all_retrieval_metrics(retrieved_uris, ground_truth_uris)
-        
+
+        # Ragas ID-based metrics (async, cross-validation)
+        try:
+            ragas_id = await compute_ragas_id_metrics(retrieved_uris, ground_truth_uris)
+            retrieval_metrics.ragas_id_precision = ragas_id.get("ragas_id_precision")
+            retrieval_metrics.ragas_id_recall = ragas_id.get("ragas_id_recall")
+        except Exception as e:
+            logger.warning(f"Ragas ID-based metrics failed: {e}")
+
+        # Ragas semantic evaluation of retrieved summaries
+        reference_text = " ".join(ground_truth_summaries)
+        try:
+            summary_metrics = await compute_all_summary_metrics(
+                query=query,
+                retrieved_summaries=retrieved_summaries,
+                reference=reference_text,
+            )
+        except Exception as e:
+            logger.warning(f"Summary metrics failed: {e}")
+            summary_metrics = SummaryRetrievalMetrics()
+
         # Step 3: Generate answer
         generated_answer = ""
         generation_metrics = {}
@@ -151,6 +182,7 @@ class PipelineEvaluator:
             retrieved_uris=retrieved_uris,
             retrieval_scores=retrieval_scores,
             retrieval_metrics=retrieval_metrics.to_dict(),
+            retrieval_summary_metrics=summary_metrics.to_dict(),
             generated_answer=generated_answer,
             generation_metrics=generation_metrics,
             timestamp=datetime.utcnow().isoformat() + "Z",
@@ -175,6 +207,7 @@ class PipelineEvaluator:
         """
         results = []
         retrieval_metrics_list = []
+        summary_metrics_list = []
         generation_metrics_list = []
         
         for i, sample in enumerate(samples):
@@ -184,10 +217,12 @@ class PipelineEvaluator:
                 result = await self.evaluate_single(sample)
                 results.append(asdict(result))
                 
-                # Collect for aggregation
-                retrieval_metrics_list.append(
-                    RetrievalMetrics(**{k.replace("@", "_at_"): v for k, v in result.retrieval_metrics.items() if not k.startswith("mean_")})
-                )
+                # Collect for aggregation — rebuild typed objects from dicts
+                rm_dict = {k.replace("@", "_at_"): v for k, v in result.retrieval_metrics.items()}
+                retrieval_metrics_list.append(RetrievalMetrics(**rm_dict))
+
+                sm_dict = result.retrieval_summary_metrics                      
+                summary_metrics_list.append(SummaryRetrievalMetrics(**sm_dict))
                 
                 if result.generation_metrics and "error" not in result.generation_metrics:
                     from generation_metrics import GenerationMetricsResult
@@ -203,6 +238,7 @@ class PipelineEvaluator:
         
         # Aggregate metrics
         agg_retrieval = aggregate_metrics(retrieval_metrics_list) if retrieval_metrics_list else {}
+        agg_summary = aggregate_summary_metrics(summary_metrics_list) if summary_metrics_list else {}
         agg_generation = aggregate_generation_metrics(generation_metrics_list) if generation_metrics_list else {}
         
         final_results = {
@@ -215,6 +251,7 @@ class PipelineEvaluator:
             },
             "aggregated_metrics": {
                 "retrieval": agg_retrieval,
+                "retrieval_summary": agg_summary,
                 "generation": agg_generation,
             },
             "individual_results": results,
@@ -234,7 +271,7 @@ class PipelineEvaluator:
             logger.info(f"Results saved to: {filepath}")
             
             # Also save as CSV for easy viewing
-            self._save_csv_summary(results, agg_retrieval, agg_generation, output_path)
+            self._save_csv_summary(results, agg_retrieval, agg_summary, agg_generation, output_path)
         
         return final_results
     
@@ -242,6 +279,7 @@ class PipelineEvaluator:
         self,
         results: List[Dict],
         agg_retrieval: Dict,
+        agg_summary: Dict,
         agg_generation: Dict,
         output_path: Path
     ):
@@ -260,6 +298,8 @@ class PipelineEvaluator:
                 "precision@1", "precision@5", "precision@10", "precision@20",
                 "recall@1", "recall@5", "recall@10", "recall@20",
                 "mrr", "ndcg@10", "hit_rate@10",
+                "ragas_id_precision", "ragas_id_recall",
+                "ctx_precision", "ctx_recall", "ctx_entity_recall",
                 "faithfulness", "response_relevancy", "factual_correctness",
                 "num_retrieved", "num_ground_truth"
             ])
@@ -270,6 +310,7 @@ class PipelineEvaluator:
                     continue
                     
                 rm = r.get("retrieval_metrics", {})
+                sm = r.get("retrieval_summary_metrics", {})
                 gm = r.get("generation_metrics", {})
                 
                 writer.writerow([
@@ -285,6 +326,11 @@ class PipelineEvaluator:
                     rm.get("mrr", ""),
                     rm.get("ndcg@10", ""),
                     rm.get("hit_rate@10", ""),
+                    rm.get("ragas_id_precision", ""),
+                    rm.get("ragas_id_recall", ""),
+                    sm.get("context_precision", ""),
+                    sm.get("context_recall", ""),
+                    sm.get("context_entity_recall", ""),
                     gm.get("faithfulness", ""),
                     gm.get("response_relevancy", ""),
                     gm.get("factual_correctness", ""),
@@ -308,6 +354,11 @@ class PipelineEvaluator:
                 agg_retrieval.get("mean_mrr", ""),
                 agg_retrieval.get("mean_ndcg_at_10", ""),
                 agg_retrieval.get("mean_hit_rate_at_10", ""),
+                agg_retrieval.get("mean_ragas_id_precision", ""),
+                agg_retrieval.get("mean_ragas_id_recall", ""),
+                agg_summary.get("mean_context_precision", ""),
+                agg_summary.get("mean_context_recall", ""),
+                agg_summary.get("mean_context_entity_recall", ""),
                 agg_generation.get("mean_faithfulness", ""),
                 agg_generation.get("mean_response_relevancy", ""),
                 agg_generation.get("mean_factual_correctness", ""),
@@ -324,7 +375,7 @@ async def main():
     parser.add_argument("--top-k", type=int, default=20, help="Number of nodes to retrieve")
     parser.add_argument("--no-generation", action="store_true", help="Skip generation evaluation")
     parser.add_argument("--dry-run", action="store_true", help="Test with first 2 samples only")
-    parser.add_argument("--output-dir", type=str, default="evals/experiments", help="Output directory")
+    parser.add_argument("--output-dir", type=str, default=str(Path(__file__).parent / "evals" / "experiments"), help="Output directory")
     
     args = parser.parse_args()
     
@@ -352,6 +403,11 @@ async def main():
     
     print("\n📊 Retrieval Metrics (Mean):")
     for k, v in results["aggregated_metrics"]["retrieval"].items():
+        if v is not None:
+            print(f"  {k}: {v:.4f}")
+
+    print("\n🔍 Retrieval Summary Metrics (Mean):")
+    for k, v in results["aggregated_metrics"]["retrieval_summary"].items():
         if v is not None:
             print(f"  {k}: {v:.4f}")
     

@@ -1,0 +1,6 @@
+query,precision@1,precision@5,precision@10,precision@20,recall@1,recall@5,recall@10,recall@20,mrr,ndcg@10,hit_rate@10,ragas_id_precision,ragas_id_recall,ctx_precision,ctx_recall,ctx_entity_recall,faithfulness,response_relevancy,factual_correctness,num_retrieved,num_ground_truth
+What is the project use case?,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.8874999999778125,0.0,,,,,20,3
+What activation functions are available in the neural network library?,0.0,0.2,0.1,0.15,0.0,0.2,0.2,0.6,0.5,0.21398626473452756,1.0,0.15,0.6,0.0,0.4,,,,,20,5
+
+=== AGGREGATED METRICS ===
+MEAN,0.0,0.1,0.05,0.075,0.0,0.1,0.1,0.3,0.25,0.10699313236726378,0.5,0.075,0.3,0.44374999998890624,0.2,,,,

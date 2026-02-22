@@ -1,0 +1,188 @@
+{
+  "experiment_name": "pipeline_eval_20260222_183607",
+  "timestamp": "2026-02-22T16:36:07.976001Z",
+  "config": {
+    "top_k": 20,
+    "evaluate_generation": false,
+    "num_samples": 2
+  },
+  "aggregated_metrics": {
+    "retrieval": {
+      "mean_precision_at_1": 0.0,
+      "mean_precision_at_5": 0.1,
+      "mean_precision_at_10": 0.05,
+      "mean_precision_at_20": 0.075,
+      "mean_recall_at_1": 0.0,
+      "mean_recall_at_5": 0.1,
+      "mean_recall_at_10": 0.1,
+      "mean_recall_at_20": 0.3,
+      "mean_mrr": 0.25,
+      "mean_ndcg_at_10": 0.10699313236726378,
+      "mean_hit_rate_at_10": 0.5,
+      "mean_ragas_id_precision": 0.075,
+      "mean_ragas_id_recall": 0.3
+    },
+    "retrieval_summary": {
+      "mean_context_precision": 0.44374999998890624,
+      "mean_context_recall": 0.2,
+      "mean_nonllm_context_recall": 0.0
+    },
+    "generation": {}
+  },
+  "individual_results": [
+    {
+      "query": "What is the project use case?",
+      "ground_truth_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FILE:Main.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#CLASS:Main",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction#MODULE:EgyptHousingPricesPrediction"
+      ],
+      "grading_notes": "The project use case is Egypt housing price prediction using neural networks",
+      "retrieved_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.Preprocessor",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FUNCTION:ProcessedDataset.ProcessedDataset",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataRow.java#FUNCTION:DataRow.DataRow",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FILE:Preprocessor.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.runPredictionMenu",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/RawDataset.java#CLASS:RawDataset",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#CLASS:ProcessedDataset",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/RawDataset.java#FUNCTION:RawDataset.RawDataset",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.main",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataRow.java#FILE:DataRow.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FILE:ProcessedDataset.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataRow.java#FUNCTION:DataRow.get",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataRow.java#CLASS:DataRow",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/RawDataset.java#FILE:RawDataset.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.readInt",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FUNCTION:ProcessedDataset.getFeatures",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#CLASS:Preprocessor",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.transform",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.denormalizePrice",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FUNCTION:PreprocessingState.getFeatureNames"
+      ],
+      "retrieval_scores": [
+        0.6522,
+        0.6419,
+        0.6392,
+        0.636,
+        0.6339,
+        0.6338,
+        0.6307,
+        0.6295,
+        0.6293,
+        0.6275,
+        0.6273,
+        0.6269,
+        0.6268,
+        0.6268,
+        0.6223,
+        0.6188,
+        0.6168,
+        0.6123,
+        0.6118,
+        0.6116
+      ],
+      "retrieval_metrics": {
+        "precision@1": 0.0,
+        "precision@5": 0.0,
+        "precision@10": 0.0,
+        "precision@20": 0.0,
+        "recall@1": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "recall@20": 0.0,
+        "mrr": 0.0,
+        "ndcg@10": 0.0,
+        "hit_rate@10": 0.0,
+        "ragas_id_precision": 0.0,
+        "ragas_id_recall": 0.0
+      },
+      "retrieval_summary_metrics": {
+        "context_precision": 0.8874999999778125,
+        "context_recall": 0.0,
+        "nonllm_context_recall": 0.0
+      },
+      "generated_answer": "",
+      "generation_metrics": {},
+      "timestamp": "2026-02-22T16:35:24.544787Z"
+    },
+    {
+      "query": "What activation functions are available in the neural network library?",
+      "ground_truth_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#CLASS:Sigmoid",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction"
+      ],
+      "grading_notes": "Available activation functions include Sigmoid, ReLU, Tanh, and Linear, all implementing the ActivationFunction interface",
+      "retrieved_uris": [
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FILE:ActivationFunction.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FILE:Linear.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.Linear",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FILE:ReLU.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FILE:Sigmoid.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.Tanh",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.ReLU",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.Sigmoid",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.forward",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.derivative",
+        "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU"
+      ],
+      "retrieval_scores": [
+        0.8007,
+        0.7985,
+        0.7832,
+        0.765,
+        0.7642,
+        0.759,
+        0.7572,
+        0.7533,
+        0.7491,
+        0.748,
+        0.7438,
+        0.7382,
+        0.7371,
+        0.737,
+        0.7348,
+        0.7346,
+        0.7324,
+        0.7297,
+        0.7284,
+        0.7273
+      ],
+      "retrieval_metrics": {
+        "precision@1": 0.0,
+        "precision@5": 0.2,
+        "precision@10": 0.1,
+        "precision@20": 0.15,
+        "recall@1": 0.0,
+        "recall@5": 0.2,
+        "recall@10": 0.2,
+        "recall@20": 0.6,
+        "mrr": 0.5,
+        "ndcg@10": 0.21398626473452756,
+        "hit_rate@10": 1.0,
+        "ragas_id_precision": 0.15,
+        "ragas_id_recall": 0.6
+      },
+      "retrieval_summary_metrics": {
+        "context_precision": 0.0,
+        "context_recall": 0.4,
+        "nonllm_context_recall": 0.0
+      },
+      "generated_answer": "",
+      "generation_metrics": {},
+      "timestamp": "2026-02-22T16:36:07.975769Z"
+    }
+  ]
+}
