@@ -25,8 +25,8 @@ class ClusterGenerator:
         n_neighbors = min(15, max(2, n_samples - 1))
         
         reducer = umap.UMAP(
-            n_neighbors=min(30, max(5, n_samples - 1)),  # larger = more global structure
-            n_components=min(15, max(2, n_samples - 2)),   # more room for nuance
+            n_neighbors=5,  # larger = more global structure
+            n_components=10,   # more room for nuance
             metric="cosine",
             min_dist=0.0,        # pack clusters tight (critical for HDBSCAN)
             random_state=42,
@@ -41,11 +41,11 @@ class ClusterGenerator:
         
         # Cluster using HDBSCAN with euclidean on normalized embeddings (equivalent to cosine)
         clusterer = hdbscan.HDBSCAN(
-            min_cluster_size=3,          # allow smaller feature groups
-            min_samples=2,               # lower density threshold
+            min_cluster_size=5,          # allow smaller feature groups
+            min_samples=3,               # lower density threshold
             metric='euclidean',          # native on UMAP output
             cluster_selection_method='eom',
-            cluster_selection_epsilon=0.3,  # merge very close clusters
+            cluster_selection_epsilon=0.0,  # merge very close clusters
         )
         labels = clusterer.fit_predict(embeddings)
         probs = getattr(clusterer, 'membership_vector_', None)

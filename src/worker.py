@@ -22,7 +22,7 @@ from src.schemas.enums.task_type import TaskStatus
 
 from src.pipeline.orchestrator import Orchestrator
 
-from src.core.observability import benchmark, collector
+# from src.core.observability import benchmark, collector
 
 # Configure logging
 logging.basicConfig(

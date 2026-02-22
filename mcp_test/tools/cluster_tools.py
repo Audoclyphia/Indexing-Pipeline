@@ -1,10 +1,7 @@
 from typing import Any, Dict, List
 from mcp_test.config import MCPTestConfig
 
-
-def register(mcp):
-    
-    @mcp.tool()
+class ClusterTools:
     def get_all_clusters() -> Dict[str, Any]:
         """Fetch all cluster nodes and their members."""
         try:
@@ -37,7 +34,6 @@ def register(mcp):
         except Exception as e:
             return {"status": "fail", "error": str(e)}
 
-    @mcp.tool()
     def evaluate_cluster_coherence(cluster_uri: str) -> Dict[str, Any]:
         """
         Evaluate semantic coherence within a cluster by measuring
@@ -78,8 +74,7 @@ def register(mcp):
         except Exception as e:
             return {"status": "fail", "error": str(e)}
 
-    @mcp.tool()
-    def cluster_aware_search(query_text: str, top_k: int = 5) -> Dict[str, Any]:
+    def cluster_aware_search(query_text: str, top_k: int = 17) -> Dict[str, Any]:
         """
         Two-stage retrieval: find relevant clusters first, then search within them.
         Compare against flat search to measure cluster utility.
@@ -89,15 +84,16 @@ def register(mcp):
             query_vec = model.encode(query_text)
             kg = MCPTestConfig.get_knowledge_graph()
             
-            # Stage 1: Find relevant clusters
+            # Stage 1: Find relevant clusters (increased to 5 for better coverage)
             cluster_results = kg.kg.query(
                 """
                 MATCH (c:KGNode {kind: 'CLUSTER'})
                 WHERE c.text_embedding IS NOT NULL
                 WITH c, 
                      gds.similarity.cosine(c.text_embedding, $vec) AS score
-                RETURN c.uri AS uri, c.name AS name, score
-                ORDER BY score DESC LIMIT 3
+                WHERE score > 0.3
+                RETURN c.uri AS uri, c.name AS name, c.kind AS kind, score, c.summary_purpose AS summary
+                ORDER BY score DESC LIMIT 5
                 """,
                 params={"vec": query_vec}
             )
@@ -107,26 +103,175 @@ def register(mcp):
             
             cluster_uris = [r["uri"] for r in cluster_results]
             
-            # Stage 2: Search within top clusters
+            # Stage 2: Search within top clusters + expand to related nodes
             member_results = kg.kg.query(
                 """
                 MATCH (m:KGNode)-[:BELONGS_TO]->(c:KGNode)
-                WHERE c.uri IN $cluster_uris AND m.text_embedding IS NOT NULL
-                WITH m, gds.similarity.cosine(m.text_embedding, $vec) AS score
-                RETURN m.uri AS uri, m.name AS name, score, m.summary_purpose AS summary
-                ORDER BY score DESC LIMIT $topK
+                WHERE c.uri IN $cluster_uris 
+                  AND m.text_embedding IS NOT NULL
+                  AND m.kind <> 'CLUSTER'
+                WITH DISTINCT m, gds.similarity.cosine(m.text_embedding, $vec) AS score
+                RETURN m.uri AS uri, m.name AS name, m.kind AS kind, score, m.summary_purpose AS summary
+                ORDER BY score DESC
                 """,
-                params={"cluster_uris": cluster_uris, "vec": query_vec, "topK": top_k}
+                params={"cluster_uris": cluster_uris, "vec": query_vec}
             )
+            
+            # Combine clusters + members, deduplicate, limit to top_k
+            all_results = []
+            seen = set()
+            
+            for r in cluster_results + member_results:
+                if r["uri"] not in seen:
+                    seen.add(r["uri"])
+                    all_results.append({
+                        "uri": r["uri"], 
+                        "name": r["name"],
+                        "kind": r["kind"],
+                        "score": round(r["score"], 4), 
+                        "summary": r["summary"]
+                    })
+            
+            all_results.sort(key=lambda x: x["score"], reverse=True)
             
             return {
                 "status": "pass",
                 "query": query_text,
-                "top_clusters": [{"uri": r["uri"], "name": r["name"], "score": round(r["score"], 4)} for r in cluster_results],
-                "results": [
-                    {"uri": r["uri"], "name": r["name"], "score": round(r["score"], 4), "summary": r["summary"]}
-                    for r in member_results
-                ]
+                "clusters_used": len(cluster_uris),
+                "count": len(all_results[:top_k]),
+                "results": all_results[:top_k]
             }
         except Exception as e:
             return {"status": "fail", "error": str(e)}
+
+    def hybrid_cluster_search(query_text: str, top_k: int = 17, alpha: float = 0.7) -> Dict[str, Any]:
+        """
+        Hybrid search combining cluster-aware retrieval with graph expansion.
+        Alpha controls cluster vs global search weight (0=global only, 1=cluster only).
+        """
+        try:
+            model = MCPTestConfig.get_embedding_model()
+            query_vec = model.encode(query_text)
+            kg = MCPTestConfig.get_knowledge_graph()
+            
+            # Find top clusters
+            cluster_results = kg.kg.query(
+                """
+                MATCH (c:KGNode {kind: 'CLUSTER'})
+                WHERE c.text_embedding IS NOT NULL
+                WITH c, gds.similarity.cosine(c.text_embedding, $vec) AS score
+                WHERE score > 0.25
+                RETURN c.uri AS uri, score
+                ORDER BY score DESC LIMIT 5
+                """,
+                params={"vec": query_vec}
+            )
+            
+            cluster_uris = [r["uri"] for r in cluster_results]
+            
+            # Cluster-aware search
+            cluster_members = kg.kg.query(
+                """
+                MATCH (m:KGNode)-[:BELONGS_TO]->(c:KGNode)
+                WHERE c.uri IN $cluster_uris 
+                  AND m.text_embedding IS NOT NULL
+                  AND m.kind <> 'CLUSTER'
+                WITH DISTINCT m, gds.similarity.cosine(m.text_embedding, $vec) AS cluster_score
+                RETURN m.uri AS uri, m.name AS name, m.kind AS kind, 
+                       cluster_score, m.summary_purpose AS summary
+                """,
+                params={"cluster_uris": cluster_uris, "vec": query_vec}
+            ) if cluster_uris else []
+            
+            # Global search for comparison
+            global_results = kg.kg.query(
+                """
+                MATCH (n:KGNode)
+                WHERE n.text_embedding IS NOT NULL AND n.kind <> 'CLUSTER'
+                WITH n, gds.similarity.cosine(n.text_embedding, $vec) AS global_score
+                RETURN n.uri AS uri, n.name AS name, n.kind AS kind,
+                       global_score, n.summary_purpose AS summary
+                ORDER BY global_score DESC LIMIT $topK * 3
+                """,
+                params={"vec": query_vec, "topK": top_k}
+            )
+            
+            # Merge and re-rank with hybrid scoring
+            score_map = {}
+            for r in cluster_members:
+                score_map[r["uri"]] = {
+                    "uri": r["uri"],
+                    "name": r["name"],
+                    "kind": r["kind"],
+                    "summary": r["summary"],
+                    "cluster_score": r["cluster_score"],
+                    "global_score": 0.0
+                }
+            
+            for r in global_results:
+                if r["uri"] in score_map:
+                    score_map[r["uri"]]["global_score"] = r["global_score"]
+                else:
+                    score_map[r["uri"]] = {
+                        "uri": r["uri"],
+                        "name": r["name"],
+                        "kind": r["kind"],
+                        "summary": r["summary"],
+                        "cluster_score": 0.0,
+                        "global_score": r["global_score"]
+                    }
+            
+            # Calculate hybrid score and sort
+            results = []
+            for uri, data in score_map.items():
+                hybrid_score = alpha * data["cluster_score"] + (1 - alpha) * data["global_score"]
+                results.append({
+                    "uri": uri,
+                    "name": data["name"],
+                    "score": round(hybrid_score, 4),
+                    "summary": data["summary"]
+                })
+            
+            results.sort(key=lambda x: x["score"], reverse=True)
+            
+            return {
+                "status": "pass",
+                "query": query_text,
+                "count": len(results[:top_k]),
+                "results": results[:top_k]
+            }
+        except Exception as e:
+            return {"status": "fail", "error": str(e)}
+
+
+
+def register(mcp):
+    
+    @mcp.tool()
+    def get_all_clusters() -> Dict[str, Any]:
+        """Fetch all cluster nodes and their members."""
+        return ClusterTools.get_all_clusters()
+
+    @mcp.tool()
+    def evaluate_cluster_coherence(cluster_uri: str) -> Dict[str, Any]:
+        """
+        Evaluate semantic coherence within a cluster by measuring
+        average pairwise similarity of member embeddings.
+        """
+        return ClusterTools.evaluate_cluster_coherence(cluster_uri)
+
+    @mcp.tool()
+    def cluster_aware_search(query_text: str, top_k: int = 5) -> Dict[str, Any]:
+        """
+        Two-stage retrieval: find relevant clusters first, then search within them.
+        Compare against flat search to measure cluster utility.
+        """
+        return ClusterTools.cluster_aware_search(query_text, top_k)
+
+    @mcp.tool()
+    def hybrid_cluster_search(query_text: str, top_k: int = 5, alpha: float = 0.7) -> Dict[str, Any]:
+        """
+        Hybrid search combining cluster-aware retrieval with global search.
+        Alpha controls cluster vs global search weight (0=global only, 1=cluster only).
+        """
+        return ClusterTools.hybrid_cluster_search(query_text, top_k, alpha)

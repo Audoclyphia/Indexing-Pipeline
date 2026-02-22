@@ -29,7 +29,7 @@ from src.components.graph_writer.writer import Writer
 from src.components.clustering.strategy import ClusteringStrategy
 
 # Observability
-from src.core.observability import benchmark, collector, node_count, cluster_count
+# from src.core.observability import benchmark, collector, node_count, cluster_count
 import time
 
 # Configure logging

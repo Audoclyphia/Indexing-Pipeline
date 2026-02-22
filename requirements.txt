@@ -21,3 +21,4 @@ opentelemetry-sdk
 openai
 google-genai
 mcp[cli]
+ragas

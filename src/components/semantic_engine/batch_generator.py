@@ -46,22 +46,31 @@ class BatchSemanticEngine(SemanticEngine):
         }
 
         prompt = f"""
-You MUST return valid JSON only.
-No explanations, no markdown, no extra text.
+You are an expert software engineer analyzing code to generate structured summaries.
+You will receive a batch of code elements (functions, classes, modules).
+Your task is to output **valid JSON only** with no extra text, markdown, or explanations.
 
-Analyze the following code elements and return a JSON object.
+**Instructions:**
 
-Rules:
-- The top-level JSON must be an object
-- Keys MUST be exactly the IDs provided
-- Each value must contain:
-  - purpose (string)
-  - feature_domain (string - the high-level user-facing feature this code contributes to (e.g., 'Authentication', 'Payment Processing', 'Data Export')) 
-- Use null if unknown
-- Do NOT add or remove keys
+1. **Purpose** – Describe *what* this code does in a concise but informative way.  
+   - Focus on its primary responsibility and the problem it solves.  
+   - Aim for 1–2 sentences. Do not include implementation details unless they are essential to understanding the purpose.  
+   - Be specific enough to distinguish this element from others.  
+   *Example for a login function*: "Authenticates a user by validating credentials (email/password) against the database and issues a JWT session token upon success."  
+   *Example for a utility function*: "Parses a CSV file from a given path, validates required columns, and returns a list of dictionaries."
 
-Input:
+2. **Feature Domain** – Identify the high‑level, user‑facing feature this code contributes to. Use a short noun phrase (e.g., "User Authentication", "Payment Processing", "Data Export", "Real‑time Notifications").  
+   - Be consistent across nodes that belong to the same feature.  
+   - If the code is infrastructure or utility (e.g., logging, configuration), use "Infrastructure – Logging" or "Utilities – String Helpers".  
+   - If unsure, infer from the code's context (names, dependencies, file path).
+
+**Output Format:**  
+The JSON object must have keys exactly matching the IDs provided in the input. Each value is an object containing exactly two keys: `"purpose"` and `"feature_domain"`.
+
+Input batch:
 {json.dumps(batch_data, indent=2)}
+
+Now produce the JSON output.
 """
 
         for attempt in range(3):
