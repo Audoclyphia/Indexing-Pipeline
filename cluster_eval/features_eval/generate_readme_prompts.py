@@ -2,7 +2,7 @@ import json
 from src.core.config import Settings
 
 # Path to the comparison file
-data_path = 'readme_comparison.json'
+data_path = 'cluster_eval/features_eval/readme_comparison.json'
 
 # Load the data
 def load_data(path):
@@ -78,11 +78,11 @@ def main():
     print("Calling LLM for flat important prompt...")
     flat_response = llm.call(flat_prompt)
 
-    with open('readme_features_clustering.txt', 'w', encoding='utf-8') as f:
+    with open('cluster_eval/features_eval/readme_features_clustering.txt', 'w', encoding='utf-8') as f:
         f.write(clustering_response)
-    with open('readme_features_directory_based.txt', 'w', encoding='utf-8') as f:
+    with open('cluster_eval/features_eval/readme_features_directory_based.txt', 'w', encoding='utf-8') as f:
         f.write(directory_response)
-    with open('readme_features_flat_important.txt', 'w', encoding='utf-8') as f:
+    with open('cluster_eval/features_eval/readme_features_flat_important.txt', 'w', encoding='utf-8') as f:
         f.write(flat_response)
 
     print('LLM responses saved:')

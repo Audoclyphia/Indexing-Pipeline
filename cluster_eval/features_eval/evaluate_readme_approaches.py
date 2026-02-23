@@ -1,7 +1,7 @@
 from typing import List, Dict
 import json
 from src.schemas.node import Node, NodeKind
-from src.benchmarks.readme_baselines import DirectoryBasedGrouping, FlatImportantNodes
+from cluster_eval.features_eval.readme_baselines import DirectoryBasedGrouping, FlatImportantNodes
 from src.core.config import Settings
 
 

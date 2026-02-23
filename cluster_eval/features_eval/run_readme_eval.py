@@ -8,14 +8,15 @@ Usage:
 import argparse
 from src.core.config import Settings
 from src.services.knowledge_graph.neo4j import Neo4jKnowledgeGraph
-from src.benchmarks.evaluate_readme_approaches import ReadmeApproachEvaluator
+from cluster_eval.features_eval.evaluate_readme_approaches import ReadmeApproachEvaluator
 from src.schemas.node import Node, NodeKind
+from cluster_eval.features_eval import generate_readme_prompts
 
 
 def main():
     parser = argparse.ArgumentParser(description="Evaluate README generation approaches")
     parser.add_argument("--repo", type=str, required=True, help="Repository name to analyze")
-    parser.add_argument("--output", type=str, default="readme_comparison.json", help="Output file path")
+    parser.add_argument("--output", type=str, default="cluster_eval/features_eval/readme_comparison.json", help="Output file path")
     args = parser.parse_args()
     
     # Initialize services
@@ -49,6 +50,9 @@ def main():
     
     # Export results
     evaluator.export_results(results, args.output)
+    
+    # Create and run the prompts
+    generate_readme_prompts.main()
 
 
 if __name__ == "__main__":
