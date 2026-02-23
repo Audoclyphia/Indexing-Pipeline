@@ -8,14 +8,18 @@ from src.schemas.relation import Relation
 from src.components.clustering.summarizer import Summarizer
 
 class ClusterGenerator:
-    def __init__(self, config: Settings = None):
+    def __init__(self, config: Settings = None, cluster_on_text: bool = True):
         self.config = config if config else Settings()
         self.embed_model = self.config.get_embed_model()
+        self.cluster_on_text = cluster_on_text
         
     def cluster_nodes(self, nodes: List[Node]) -> tuple[List[Node], List[Relation]]:
         """Generate cluster nodes and relations from semantic embeddings."""
         # Filter nodes with text embeddings
-        nodes_with_embeddings = [n for n in nodes if n.text_embedding]
+        if self.cluster_on_text:
+            nodes_with_embeddings = [n for n in nodes if n.text_embedding]
+        else:
+            nodes_with_embeddings = [n for n in nodes if n.graph_embedding]
         if len(nodes_with_embeddings) < 4:
             return [], []
         
@@ -33,7 +37,10 @@ class ClusterGenerator:
         )
         
         # Extract embeddings and L2-normalize for cosine-equivalent distance
-        embeddings = np.array([n.text_embedding for n in nodes_with_embeddings])
+        if self.cluster_on_text:
+            embeddings = np.array([n.text_embedding for n in nodes_with_embeddings])
+        else:
+            embeddings = np.array([n.graph_embedding for n in nodes_with_embeddings])
         embeddings = self._l2_normalize(embeddings)  # normalize INPUT (good)
         embeddings = reducer.fit_transform(embeddings)
         # DO NOT L2-normalize UMAP output — let HDBSCAN use euclidean directly
@@ -62,7 +69,10 @@ class ClusterGenerator:
             cluster_members = [n for n, lbl in zip(nodes_with_embeddings, labels) if lbl == cluster_id]
             
             # Calculate centroid from original text embeddings
-            member_embeddings = np.array([n.text_embedding for n in cluster_members])
+            if self.cluster_on_text:
+                member_embeddings = np.array([n.text_embedding for n in cluster_members])
+            else:
+                member_embeddings = np.array([n.graph_embedding for n in cluster_members])
             centroid = np.mean(member_embeddings, axis=0)
 
             # Get top representatives based on distance to centroid
