@@ -32,8 +32,8 @@ class ParserBase(ABC):
         raise NotImplementedError
 
     def _make_stable_uri(self, file_path: str, kind: str, name: str) -> str:
-        # Deterministic stable URI used across re-indexes.
-        # URI: repo://<repo_id>/<file_path>#<kind>:<name>
+        # Ensure file_path uses forward slashes for URI consistency
+        file_path = file_path.replace('\\', '/')
         return f"repo://{self.repo_id}/{file_path}#{kind}:{name}"
     
     def compute_code_hash(self, code: str) -> str:
