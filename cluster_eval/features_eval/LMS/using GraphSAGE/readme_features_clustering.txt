@@ -1,17 +1,10 @@
 ## Features
 
-- **Secure Authentication & Authorization**: Implements a robust JWT-based authentication system using BCrypt password hashing and Spring Security. Supports user sign-in and registration, role-based access control (RBAC) for admins, instructors, and students, and token validation for secure API endpoints.
-
-- **Course Management**: Provides a complete REST API for instructors to create, update, delete, and retrieve courses. Enables student enrollment via token and supports file uploads for course resources.
-
-- **Assignment & Quiz Management**: Allows instructors to create assignments and quizzes, add questions to courses, and grade student submissions. Students can submit assignment files and answer quiz questions, with automated grading and submission retrieval.
-
-- **Lesson & Attendance Tracking**: Instructors can add lessons to courses and notify enrolled students. Students verify attendance for lessons using One-Time Passwords (OTP), with a secure session tracking system.
-
-- **Notification System**: A unified service for sending, retrieving, and managing notifications. Users can mark messages as read, and the system supports real-time alerts for course updates, assignments, and lesson notifications.
-
-- **User & Role Management**: Administrators have full CRUD capabilities to manage admin, instructor, and student accounts. This includes creating, updating, deleting users, assigning roles, and validating user data (e.g., email uniqueness).
-
-- **Data Access Layer**: Provides repository interfaces and service layers for persisting and retrieving core entities (users, courses, lessons, assignments, quizzes, submissions). Includes data transfer objects (DTOs) for efficient API communication and serialization.
-
-- **File Upload Service**: A dedicated service for handling file uploads, saving files to the filesystem while persisting metadata (name, type, path) in the database. Provides a clear contract for file storage and retrieval operations.
+- **Robust Authentication & Authorization**: Implements a comprehensive JWT-based authentication system with Spring Security, supporting user sign-up and sign-in, token generation and validation, and role-based access control (RBAC) for USER, ADMIN, STUDENT, and INSTRUCTOR roles.
+- **Comprehensive User Management**: Provides full CRUD operations for managing users, admins, instructors, and students, including role assignment, profile updates, and email-based lookups, all secured by admin-level authorization.
+- **Course Management & Content Creation**: Enables instructors and admins to create, update, retrieve, and delete courses, lessons, quizzes, and assignments, with support for question banks and random quiz generation.
+- **Student Enrollment & Attendance Tracking**: Manages student enrollment in courses and tracks attendance, providing verification and reporting capabilities for educational workflows.
+- **Notification System**: Features a complete notification service with REST endpoints for creating, sending, retrieving, and marking user notifications as read, supporting real-time user communication.
+- **Quiz & Assignment Workflow**: Supports the full lifecycle of quizzes and assignments, including creation, student submission, automatic scoring, and grading, integrated with course content.
+- **Secure REST API**: Exposes a well-defined REST API for all core operations, with endpoints secured using JWT tokens and Spring Security filters to enforce authorization rules.
+- **Data Persistence & Validation**: Offers a data access layer for managing Student, Course, and Instructor entities with validation (e.g., duplicate email checks) and custom queries for efficient data retrieval.

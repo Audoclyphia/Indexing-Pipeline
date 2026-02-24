@@ -1,12 +1,9 @@
 ## Features
 
-- **JWT Authentication**: Securely authenticate users with token generation, validation, and claim extraction, powered by BCrypt password hashing.
-- **User Management**: Manage user entities with roles (e.g., Admin, Student) and store authentication details for a secure system.
-- **Course Management**: Create and manage courses with detailed metadata, including titles, descriptions, and relationships to instructors, students, assignments, quizzes, and files.
-- **Quiz & Question Engine**: Define and manage quiz questions, create quizzes, and handle student submissions to track performance and grades.
-- **Assignment Submissions**: Allow students to submit assignments and store grading information and file references within the system.
-- **File Handling**: Upload and manage course-related files, storing metadata such as file names, types, and storage paths.
-- **Notification System**: Send and track user notifications, with functionality to mark messages as read.
-- **Email Integration**: Send email notifications to users directly through the application using Spring's mail sender.
-- **Data Transfer Objects (DTOs)**: Utilize optimized DTOs (e.g., `SubmissionResponse`, `QuestionData`) for clean and efficient communication between the backend and client.
-- **Spring Security Integration**: Implement robust security with configured authentication providers, filters, and password encoding for a secure application foundation.
+- **Secure Authentication**: Implements JWT-based authentication with token generation, validation, and refresh, ensuring secure access for all users.
+- **User Management**: Provides interfaces for user, admin, and student operations, including registration, login, role assignment, and retrieval by ID or email.
+- **Course Management**: Handles course-related services, including the ability to retrieve instructors associated with specific courses.
+- **Content Delivery**: Manages lessons, quizzes, and assignments, allowing for creation, submission, grading, and viewing of educational content.
+- **Data Persistence**: Utilizes Spring Data JPA repositories for all core entities (User, Course, Student, Instructor, Admin, Notification), providing robust CRUD operations and custom queries.
+- **Notification System**: Features a dedicated repository for managing user notifications, supporting queries by user and read status.
+- **Authentication Utilities**: Includes utility functions for handling JWT claims, such as extracting specific claims and managing signing keys for secure token operations.

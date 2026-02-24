@@ -1,0 +1,508 @@
+{
+  "clustering": {
+    "num_features": 30,
+    "features": [
+      {
+        "cluster_id": "L2_Cluster_0",
+        "feature_description": "This is the main entry point for the Spring Boot application. It contains the standard main method that initializes and runs the entire LMS system.",
+        "size": 3
+      },
+      {
+        "cluster_id": "L2_Cluster_1",
+        "feature_description": "This group defines the core security infrastructure for the application. It includes JWT token management, user authentication services, and a security filter to protect API endpoints.",
+        "size": 27
+      },
+      {
+        "cluster_id": "L2_Cluster_2",
+        "feature_description": "This set of components handles student management and security configuration. It includes endpoints for administrators to manage student accounts and defines the Spring Security rules for the application.",
+        "size": 25
+      },
+      {
+        "cluster_id": "L2_Cluster_3",
+        "feature_description": "This collection focuses on administrative functions for managing system users. It provides a REST API for creating, updating, deleting, and assigning roles to admin and user accounts.",
+        "size": 16
+      },
+      {
+        "cluster_id": "L2_Cluster_4",
+        "feature_description": "These components manage the lifecycle of course assignments. The service and controller handle creating assignments, student submissions, and the instructor's grading process.",
+        "size": 12
+      },
+      {
+        "cluster_id": "L2_Cluster_5",
+        "feature_description": "This group is dedicated to user authentication entry points. It provides the public API endpoints for new users to sign up and existing users to sign in.",
+        "size": 8
+      },
+      {
+        "cluster_id": "L2_Cluster_27",
+        "feature_description": "This set of components is responsible for core course management. It provides endpoints for instructors and admins to create and update courses, and for students to enroll in them.",
+        "size": 20
+      },
+      {
+        "cluster_id": "L2_Cluster_7",
+        "feature_description": "This group provides a REST API for managing instructor accounts. It allows administrators to perform CRUD operations on instructor records and assign them roles in the system.",
+        "size": 14
+      },
+      {
+        "cluster_id": "L2_Cluster_12",
+        "feature_description": "These components manage course lessons and student attendance. The service handles adding lessons to courses and verifying student presence via OTP-based attendance codes.",
+        "size": 10
+      },
+      {
+        "cluster_id": "L2_Cluster_9",
+        "feature_description": "This module handles a real-time notification system for users. It allows sending notifications to specific users and provides endpoints for users to view and manage their notifications.",
+        "size": 12
+      },
+      {
+        "cluster_id": "L2_Cluster_10",
+        "feature_description": "This collection defines the core user data model and security roles. It establishes the inheritance structure for different user types (Student, Instructor, Admin) and their associated permissions.",
+        "size": 16
+      },
+      {
+        "cluster_id": "L2_Cluster_11",
+        "feature_description": "This group manages the quiz question bank. It provides the functionality for instructors to add questions, which can then be used to construct quizzes for courses.",
+        "size": 13
+      },
+      {
+        "cluster_id": "L2_Cluster_17",
+        "feature_description": "These components manage the entire quiz lifecycle. The service implements the logic for creating quizzes from the question bank, while the controller handles student submissions and grading.",
+        "size": 10
+      },
+      {
+        "cluster_id": "L2_Cluster_13",
+        "feature_description": "This is a Data Transfer Object (DTO) class that defines the structure for user sign-in requests, containing email and password fields for authentication.",
+        "size": 2
+      },
+      {
+        "cluster_id": "L2_Cluster_14",
+        "feature_description": "This is a Data Transfer Object (DTO) class that defines the structure for new user registration, containing fields for name, email, and password.",
+        "size": 2
+      },
+      {
+        "cluster_id": "L2_Cluster_15",
+        "feature_description": "This is a Data Transfer Object (DTO) class used to transfer attendance data, specifically a student's ID and the OTP code required to mark attendance.",
+        "size": 2
+      },
+      {
+        "cluster_id": "L2_Cluster_16",
+        "feature_description": "This is a Data Transfer Object (DTO) class used to transfer course creation data, including title, description, and instructor ID.",
+        "size": 2
+      },
+      {
+        "cluster_id": "L2_Cluster_19",
+        "feature_description": "This group contains the core business logic for the quiz system. The service implementation handles creating new quizzes and processing student submissions to calculate grades.",
+        "size": 18
+      },
+      {
+        "cluster_id": "L2_Cluster_18",
+        "feature_description": "This is a Data Transfer Object (DTO) class used to transfer complete quiz data, including its questions and grading information.",
+        "size": 2
+      },
+      {
+        "cluster_id": "L2_Cluster_20",
+        "feature_description": "This collection contains the business logic for assignment management. The service handles creating assignments, processing student file submissions, and grading submitted work.",
+        "size": 15
+      },
+      {
+        "cluster_id": "L2_Cluster_21",
+        "feature_description": "This is a Data Transfer Object (DTO) class used to transfer basic user profile information (like ID and name) in API responses.",
+        "size": 3
+      },
+      {
+        "cluster_id": "L2_Cluster_22",
+        "feature_description": "This module implements the core business logic for the notification system. The service handles creating, sending, and updating the read status of user notifications.",
+        "size": 14
+      },
+      {
+        "cluster_id": "L2_Cluster_23",
+        "feature_description": "This group contains the business logic for course management. The service handles creating courses, enrolling students, and managing associated lessons, including sending notifications.",
+        "size": 29
+      },
+      {
+        "cluster_id": "L2_Cluster_24",
+        "feature_description": "This module provides file management services. It handles the physical storage of files on disk and the management of their metadata in the database.",
+        "size": 15
+      },
+      {
+        "cluster_id": "L2_Cluster_25",
+        "feature_description": "This is the entity class that represents a lesson in the system. It includes fields for tracking attendance and generating one-time passwords (OTPs) for verification.",
+        "size": 4
+      },
+      {
+        "cluster_id": "L2_Cluster_26",
+        "feature_description": "This is the entity class that represents an assignment. It stores details like title, description, and grade, and links to its associated course and submissions.",
+        "size": 2
+      },
+      {
+        "cluster_id": "L2_Cluster_28",
+        "feature_description": "This group contains the service layer implementation for admin operations. It provides the logic for adding, updating, deleting, and retrieving admin users from the system.",
+        "size": 10
+      },
+      {
+        "cluster_id": "L2_Cluster_29",
+        "feature_description": "This collection provides the service layer implementation for managing instructors. It includes the logic for creating, updating, and deleting instructor accounts.",
+        "size": 12
+      },
+      {
+        "cluster_id": "L2_Cluster_6",
+        "feature_description": "This group contains the service layer implementation for managing student accounts. It provides the business logic for creating, updating, retrieving, and deleting student records.",
+        "size": 11
+      },
+      {
+        "cluster_id": "L2_Cluster_8",
+        "feature_description": "This is the concrete implementation of the JWT service. It provides the core logic for generating, parsing, extracting claims from, and validating JSON Web Tokens.",
+        "size": 11
+      }
+    ]
+  },
+  "directory_based": {
+    "num_features": 14,
+    "features": [
+      {
+        "module": "lms",
+        "feature_description": "This feature provides the main application entry point that bootstraps the Spring Boot application.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/LmsApplication.java#FILE:LmsApplication.java"
+        ],
+        "total_nodes": 1
+      },
+      {
+        "module": "config",
+        "feature_description": "This feature provides JWT-based authentication for incoming requests, validated via a filter and configured through Spring Security for both authentication and authorization.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/config/JwtAuthenticationFilter.java#FILE:JwtAuthenticationFilter.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/config/SecurityConfig.java#FILE:SecurityConfig.java"
+        ],
+        "total_nodes": 2
+      },
+      {
+        "module": "controller",
+        "feature_description": "This feature provides a comprehensive backend for managing administrative tasks, user authentication, and assignment workflows. It delivers REST API endpoints for handling admin operations, user sign-up and sign-in, and the full lifecycle of assignments from creation to grading.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/controller/AdminController.java#FILE:AdminController.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/controller/AssignmentController.java#FILE:AssignmentController.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/controller/AuthenticationController.java#FILE:AuthenticationController.java"
+        ],
+        "total_nodes": 10
+      },
+      {
+        "module": "request",
+        "feature_description": "This feature provides data transfer objects (DTOs) for user authentication, encapsulating sign-in requests with email and password and registration requests with name, email, and password.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/dao/request/SignInRequest.java#FILE:SignInRequest.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/dao/request/SignUpRequest.java#FILE:SignUpRequest.java"
+        ],
+        "total_nodes": 2
+      },
+      {
+        "module": "response",
+        "feature_description": "Provides a response that includes a JWT token and user ID after successful authentication.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/dao/response/JwtAuthenticationResponse.java#FILE:JwtAuthenticationResponse.java"
+        ],
+        "total_nodes": 1
+      },
+      {
+        "module": "dto",
+        "feature_description": "The system provides data transfer objects that model core educational entities—attendance records (student ID and OTP), course details (title, description, duration, instructor ID), and quiz questions—enabling structured data handling for related functionalities.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/dto/AttendanceData.java#FILE:AttendanceData.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/dto/CourseData.java#FILE:CourseData.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/dto/QuestionData.java#FILE:QuestionData.java"
+        ],
+        "total_nodes": 7
+      },
+      {
+        "module": "model",
+        "feature_description": "This feature provides a structured representation of a notification message that can be sent to users.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/Notification.java#FILE:Notification.java"
+        ],
+        "total_nodes": 1
+      },
+      {
+        "module": "course_related",
+        "feature_description": "These elements collectively define the core data models for a Course Learning Management System, establishing entities for courses, lessons, and associated files. They provide structured data representation and methods for managing course content, tracking student attendance via OTP verification, and serializing data for API consumption.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/course_related/Course.java#FILE:Course.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/course_related/FileEntity.java#FILE:FileEntity.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/course_related/Lesson.java#FILE:Lesson.java"
+        ],
+        "total_nodes": 3
+      },
+      {
+        "module": "assignment_related",
+        "feature_description": "This feature defines the core data models for assignments and student submissions, enabling assignments to be associated with courses and linked to their respective submissions.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/course_related/assignment_related/Assignment.java#FILE:Assignment.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/course_related/assignment_related/AssignmentSubmission.java#FILE:AssignmentSubmission.java"
+        ],
+        "total_nodes": 2
+      },
+      {
+        "module": "quiz_related",
+        "feature_description": "This feature provides the core data models for a quizzing system, defining entities for quizzes, individual questions (including type, text, and answers), and student submissions that link users to quizzes with grades.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/course_related/quiz_related/Question.java#FILE:Question.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/course_related/quiz_related/Quiz.java#FILE:Quiz.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/course_related/quiz_related/QuizSubmission.java#FILE:QuizSubmission.java"
+        ],
+        "total_nodes": 3
+      },
+      {
+        "module": "user_related",
+        "feature_description": "This feature provides a user role system that distinguishes between standard users, administrators, students, and instructors, with the instructor role specifically supporting course relationships and retrieval.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/user_related/Admin.java#FILE:Admin.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/user_related/Instructor.java#FILE:Instructor.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/user_related/Role.java#FILE:Role.java"
+        ],
+        "total_nodes": 5
+      },
+      {
+        "module": "repository",
+        "feature_description": "This feature provides Spring Data JPA repository interfaces for persisting and querying core domain entities such as Admin, Assignment, and AssignmentSubmission, enabling standard database operations like finding by email.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/AdminRepo.java#FILE:AdminRepo.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/AssignmentRepo.java#FILE:AssignmentRepo.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/AssignmentSubmissionRepo.java#FILE:AssignmentSubmissionRepo.java"
+        ],
+        "total_nodes": 13
+      },
+      {
+        "module": "service",
+        "feature_description": "This module provides service interfaces for administrative management, assignment workflows, and user authentication, enabling role-based administration, assignment lifecycle operations, and secure user sign‑in/sign‑up.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/AdminService.java#FILE:AdminService.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/AssignmentService.java#FILE:AssignmentService.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/AuthenticationService.java#FILE:AuthenticationService.java"
+        ],
+        "total_nodes": 13
+      },
+      {
+        "module": "impl",
+        "feature_description": "This system provides a comprehensive platform for administrative management, assignment lifecycle handling, and user authentication.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/impl/AdminServiceImpl.java#FILE:AdminServiceImpl.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/impl/AssignmentServiceImpl.java#FILE:AssignmentServiceImpl.java",
+          "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/impl/AuthenticationServiceImpl.java#FILE:AuthenticationServiceImpl.java"
+        ],
+        "total_nodes": 14
+      }
+    ]
+  },
+  "flat_important": {
+    "num_features": 30,
+    "features": [
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/CourseRepo.java#INTERFACE:CourseRepo",
+        "node_name": "CourseRepo",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines a Spring Data JPA repository interface for Course entities with a custom query to retrieve instructors",
+        "importance_score": 0.013482433919655899
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/UserService.java#INTERFACE:UserService",
+        "node_name": "UserService",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines interface for user-related operations including retrieval by ID or email",
+        "importance_score": 0.013224613006254849
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/CourseRepo.java#FUNCTION:CourseRepo.getInstructor",
+        "node_name": "getInstructor",
+        "node_kind": "FUNCTION",
+        "feature_description": "Queries and retrieves an instructor associated with a specific course from the database",
+        "importance_score": 0.012875159876158702
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/JwtService.java#INTERFACE:JwtService",
+        "node_name": "JwtService",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the interface for JWT token operations including extraction, generation, and validation",
+        "importance_score": 0.012321638812886712
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/CourseService.java#INTERFACE:CourseService",
+        "node_name": "CourseService",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the service interface for course-related operations",
+        "importance_score": 0.012056639994723232
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/UserRepo.java#INTERFACE:UserRepo",
+        "node_name": "UserRepo",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines a Spring Data JPA repository interface for User entities with email lookup capability",
+        "importance_score": 0.011007913577489314
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/StudentRepo.java#INTERFACE:StudentRepo",
+        "node_name": "StudentRepo",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the data access layer interface for Student entities, providing CRUD operations and custom queries for database interactions.",
+        "importance_score": 0.010959241535740348
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/UserRepo.java#FUNCTION:UserRepo.findByEmail",
+        "node_name": "findByEmail",
+        "node_kind": "FUNCTION",
+        "feature_description": "Finds a user by their email address in the database",
+        "importance_score": 0.010769901584067607
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.getSigningKeys",
+        "node_name": "getSigningKeys",
+        "node_kind": "FUNCTION",
+        "feature_description": "Private method to get signing keys for JWT token generation and validation",
+        "importance_score": 0.010231657406206546
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/InstructorRepo.java#INTERFACE:InstructorRepo",
+        "node_name": "InstructorRepo",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the data access layer interface for Instructor entities, providing CRUD operations and custom queries.",
+        "importance_score": 0.010171526184394158
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/AdminService.java#INTERFACE:AdminService",
+        "node_name": "AdminService",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines interface for admin management operations including CRUD and role assignment",
+        "importance_score": 0.00998414827439898
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/AdminRepo.java#INTERFACE:AdminRepo",
+        "node_name": "AdminRepo",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the data access layer interface for Admin entities, providing methods for retrieving admin data.",
+        "importance_score": 0.009947060669630421
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/AdminRepo.java#FUNCTION:AdminRepo.findByEmail",
+        "node_name": "findByEmail",
+        "node_kind": "FUNCTION",
+        "feature_description": "Repository method to find an admin user by their email address",
+        "importance_score": 0.00986824893639418
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/StudentService.java#INTERFACE:StudentService",
+        "node_name": "StudentService",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the service interface for student-related operations",
+        "importance_score": 0.009088763011919455
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/InstructorService.java#INTERFACE:InstructorService",
+        "node_name": "InstructorService",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the service interface for managing instructors, outlining operations for adding, retrieving, updating, and deleting instructor records.",
+        "importance_score": 0.008754821768140825
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/model/user_related/User.java#CLASS:User",
+        "node_name": "User",
+        "node_kind": "CLASS",
+        "feature_description": "Represents the base User entity in the system, handling authentication details, roles, and inheritance for different user types.",
+        "importance_score": 0.008554849616053782
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.extractAllClaims",
+        "node_name": "extractAllClaims",
+        "node_kind": "FUNCTION",
+        "feature_description": "Private method to extract all claims from a JWT token",
+        "importance_score": 0.008486187498078659
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/AssignmentService.java#INTERFACE:AssignmentService",
+        "node_name": "AssignmentService",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the service interface for managing assignments, outlining operations for creating assignments, submitting student work, grading, and viewing submissions.",
+        "importance_score": 0.008174311787911979
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/NotificationRepo.java#INTERFACE:NotificationRepo",
+        "node_name": "NotificationRepo",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the data access layer interface for Notification entities, providing methods to find notifications by user and read status.",
+        "importance_score": 0.008122631851024815
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.extractClaim",
+        "node_name": "extractClaim",
+        "node_kind": "FUNCTION",
+        "feature_description": "A utility function to extract specific claims from a JWT token using a resolver function.",
+        "importance_score": 0.008063143533654147
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/AuthenticationService.java#INTERFACE:AuthenticationService",
+        "node_name": "AuthenticationService",
+        "node_kind": "INTERFACE",
+        "feature_description": "Interface defining authentication operations for user sign-in and sign-up",
+        "importance_score": 0.007630028258063362
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/QuizService.java#INTERFACE:QuizService",
+        "node_name": "QuizService",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the service interface for managing quizzes, outlining operations for creating quizzes, submitting them, and viewing submissions.",
+        "importance_score": 0.007425659776467184
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/LessonService.java#INTERFACE:LessonService",
+        "node_name": "LessonService",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the service interface for managing lessons, outlining operations for adding lessons, retrieving them for a course, and recording attendance.",
+        "importance_score": 0.0073147743364670005
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/QuestionService.java#FUNCTION:QuestionService.addQuestion",
+        "node_name": "addQuestion",
+        "node_kind": "FUNCTION",
+        "feature_description": "Add a question to a course",
+        "importance_score": 0.007190820878786943
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/NotificationService.java#INTERFACE:NotificationService",
+        "node_name": "NotificationService",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the interface for notification management operations",
+        "importance_score": 0.006984949099742518
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/service/QuestionService.java#INTERFACE:QuestionService",
+        "node_name": "QuestionService",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the service interface for managing quiz questions, specifying the contract for adding questions to courses",
+        "importance_score": 0.006801317753508002
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/StudentRepo.java#FUNCTION:StudentRepo.deleteById",
+        "node_name": "deleteById",
+        "node_kind": "FUNCTION",
+        "feature_description": "Repository method to delete student by ID",
+        "importance_score": 0.006069430066638094
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/StudentRepo.java#FUNCTION:StudentRepo.findByEmail",
+        "node_name": "findByEmail",
+        "node_kind": "FUNCTION",
+        "feature_description": "Repository method to find student by email address",
+        "importance_score": 0.006069430066638094
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/FileRepo.java#INTERFACE:FileRepo",
+        "node_name": "FileRepo",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines a Spring Data JPA repository interface for FileEntity entities",
+        "importance_score": 0.00605278740294419
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/src/main/java/com/example/lms/repository/LessonRepo.java#FUNCTION:LessonRepo.findByCourseId",
+        "node_name": "findByCourseId",
+        "node_kind": "FUNCTION",
+        "feature_description": "Repository method to find all lessons associated with a specific course ID",
+        "importance_score": 0.005905182369632964
+      }
+    ]
+  }
+}

@@ -108,7 +108,7 @@ class Orchestrator:
         """Flush accumulated LLM token stats to log file."""
         llm = self.settings.get_llm()
         if hasattr(llm, 'flush_stats'):
-            stats = llm.flush_stats()
+            stats = llm.flush_stats(files=len(self.code_files), nodes=len(self.nodes), relations=len(self.relations))
             if stats.get("call_count", 0) > 0:
                 logger.info(f"LLM Stats - Calls: {stats['call_count']}, Total Tokens: {stats['total_tokens']}, Total Latency: {stats['latency_ms']}ms")
         

@@ -1,9 +1,8 @@
 ## Features
 
-- **Spring Boot Foundation**: Provides a robust entry point for bootstrapping and launching the Spring Boot application, ensuring a solid and scalable foundation.
-- **Secure Authentication**: Implements a JWT-based authentication and authorization system with a configurable security filter chain, protecting API endpoints and managing user sessions.
-- **Comprehensive Admin & Assignment Management**: Enables administrators to manage user roles and perform CRUD operations, while supporting the full assignment lifecycle—including creation, submission, and grading.
-- **Structured Data Transfer**: Utilizes Data Transfer Objects (DTOs) to standardize request and response payloads for authentication, attendance, courses, and quizzes, ensuring clean API contracts.
-- **Unified Data Models**: Features a rich domain model covering courses, assignments, quizzes, user roles, and notifications, establishing clear relationships and lifecycle tracking for all educational content.
-- **Persistent Data Layer**: Provides unified repository interfaces for core entities (Admin, Assignment, Submission), enabling consistent and efficient database operations.
-- **Modular Service Layer**: Offers dedicated service interfaces and implementations for admin, assignment, and authentication logic, encapsulating business rules and operations.
+- **Secure Authentication & Authorization**: Implements JWT-based authentication and integrates with Spring Security to enforce robust, role-based access control for all API endpoints.
+- **Comprehensive REST API**: Exposes a complete set of endpoints for user authentication, administrative tasks (user and role management), and the full lifecycle of assignments, from creation to grading.
+- **Role-Based User Management**: Features a type-safe user model with distinct roles (e.g., STUDENT, INSTRUCTOR, ADMIN), enabling granular permissions and specialized functionality for different user types.
+- **Course & Assignment Lifecycle**: Manages the core educational workflow with dedicated data models for courses, lessons, assignments, and student submissions, providing structured handling of content and coursework.
+- **Integrated Quiz System**: Supports the creation and administration of quizzes, including various question types, answers, and student submissions for automated grading and assessment.
+- **Data Transfer Objects (DTOs)**: Utilizes a clean architecture with specialized DTOs for API requests and responses, ensuring structured and secure data exchange between the client and server.
