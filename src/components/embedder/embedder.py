@@ -40,3 +40,14 @@ Code Snippet: {node.code_snippet}
         
         embedding = self.embed_model.encode(composite)
         return embedding
+    
+    def embed_text(self, node: Node):
+        text = f"""
+Name: {node.name}
+URI: {node.uri}
+Kind: {node.kind}
+
+Summary: {node.summary.purpose}
+        """
+        embedding = self.embed_model.encode(text)
+        return embedding

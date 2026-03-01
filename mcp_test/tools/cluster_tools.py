@@ -74,7 +74,7 @@ class ClusterTools:
         except Exception as e:
             return {"status": "fail", "error": str(e)}
 
-    def cluster_aware_search(query_text: str, top_k: int = 17) -> Dict[str, Any]:
+    def cluster_aware_search(query_text: str, top_k: int = 20) -> Dict[str, Any]:
         """
         Two-stage retrieval: find relevant clusters first, then search within them.
         Compare against flat search to measure cluster utility.

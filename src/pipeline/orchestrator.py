@@ -266,6 +266,8 @@ class Orchestrator:
         self.clusters, cluster_relations = strategy.process_communities(
             self.nodes, self.relations
         )
+        for node in self.clusters:
+            node.text_embedding = self.embedder.embed_text(node)
         self.nodes.extend(self.clusters)
         self.relations.extend(cluster_relations)
             

@@ -14,7 +14,7 @@ class KG_tools:
         """Fetch all nodes in the knowledge graph."""
         try:
             kg = MCPTestConfig.get_knowledge_graph()
-            nodes = kg.get_all_nodes()
+            nodes = kg.get_all_nodes_uri()
             return {
                 "status": "pass",
                 "count": len(nodes),

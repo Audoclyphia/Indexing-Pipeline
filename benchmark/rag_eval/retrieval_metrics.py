@@ -16,6 +16,7 @@ project_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project_root))
 
 from mcp_test.tools.kg_tools import KG_tools
+from mcp_test.tools.cluster_tools import ClusterTools
 
 
 @dataclass
@@ -80,10 +81,8 @@ class IndexingPipelineRetriever:
         Returns:
             RetrievalResult with URIs, names, scores, and summaries
         """
-        if self.use_code_search:
-            result = KG_tools.kg_code_vector_search(query, top_k=top_k)
-        else:
-            result = KG_tools.kg_vector_search(query, top_k=top_k)
+        # result = KG_tools.kg_vector_search(query, top_k=top_k)
+        result = ClusterTools.cluster_aware_search(query, top_k=top_k)
         
         if result["status"] == "fail":
             raise RuntimeError(f"Retrieval failed: {result['error']}")
