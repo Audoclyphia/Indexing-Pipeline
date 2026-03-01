@@ -1,0 +1,278 @@
+{
+  "clustering": {
+    "num_features": 13,
+    "features": [
+      {
+        "cluster_id": "Cluster_2",
+        "feature_description": "This feature provides a set of activation functions—including linear (identity) and ReLU (rectified linear unit)—implemented as classes that follow a standardized interface for forward and derivative computations in neural network layers.",
+        "size": 15
+      },
+      {
+        "cluster_id": "Cluster_3",
+        "feature_description": "This feature provides accessor methods for neural network layers, allowing retrieval of input and output tensors, specific tensor values, and output sizes, with special handling for input layers that return their input directly.",
+        "size": 10
+      },
+      {
+        "cluster_id": "Cluster_4",
+        "feature_description": "This feature provides a collection of loss functions for training and evaluating neural networks, including Mean Squared Error and Cross-Entropy, with one implementation supporting denormalization to original scales for regression tasks.",
+        "size": 12
+      },
+      {
+        "cluster_id": "Cluster_5",
+        "feature_description": "The Preprocessor class acts as a data container that stores preprocessed features, labels, and preprocessing state (such as min/max values and feature names) required for neural network training. It also provides getter methods to retrieve these attributes, enabling access to the processed data and scaling parameters.",
+        "size": 13
+      },
+      {
+        "cluster_id": "Cluster_6",
+        "feature_description": "This feature provides a foundational neural network framework with a pass-through input layer and a core layer interface for forward/backward propagation, enabling model compilation, training via loss calculation and gradient updates, and prediction generation.",
+        "size": 26
+      },
+      {
+        "cluster_id": "Cluster_7",
+        "feature_description": "This module provides a unified interface and concrete implementations for neural network optimizers, featuring a gradient descent algorithm that updates layer parameters (weights and biases) via a standard learning-rate-based rule, while gracefully handling layers with no parameters.",
+        "size": 10
+      },
+      {
+        "cluster_id": "Cluster_8",
+        "feature_description": "This project provides an end-to-end machine learning pipeline for predicting Egyptian housing prices, featuring data preprocessing with normalization and categorical encoding, neural network training and evaluation, and an interactive prediction interface that formats outputs as validated Egyptian Pounds.",
+        "size": 16
+      },
+      {
+        "cluster_id": "Cluster_9",
+        "feature_description": "This feature provides robust CSV dataset loading and parsing, automatically detecting headers and converting rows into strongly-typed data objects based on an inferred or provided schema.",
+        "size": 5
+      },
+      {
+        "cluster_id": "Cluster_10",
+        "feature_description": "This feature provides data structures for representing and manipulating raw datasets used for housing price prediction, including typed columns, schema definitions, and row-level data access.",
+        "size": 9
+      },
+      {
+        "cluster_id": "Cluster_11",
+        "feature_description": "This feature provides a set of custom runtime exceptions for handling errors during neural network training and operations, including invalid configuration settings and tensor dimension mismatches.",
+        "size": 9
+      },
+      {
+        "cluster_id": "Cluster_12",
+        "feature_description": "This library provides a core `Tensor` class that stores multi-dimensional data and implements essential linear algebra operations—including matrix multiplication, transposition, and element-wise addition, subtraction, and multiplication—for neural network computations.",
+        "size": 8
+      },
+      {
+        "cluster_id": "Cluster_0",
+        "feature_description": "This feature provides a unified interface and multiple concrete strategies for initializing weights and biases in neural network layers, supporting Xavier, He, and random uniform methods with configurable bounds and random seeds.",
+        "size": 11
+      },
+      {
+        "cluster_id": "Cluster_1",
+        "feature_description": "This feature provides a hyperbolic tangent (tanh) activation function for neural network layers, including forward computation and derivative calculation.",
+        "size": 5
+      }
+    ]
+  },
+  "directory_based": {
+    "num_features": 11,
+    "features": [
+      {
+        "module": "config",
+        "feature_description": "This project defines a configuration system that centralizes neural network settings such as layer definitions, weight initialization, and optimizer choices, alongside hyperparameters for training like epochs, batch size, and learning rate.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/NetworkConfig.java#FILE:NetworkConfig.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#FILE:TrainingConfig.java"
+        ],
+        "total_nodes": 2
+      },
+      {
+        "module": "core",
+        "feature_description": "This framework provides a complete neural network lifecycle management system—from compilation and training to prediction and evaluation—built on a core tensor class that implements the fundamental mathematical operations for model computations.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FILE:NeuralNetwork.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FILE:Tensor.java"
+        ],
+        "total_nodes": 2
+      },
+      {
+        "module": "exceptions",
+        "feature_description": "This feature provides a unified error handling system for neural network components, using custom runtime exceptions to report tensor dimension mismatches, invalid configuration settings, and training process errors.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FILE:DimensionMismatchException.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FILE:InvalidConfigurationException.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FILE:TrainingException.java"
+        ],
+        "total_nodes": 3
+      },
+      {
+        "module": "initialization",
+        "feature_description": "This feature provides a unified interface for initializing neural network weights and biases, supporting strategies such as uniform distribution, Xavier, and He methods.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FILE:RandomUniform.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FILE:WeightInitializer.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FILE:Xavier.java"
+        ],
+        "total_nodes": 3
+      },
+      {
+        "module": "layers",
+        "feature_description": "This feature provides a foundational neural network architecture, consisting of an input layer for data ingestion and a fully connected dense layer with forward and backward propagation, all governed by a standardized layer interface for consistent lifecycle management.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FILE:DenseLayer.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FILE:InputLayer.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FILE:Layer.java"
+        ],
+        "total_nodes": 3
+      },
+      {
+        "module": "loss",
+        "feature_description": "This module provides a unified loss computation interface and implements standard loss functions, specifically cross-entropy and mean squared error, for neural network training.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FILE:CrossEntropy.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FILE:LossFunction.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FILE:MeanSquaredError.java"
+        ],
+        "total_nodes": 3
+      },
+      {
+        "module": "optimizers",
+        "feature_description": "This module provides a gradient descent optimizer that updates model parameters based on calculated gradients, following a standardized interface for neural network optimization.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FILE:GradientDescent.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FILE:Optimizer.java"
+        ],
+        "total_nodes": 2
+      },
+      {
+        "module": "EgyptHousingPricesPrediction",
+        "feature_description": "This feature provides an end-to-end machine learning pipeline for predicting Egypt housing prices, handling everything from data loading and preprocessing to neural network training, evaluation, and interactive predictions.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FILE:Main.java"
+        ],
+        "total_nodes": 1
+      },
+      {
+        "module": "Dataset",
+        "feature_description": "This feature provides data type definitions and a parser for loading a raw housing price CSV dataset into structured rows, enabling consistent representation of column values.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/ColumnType.java#FILE:ColumnType.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataLoader.java#FILE:DataLoader.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataRow.java#FILE:DataRow.java"
+        ],
+        "total_nodes": 4
+      },
+      {
+        "module": "Preprocessing",
+        "feature_description": "This module provides a data preprocessing pipeline that transforms raw datasets into a normalized, encoded format suitable for neural networks, while persisting a state container for category mappings and scaling values for consistent inference.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FILE:PreprocessingState.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FILE:Preprocessor.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FILE:ProcessedDataset.java"
+        ],
+        "total_nodes": 4
+      },
+      {
+        "module": "activations",
+        "feature_description": "This feature provides a set of activation functions—ReLU, Sigmoid, and hyperbolic tangent—along with their forward and derivative methods for use in neural network implementations.",
+        "representative_nodes": [
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FILE:ReLU.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FILE:Sigmoid.java",
+          "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java"
+        ],
+        "total_nodes": 5
+      }
+    ]
+  },
+  "flat_important": {
+    "num_features": 13,
+    "features": [
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.Tensor",
+        "node_name": "Tensor",
+        "node_kind": "FUNCTION",
+        "feature_description": "Constructor that initializes a Tensor with specified dimensions and allocates empty 2D array for data storage",
+        "importance_score": 0.03868398118672734
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/core/Tensor.java#CLASS:Tensor",
+        "node_name": "Tensor",
+        "node_kind": "CLASS",
+        "feature_description": "Represents a mathematical tensor with multi-dimensional data storage and core linear algebra operations (dot product, addition, subtraction, multiplication, transpose)",
+        "importance_score": 0.03595811763882994
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FUNCTION:LossFunction.computeError",
+        "node_name": "computeError",
+        "node_kind": "FUNCTION",
+        "feature_description": "Computes error/loss between predicted and target values",
+        "importance_score": 0.01516048698098754
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
+        "node_name": "LossFunction",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the contract for computing loss between predicted and target values",
+        "importance_score": 0.013539092047796804
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FUNCTION:WeightInitializer.initialize",
+        "node_name": "initialize",
+        "node_kind": "FUNCTION",
+        "feature_description": "Initializes weights for a neural network layer with optional bias initialization",
+        "importance_score": 0.013237251965568514
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FUNCTION:InvalidConfigurationException.InvalidConfigurationException",
+        "node_name": "InvalidConfigurationException",
+        "node_kind": "FUNCTION",
+        "feature_description": "Exception thrown when neural network configuration is invalid",
+        "importance_score": 0.01274072861037599
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+        "node_name": "ActivationFunction",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the contract for activation functions used in neural network layers",
+        "importance_score": 0.012581725514605091
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FUNCTION:DimensionMismatchException.DimensionMismatchException",
+        "node_name": "DimensionMismatchException",
+        "node_kind": "FUNCTION",
+        "feature_description": "Creates a custom exception for handling dimension mismatches in neural network operations.",
+        "importance_score": 0.01228639280581787
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.denormalizePrice",
+        "node_name": "denormalizePrice",
+        "node_kind": "FUNCTION",
+        "feature_description": "Converts normalized price values back to original currency units for prediction output",
+        "importance_score": 0.01223953767654362
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FUNCTION:Optimizer.update",
+        "node_name": "update",
+        "node_kind": "FUNCTION",
+        "feature_description": "Defines the interface for updating neural network parameters using gradients",
+        "importance_score": 0.011610038951209722
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+        "node_name": "WeightInitializer",
+        "node_kind": "INTERFACE",
+        "feature_description": "Defines the contract for initializing weights in neural network layers",
+        "importance_score": 0.011276922639341725
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#CLASS:InvalidConfigurationException",
+        "node_name": "InvalidConfigurationException",
+        "node_kind": "CLASS",
+        "feature_description": "Indicates invalid configuration parameters for neural network setup",
+        "importance_score": 0.01069359852958046
+      },
+      {
+        "node_uri": "repo://AbanobEssam19/test/Soft-Computing/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
+        "node_name": "DimensionMismatchException",
+        "node_kind": "CLASS",
+        "feature_description": "Indicates dimension mismatch between tensors during operations",
+        "importance_score": 0.010160158417356593
+      }
+    ]
+  }
+}

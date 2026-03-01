@@ -74,13 +74,11 @@ class HuggingFace(LLMBase):
             if error:
                 self._accumulated_stats["errors"].append(error)
     
-    def flush_stats(self) -> Dict[str, Any]:
-        """Flush accumulated stats to the log file and reset for the next task."""
+    def flush_stats(self, files, nodes, relations) -> Dict[str, Any]:
         stats = self._accumulated_stats
         if stats["call_count"] == 0:
-            # No calls made, nothing to log
             return stats
-        
+
         log_entry = {
             "ts": time.time(),
             "models_used": list(stats["models_used"]),
@@ -91,6 +89,9 @@ class HuggingFace(LLMBase):
             "call_count": stats["call_count"],
             "success_count": stats["success_count"],
             "failure_count": stats["failure_count"],
+            "files": files,
+            "nodes": nodes,
+            "relations": relations
         }
         
         if stats["errors"]:

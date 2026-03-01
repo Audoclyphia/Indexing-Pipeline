@@ -46,10 +46,11 @@ class SemanticEngine:
 
         schema_hint = {
             "purpose": "string",
-            "side_effects": "string|null",
-            "complexity_score": "High|Medium|Low|null",
-            "technical_tags": ["string", "..."],
-            "extracted_claims": ["string", "..."],
+            "feature_domain": "string",
+            # "side_effects": "string|null",
+            # "complexity_score": "High|Medium|Low|null",
+            # "technical_tags": ["string", "..."],
+            # "extracted_claims": ["string", "..."],
         }
 
         prompt_content = f"""

@@ -177,37 +177,50 @@ Rules:
 - Keys MUST be exactly the IDs provided
 - Each value must contain:
   - purpose (string)
-  - side_effects (string or null)
-  - complexity_score ("High" | "Medium" | "Low")
-- Use null if unknown
+  - feature_domain (string - the high-level user-facing feature this code contributes to (e.g., 'Authentication', 'Payment Processing', 'Data Export')) 
+- Use empty string "" if unknown
 - Do NOT add or remove keys
 
 Input:
 {json.dumps(batch_data, indent=2)}
 """
 
+        parsed = None
         for attempt in range(3):
             response = self.llm.call(prompt)
             cleaned = self._extract_json(response)
             
             try:
                 parsed = json.loads(cleaned)
-                break
+                # Validate that keys are numeric indices
+                if all(k.isdigit() for k in parsed.keys()):
+                    break
+                else:
+                    print(f"Attempt {attempt+1}: Invalid response structure, retrying...")
+                    parsed = None
             except json.JSONDecodeError as e:
                 if attempt == 2:
                     print(f"Failed to parse JSON after 3 attempts: {e}")
                     print(f"Raw response: {response[:500]}...")
-                    return {}
+        
+        if not parsed:
+            return {}
 
         results = {}
         for idx, summary in parsed.items():
-            node = nodes[int(idx)]
+            if not idx.isdigit():
+                continue
+            idx_int = int(idx)
+            if idx_int >= len(nodes):
+                continue
+            node = nodes[idx_int]
             results[node.uri] = SemanticSummary(
-                purpose=summary.get("purpose", ""),
-                side_effects=summary.get("side_effects"),
-                complexity_score=summary.get("complexity_score"),
-                technical_tags=[],
-                extracted_claims=[]
+                purpose=summary.get("purpose") or "",
+                feature_domain=summary.get("feature_domain") or "",
+                # side_effects=summary.get("side_effects"),
+                # complexity_score=summary.get("complexity_score"),
+                # technical_tags=[],
+                # extracted_claims=[]
             )
 
         return results

@@ -1,0 +1,167 @@
+{
+  "clustering": {
+    "num_features": 32,
+    "features": [
+      {
+        "cluster_id": "Cluster_0",
+        "feature_description": "This feature provides a unified interface for retrieving nodes and their relationships from a knowledge graph, supporting both single and batch queries for efficient access to related data.",
+        "size": 12
+      },
+      {
+        "cluster_id": "Cluster_1",
+        "feature_description": "This feature provides comprehensive deletion capabilities for the knowledge graph, allowing removal of individual nodes and specific relationships, as well as bulk deletion of outgoing relationships from multiple nodes.",
+        "size": 12
+      },
+      {
+        "cluster_id": "Cluster_2",
+        "feature_description": "This feature provides a comprehensive benchmarking framework that initializes and executes performance comparisons across different clustering strategies and semantic engine implementations, generating synthetic test data and exporting results for analysis.",
+        "size": 8
+      },
+      {
+        "cluster_id": "Cluster_3",
+        "feature_description": "This feature provides a comprehensive observability framework that uses decorators to instrument functions for tracing, performance monitoring, and error tracking via OpenTelemetry, while also collecting and aggregating metrics for benchmarking and exporting results to JSON.",
+        "size": 9
+      },
+      {
+        "cluster_id": "Cluster_4",
+        "feature_description": "This feature provides a file analysis and filtering system that scans repository changes to identify and categorize code files by language, detect dependency files, and exclude irrelevant files based on configurable rules.",
+        "size": 7
+      },
+      {
+        "cluster_id": "Cluster_5",
+        "feature_description": "This feature provides a smart clustering strategy that dynamically decides between full reclustering and incremental assignment based on repository change statistics, performing a complete reclustering when necessary.",
+        "size": 6
+      },
+      {
+        "cluster_id": "Cluster_6",
+        "feature_description": "This feature provides semantic clustering of code nodes using UMAP and HDBSCAN, generating cluster nodes and relations in a knowledge graph, and assigns new nodes to existing clusters based on cosine similarity to cluster centroids.",
+        "size": 12
+      },
+      {
+        "cluster_id": "Cluster_7",
+        "feature_description": "This feature implements Louvain community detection on a Neo4j knowledge graph to identify feature-level clusters, builds descriptive contexts for each community, and uses an LLM to generate and store summarized cluster nodes for documentation. It also provides utilities for loading graph data, optimizing detection levels, and printing summary statistics.",
+        "size": 19
+      },
+      {
+        "cluster_id": "Cluster_8",
+        "feature_description": "This feature initializes and orchestrates the clustering pipeline, providing stable cluster identification and generating summaries for identified groups.",
+        "size": 5
+      },
+      {
+        "cluster_id": "Cluster_9",
+        "feature_description": "This module provides foundational data structures for a documentation generation system, defining enumerations for documentation types, output formats, task statuses, and agent roles, alongside schemas for organizing documentation content and tracking generation results.",
+        "size": 17
+      },
+      {
+        "cluster_id": "Cluster_10",
+        "feature_description": "This feature generates embeddings for code nodes and semantic features by initializing and using separate, lazy-loaded models for code and text, creating vector representations that combine metadata, code snippets, and semantic summaries for search and retrieval.",
+        "size": 8
+      },
+      {
+        "cluster_id": "Cluster_11",
+        "feature_description": "This feature provides a sentence transformer-based text embedding service that lazily loads a model and encodes text into numerical vectors through a unified interface.",
+        "size": 8
+      },
+      {
+        "cluster_id": "Cluster_12",
+        "feature_description": "Provides comprehensive validation, normalization, and deduplication for knowledge graph nodes and relationships, ensuring structural integrity, URI format compliance, and uniqueness before data insertion.",
+        "size": 9
+      },
+      {
+        "cluster_id": "Cluster_13",
+        "feature_description": "This feature provides a unified, singleton RabbitMQ service for managing message queue communications, handling connection establishment and reconnection, and supporting message publishing and consuming with protobuf serialization. It includes configuration, context handling for received messages, and an extensible handler for processing incoming data.",
+        "size": 26
+      },
+      {
+        "cluster_id": "Cluster_14",
+        "feature_description": "This feature provides a robust client for integrating with HuggingFace LLMs, managing cached model endpoints and tokenizers to handle authenticated API calls with automatic retries, token counting, and detailed usage statistics tracking. It also supports lazy-loading an LLM service instance, defaulting to OpenRouter, while maintaining compatibility through model name aliases.",
+        "size": 15
+      },
+      {
+        "cluster_id": "Cluster_15",
+        "feature_description": "This feature provides a comprehensive monitoring and tracking system for LLM API usage by accumulating and logging detailed statistics—such as token counts, latency, success/failure rates, and errors—across individual and batch operations, with support for model fallback and error handling.",
+        "size": 14
+      },
+      {
+        "cluster_id": "Cluster_16",
+        "feature_description": "This module provides gRPC client/server infrastructure and protocol buffer definitions for a documentation service, including utilities to convert protobuf configuration messages into Python dictionaries for application use.",
+        "size": 6
+      },
+      {
+        "cluster_id": "Cluster_17",
+        "feature_description": "This feature provides a data model for tasks and repository metadata, including validation of priorities and file change categorization, to support pipeline processing of code changes.",
+        "size": 9
+      },
+      {
+        "cluster_id": "Cluster_18",
+        "feature_description": "This feature provides data structures for representing files and repositories, including metadata (path, size, encoding, change status), content, and utility methods for path normalization and extension parsing.",
+        "size": 9
+      },
+      {
+        "cluster_id": "Cluster_19",
+        "feature_description": "This feature provides an unsupervised GraphSAGE model for scalable graph embedding, utilizing a contrastive loss trained on positive and negative edge samples to generate node representations.",
+        "size": 6
+      },
+      {
+        "cluster_id": "Cluster_20",
+        "feature_description": "This feature enhances Neo4j knowledge graph nodes with GraphSAGE embeddings by projecting subgraphs with GDS, training a model outside the database, and writing the learned vectors back to the graph in batches. It coordinates the full pipeline—including data fetching, cleanup, and optional vector index creation—to efficiently incorporate neighborhood structure into node representations.",
+        "size": 13
+      },
+      {
+        "cluster_id": "Cluster_21",
+        "feature_description": "This feature provides a set of bidirectional conversion utilities that translate between protobuf messages and the application's domain objects, enabling seamless serialization and deserialization of task metadata, types, statuses, and results for processing and message queue communication.",
+        "size": 9
+      },
+      {
+        "cluster_id": "Cluster_22",
+        "feature_description": "This feature batch-processes code nodes to generate structured semantic summaries (purpose and feature domain) using an LLM, with smart batching that optimizes token usage and API calls based on constraints.",
+        "size": 26
+      },
+      {
+        "cluster_id": "Cluster_23",
+        "feature_description": "This module provides bidirectional conversion utilities between Python datetime objects and protobuf Timestamps, offers a source of current UTC time, and handles mapping of protobuf messages to domain entities for message queue communication.",
+        "size": 6
+      },
+      {
+        "cluster_id": "Cluster_24",
+        "feature_description": "This module provides bidirectional conversion utilities that translate protobuf messages into domain objects and vice versa, enabling seamless serialization and deserialization of repositories, file contents, and file change statuses for data storage and transmission.",
+        "size": 5
+      },
+      {
+        "cluster_id": "Cluster_25",
+        "feature_description": "This module provides a unified code analysis framework that supports multiple programming languages—including Python, HTML, Java, and JavaScript—through a factory-driven parser system, and includes configuration management to initialize components with repository context and settings.",
+        "size": 13
+      },
+      {
+        "cluster_id": "Cluster_26",
+        "feature_description": "This feature provides a language‑agnostic code‑graph builder that parses source files (Java, Python, JavaScript) to discover structural elements (classes, interfaces, enums, functions, methods) and extract logical relationships such as inheritance, imports, and function calls, linking them into a unified hierarchy.",
+        "size": 6
+      },
+      {
+        "cluster_id": "Cluster_27",
+        "feature_description": "This feature provides a multi-language code parser that extracts structural and logical relationships from Python, Java, and JavaScript source files, as well as generic file nodes for HTML assets, to construct a comprehensive knowledge graph.",
+        "size": 9
+      },
+      {
+        "cluster_id": "Cluster_28",
+        "feature_description": "This feature provides a multi-language parser framework that parses source files from Python, Java, and JavaScript to discover code nodes and extract logical relations into a unified dependency graph. It includes common utilities for generating stable node identifiers, validating and linking relations, and aggregating the results into a structured output.",
+        "size": 14
+      },
+      {
+        "cluster_id": "Cluster_29",
+        "feature_description": "This feature provides a Neo4j-based knowledge graph service that lazily initializes a connection, enforces schema with constraints and vector indexes, and enables the storage, retrieval, and querying of code relationships through node/relationship persistence and conversions.",
+        "size": 9
+      },
+      {
+        "cluster_id": "Cluster_30",
+        "feature_description": "This feature orchestrates the complete documentation indexing pipeline, handling everything from file processing and parsing to embedding, clustering, and knowledge graph storage based on the task type.",
+        "size": 6
+      },
+      {
+        "cluster_id": "Cluster_31",
+        "feature_description": "This feature provides a unified knowledge graph construction and persistence system for software repositories, enabling the creation, organization, and storage of nodes and relationships that represent repository structure, dependencies, and file hierarchies.",
+        "size": 15
+      }
+    ]
+  }
+}

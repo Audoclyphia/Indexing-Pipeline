@@ -59,18 +59,19 @@ class Settings(BaseSettings):
     _llm_model: Optional["LLMBase"] = None
     _embed_model: Optional["EmbeddingBase"] = None
     _knowledge_graph: Optional["KnowledgeGraphBase"] = None
+    _code_embed_model: Optional["EmbeddingBase"] = None
     
     # Configuration
-    supported_languages: dict = {"python": ["py"], "java": ["java"], "javascript": ["js", "jsx", "mjs", "cjs"]}
-    dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml"]
+    supported_languages: dict = {"python": ["py"], "java": ["java"], "javascript": ["js", "jsx", "mjs", "cjs"], "html": ["html"]}
+    dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml", "pom.xml"]
     irrelevant_directories: list = ["__pycache__", ".venv", "venv", ".git"]
 
     repository: Optional[Repository] = None
     # Hugging Face models (comma-separated in env or list)
-    huggingface_models: List[str] = Field(default_factory=lambda: [
-        "google/flan-t5-small",
-        "google/flan-t5-base",
-    ])
+    # huggingface_models: List[str] = Field(default_factory=lambda: [
+    #     "google/flan-t5-small",
+    #     "google/flan-t5-base",
+    # ])
     
     class Config:
         arbitrary_types_allowed = True
@@ -78,9 +79,12 @@ class Settings(BaseSettings):
     def get_llm(self) -> "LLMBase":
         """Lazy-load LLM service."""
         if self._llm_model is None:
-            from src.services.llm.huggingface import HuggingFace
-            # Pass configured model list to the HuggingFace wrapper
-            self._llm_model = HuggingFace(model_list=self.huggingface_models)
+            # from src.services.llm.huggingface import HuggingFace
+            # self._llm_model = HuggingFace()
+            from src.services.llm.openrouter import OpenRouter
+            self._llm_model = OpenRouter()
+            # from src.services.llm.gemini import Gemini
+            # self._llm_model = Gemini()
         return self._llm_model
     
     def get_embed_model(self) -> "EmbeddingBase":
@@ -89,6 +93,13 @@ class Settings(BaseSettings):
             from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
             self._embed_model = SentenceTransformerEmbedding()
         return self._embed_model
+    
+    def get_code_embed_model(self) -> "EmbeddingBase":
+        """Lazy-load code embedding service."""
+        if self._code_embed_model is None:
+            from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
+            self._code_embed_model = SentenceTransformerEmbedding(model_name=os.getenv("CODE_EMBEDDING_MODEL_NAME", "flax-sentence-embeddings/st-codesearch-distilroberta-base"))
+        return self._code_embed_model
     
     def get_knowledge_graph(self) -> "KnowledgeGraphBase":
         """Lazy-load knowledge graph service."""

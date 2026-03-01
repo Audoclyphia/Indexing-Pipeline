@@ -8,14 +8,18 @@ from src.schemas.relation import Relation
 from src.components.clustering.summarizer import Summarizer
 
 class ClusterGenerator:
-    def __init__(self, config: Settings = None):
+    def __init__(self, config: Settings = None, cluster_on_text: bool = True):
         self.config = config if config else Settings()
         self.embed_model = self.config.get_embed_model()
+        self.cluster_on_text = cluster_on_text
         
     def cluster_nodes(self, nodes: List[Node]) -> tuple[List[Node], List[Relation]]:
         """Generate cluster nodes and relations from semantic embeddings."""
         # Filter nodes with text embeddings
-        nodes_with_embeddings = [n for n in nodes if n.text_embedding]
+        if self.cluster_on_text:
+            nodes_with_embeddings = [n for n in nodes if n.text_embedding]
+        else:
+            nodes_with_embeddings = [n for n in nodes if n.graph_embedding]
         if len(nodes_with_embeddings) < 4:
             return [], []
         
@@ -25,20 +29,31 @@ class ClusterGenerator:
         n_neighbors = min(15, max(2, n_samples - 1))
         
         reducer = umap.UMAP(
-            n_neighbors=n_neighbors,
-            n_components=n_components,
+            n_neighbors=5,  # larger = more global structure
+            n_components=10,   # more room for nuance
             metric="cosine",
+            min_dist=0.0,        # pack clusters tight (critical for HDBSCAN)
             random_state=42,
         )
         
         # Extract embeddings and L2-normalize for cosine-equivalent distance
-        embeddings = np.array([n.text_embedding for n in nodes_with_embeddings])
-        embeddings = self._l2_normalize(embeddings)
+        if self.cluster_on_text:
+            embeddings = np.array([n.text_embedding for n in nodes_with_embeddings])
+        else:
+            embeddings = np.array([n.graph_embedding for n in nodes_with_embeddings])
+        embeddings = self._l2_normalize(embeddings)  # normalize INPUT (good)
         embeddings = reducer.fit_transform(embeddings)
-        embeddings = self._l2_normalize(embeddings)  # Normalize UMAP output for cosine-equivalent euclidean
+        # DO NOT L2-normalize UMAP output — let HDBSCAN use euclidean directly
+        # embeddings = self._l2_normalize(embeddings)  # Normalize UMAP output for cosine-equivalent euclidean
         
         # Cluster using HDBSCAN with euclidean on normalized embeddings (equivalent to cosine)
-        clusterer = hdbscan.HDBSCAN(min_cluster_size=4, min_samples=3, metric='euclidean', cluster_selection_method='eom')
+        clusterer = hdbscan.HDBSCAN(
+            min_cluster_size=5,          # allow smaller feature groups
+            min_samples=3,               # lower density threshold
+            metric='euclidean',          # native on UMAP output
+            cluster_selection_method='eom',
+            cluster_selection_epsilon=0.0,  # merge very close clusters
+        )
         labels = clusterer.fit_predict(embeddings)
         probs = getattr(clusterer, 'membership_vector_', None)
         
@@ -54,7 +69,10 @@ class ClusterGenerator:
             cluster_members = [n for n, lbl in zip(nodes_with_embeddings, labels) if lbl == cluster_id]
             
             # Calculate centroid from original text embeddings
-            member_embeddings = np.array([n.text_embedding for n in cluster_members])
+            if self.cluster_on_text:
+                member_embeddings = np.array([n.text_embedding for n in cluster_members])
+            else:
+                member_embeddings = np.array([n.graph_embedding for n in cluster_members])
             centroid = np.mean(member_embeddings, axis=0)
 
             # Get top representatives based on distance to centroid

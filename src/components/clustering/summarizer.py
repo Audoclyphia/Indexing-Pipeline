@@ -12,11 +12,22 @@ class Summarizer:
     def summarize_node(self, representatives: List[Node]) -> SemanticSummary:
         purposes = [node.summary.purpose for node in representatives if node.summary]
         
-        prompt = f"""Analyze these related code purposes and create a cluster summary:
+        prompt = f"""
+You are a technical writer summarizing a group of related code elements that together implement a single feature.
+You will be given the purposes of each code element in the group (extracted from functions, classes, or modules).
+Your task is to write a concise but informative summary of the overall feature that these elements collectively provide.
 
-{'\n'.join(f'- {p}' for p in purposes)}
+**Guidelines:**
+- The summary should be 1–2 sentences, capturing the primary user‑facing capability or system functionality.
+- Synthesize the individual purposes into a coherent whole—do not simply concatenate them.
+- Use language suitable for a README's "Features" section.
+- Base your answer solely on the provided purposes; do not invent details.
 
-Return only the cluster's main purpose."""
+**Input purposes:**
+{''.join(f'- {p}' for p in purposes)}
+
+**Output only the summary sentence(s).**
+"""
         
         purpose = self.llm.call(prompt)
         return SemanticSummary(

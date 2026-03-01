@@ -18,3 +18,10 @@ flask
 opentelemetry-distro
 opentelemetry-api
 opentelemetry-sdk
+openai
+google-genai
+mcp[cli]
+ragas
+networkx
+python-louvain
+pytest

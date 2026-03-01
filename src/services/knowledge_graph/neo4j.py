@@ -30,7 +30,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         password: str = None,
         database: str = None,
         ensure_schema: bool = True,
-        embedding_dimensions: Optional[int] = 1536,
+        embedding_dimensions: Optional[int] = 768,
         embedding_similarity: str = "cosine",
     ):
         self.uri = uri or os.getenv("NEO4J_URI")
@@ -138,14 +138,16 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
 
             # Flattened summary
             "summary_purpose": summary.purpose if summary else None,
-            "summary_side_effects": summary.side_effects if summary else None,
-            "summary_complexity_score": summary.complexity_score if summary else None,
-            "summary_technical_tags": summary.technical_tags if summary else [],
-            "summary_extracted_claims": summary.extracted_claims if summary else [],
+            "summary_feature_domain": summary.feature_domain if summary else None,
+            # "summary_side_effects": summary.side_effects if summary else None,
+            # "summary_complexity_score": summary.complexity_score if summary else None,
+            # "summary_technical_tags": summary.technical_tags if summary else [],
+            # "summary_extracted_claims": summary.extracted_claims if summary else [],
 
             # Embeddings
             "code_embedding": node.code_embedding,
             "text_embedding": node.text_embedding,
+            "graph_embedding": node.graph_embedding,
             "centroid": node.centroid,
 
             # Metadata as JSON
@@ -167,10 +169,11 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         if summary_purpose is not None:
             summary = SemanticSummary(
                 purpose=summary_purpose,
-                side_effects=props.get("summary_side_effects"),
-                complexity_score=props.get("summary_complexity_score"),
-                technical_tags=props.get("summary_technical_tags") or [],
-                extracted_claims=props.get("summary_extracted_claims") or [],
+                feature_domain=props.get("summary_feature_domain"),
+                # side_effects=props.get("summary_side_effects"),
+                # complexity_score=props.get("summary_complexity_score"),
+                # technical_tags=props.get("summary_technical_tags") or [],
+                # extracted_claims=props.get("summary_extracted_claims") or [],
             )
 
         kind_val = props.get("kind")
@@ -190,6 +193,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             summary=summary,
             code_embedding=props.get("code_embedding"),
             text_embedding=props.get("text_embedding"),
+            graph_embedding=props.get("graph_embedding"),
             centroid=props.get("centroid"),
             metadata=metadata,
         )
@@ -225,13 +229,11 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
           n.code_hash = $code_hash,
 
           n.summary_purpose = $summary_purpose,
-          n.summary_side_effects = $summary_side_effects,
-          n.summary_complexity_score = $summary_complexity_score,
-          n.summary_technical_tags = $summary_technical_tags,
-          n.summary_extracted_claims = $summary_extracted_claims,
+          n.summary_feature_domain = $summary_feature_domain,
 
           n.code_embedding = $code_embedding,
           n.text_embedding = $text_embedding,
+          n.graph_embedding = $graph_embedding,
           n.centroid = $centroid,
 
           n.metadata_json = $metadata_json
@@ -253,6 +255,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             """
         rows = self.kg.query(cypher, {"uri": node_uri}) or []
         return [self._props_to_node(row["dst_props"]) for row in rows]
+
     
     def get_related_nodes_batch(self, node_uris: List[str], relation_types: List[str] = None) -> Dict[str, List[Node]]:
         """Get related nodes for multiple URIs in a single query."""
@@ -333,14 +336,35 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         self.kg.query(cypher, {"src": relation.src, "dst": relation.dst})
     
     
-    def get_all_nodes_uri(self, repo_name: str) -> List[str]:
-        cypher = """
-        MATCH (n:KGNode)
-        WHERE n.uri CONTAINS $repo_name
-        RETURN n.uri
-        """
+    def get_all_nodes_uri(self, repo_name: str = None) -> List[str]:
+        if repo_name:
+            cypher = """
+            MATCH (n:KGNode)
+            WHERE n.uri CONTAINS $repo_name
+            RETURN n.uri
+            """
+        else:
+            cypher = """
+            MATCH (n:KGNode)
+            RETURN n.uri
+            """
         rows = self.kg.query(cypher, {"repo_name": repo_name})
         return [row["n.uri"] for row in rows]
+
+    def get_all_nodes(self, repo_name: str = None) -> List[Node]:
+        if repo_name:
+            cypher = """
+            MATCH (n:KGNode)
+            WHERE n.uri CONTAINS $repo_name
+            RETURN properties(n) as node
+            """
+        else:
+            cypher = """
+            MATCH (n:KGNode)
+            RETURN properties(n) as node
+            """
+        rows = self.kg.query(cypher, {"repo_name": repo_name}) or []
+        return [self._props_to_node(row["node"]) for row in rows]
     
     def delete_file_and_contents(self, file_uri: str):
         """Delete a file node and all nodes it contains (via CONTAINS relationship)."""

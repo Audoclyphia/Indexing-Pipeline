@@ -1,2 +1,0 @@
-{"ts": 1770297915.2378616, "models_used": ["deepseek-ai/DeepSeek-V3.1-Terminus"], "prompt_tokens": 4346, "completion_tokens": 1288, "total_tokens": 5634, "total_latency_ms": 41648, "call_count": 5, "success_count": 5, "failure_count": 0}
-{"ts": 1770298136.671745, "models_used": ["deepseek-ai/DeepSeek-V3.1-Terminus"], "prompt_tokens": 1162, "completion_tokens": 215, "total_tokens": 1377, "total_latency_ms": 8265, "call_count": 1, "success_count": 1, "failure_count": 0}

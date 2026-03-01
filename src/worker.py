@@ -5,9 +5,15 @@ Consumes tasks from RabbitMQ (from GitHub backend) and processes them
 through the indexing pipeline, then publishes results for the Multi-Agents service.
 """
 
+import sys
+import os
+
+# Prevent Python from creating __pycache__ / .pyc files
+sys.dont_write_bytecode = True
+os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+
 import logging
 import signal
-import sys
 from typing import Dict, Any, Optional
 
 from src.services.messageQueue import get_mq_service, RabbitMQService
@@ -16,7 +22,7 @@ from src.schemas.enums.task_type import TaskStatus
 
 from src.pipeline.orchestrator import Orchestrator
 
-from src.core.observability import benchmark, collector
+# from src.core.observability import benchmark, collector
 
 # Configure logging
 logging.basicConfig(

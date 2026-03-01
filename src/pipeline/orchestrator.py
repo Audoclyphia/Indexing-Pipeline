@@ -2,7 +2,6 @@ from src.core.config import Settings
 from typing import List, Dict
 import logging
 
-from src.services.llm.huggingface import HuggingFace
 from src.services.knowledge_graph.neo4j import Neo4jKnowledgeGraph
 from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
 
@@ -20,6 +19,7 @@ from src.components.parser.base import ParserResult
 from src.components.diff_analysis.diff_analysis import DiffAnalysis
 from src.components.parser.linker import Linker
 from src.components.parser.validator import Validator
+from src.components.embedder.embedder import Embedder
 
 from src.components.semantic_engine.generator import SemanticEngine
 from src.components.semantic_engine.batch_generator import BatchSemanticEngine
@@ -27,9 +27,10 @@ from src.components.semantic_engine.smart_batch_generator import SmartBatchSeman
 from src.components.graph_writer.writer import Writer
 
 from src.components.clustering.strategy import ClusteringStrategy
+from src.components.community_detection.updater import CommunityDetectionStrategy
 
 # Observability
-from src.core.observability import benchmark, collector, node_count, cluster_count
+# from src.core.observability import benchmark, collector, node_count, cluster_count
 import time
 
 # Configure logging
@@ -43,12 +44,10 @@ class Orchestrator:
     def __init__(self, task: DocumentationTask):
         self.settings = Settings()
         self.settings.repository = task.repository
-        self.settings._embed_model = SentenceTransformerEmbedding()
-        self.settings._llm_model = HuggingFace()
-        self.settings._knowledge_graph = Neo4jKnowledgeGraph()
         
         self.checker = FileChecker(self.settings)
         self.kg_writer = Writer(self.settings)
+        self.embedder = Embedder(self.settings)
         
         self.task = task
         self.task_type = task.metadata.task_type
@@ -95,7 +94,8 @@ class Orchestrator:
 
         # phase 6: generate clusters
         logger.info(f"Generating clusters..")
-        self.generate_clusters()
+        # self.generate_clusters()
+        self.generate_communities()
         logger.info(f"Generated {len(self.clusters)} clusters.")
 
         # phase 7: store nodes and relations to knowledge graph
@@ -110,7 +110,7 @@ class Orchestrator:
         """Flush accumulated LLM token stats to log file."""
         llm = self.settings.get_llm()
         if hasattr(llm, 'flush_stats'):
-            stats = llm.flush_stats()
+            stats = llm.flush_stats(files=len(self.code_files), nodes=len(self.nodes), relations=len(self.relations))
             if stats.get("call_count", 0) > 0:
                 logger.info(f"LLM Stats - Calls: {stats['call_count']}, Total Tokens: {stats['total_tokens']}, Total Latency: {stats['latency_ms']}ms")
         
@@ -232,15 +232,10 @@ class Orchestrator:
     
     def embedding_generation(self):
         """Generate embeddings for nodes with summaries"""
-        embed_model = self.settings.get_embed_model()
         for node in self.nodes:
             # Generate text embedding from semantic summary
             if node.summary and node.summary.purpose:
-                node.text_embedding = embed_model.encode(node.summary.purpose)
-            
-            # Generate code embedding from code snippet
-            if node.code_snippet:
-                node.code_embedding = embed_model.encode(node.code_snippet)
+                node.text_embedding = self.embedder.embed(node)
     
     # @benchmark("clustering")
     def generate_clusters(self):
@@ -265,6 +260,16 @@ class Orchestrator:
                 dst=node.uri,
                 type="CONTAINS"
             ))
+
+    def generate_communities(self):
+        strategy = CommunityDetectionStrategy(self.settings)
+        self.clusters, cluster_relations = strategy.process_communities(
+            self.nodes, self.relations
+        )
+        for node in self.clusters:
+            node.text_embedding = self.embedder.embed_text(node)
+        self.nodes.extend(self.clusters)
+        self.relations.extend(cluster_relations)
             
             
     def kg_write(self):
