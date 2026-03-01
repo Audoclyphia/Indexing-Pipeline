@@ -37,6 +37,8 @@ class CommunityDetectionStrategy:
     RECLUSTER_CHANGE_RATIO = 0.30       # >30 % changed nodes → full regen
     UNASSIGNED_CEILING = 0.20           # >20 % unassigned after assign → regen
     CENTROID_SIMILARITY_FLOOR = 0.40    # min cosine sim for embedding fallback
+    VOTE_MIN_CONFIDENCE = 0.60          # >60 % votes for winner → accept
+    EMBEDDING_MARGIN = 0.05             # min gap between top-2 centroids
 
     def __init__(self, config: Settings):
         self.config = config
@@ -250,8 +252,7 @@ class CommunityDetectionStrategy:
             return None
 
         node_vec = np.array(embedding)
-        best_uri = None
-        best_sim = self.CENTROID_SIMILARITY_FLOOR
+        scores: List[Tuple[str, float]] = []
 
         for c_uri, centroid in cluster_centroids.items():
             c_vec = np.array(centroid)
@@ -259,11 +260,24 @@ class CommunityDetectionStrategy:
                 np.dot(node_vec, c_vec)
                 / (np.linalg.norm(node_vec) * np.linalg.norm(c_vec) + 1e-12)
             )
-            if sim > best_sim:
-                best_sim = sim
-                best_uri = c_uri
+            scores.append((c_uri, sim))
 
-        return best_uri
+        scores.sort(key=lambda x: x[1], reverse=True)
+
+        if not scores or scores[0][1] < self.CENTROID_SIMILARITY_FLOOR:
+            return None
+
+        # Margin check: reject ambiguous assignment
+        if len(scores) >= 2:
+            margin = scores[0][1] - scores[1][1]
+            if margin < self.EMBEDDING_MARGIN:
+                logger.debug(
+                    f"[Embedding] Ambiguous: top-2 margin {margin:.4f} "
+                    f"< {self.EMBEDDING_MARGIN} — skipping"
+                )
+                return None
+
+        return scores[0][0]
 
     # ─────────────────────────────────────────────────────────
     #  REFRESH SUMMARIES
