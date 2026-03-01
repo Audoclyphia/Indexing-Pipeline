@@ -14,7 +14,7 @@ class KG_tools:
     def get_all_nodes() -> Dict[str, Any]:
         try:
             kg = MCPTestConfig.get_knowledge_graph()
-            nodes = kg.get_all_nodes()
+            nodes = kg.get_all_nodes_uri()
             return {
                 "status": "pass",
                 "count": len(nodes),

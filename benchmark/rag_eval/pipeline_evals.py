@@ -38,7 +38,7 @@ from generation_metrics import GenerationMetricsEvaluator, aggregate_generation_
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent / "evals" / "datasets"))
-from dataset import data_samples
+from src_clustering_eval_dataset import data_samples
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

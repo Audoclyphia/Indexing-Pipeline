@@ -1,7 +1,8 @@
 import networkx as nx
 import community as community_louvain
 import json
-from typing import Dict, List, Tuple
+import numpy as np
+from typing import Dict, List, Tuple, Optional
 from collections import defaultdict
 from src.core.config import Settings
 from src.schemas.node import Node, NodeKind, SemanticSummary
@@ -37,6 +38,9 @@ class LouvainCommunityDetection:
         self.resolution = 1.0
         self.min_community_size = 3
         self.batch_size = 30
+
+        # ── In-memory node details cache (used when nodes aren't in KG yet) ──
+        self._node_cache: Dict[str, Dict] = {}
         
         # ── Build graph from nodes/relations if provided ──
         if nodes and relations:
@@ -51,7 +55,19 @@ class LouvainCommunityDetection:
         self.graph.clear()
         
         # Add all nodes with summaries
-        node_uris = {n.uri for n in nodes if n.summary}
+        nodes_with_summary = [n for n in nodes if n.summary]
+        node_uris = {n.uri for n in nodes_with_summary}
+
+        # Build in-memory cache so _fetch_node_details doesn't need the KG
+        self._node_cache = {
+            n.uri: {
+                "uri": n.uri,
+                "label": n.name,
+                "description": n.summary.purpose if n.summary else "N/A",
+                "type": str(n.kind),
+            }
+            for n in nodes_with_summary
+        }
         
         # Add nodes to graph
         for uri in node_uris:
@@ -245,6 +261,8 @@ class LouvainCommunityDetection:
         for comm_id, members in groups.items():
             community_uri = self._make_uri(comm_id)
 
+            centroid = self._compute_centroid(members)
+
             community_nodes.append(Node(
                 uri=community_uri,
                 name=f"Cluster_{comm_id}",
@@ -257,6 +275,7 @@ class LouvainCommunityDetection:
                 metadata={
                     "size": len(members),
                     "resolution": self.resolution,
+                    "centroid": centroid,
                 },
             ))
 
@@ -377,6 +396,10 @@ Communities:
     # ──────────────────────────────────────────────────────────
 
     def _fetch_node_details(self, uris: List[str]) -> List[Dict]:
+        # Use in-memory cache when nodes were passed directly (not yet in KG)
+        if self._node_cache:
+            return [self._node_cache[uri] for uri in uris if uri in self._node_cache]
+
         cypher = (
             "MATCH (n:KGNode) WHERE n.uri IN $uris "
             "RETURN n.uri AS uri, n.name AS label, "
@@ -387,6 +410,22 @@ Communities:
 
     def _make_uri(self, comm_id: int) -> str:
         return f"repo://{self.repo_id}#CLUSTER:{comm_id}"
+    
+    def _compute_centroid(self, member_uris: List[str]) -> Optional[List[float]]:
+        """Average embedding of all members to produce a cluster centroid."""
+        q = """
+        MATCH (n:KGNode)
+        WHERE n.uri IN $uris AND n.text_embedding IS NOT NULL
+        RETURN n.text_embedding AS emb
+        """
+        rows = self.kg.query(q, {"uris": member_uris})
+        if not rows:
+            return None
+
+        vectors = [np.array(r["emb"]) for r in rows]
+        centroid = np.mean(vectors, axis=0)
+        return centroid.tolist()
+
 
     def _print_summary(self):
         groups = defaultdict(list)

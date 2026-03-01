@@ -336,22 +336,35 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         self.kg.query(cypher, {"src": relation.src, "dst": relation.dst})
     
     
-    def get_all_nodes_uri(self, repo_name: str) -> List[str]:
-        cypher = """
-        MATCH (n:KGNode)
-        WHERE n.uri CONTAINS $repo_name
-        RETURN n.uri
-        """
+    def get_all_nodes_uri(self, repo_name: str = None) -> List[str]:
+        if repo_name:
+            cypher = """
+            MATCH (n:KGNode)
+            WHERE n.uri CONTAINS $repo_name
+            RETURN n.uri
+            """
+        else:
+            cypher = """
+            MATCH (n:KGNode)
+            RETURN n.uri
+            """
         rows = self.kg.query(cypher, {"repo_name": repo_name})
         return [row["n.uri"] for row in rows]
 
-    def get_all_nodes(self) -> List[str]:
-        cypher = """
-        MATCH (n:KGNode)
-        RETURN n.uri 
-        """
-        rows = self.kg.query(cypher) or []
-        return [row["n.uri"] for row in rows]
+    def get_all_nodes(self, repo_name: str = None) -> List[Node]:
+        if repo_name:
+            cypher = """
+            MATCH (n:KGNode)
+            WHERE n.uri CONTAINS $repo_name
+            RETURN properties(n) as node
+            """
+        else:
+            cypher = """
+            MATCH (n:KGNode)
+            RETURN properties(n) as node
+            """
+        rows = self.kg.query(cypher, {"repo_name": repo_name}) or []
+        return [self._props_to_node(row["node"]) for row in rows]
     
     def delete_file_and_contents(self, file_uri: str):
         """Delete a file node and all nodes it contains (via CONTAINS relationship)."""

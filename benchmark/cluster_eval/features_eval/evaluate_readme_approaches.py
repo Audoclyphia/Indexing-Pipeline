@@ -31,23 +31,23 @@ class ReadmeApproachEvaluator:
         }
         
         # 2. Directory-based grouping - load modules from KG
-        print("Running directory-based grouping...")
-        dir_grouping = DirectoryBasedGrouping(config=self.config)
-        dir_features = dir_grouping.generate_features(kg_service, top_k_per_dir=3)
-        results["directory_based"] = {
-            "num_features": len(dir_features),
-            "features": dir_features
-        }
+        # print("Running directory-based grouping...")
+        # dir_grouping = DirectoryBasedGrouping(config=self.config)
+        # dir_features = dir_grouping.generate_features(kg_service, top_k_per_dir=3)
+        # results["directory_based"] = {
+        #     "num_features": len(dir_features),
+        #     "features": dir_features
+        # }
         
         # 3. Flat list of important nodes
-        print("Running flat important nodes...")
-        flat_approach = FlatImportantNodes(config=self.config)
-        k = len(cluster_nodes) if cluster_nodes else 15
-        flat_features = flat_approach.generate_features(nodes, kg_service, k=k)
-        results["flat_important"] = {
-            "num_features": len(flat_features),
-            "features": flat_features
-        }
+        # print("Running flat important nodes...")
+        # flat_approach = FlatImportantNodes(config=self.config)
+        # k = len(cluster_nodes) if cluster_nodes else 15
+        # flat_features = flat_approach.generate_features(nodes, kg_service, k=k)
+        # results["flat_important"] = {
+        #     "num_features": len(flat_features),
+        #     "features": flat_features
+        # }
         
         return results
     
@@ -58,7 +58,7 @@ class ReadmeApproachEvaluator:
         results = kg_service.query(query)
         return [kg_service._props_to_node(row['props']) for row in results]
     
-    def export_results(self, results: Dict, output_path: str = "readme_comparison.json"):
+    def export_results(self, results: Dict, output_path: str = "clusters_details.json"):
         """Export comparison results to JSON."""
         with open(output_path, "w", encoding="utf-8") as f:
             json.dump(results, f, indent=2, ensure_ascii=False)

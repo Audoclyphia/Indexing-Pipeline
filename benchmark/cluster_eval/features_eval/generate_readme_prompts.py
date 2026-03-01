@@ -61,34 +61,34 @@ Output:
 def main():
     data = load_data(data_path)
     clustering_features = data['clustering']['features']
-    directory_features = data['directory_based']['features']
-    flat_features = data['flat_important']['features']
+    # directory_features = data['directory_based']['features']
+    # flat_features = data['flat_important']['features']
 
     clustering_prompt = build_prompt(clustering_features)
-    directory_prompt = build_prompt(directory_features)
-    flat_prompt = build_prompt(flat_features)
+    # directory_prompt = build_prompt(directory_features)
+    # flat_prompt = build_prompt(flat_features)
     
     config = Settings()
     llm = config.get_llm()
 
     print("Calling LLM for clustering prompt...")
     clustering_response = llm.call(clustering_prompt)
-    print("Calling LLM for directory-based prompt...")
-    directory_response = llm.call(directory_prompt)
-    print("Calling LLM for flat important prompt...")
-    flat_response = llm.call(flat_prompt)
+    # print("Calling LLM for directory-based prompt...")
+    # directory_response = llm.call(directory_prompt)
+    # print("Calling LLM for flat important prompt...")
+    # flat_response = llm.call(flat_prompt)
 
     with open('cluster_eval/features_eval/readme_features_clustering.txt', 'w', encoding='utf-8') as f:
         f.write(clustering_response)
-    with open('cluster_eval/features_eval/readme_features_directory_based.txt', 'w', encoding='utf-8') as f:
-        f.write(directory_response)
-    with open('cluster_eval/features_eval/readme_features_flat_important.txt', 'w', encoding='utf-8') as f:
-        f.write(flat_response)
+    # with open('cluster_eval/features_eval/readme_features_directory_based.txt', 'w', encoding='utf-8') as f:
+    #     f.write(directory_response)
+    # with open('cluster_eval/features_eval/readme_features_flat_important.txt', 'w', encoding='utf-8') as f:
+    #     f.write(flat_response)
 
     print('LLM responses saved:')
     print('readme_features_clustering.txt')
-    print('readme_features_directory_based.txt')
-    print('readme_features_flat_important.txt')
+    # print('readme_features_directory_based.txt')
+    # print('readme_features_flat_important.txt')
 
 if __name__ == '__main__':
     main()

@@ -27,7 +27,7 @@ from src.components.semantic_engine.smart_batch_generator import SmartBatchSeman
 from src.components.graph_writer.writer import Writer
 
 from src.components.clustering.strategy import ClusteringStrategy
-from src.components.community_detection.louvain import LouvainCommunityDetection
+from src.components.community_detection.updater import CommunityDetectionStrategy
 
 # Observability
 # from src.core.observability import benchmark, collector, node_count, cluster_count
@@ -262,11 +262,14 @@ class Orchestrator:
             ))
 
     def generate_communities(self):
-        detector = LouvainCommunityDetection(self.settings, self.nodes, self.relations)
-        detector.detect()
-        self.clusters, relations = detector.build_community_nodes(top_k=20)
+        strategy = CommunityDetectionStrategy(self.settings)
+        self.clusters, cluster_relations = strategy.process_communities(
+            self.nodes, self.relations
+        )
+        for node in self.clusters:
+            node.text_embedding = self.embedder.embed_text(node)
         self.nodes.extend(self.clusters)
-        self.relations.extend(relations)
+        self.relations.extend(cluster_relations)
             
             
     def kg_write(self):
