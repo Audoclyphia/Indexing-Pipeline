@@ -1,5 +1,6 @@
 from src.services.reranker.base import RerankerBase
 import os
+import torch
 from sentence_transformers import CrossEncoder
 from src.schemas.node import Node
 from typing import List, Tuple
@@ -14,20 +15,20 @@ _MAX_PASSAGE_CHARS = 1024
 class CrossEncoderReranker(RerankerBase):
     def __init__(self, model_name: str = None):
         self.model_name = os.getenv("RERANKER_MODEL_NAME", model_name or "BAAI/bge-reranker-v2-m3")
-        self.model = CrossEncoder(self.model_name)
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.model = CrossEncoder(self.model_name, device=device)
         # self.model = FlagLLMReranker(self.model_name, use_fb16=True)
 
     def rerank(self, query, candidates: List[Node], top_n=5, threshold: float = None) -> List[Tuple[Node, float]]:
         """Rerank candidates based on relevance to the query."""
         if not candidates:
             return []
-        
-        pairs = []
-        for candidate in candidates:
-            passage = self._node_to_passage(candidate)
-            pairs.append((query, passage))
 
-        scores = self.model.predict(pairs)
+        pairs = [(query, self._node_to_passage(candidate)) for candidate in candidates]
+
+        # Use a larger batch size for faster inference
+        batch_size = 32 if len(pairs) > 16 else 8
+        scores = self.model.predict(pairs, batch_size=batch_size)
 
         scored_candidates = list(zip(candidates, scores))
         scored_candidates.sort(key=lambda x: x[1], reverse=True)
