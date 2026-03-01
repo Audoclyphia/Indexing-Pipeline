@@ -147,6 +147,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             # Embeddings
             "code_embedding": node.code_embedding,
             "text_embedding": node.text_embedding,
+            "graph_embedding": node.graph_embedding,
             "centroid": node.centroid,
 
             # Metadata as JSON
@@ -192,6 +193,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             summary=summary,
             code_embedding=props.get("code_embedding"),
             text_embedding=props.get("text_embedding"),
+            graph_embedding=props.get("graph_embedding"),
             centroid=props.get("centroid"),
             metadata=metadata,
         )
@@ -231,6 +233,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
 
           n.code_embedding = $code_embedding,
           n.text_embedding = $text_embedding,
+          n.graph_embedding = $graph_embedding,
           n.centroid = $centroid,
 
           n.metadata_json = $metadata_json

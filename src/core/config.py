@@ -62,7 +62,7 @@ class Settings(BaseSettings):
     _code_embed_model: Optional["EmbeddingBase"] = None
     
     # Configuration
-    supported_languages: dict = {"python": ["py"], "java": ["java"], "javascript": ["js", "jsx", "mjs", "cjs"]}
+    supported_languages: dict = {"python": ["py"], "java": ["java"], "javascript": ["js", "jsx", "mjs", "cjs"], "html": ["html"]}
     dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml", "pom.xml"]
     irrelevant_directories: list = ["__pycache__", ".venv", "venv", ".git"]
 

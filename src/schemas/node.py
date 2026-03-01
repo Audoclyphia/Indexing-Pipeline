@@ -79,6 +79,12 @@ class Node(BaseModel):
         repr=False
     )
     
+    graph_embedding: Optional[List[float]] = Field(
+        None,
+        description="Graph-aware embedding via GraphSAGE combining text_embedding with neighborhood structure",
+        repr=False
+    )
+    
     # Cluster centroid (only for CLUSTER nodes)
     centroid: Optional[List[float]] = Field(
         None,

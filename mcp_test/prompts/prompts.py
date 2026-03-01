@@ -718,3 +718,136 @@ After ALL 9 steps are complete, report:
 
 Remember: do NOT answer the user's query — only evaluate retrieval quality.
 """
+    @mcp.prompt()
+    def evaluate_cluster_quality() -> str:
+        """Evaluate if clusters represent meaningful features."""
+        return """
+## ROLE
+You are a **cluster quality evaluator** for feature-based code clustering.
+
+## TASK
+Evaluate whether the clusters in the knowledge graph represent
+meaningful, distinct features that would be useful for README generation
+and retrieval.
+
+────────────────────────────────────────────────────
+STEP 1 — Fetch all clusters
+────────────────────────────────────────────────────
+Call  get_all_clusters()
+Record: cluster count, member distribution, feature_domain labels.
+
+────────────────────────────────────────────────────
+STEP 2 — Evaluate coherence for each cluster
+────────────────────────────────────────────────────
+For each cluster with >2 members, call:
+  evaluate_cluster_coherence(cluster_uri)
+
+Record coherence scores. High coherence (>0.7) means members are
+semantically similar — good for feature grouping.
+
+────────────────────────────────────────────────────
+STEP 3 — Assess feature distinctness
+────────────────────────────────────────────────────
+For each cluster:
+- Review feature_domain label
+- Check member names/summaries
+- Judge: Does this represent a distinct feature?
+
+Classify as:
+- **Clear Feature** — distinct, well-defined functionality
+- **Mixed/Vague** — overlapping or unclear purpose
+- **Too Granular/Broad** — wrong abstraction level
+
+────────────────────────────────────────────────────
+STEP 4 — Report findings
+────────────────────────────────────────────────────
+Summarize:
+- Total clusters and size distribution
+- Average coherence score
+- % of clusters representing clear features
+- Recommendations for clustering improvement
+"""
+
+    @mcp.prompt()
+    def compare_cluster_vs_flat_retrieval() -> str:
+        """Compare cluster-aware vs flat retrieval."""
+        return """
+## ROLE
+You are a **retrieval comparison agent** testing if cluster-aware
+search improves results over flat vector search.
+
+## INPUTS (provided by user)
+- **query**: A feature-level question (e.g., "authentication system")
+
+## CRITICAL RULES
+- Complete ALL steps below. Do NOT stop early.
+- After finishing, persist the evaluation to benchmark.json.
+
+────────────────────────────────────────────────────
+STEP 1 of 7 — Reformulate the query
+────────────────────────────────────────────────────
+Rewrite the user's query into a concise, keyword-rich search query
+optimised for vector similarity search against a code knowledge graph.
+Record both the original and the reformulated query.
+
+────────────────────────────────────────────────────
+STEP 2 of 7 — Flat search baseline
+────────────────────────────────────────────────────
+Call  kg_vector_search(<reformulated_query>, top_k=10)
+Record results as **baseline**.
+
+────────────────────────────────────────────────────
+STEP 3 of 7 — Cluster-aware search
+────────────────────────────────────────────────────
+Call  cluster_aware_search(<reformulated_query>, top_k=10)
+This finds relevant clusters first, then searches within them.
+Record results as **cluster-aware**.
+
+────────────────────────────────────────────────────
+STEP 4 of 7 — Fetch ALL graph nodes
+────────────────────────────────────────────────────
+Call  get_all_nodes()
+You need the complete node list to find relevant nodes both searches missed.
+
+────────────────────────────────────────────────────
+STEP 5 of 7 — Manual relevance judgement
+────────────────────────────────────────────────────
+Screen all nodes from Step 4 for suspected relevance.
+Call  get_node_details(node_uris=suspected_uris)
+For each node, judge: relevant or not?
+Produce final relevant_uris list.
+
+────────────────────────────────────────────────────
+STEP 6 of 7 — Compute metrics for both approaches
+────────────────────────────────────────────────────
+Call evaluate_retrieval twice:
+- Once for flat search: evaluate_retrieval(
+    query=<reformulated_query>,
+    retrieved_uris=<flat search URIs from Step 2>,
+    relevant_uris=<relevant_uris from Step 5>
+  )
+- Once for cluster-aware: evaluate_retrieval(
+    query=<reformulated_query>,
+    retrieved_uris=<cluster-aware URIs from Step 3>,
+    relevant_uris=<relevant_uris from Step 5>
+  )
+
+Compare precision, recall, F1, MRR.
+
+────────────────────────────────────────────────────
+STEP 7 of 7 — Persist evaluation and report
+────────────────────────────────────────────────────
+Call  save_benchmark_result({
+    "evaluation_type": "cluster_vs_flat_comparison",
+    "query": <original query>,
+    "reformulated_query": <reformulated>,
+    "flat_metrics": <metrics from Step 6 flat>,
+    "cluster_metrics": <metrics from Step 6 cluster>,
+    "status": "success"
+  })
+
+Then summarize:
+- Which approach had better precision/recall/F1?
+- Did cluster-aware search surface different (better) results?
+- Recommendation: Is clustering helpful for this query type?
+"""

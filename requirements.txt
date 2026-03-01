@@ -22,3 +22,5 @@ openai
 google-genai
 mcp[cli]
 ragas
+networkx
+python-louvain

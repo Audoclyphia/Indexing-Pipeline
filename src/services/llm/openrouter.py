@@ -120,7 +120,7 @@ class OpenRouter(LLMBase):
             if error:
                 self._accumulated_stats["errors"].append(error)
 
-    def flush_stats(self) -> Dict[str, Any]:
+    def flush_stats(self, files, nodes, relations) -> Dict[str, Any]:
         stats = self._accumulated_stats
         if stats["call_count"] == 0:
             return stats
@@ -135,6 +135,9 @@ class OpenRouter(LLMBase):
             "call_count": stats["call_count"],
             "success_count": stats["success_count"],
             "failure_count": stats["failure_count"],
+            "files": files,
+            "nodes": nodes,
+            "relations": relations
         }
 
         if stats["errors"]:

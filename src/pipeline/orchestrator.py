@@ -27,9 +27,10 @@ from src.components.semantic_engine.smart_batch_generator import SmartBatchSeman
 from src.components.graph_writer.writer import Writer
 
 from src.components.clustering.strategy import ClusteringStrategy
+from src.components.community_detection.louvain import LouvainCommunityDetection
 
 # Observability
-from src.core.observability import benchmark, collector, node_count, cluster_count
+# from src.core.observability import benchmark, collector, node_count, cluster_count
 import time
 
 # Configure logging
@@ -93,7 +94,8 @@ class Orchestrator:
 
         # phase 6: generate clusters
         logger.info(f"Generating clusters..")
-        self.generate_clusters()
+        # self.generate_clusters()
+        self.generate_communities()
         logger.info(f"Generated {len(self.clusters)} clusters.")
 
         # phase 7: store nodes and relations to knowledge graph
@@ -108,7 +110,7 @@ class Orchestrator:
         """Flush accumulated LLM token stats to log file."""
         llm = self.settings.get_llm()
         if hasattr(llm, 'flush_stats'):
-            stats = llm.flush_stats()
+            stats = llm.flush_stats(files=len(self.code_files), nodes=len(self.nodes), relations=len(self.relations))
             if stats.get("call_count", 0) > 0:
                 logger.info(f"LLM Stats - Calls: {stats['call_count']}, Total Tokens: {stats['total_tokens']}, Total Latency: {stats['latency_ms']}ms")
         
@@ -258,6 +260,13 @@ class Orchestrator:
                 dst=node.uri,
                 type="CONTAINS"
             ))
+
+    def generate_communities(self):
+        detector = LouvainCommunityDetection(self.settings, self.nodes, self.relations)
+        detector.detect()
+        self.clusters, relations = detector.build_community_nodes(top_k=20)
+        self.nodes.extend(self.clusters)
+        self.relations.extend(relations)
             
             
     def kg_write(self):

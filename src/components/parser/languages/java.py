@@ -36,6 +36,7 @@ class JavaParser(ParserBase):
 
             nodes: List[Node] = []
             relations: List[Relation] = []
+            field_types: Dict[str, str] = {}
             
             # Create Root File Node
             file_uri = self._make_stable_uri(file_path=file_path, kind="FILE", name=name)
@@ -158,13 +159,34 @@ class JavaParser(ParserBase):
                             ))
                             local_scope[c_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
+                    elif child.type == "field_declaration":
+                        type_node = child.child_by_field_name("type")
+                        if not type_node:
+                            continue
+                        # Get base type (strip generics, e.g., List<String> → List)
+                        type_text = get_text(type_node)
+                        base_type = type_text.split('<')[0].strip()
+
+                        # Skip primitives – they don't produce useful relations
+                        if base_type in {'int', 'boolean', 'byte', 'char', 'short',
+                                        'float', 'double', 'long', 'void'}:
+                            continue
+
+                        # Find all variable declarators (there may be several)
+                        for grandchild in child.children:
+                            if grandchild.type == "variable_declarator":
+                                name_node = grandchild.child_by_field_name("name")
+                                if name_node:
+                                    field_name = get_text(name_node)
+                                    field_types[field_name] = base_type
+
 
                     discover_nodes(child, current_uri, current_name)
 
             discover_nodes(tree.root_node, file_uri, "")
 
             # --- Pass 2: Logic & Dependency Extraction ---
-            unclear_relations, extra_relations = self._extract_logic_relations(tree.root_node, file_uri, get_text, name, local_scope)
+            unclear_relations, extra_relations = self._extract_logic_relations(tree.root_node, file_uri, get_text, name, local_scope, field_types)
             
             relations.extend(extra_relations)
             
@@ -174,7 +196,7 @@ class JavaParser(ParserBase):
             print(f"Error: {e}")
             pass
 
-    def _extract_logic_relations(self, root_node, file_uri, get_text, file_name, scope):
+    def _extract_logic_relations(self, root_node, file_uri, get_text, file_name, scope, field_types):
         stack = [(root_node, file_uri)]
         realname_import = {}  # alias -> (real_name, module_dist)
         relation_mapping = []
@@ -328,6 +350,31 @@ class JavaParser(ParserBase):
                                 )
                             elif base_obj in scope:
                                 relations.append(Relation(src=context_uri, dst=scope.get(base_obj), type="USES"))
+                            
+                            elif base_obj in field_types:
+                                type_name = field_types[base_obj]
+                                if type_name in realname_import:
+                                    real_name, dist = realname_import[type_name]
+                                    relation_mapping.append(
+                                        UnClearRelation(src=context_uri, node_name=real_name,
+                                                        dist=dist, type="USES"))
+                                elif type_name in scope:
+                                    relations.append(
+                                        Relation(src=context_uri, dst=scope[type_name],
+                                                type="USES"))
+                                else:
+                                    # Assume same package as current file
+                                    package = '.'.join(file_path.split('/')[:-1]).replace('/', '.')
+                                    relation_mapping.append(
+                                        UnClearRelation(src=context_uri, node_name=type_name,
+                                                        dist=package, type="USES"))
+                            else:
+                                # No resolution found – create unclear relation with base_obj
+                                package = '.'.join(file_path.split('/')[:-1]).replace('/', '.')
+                                relation_mapping.append(
+                                    UnClearRelation(src=context_uri, node_name=base_obj,
+                                                    dist=package, type="USES"))
+
                         else:
                             # Direct method call - check local scope
                             if method_name in scope:

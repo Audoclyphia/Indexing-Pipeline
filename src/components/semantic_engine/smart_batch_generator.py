@@ -178,7 +178,7 @@ Rules:
 - Each value must contain:
   - purpose (string)
   - feature_domain (string - the high-level user-facing feature this code contributes to (e.g., 'Authentication', 'Payment Processing', 'Data Export')) 
-- Use null if unknown
+- Use empty string "" if unknown
 - Do NOT add or remove keys
 
 Input:
@@ -215,8 +215,8 @@ Input:
                 continue
             node = nodes[idx_int]
             results[node.uri] = SemanticSummary(
-                purpose=summary.get("purpose", ""),
-                feature_domain=summary.get("feature_domain", ""),
+                purpose=summary.get("purpose") or "",
+                feature_domain=summary.get("feature_domain") or "",
                 # side_effects=summary.get("side_effects"),
                 # complexity_score=summary.get("complexity_score"),
                 # technical_tags=[],
