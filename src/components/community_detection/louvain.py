@@ -1,7 +1,7 @@
 import networkx as nx
 import community as community_louvain
 import json
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Optional
 from collections import defaultdict
 from src.core.config import Settings
 from src.schemas.node import Node, NodeKind, SemanticSummary
@@ -245,6 +245,8 @@ class LouvainCommunityDetection:
         for comm_id, members in groups.items():
             community_uri = self._make_uri(comm_id)
 
+            centroid = self._compute_centroid(members)
+
             community_nodes.append(Node(
                 uri=community_uri,
                 name=f"Cluster_{comm_id}",
@@ -257,6 +259,7 @@ class LouvainCommunityDetection:
                 metadata={
                     "size": len(members),
                     "resolution": self.resolution,
+                    "centroid": centroid,
                 },
             ))
 
@@ -387,6 +390,22 @@ Communities:
 
     def _make_uri(self, comm_id: int) -> str:
         return f"repo://{self.repo_id}#CLUSTER:{comm_id}"
+    
+    def _compute_centroid(self, member_uris: List[str]) -> Optional[List[float]]:
+        """Average embedding of all members to produce a cluster centroid."""
+        q = """
+        MATCH (n:KGNode)
+        WHERE n.uri IN $uris AND n.text_embedding IS NOT NULL
+        RETURN n.text_embedding AS emb
+        """
+        rows = self.kg.query(q, {"uris": member_uris})
+        if not rows:
+            return None
+
+        vectors = [np.array(r["emb"]) for r in rows]
+        centroid = np.mean(vectors, axis=0)
+        return centroid.tolist()
+
 
     def _print_summary(self):
         groups = defaultdict(list)
