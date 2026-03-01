@@ -90,8 +90,8 @@ Now produce the JSON output.
         for idx, summary in parsed.items():
             node = nodes[int(idx)]
             results[node.uri] = SemanticSummary(
-                purpose=summary.get("purpose", ""),
-                feature_domain=summary.get("feature_domain", ""),
+                purpose=summary.get("purpose") or "",
+                feature_domain=summary.get("feature_domain") or "",
                 # side_effects=summary.get("side_effects"),
                 # complexity_score=summary.get("complexity_score"),
                 # technical_tags=[],

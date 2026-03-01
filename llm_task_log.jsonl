@@ -1,0 +1,1 @@
+{"ts": 1771973459.2319574, "models_used": ["xiaomi/mimo-v2-flash"], "prompt_tokens": 15415, "completion_tokens": 1175, "total_tokens": 16590, "total_latency_ms": 143343, "call_count": 3, "success_count": 3, "failure_count": 0, "files": 13, "nodes": 48, "relations": 61}

@@ -31,19 +31,8 @@ def main():
     detector = LouvainCommunityDetection(config)
 
     # ── Initial run ──
-    detector.detect_communities()
-
-    # ── Explore hierarchy ──
-    depth = detector.get_hierarchy_depth()
-    print(f"Dendrogram has {depth} levels")
-
-    for level in range(depth):
-        partition = detector.get_communities_at_level(level)
-        n_comms = len(set(partition.values()))
-        print(f"  Level {level}: {n_comms} communities")
-
-    # ── Write hierarchical communities to KG ──
-    nodes, relations = detector.create_hierarchical_community_nodes(top_k=10)
+    detector.detect()
+    nodes, relations = detector.build_community_nodes(top_k=20)
 
     writer = Writer(config)
     writer.add_nodes(nodes)

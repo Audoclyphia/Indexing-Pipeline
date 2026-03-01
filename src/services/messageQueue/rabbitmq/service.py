@@ -16,6 +16,7 @@ from typing import Callable, Optional, Dict, Any
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from contextlib import contextmanager
+import json
 
 from google.protobuf.message import DecodeError
 
@@ -379,6 +380,11 @@ class RabbitMQService:
             
             # Execute the handler (indexing/enrichment logic)
             result = handler(task)
+            try:
+                pretty = json.dumps(result, default=lambda o: o.name if hasattr(o, "name") else str(o), indent=2)
+            except Exception:
+                pretty = str(result)
+            logger.info(f"🔎 Handler result:\n{pretty}")
             
             if result and result.get('status') == TaskStatus.COMPLETED:
                 # IMPORTANT: Forward the WRAPPER to generation queue for Multi-Agents service
