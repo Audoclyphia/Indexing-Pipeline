@@ -1,17 +1,17 @@
 import json
 import os
 from datetime import datetime
-from typing import Any, Dict, Optional, List
+from typing import Any, Dict, Optional, List, Tuple
 
 from mcp_test.config import MCPTestConfig
 from mcp_test.fixtures.factory import NodeFactory
+from src.schemas.node import Node, NodeKind, SemanticSummary
 
 # Default benchmark file path
 BENCHMARK_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "benchmark.json")
 
 class KG_tools:
     def get_all_nodes() -> Dict[str, Any]:
-        """Fetch all nodes in the knowledge graph."""
         try:
             kg = MCPTestConfig.get_knowledge_graph()
             nodes = kg.get_all_nodes_uri()
@@ -24,13 +24,6 @@ class KG_tools:
             return {"status": "fail", "error": str(e)}    
     
     def get_node_details(node_uris: List[str]) -> Dict[str, Any]:
-        """
-        Fetch full details of one or more nodes by their URIs.
-        Returns each node's name, kind, file_path, summary (purpose + feature_domain).
-        
-        Args:
-            node_uris: A list of URIs of the nodes to retrieve.
-        """
         try:
             kg = MCPTestConfig.get_knowledge_graph()
             result = kg.kg.query(
@@ -70,13 +63,6 @@ class KG_tools:
             return {"status": "fail", "error": str(e)}
     
     def get_node_code_details(node_uris: List[str]) -> Dict[str, Any]:
-        """
-        Fetch full details of one or more nodes by their URIs.
-        Returns each node's name, kind, file_path, code snippet.
-        
-        Args:
-            node_uris: A list of URIs of the nodes to retrieve.
-        """
         try:
             kg = MCPTestConfig.get_knowledge_graph()
             result = kg.kg.query(
@@ -114,10 +100,6 @@ class KG_tools:
             return {"status": "fail", "error": str(e)}
     
     def kg_vector_search(query_text: str, top_k: int = 5) -> Dict[str, Any]:
-        """
-        Vector similarity search against kg_text_embedding_vector_idx.
-        Tests: Neo4j vector index created by _create_vector_index().
-        """
         try:
             model = MCPTestConfig.get_embedding_model()
             vector = model.encode(query_text) 
@@ -145,14 +127,6 @@ class KG_tools:
             return {"status": "fail", "error": str(e)}
     
     def kg_code_vector_search(query_code: str, top_k: int = 5) -> Dict[str, Any]:
-        """
-        Vector similarity search against kg_code_embedding_vector_idx using the code embedding model.
-        Use this for code-related queries where you want to match against raw code embeddings.
-
-        Args:
-            query_code: The code snippet or code-related query to search for.
-            top_k: Number of top results to return (default 5).
-        """
         try:
             code_model = MCPTestConfig.get_code_embed_model()
             vector = code_model.encode(query_code)
@@ -188,14 +162,6 @@ class KG_tools:
             return {"status": "fail", "error": str(e)}
     
     def evaluate_retrieval(query: str, retrieved_uris: List[str], relevant_uris: List[str]) -> Dict[str, Any]:
-        """
-        Evaluate retrieval quality using precision, recall, and MRR.
-        
-        Args:
-            query: The original query
-            retrieved_uris: List of URIs returned by search (in order)
-            relevant_uris: List of URIs that are actually relevant (ground truth)
-        """
         retrieved = set(retrieved_uris)
         relevant = set(relevant_uris)
         
@@ -235,13 +201,6 @@ class KG_tools:
         }
     
     def get_related_nodes(node_uri: str, relation_type: str = None) -> Dict[str, Any]:
-        """
-        Get nodes related to a given node via graph relationships.
-        
-        Args:
-            node_uri: The URI of the node to find relations for
-            relation_type: Optional specific relation type (CONTAINS, USES, DEPENDS, INHERITS, BELONGS_TO, IMPLEMENTS)
-        """
         try:
             kg = MCPTestConfig.get_knowledge_graph()
             related = kg.get_all_related_nodes(node_uri, relation_type)
@@ -265,14 +224,6 @@ class KG_tools:
             return {"status": "fail", "error": str(e)}
     
     def save_code_benchmark_result(query: str, metrics: Dict[str, Any], file_path: str = None) -> Dict[str, Any]:
-        """
-        Append a lightweight code benchmark result (query + metrics only) to code_benchmark.json.
-
-        Args:
-            query: The code query that was benchmarked.
-            metrics: The evaluation metrics dict (precision, recall, f1, mrr, precision_at_k, etc.).
-            file_path: Optional custom file path (defaults to code_benchmark.json in project root).
-        """
         try:
             default_file = os.path.join(
                 os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
@@ -313,20 +264,6 @@ class KG_tools:
             return {"status": "fail", "error": str(e)}
     
     def save_benchmark_result(benchmark_data: Dict[str, Any], file_path: str = None) -> Dict[str, Any]:
-        """
-        Append a benchmark result to the benchmark.json file.
-        
-        Args:
-            benchmark_data: The benchmark result JSON structure containing:
-                - query: The search query
-                - timestamp: ISO format timestamp (auto-generated if not provided)
-                - search_results: List of retrieved nodes with scores
-                - related_nodes: List of actual related nodes
-                - evaluation_metrics: Precision, recall, F1, MRR, etc.
-                - status: success/partial/failed
-                - notes: Optional observations
-            file_path: Optional custom file path (defaults to benchmark.json in project root)
-        """
         try:
             target_file = file_path or BENCHMARK_FILE
             
@@ -363,41 +300,185 @@ class KG_tools:
             }
         except Exception as e:
             return {"status": "fail", "error": str(e)}
+        
+    def rerank_nodes(query: str, candidate_uris: List[str], top_n: int = 5) -> Dict[str, Any]:
+        try:
+            reranker = MCPTestConfig.get_reranker()
+            kg = MCPTestConfig.get_knowledge_graph()
+            result = kg.kg.query(
+                    """
+                    MATCH (n) WHERE n.uri IN $uris
+                    RETURN n.uri AS uri, n.name AS name, n.kind AS kind,
+                           n.file_path AS file_path,
+                           n.summary_purpose AS summary_purpose,
+                           n.summary_feature_domain AS summary_feature_domain,
+                           n.code_snippet AS code_snippet
+                    """,
+                    params={"uris": candidate_uris},
+                )
+            if not result:
+                return {"status": "fail", "error": f"No nodes found for the provided URIs"}
+
+            candidates = []
+            skipped = []
+            for r in result:
+                # Skip nodes with missing required fields
+                kind_val = r.get("kind") or r["kind"]
+                if not kind_val or kind_val not in [e.value for e in NodeKind]:
+                    skipped.append({"uri": r["uri"], "reason": f"invalid or missing kind: {kind_val}"})
+                    continue
+
+                summary = SemanticSummary(
+                    purpose=r["summary_purpose"] or "",
+                    feature_domain=r["summary_feature_domain"] or "",
+                )
+                node = Node(
+                    uri=r["uri"],
+                    name=r["name"],
+                    kind=kind_val,
+                    file_path=r["file_path"] or "",
+                    code_snippet=r["code_snippet"],
+                    summary=summary,
+                )
+                candidates.append(node)
+
+            if not candidates:
+                return {"status": "fail", "error": "No valid candidates after filtering", "skipped": skipped}
+
+            ranked = reranker.rerank(query, candidates, top_n=top_n)
+
+            response = {
+                "status": "pass",
+                "query": query,
+                "count": len(ranked),
+                "results": [
+                    {
+                        "uri": node.uri,
+                        "name": node.name,
+                        "kind": node.kind.value if hasattr(node.kind, 'value') else str(node.kind),
+                        "file_path": node.file_path,
+                        "score": round(float(score), 4),
+                        "summary_purpose": node.summary.purpose if node.summary else None,
+                    }
+                    for node, score in ranked
+                ],
+            }
+            if skipped:
+                response["skipped_nodes"] = skipped
+            return response
+        except Exception as e:
+            return {"status": "fail", "error": str(e)}
+
 
 def register(mcp):
 
     @mcp.tool()
     def get_all_nodes() -> Dict[str, Any]:
+        """Fetch all nodes in the knowledge graph."""
         return KG_tools.get_all_nodes()
 
     @mcp.tool()
     def get_node_details(node_uris: List[str]) -> Dict[str, Any]:
+        """
+        Fetch full details of one or more nodes by their URIs.
+        Returns each node's name, kind, file_path, summary (purpose + feature_domain).
+        
+        Args:
+            node_uris: A list of URIs of the nodes to retrieve.
+        """
         return KG_tools.get_node_details(node_uris)
 
     @mcp.tool()
     def get_node_code_details(node_uris: List[str]) -> Dict[str, Any]:
+        """
+        Fetch full details of one or more nodes by their URIs.
+        Returns each node's name, kind, file_path, code snippet.
+        
+        Args:
+            node_uris: A list of URIs of the nodes to retrieve.
+        """
         return KG_tools.get_node_code_details(node_uris)
 
     @mcp.tool()
     def kg_vector_search(query_text: str, top_k: int = 5) -> Dict[str, Any]:
+        """
+        Vector similarity search against kg_text_embedding_vector_idx.
+        Tests: Neo4j vector index created by _create_vector_index().
+        """
         return KG_tools.kg_vector_search(query_text, top_k)
         
     @mcp.tool()
     def kg_code_vector_search(query_code: str, top_k: int = 5) -> Dict[str, Any]:
+        """
+        Vector similarity search against kg_code_embedding_vector_idx using the code embedding model.
+        Use this for code-related queries where you want to match against raw code embeddings.
+
+        Args:
+            query_code: The code snippet or code-related query to search for.
+            top_k: Number of top results to return (default 5).
+        """
         return KG_tools.kg_code_vector_search(query_code, top_k)
 
     @mcp.tool()
     def evaluate_retrieval(query: str, retrieved_uris: List[str], relevant_uris: List[str]) -> Dict[str, Any]:
+        """
+        Evaluate retrieval quality using precision, recall, and MRR.
+        
+        Args:
+            query: The original query
+            retrieved_uris: List of URIs returned by search (in order)
+            relevant_uris: List of URIs that are actually relevant (ground truth)
+        """
         return KG_tools.evaluate_retrieval(query, retrieved_uris, relevant_uris)
 
     @mcp.tool()
     def get_related_nodes(node_uri: str, relation_type: str = None) -> Dict[str, Any]:
+        """
+        Get nodes related to a given node via graph relationships.
+        
+        Args:
+            node_uri: The URI of the node to find relations for
+            relation_type: Optional specific relation type (CONTAINS, USES, DEPENDS, INHERITS, BELONGS_TO, IMPLEMENTS)
+        """
         return KG_tools.get_related_nodes(node_uri, relation_type)
 
     @mcp.tool()
     def save_code_benchmark_result(query: str, metrics: Dict[str, Any], file_path: str = None) -> Dict[str, Any]:
+        """
+        Append a lightweight code benchmark result (query + metrics only) to code_benchmark.json.
+
+        Args:
+            query: The code query that was benchmarked.
+            metrics: The evaluation metrics dict (precision, recall, f1, mrr, precision_at_k, etc.).
+            file_path: Optional custom file path (defaults to code_benchmark.json in project root).
+        """
         return KG_tools.save_code_benchmark_result(query, metrics, file_path)
 
     @mcp.tool()
     def save_benchmark_result(benchmark_data: Dict[str, Any], file_path: str = None) -> Dict[str, Any]:
+        """
+        Append a benchmark result to the benchmark.json file.
+        
+        Args:
+            benchmark_data: The benchmark result JSON structure containing:
+                - query: The search query
+                - timestamp: ISO format timestamp (auto-generated if not provided)
+                - search_results: List of retrieved nodes with scores
+                - related_nodes: List of actual related nodes
+                - evaluation_metrics: Precision, recall, F1, MRR, etc.
+                - status: success/partial/failed
+                - notes: Optional observations
+            file_path: Optional custom file path (defaults to benchmark.json in project root)
+        """
         return KG_tools.save_benchmark_result(benchmark_data, file_path)
+
+    @mcp.tool()
+    def rerank_nodes(query: str, candidate_uris: List[str], top_n: int = 5) -> Dict[str, Any]:
+        """Rerank a list of candidate nodes based on their relevance to the query using the CrossEncoderReranker.
+
+        Args:
+            query: The search query to rerank against.
+            candidate_uris: List of node URIs to rerank.
+            top_n: Number of top results to return (default 5).
+        """
+        return KG_tools.rerank_nodes(query, candidate_uris, top_n)
