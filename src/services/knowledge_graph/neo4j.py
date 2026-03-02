@@ -389,3 +389,18 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
 
     def query(self, cypher: str, params: Dict[str, Any] = None):
         return self.kg.query(cypher, params)
+
+    def get_all_relations(self, repo_name = None) -> List[Relation]:
+        if repo_name:
+            cypher = """
+            MATCH (a:KGNode)-[r]->(b:KGNode)
+            WHERE a.uri CONTAINS $repo_name AND b.uri CONTAINS $repo_name
+            RETURN a.uri AS src, type(r) AS type, b.uri AS dst
+            """
+        else:
+            cypher = """
+            MATCH (a:KGNode)-[r]->(b:KGNode)
+            RETURN a.uri AS src, type(r) AS type, b.uri AS dst
+            """
+        rows = self.kg.query(cypher, {"repo_name": repo_name}) or []
+        return [Relation(src=row["src"], type=row["type"], dst=row["dst"]) for row in rows]

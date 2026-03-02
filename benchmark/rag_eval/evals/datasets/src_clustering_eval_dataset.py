@@ -8,16 +8,16 @@ Each sample is chosen to exercise a distinct feature cluster so that
 recall/precision differences between algorithms are clearly visible.
 
 Coverage map (question → primary cluster(s)):
-  Q1  → Cluster_3  (HDBSCAN / UMAP clustering strategy)
-  Q2  → Cluster_2  (multi-language AST parsing engine)
-  Q3  → Cluster_4  (smart-batch LLM semantic summarisation)
-  Q4  → Cluster_15 (pipeline orchestration)
-  Q5  → Cluster_10 (standalone GraphSAGE embedding enhancer)
-  Q6  → Cluster_0  (benchmarking & observability)
+  Q1  → Cluster_5 + Cluster_6  (clustering strategy + HDBSCAN/UMAP implementation)
+  Q2  → Cluster_25 + Cluster_26 + Cluster_27 + Cluster_28 (multi-language AST parsing engine)
+  Q3  → Cluster_22 (smart-batch LLM semantic summarisation)
+  Q4  → Cluster_30 (pipeline orchestration)
+  Q5  → Cluster_19 + Cluster_20 (GraphSAGE model + embedding enhancer pipeline)
+  Q6  → Cluster_2 + Cluster_3  (benchmarking framework + observability)
   Q7  → Cluster_13 (RabbitMQ messaging & worker)
-  Q8  → Cluster_8  (Louvain community detection)
-  Q9  → Cluster_21 + Cluster_14 (KG abstract interface + Neo4j implementation)
-  Q10 → Cluster_9  (protobuf ↔ domain-object mapper)
+  Q8  → Cluster_7  (Louvain community detection)
+  Q9  → Cluster_0 + Cluster_1 + Cluster_29 + Cluster_31 (KG interface + Neo4j implementation)
+  Q10 → Cluster_17 + Cluster_21 + Cluster_23 + Cluster_24 (protobuf ↔ domain-object mappers)
 """
 
 data_samples = [
@@ -46,8 +46,9 @@ data_samples = [
             "repo://AbanobEssam19/test/src/components/clustering/assigner.py#CLASS:ClusterAssigner",
             "repo://AbanobEssam19/test/src/components/clustering/assigner.py#FUNCTION:ClusterAssigner.assign_nodes_to_clusters",
             "repo://AbanobEssam19/test/src/components/clustering/assigner.py#FUNCTION:ClusterAssigner._find_nearest_cluster",
-            # Cluster node
-            "repo://AbanobEssam19/test#CLUSTER:3",
+            # Cluster nodes
+            "repo://AbanobEssam19/test#CLUSTER:5",
+            "repo://AbanobEssam19/test#CLUSTER:6",
         ],
         "grading_notes": (
             "ClusteringStrategy.should_recluster() inspects repository statistics "
@@ -84,8 +85,11 @@ data_samples = [
             "repo://AbanobEssam19/test/src/components/parser/linker.py#FILE:linker.py",
             "repo://AbanobEssam19/test/src/components/parser/linker.py#CLASS:Linker",
             "repo://AbanobEssam19/test/src/components/parser/linker.py#FUNCTION:Linker.link",
-            # Cluster node
-            "repo://AbanobEssam19/test#CLUSTER:2",
+            # Cluster nodes
+            "repo://AbanobEssam19/test#CLUSTER:25",
+            "repo://AbanobEssam19/test#CLUSTER:26",
+            "repo://AbanobEssam19/test#CLUSTER:27",
+            "repo://AbanobEssam19/test#CLUSTER:28",
         ],
         "grading_notes": (
             "PythonParser walks the AST to collect CLASS and FUNCTION nodes, emitting "
@@ -122,7 +126,7 @@ data_samples = [
             "repo://AbanobEssam19/test/src/components/semantic_engine/generator.py#FUNCTION:SemanticEngine.generate",
             "repo://AbanobEssam19/test/src/components/semantic_engine/generator.py#FUNCTION:SemanticEngine._extract_json",
             # Cluster node
-            "repo://AbanobEssam19/test#CLUSTER:4",
+            "repo://AbanobEssam19/test#CLUSTER:22",
         ],
         "grading_notes": (
             "SmartBatchSemanticEngine builds an adjacency graph from parsed relationships "
@@ -156,7 +160,7 @@ data_samples = [
             # Pipeline context shared across stages
             "repo://AbanobEssam19/test/src/pipeline/context.py#FILE:context.py",
             # Cluster node
-            "repo://AbanobEssam19/test#CLUSTER:15",
+            "repo://AbanobEssam19/test#CLUSTER:30",
         ],
         "grading_notes": (
             "Orchestrator.run() drives the full pipeline: check_files splits changed/new/deleted "
@@ -189,8 +193,8 @@ data_samples = [
             "repo://AbanobEssam19/test/src/components/embedding_enhancer/graphsage_neo4j.py#FILE:graphsage_neo4j.py",
             "repo://AbanobEssam19/test/src/components/embedding_enhancer/graphsage_neo4j.py#CLASS:GraphEmbeddingEnhancer",
             # Cluster nodes
-            "repo://AbanobEssam19/test#CLUSTER:10",
-            "repo://AbanobEssam19/test#CLUSTER:11",
+            "repo://AbanobEssam19/test#CLUSTER:19",
+            "repo://AbanobEssam19/test#CLUSTER:20",
         ],
         "grading_notes": (
             "GraphEmbeddingEnhancer.enhance() fetches the full node+edge graph from Neo4j, "
@@ -224,8 +228,9 @@ data_samples = [
             # Benchmark node runner
             "repo://AbanobEssam19/test/src/benchmark_runner.py#FILE:benchmark_runner.py",
             "repo://AbanobEssam19/test/src/benchmark_runner.py#FUNCTION:create_test_nodes",
-            # Cluster node
-            "repo://AbanobEssam19/test#CLUSTER:0",
+            # Cluster nodes
+            "repo://AbanobEssam19/test#CLUSTER:2",
+            "repo://AbanobEssam19/test#CLUSTER:3",
         ],
         "grading_notes": (
             "ApproachBenchmark.compare_clustering() and compare_semantic_engines() run each "
@@ -292,7 +297,7 @@ data_samples = [
             # Orchestrator hook
             "repo://AbanobEssam19/test/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.generate_communities",
             # Cluster node
-            "repo://AbanobEssam19/test#CLUSTER:8",
+            "repo://AbanobEssam19/test#CLUSTER:7",
         ],
         "grading_notes": (
             "load_graph() fetches nodes and relationships from Neo4j and builds a networkx graph "
@@ -334,16 +339,19 @@ data_samples = [
             "repo://AbanobEssam19/test/src/components/graph_writer/writer.py#FILE:writer.py",
             "repo://AbanobEssam19/test/src/components/graph_writer/writer.py#CLASS:Writer",
             # Cluster nodes
-            "repo://AbanobEssam19/test#CLUSTER:21",
-            "repo://AbanobEssam19/test#CLUSTER:14",
-            "repo://AbanobEssam19/test#CLUSTER:7",
+            "repo://AbanobEssam19/test#CLUSTER:0",
+            "repo://AbanobEssam19/test#CLUSTER:1",
+            "repo://AbanobEssam19/test#CLUSTER:29",
+            "repo://AbanobEssam19/test#CLUSTER:31",
         ],
         "grading_notes": (
             "KnowledgeGraphBase defines the abstract contract (add_node, add_relation, build_graph, "
-            "delete_file_and_contents, get_all_nodes, etc.). Neo4jKnowledgeGraph implements every "
-            "method against a live Neo4j driver: _ensure_schema() creates constraints and "
-            "_create_vector_index() registers HNSW indexes for text_embedding and code_embedding. "
-            "Writer wraps the KG service and is the component the orchestrator calls directly."
+            "delete_file_and_contents, get_all_nodes, etc.). Neo4jKnowledgeGraph (Cluster_29) "
+            "implements every method against a live Neo4j driver: _ensure_schema() creates "
+            "constraints and _create_vector_index() registers HNSW indexes for text_embedding "
+            "and code_embedding. Read operations (get_all_nodes, batch queries) are grouped in "
+            "Cluster_0; deletion operations in Cluster_1. Writer (Cluster_31) wraps the KG "
+            "service and is the component the orchestrator calls directly."
         ),
     },
 
@@ -375,15 +383,19 @@ data_samples = [
             # RabbitMQ service that calls the mapper
             "repo://AbanobEssam19/test/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService._parse_task_wrapper",
             "repo://AbanobEssam19/test/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService._task_from_protobuf",
-            # Cluster node
-            "repo://AbanobEssam19/test#CLUSTER:9",
+            # Cluster nodes
             "repo://AbanobEssam19/test#CLUSTER:17",
+            "repo://AbanobEssam19/test#CLUSTER:21",
+            "repo://AbanobEssam19/test#CLUSTER:23",
+            "repo://AbanobEssam19/test#CLUSTER:24",
         ],
         "grading_notes": (
             "ProtobufMapper.task_from_wrapper() dispatches to task_from_initialize() or "
             "task_from_update() based on the oneof field in the protobuf wrapper. Each mapper "
             "method builds a DocumentationTask (with TaskMetadata, Repository, and a list of "
-            "FileChange objects) from the corresponding pb2 message fields. "
+            "FileChange objects) from the corresponding pb2 message fields — task schemas live "
+            "in Cluster_17, task protobuf converters in Cluster_21, datetime/Timestamp utilities "
+            "in Cluster_23, and file/repo protobuf converters in Cluster_24. "
             "create_task_result() converts the domain GenerationResult back to protobuf for "
             "publishing. RabbitMQService._parse_task_wrapper() is the caller that feeds raw "
             "bytes into the mapper."

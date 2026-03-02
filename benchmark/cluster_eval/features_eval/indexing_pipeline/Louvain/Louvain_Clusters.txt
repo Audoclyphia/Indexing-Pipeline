@@ -1,0 +1,23 @@
+Cluster membership summary:
+  Cluster_0  — Benchmarking + observability — compare clustering/semantic strategies, export metrics, OpenTelemetry decorators for tracing and timing
+  Cluster_1  — Config + core models + entry point — app settings, lazy-load LLM/embedding config, repository/node data structures, community detection main
+  Cluster_2  — Multi-language parser — AST-based extraction of classes, functions, and relations for Python, Java, JavaScript, and HTML
+  Cluster_3  — HDBSCAN clustering — UMAP + HDBSCAN with smart full-vs-incremental strategy and cosine-similarity-based new-node assignment
+  Cluster_4  — Semantic summarizer — LLM smart-batch generation of purpose/feature-domain descriptions for code nodes
+  Cluster_5  — LLM interface — abstract base + OpenRouter + Gemini clients with token counting, usage tracking, and error handling
+  Cluster_6  — HuggingFace LLM client — endpoint management, authentication, retry logic, and cached tokenizer usage tracking
+  Cluster_7  — KG writer — node/relationship CRUD, repository structure building, dependency management, and graph state modification
+  Cluster_8  — Louvain clustering — community detection on KG, optimal resolution tuning, LLM-generated cluster summary nodes
+  Cluster_9  — Protobuf converters — bidirectional mapping between protobuf messages and domain objects for tasks, repositories, and file changes
+  Cluster_10 — GraphSAGE standalone pipeline — contrastive-loss training outside Neo4j, write learned embeddings back to KG
+  Cluster_11 — GraphSAGE via GDS — project subgraph in Neo4j GDS, in-database model training, write embeddings, manage vector index
+  Cluster_12 — KG validation — validate structure/content of nodes and relationships, deduplicate, and detect errors before insertion
+  Cluster_13 — RabbitMQ service — connection management, protobuf publish/consume, worker entry point for task orchestration
+  Cluster_14 — Neo4j KG service — node/relationship persistence, querying, schema constraints, indexes, and file-content deletion
+  Cluster_15 — Pipeline orchestrator — coordinate file processing, parsing, embedding, summarization, clustering, and KG storage
+  Cluster_16 — Documentation result schemas — data structures for generated files, errors, warnings, and usage statistics
+  Cluster_17 — Task schemas — documentation task, file change, and metadata models with validation and normalization
+  Cluster_18 — Agent type enums — enumerations for agent roles (supervisor, code analyzer, etc.)
+  Cluster_19 — Documentation type + format enums — enumerations for doc kinds (README, API ref) and output formats
+  Cluster_20 — Task/status/section enums — enumerations for task types, statuses, and documentation sections
+  Cluster_21 — KG service interface — abstract base defining the contract for node/relationship management operations

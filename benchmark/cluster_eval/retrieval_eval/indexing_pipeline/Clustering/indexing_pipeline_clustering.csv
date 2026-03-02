@@ -1,0 +1,14 @@
+query,precision@1,precision@5,precision@10,precision@20,recall@1,recall@5,recall@10,recall@20,mrr,ndcg@10,hit_rate@10,faithfulness,response_relevancy,factual_correctness,num_retrieved,num_ground_truth
+How does the system decide between full reclustering and incremental cluster assignment for new node,1.0,1.0,0.9,0.5,0.0625,0.3125,0.5625,0.625,1.0,0.933745776545611,1.0,,,,30,16
+"How does the Python source-code parser discover classes, functions, and their relationships using AS",0.0,0.8,0.6,0.5,0.0,0.21052631578947367,0.3157894736842105,0.5263157894736842,0.5,0.5684579545875155,1.0,,,,30,19
+How does the smart-batch semantic engine group related nodes together to minimise LLM API calls when,1.0,1.0,0.8,0.5,0.0625,0.3125,0.5,0.625,1.0,0.8630152897016883,1.0,,,,30,16
+"How does the pipeline orchestrator coordinate all stages — file parsing, embedding, semantic summari",1.0,0.8,0.7,0.5,0.07692307692307693,0.3076923076923077,0.5384615384615384,0.7692307692307693,1.0,0.7753366239771086,1.0,,,,30,13
+How does the standalone GraphSAGE embedding enhancer incorporate graph-neighbourhood structure into ,1.0,1.0,0.7,0.65,0.07142857142857142,0.35714285714285715,0.5,0.9285714285714286,1.0,0.7859162856301584,1.0,,,,30,14
+How does the system benchmark and compare the performance of different clustering strategies and sem,1.0,1.0,0.7,0.35,0.06666666666666667,0.3333333333333333,0.4666666666666667,0.4666666666666667,1.0,0.7909506325094737,1.0,,,,30,15
+"How does the system consume indexing tasks from RabbitMQ, process them through the pipeline, and pub",1.0,0.8,0.8,0.6,0.07692307692307693,0.3076923076923077,0.6153846153846154,0.9230769230769231,1.0,0.8115558478722846,1.0,,,,30,13
+How does the Louvain community detection algorithm identify feature-level clusters in the knowledge ,1.0,1.0,1.0,0.6,0.07142857142857142,0.35714285714285715,0.7142857142857143,0.8571428571428571,1.0,1.0,1.0,,,,30,14
+"What is the abstract knowledge graph interface and how does the Neo4j implementation fulfil it, incl",1.0,0.8,0.7,0.5,0.045454545454545456,0.18181818181818182,0.3181818181818182,0.45454545454545453,1.0,0.7695261902392829,1.0,,,,30,22
+How does the system convert incoming protobuf messages from the message queue into internal domain o,1.0,0.8,0.7,0.6,0.045454545454545456,0.18181818181818182,0.3181818181818182,0.5454545454545454,1.0,0.7241528458281337,1.0,,,,30,22
+
+=== AGGREGATED METRICS ===
+MEAN,0.9,0.9,0.76,0.53,0.05792790542790542,0.2862166342429501,0.4849451644846382,0.6721004434162329,0.95,0.8022657446891257,1.0,,,

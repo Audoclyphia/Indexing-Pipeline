@@ -1,0 +1,14 @@
+Cluster membership summary:
+  Cluster_0  — Weight initialization — WeightInitializer interface + Xavier + RandomUniform
+  Cluster_1  — Activation functions (group 1) — ActivationFunction interface + ReLU + Tanh + Linear
+  Cluster_2  — Activation functions (group 2) — Sigmoid activation
+  Cluster_3  — Loss functions — LossFunction interface + MeanSquaredError + CrossEntropy
+  Cluster_4  — Layer data-accessor interface — Layer + InputLayer + DenseLayer (getInputData / getOutputData / getOutputSize)
+  Cluster_5  — Preprocessing pipeline — Preprocessor + PreprocessingState + ProcessedDataset + Split
+  Cluster_6  — Dataset loading — DataLoader + ColumnType + DataRow
+  Cluster_7  — Neural network core — NeuralNetwork + TrainingConfig + NetworkConfig + layer build / forward
+  Cluster_8  — Optimizer — Optimizer interface + GradientDescent
+  Cluster_9  — Raw dataset container — RawDataset
+  Cluster_10 — Application entry point — Main (interactive prediction menu)
+  Cluster_11 — Tensor linear algebra — Tensor + DimensionMismatchException
+  Cluster_12 — Custom exceptions — TrainingException + InvalidConfigurationException + DimensionMismatchException

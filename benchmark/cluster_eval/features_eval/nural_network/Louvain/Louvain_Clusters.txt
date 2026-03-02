@@ -1,0 +1,19 @@
+Cluster membership summary:
+  Cluster_0  — DataRow (raw dataset row structure)
+  Cluster_1  — Layer interface + InputLayer
+  Cluster_2  — DataLoader (CSV parsing)
+  Cluster_3  — Main (application entry point + interactive menu)
+  Cluster_4  — PreprocessingState (stored fit metadata)
+  Cluster_5  — Optimizer interface + GradientDescent
+  Cluster_6  — LossFunction interface + MSE + CrossEntropy
+  Cluster_7  — Sigmoid activation
+  Cluster_8  — RawDataset (unprocessed dataset container)
+  Cluster_9  — ActivationFunction interface + ReLU + Tanh + Linear
+  Cluster_10 — TrainingException
+  Cluster_11 — DenseLayer
+  Cluster_12 — Preprocessor (fit / transform / deNormalization)
+  Cluster_13 — Tensor + DimensionMismatchException + Split
+  Cluster_14 — ColumnType enum
+  Cluster_15 — ProcessedDataset
+  Cluster_16 — NeuralNetwork + TrainingConfig + InvalidConfigurationException
+  Cluster_17 — NetworkConfig + WeightInitializer + Xavier + RandomUniform
