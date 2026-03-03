@@ -81,15 +81,6 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
 
 
         if self.embedding_dimensions is not None:
-            # code_embedding
-            self._create_vector_index(
-                index_name="kg_code_embedding_vector_idx",
-                label="KGNode",
-                property_name="code_embedding",
-                dimensions=self.embedding_dimensions,
-                similarity=self.embedding_similarity,
-            )
-
             # text_embedding
             self._create_vector_index(
                 index_name="kg_text_embedding_vector_idx",
@@ -139,15 +130,13 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             # Flattened summary
             "summary_purpose": summary.purpose if summary else None,
             "summary_feature_domain": summary.feature_domain if summary else None,
+            "summary_complexity_score": summary.complexity_score if summary else None,
             # "summary_side_effects": summary.side_effects if summary else None,
-            # "summary_complexity_score": summary.complexity_score if summary else None,
             # "summary_technical_tags": summary.technical_tags if summary else [],
             # "summary_extracted_claims": summary.extracted_claims if summary else [],
 
             # Embeddings
-            "code_embedding": node.code_embedding,
             "text_embedding": node.text_embedding,
-            "graph_embedding": node.graph_embedding,
             "centroid": node.centroid,
 
             # Metadata as JSON
@@ -170,8 +159,8 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             summary = SemanticSummary(
                 purpose=summary_purpose,
                 feature_domain=props.get("summary_feature_domain"),
+                complexity_score=props.get("summary_complexity_score"),
                 # side_effects=props.get("summary_side_effects"),
-                # complexity_score=props.get("summary_complexity_score"),
                 # technical_tags=props.get("summary_technical_tags") or [],
                 # extracted_claims=props.get("summary_extracted_claims") or [],
             )
@@ -191,9 +180,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             code_snippet=props.get("code_snippet"),
             code_hash=props.get("code_hash"),
             summary=summary,
-            code_embedding=props.get("code_embedding"),
             text_embedding=props.get("text_embedding"),
-            graph_embedding=props.get("graph_embedding"),
             centroid=props.get("centroid"),
             metadata=metadata,
         )
@@ -230,10 +217,9 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
 
           n.summary_purpose = $summary_purpose,
           n.summary_feature_domain = $summary_feature_domain,
+          n.summary_complexity_score = $summary_complexity_score,
 
-          n.code_embedding = $code_embedding,
           n.text_embedding = $text_embedding,
-          n.graph_embedding = $graph_embedding,
           n.centroid = $centroid,
 
           n.metadata_json = $metadata_json

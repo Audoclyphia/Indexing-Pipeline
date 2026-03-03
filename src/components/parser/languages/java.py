@@ -83,6 +83,9 @@ class JavaParser(ParserBase):
                             c_name = get_text(c_name_node)
                             current_uri = self._make_stable_uri(file_path=file_path, kind="CLASS", name=c_name)
                             current_name = c_name
+                            # Update base path for methods inside this class
+                            nonlocal class_base_path
+                            class_base_path = class_base_paths.get(c_name, "")
                             
                             nodes.append(Node(
                                 uri=current_uri, name=c_name, kind=NodeKind("CLASS"),
@@ -129,7 +132,7 @@ class JavaParser(ParserBase):
                         m_name_node = child.child_by_field_name("name")
                         if m_name_node:
                             m_name = get_text(m_name_node)
-                            is_ep, method = self._check_is_endpoint(child, get_text)
+                            is_ep, method, ep_url = self._check_is_endpoint(child, get_text)
                             
                             kind = "ENDPOINT" if is_ep else "FUNCTION"
                             disp_name = f"{m_name} [{method.upper()}]" if is_ep else m_name
@@ -137,10 +140,21 @@ class JavaParser(ParserBase):
                             # Include parent class name to make URI unique
                             unique_name = f"{parent_name}.{m_name}" if parent_name else m_name
                             current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
+                            
+                            metadata = {}
+                            if is_ep:
+                                # Combine base path from parent class @RequestMapping with method path
+                                full_url = (class_base_path.rstrip('/') + '/' + (ep_url or '').lstrip('/')) if ep_url else class_base_path
+                                full_url = full_url or None
+                                metadata["http_method"] = method.upper()
+                                if full_url:
+                                    metadata["url"] = full_url
+                            
                             nodes.append(Node(
                                 uri=current_uri, name=disp_name, kind=NodeKind(kind),
                                 file_path=file_path, language="java", code_snippet=get_text(child),
-                                code_hash=self.compute_code_hash(get_text(child))
+                                code_hash=self.compute_code_hash(get_text(child)),
+                                metadata=metadata
                             ))
                             local_scope[m_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -182,6 +196,31 @@ class JavaParser(ParserBase):
 
 
                     discover_nodes(child, current_uri, current_name)
+
+            # Collect class-level base paths from @RequestMapping before node discovery
+            class_base_paths: Dict[str, str] = {}
+
+            def collect_class_base_paths(node):
+                """Walk top-level class declarations and collect @RequestMapping base paths."""
+                for child in node.children:
+                    if child.type == "class_declaration":
+                        cn_node = child.child_by_field_name("name")
+                        if cn_node:
+                            c_name = bytes_content[cn_node.start_byte:cn_node.end_byte].decode("utf8")
+                            for sub in child.children:
+                                if sub.type == "modifiers":
+                                    for mod in sub.children:
+                                        if mod.type in ("marker_annotation", "annotation"):
+                                            mod_text = bytes_content[mod.start_byte:mod.end_byte].decode("utf8").lower()
+                                            if "requestmapping" in mod_text:
+                                                path = self._extract_annotation_path(mod, lambda n: bytes_content[n.start_byte:n.end_byte].decode("utf8"))
+                                                if path:
+                                                    class_base_paths[c_name] = path
+                        collect_class_base_paths(child)
+
+            collect_class_base_paths(tree.root_node)
+
+            class_base_path = ""
 
             discover_nodes(tree.root_node, file_uri, "")
 
@@ -418,10 +457,29 @@ class JavaParser(ParserBase):
                 
         return relation_mapping, relations
 
+    def _extract_annotation_path(self, annotation_node, get_text_fn) -> str:
+        """Extract the path/value string from an annotation's argument list."""
+        for child in annotation_node.children:
+            if child.type == "annotation_argument_list":
+                for arg in child.children:
+                    if arg.type == "string_literal":
+                        # @GetMapping("/path")
+                        val = get_text_fn(arg)
+                        return val.strip('"').strip("'")
+                    elif arg.type == "element_value_pair":
+                        # @RequestMapping(value = "/path") or @RequestMapping(path = "/path")
+                        key_node = arg.child_by_field_name("key")
+                        val_node = arg.child_by_field_name("value")
+                        if key_node and get_text_fn(key_node) in ("value", "path") and val_node:
+                            val = get_text_fn(val_node)
+                            return val.strip('"').strip("'")
+        # marker_annotation or annotation with no args — no explicit path
+        return ""
+
     def _check_is_endpoint(self, node, get_text_fn):
-        """Check if method has REST endpoint annotations (Spring, JAX-RS, etc.)"""
-        parent = node.parent
-        
+        """Check if method has REST endpoint annotations (Spring, JAX-RS, etc.).
+        Returns (is_endpoint, http_method, url_path).
+        """
         # Check for annotations on the method itself
         for child in node.children:
             if child.type == "modifiers":
@@ -432,20 +490,23 @@ class JavaParser(ParserBase):
                         for p in ['getmapping', 'postmapping', 'putmapping', 'deletemapping', 'patchmapping', 'requestmapping']:
                             if p in text:
                                 method = p.replace('mapping', '')
+                                url = self._extract_annotation_path(mod, get_text_fn)
                                 if method == 'request':
                                     # Try to extract method from RequestMapping
                                     if 'get' in text:
-                                        return True, 'get'
+                                        return True, 'get', url
                                     elif 'post' in text:
-                                        return True, 'post'
+                                        return True, 'post', url
                                     elif 'put' in text:
-                                        return True, 'put'
+                                        return True, 'put', url
                                     elif 'delete' in text:
-                                        return True, 'delete'
-                                    return True, 'get'  # Default to GET
-                                return True, method
+                                        return True, 'delete', url
+                                    return True, 'get', url  # Default to GET
+                                return True, method, url
                         # JAX-RS annotations
                         for p in ['@get', '@post', '@put', '@delete', '@patch']:
                             if p in text:
-                                return True, p.replace('@', '')
-        return False, ""
+                                # JAX-RS uses a separate @Path annotation; try to find it
+                                url = self._extract_annotation_path(mod, get_text_fn)
+                                return True, p.replace('@', ''), url
+        return False, "", None

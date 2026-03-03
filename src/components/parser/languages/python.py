@@ -88,7 +88,7 @@ class PythonParser(ParserBase):
                         
                     elif child.type == "function_definition":
                         f_name = get_text(child.child_by_field_name("name"))
-                        is_ep, method = self._check_is_endpoint(child, get_text)
+                        is_ep, method, ep_url = self._check_is_endpoint(child, get_text)
                         
                         kind = "ENDPOINT" if is_ep else "FUNCTION"
                         disp_name = f"{f_name} [{method.upper()}]" if is_ep else f_name
@@ -96,10 +96,18 @@ class PythonParser(ParserBase):
                         # Include parent class name to make URI unique
                         unique_name = f"{parent_name}.{f_name}" if parent_name else f_name
                         current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
+                        
+                        metadata = {}
+                        if is_ep:
+                            metadata["http_method"] = method.upper()
+                            if ep_url:
+                                metadata["url"] = ep_url
+                        
                         nodes.append(Node(
                             uri=current_uri, name=disp_name, kind=NodeKind(kind),
                             file_path=file_path, language="python", code_snippet=get_text(child),
-                            code_hash=self.compute_code_hash(get_text(child))
+                            code_hash=self.compute_code_hash(get_text(child)),
+                            metadata=metadata
                         ))
                         local_scope[f_name] = current_uri
                         relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -203,13 +211,40 @@ class PythonParser(ParserBase):
                 
         return relation_mapping, relations
 
+    def _extract_decorator_path(self, decorator_node, get_text_fn) -> str:
+        """Extract the URL path string from a decorator's call arguments.
+        Handles: @app.get("/path"), @router.post("/path"), @route("/path").
+        """
+        for child in decorator_node.children:
+            if child.type == "call":
+                args_node = child.child_by_field_name("arguments")
+                if args_node:
+                    for arg in args_node.children:
+                        # First positional string argument is the path
+                        if arg.type == "string":
+                            val = get_text_fn(arg)
+                            return val.strip('"').strip("'")
+                        # keyword argument: path="/..."
+                        elif arg.type == "keyword_argument":
+                            key_node = arg.child_by_field_name("name")
+                            val_node = arg.child_by_field_name("value")
+                            if key_node and get_text_fn(key_node) == "path" and val_node:
+                                val = get_text_fn(val_node)
+                                return val.strip('"').strip("'")
+        return ""
+
     def _check_is_endpoint(self, node, get_text_fn):
+        """Check if function has a REST endpoint decorator.
+        Returns (is_endpoint, http_method, url_path).
+        """
         parent = node.parent
         if not parent or parent.type != 'decorated_definition':
-            return False, ""
+            return False, "", None
         for child in parent.children:
             if child.type == 'decorator':
                 text = get_text_fn(child).lower()
                 for p in ['get', 'post', 'put', 'delete', 'patch', 'route']:
-                    if re.search(rf"(\.|\@){p}\b", text): return True, p
-        return False, ""
+                    if re.search(rf"(\.\@?|\@){p}\b", text) or re.search(rf"\.{p}\b", text):
+                        url = self._extract_decorator_path(child, get_text_fn)
+                        return True, p, url or None
+        return False, "", None

@@ -23,8 +23,8 @@ class SemanticSummary(BaseModel):
     purpose: str = Field(..., description="A concise explanation of what this code does.")
     feature_domain: str = Field(
         default="", description="The domain of functionality (e.g., 'User Management', 'Payment Processing').")
+    complexity_score: Optional[str] = Field(None, description="High/Medium/Low estimation.")
     # side_effects: Optional[str] = Field(None, description="External systems or state modified by this code.")
-    # complexity_score: Optional[str] = Field(None, description="High/Medium/Low estimation.")
     # technical_tags: List[str] = Field(default_factory=list, description="Keywords (e.g., 'Auth', 'Database', 'Utility').")
     
     # # Used for Step 3b (Validation)
@@ -67,21 +67,9 @@ class Node(BaseModel):
     
     summary: Optional[SemanticSummary] = None
     
-    code_embedding: Optional[List[float]] = Field(
-        None, 
-        description="Vector representation of the raw code_snippet",
-        repr=False
-    )
-    
     text_embedding: Optional[List[float]] = Field(
         None, 
         description="Vector representation of the summary.purpose",
-        repr=False
-    )
-    
-    graph_embedding: Optional[List[float]] = Field(
-        None,
-        description="Graph-aware embedding via GraphSAGE combining text_embedding with neighborhood structure",
         repr=False
     )
     
