@@ -23,7 +23,7 @@ class SemanticSummary(BaseModel):
     purpose: str = Field(..., description="A concise explanation of what this code does.")
     feature_domain: str = Field(
         default="", description="The domain of functionality (e.g., 'User Management', 'Payment Processing').")
-    complexity_score: Optional[str] = Field(None, description="High/Medium/Low estimation.")
+    complexity_score: Optional[int] = Field(None, description="Complexity score of each node from 1 to 10")
     # side_effects: Optional[str] = Field(None, description="External systems or state modified by this code.")
     # technical_tags: List[str] = Field(default_factory=list, description="Keywords (e.g., 'Auth', 'Database', 'Utility').")
     

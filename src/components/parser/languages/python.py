@@ -81,7 +81,8 @@ class PythonParser(ParserBase):
                         nodes.append(Node(
                             uri=current_uri, name=c_name, kind=NodeKind("CLASS"),
                             file_path=file_path, language="python", code_snippet=get_text(child),
-                            code_hash=self.compute_code_hash(get_text(child))
+                            code_hash=self.compute_code_hash(get_text(child)),
+                            metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                         ))
                         local_scope[c_name] = current_uri
                         relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -97,11 +98,15 @@ class PythonParser(ParserBase):
                         unique_name = f"{parent_name}.{f_name}" if parent_name else f_name
                         current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
                         
-                        metadata = {}
+                        metadata = {"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                         if is_ep:
                             metadata["http_method"] = method.upper()
                             if ep_url:
                                 metadata["url"] = ep_url
+                        
+                        params = self._extract_python_params(child, get_text)
+                        if params:
+                            metadata["parameters"] = params
                         
                         nodes.append(Node(
                             uri=current_uri, name=disp_name, kind=NodeKind(kind),
@@ -197,6 +202,22 @@ class PythonParser(ParserBase):
                                 relations.append(Relation(src=context_uri, dst=scope.get(call_name[i]), type="USES"))
                                 break
 
+            # 4. Parameter type dependencies (function → param type class)
+            elif node.type == "function_definition":
+                f_name = get_text(node.child_by_field_name("name"))
+                func_uri = scope.get(f_name, context_uri)
+                for param in self._extract_python_params(node, get_text):
+                    type_name = param.get("type")
+                    if not type_name:
+                        continue
+                    if type_name in realname_import:
+                        real_name, dist = realname_import[type_name]
+                        relation_mapping.append(
+                            UnClearRelation(src=func_uri, node_name=real_name, dist=dist, type="USES")
+                        )
+                    elif type_name in scope:
+                        relations.append(Relation(src=func_uri, dst=scope[type_name], type="USES"))
+
             # Update context for nested traversal
             child_context = context_uri
             if node.type == "function_definition":
@@ -210,6 +231,74 @@ class PythonParser(ParserBase):
                 stack.append((child, child_context))
                 
         return relation_mapping, relations
+
+    def _extract_python_params(self, func_node, get_text_fn) -> list:
+        """Extract parameters from a Python function_definition node.
+        Returns a list of dicts: [{"name": "user_id", "type": "int"}, ...]
+        Skips 'self' and 'cls'.
+        """
+        params = []
+        params_node = func_node.child_by_field_name("parameters")
+        if not params_node:
+            return params
+        for child in params_node.children:
+            if child.type == "identifier":
+                name = get_text_fn(child)
+                if name not in ("self", "cls"):
+                    params.append({"name": name})
+            elif child.type == "typed_parameter":
+                # name: type
+                name_node = child.child_by_field_name("name") if hasattr(child, 'child_by_field_name') else None
+                type_node = child.child_by_field_name("type") if hasattr(child, 'child_by_field_name') else None
+                # tree-sitter: first identifier child is name, type child is the annotation
+                name = None
+                type_str = None
+                for sub in child.children:
+                    if sub.type == "identifier" and name is None:
+                        name = get_text_fn(sub)
+                    elif sub.type not in ("identifier", ":", ",") and name is not None and type_str is None:
+                        type_str = get_text_fn(sub)
+                if name and name not in ("self", "cls"):
+                    entry = {"name": name}
+                    if type_str:
+                        entry["type"] = type_str
+                    params.append(entry)
+            elif child.type == "default_parameter":
+                # name = default
+                name_node = child.child_by_field_name("name")
+                val_node = child.child_by_field_name("value")
+                if name_node:
+                    name = get_text_fn(name_node)
+                    if name not in ("self", "cls"):
+                        entry = {"name": name}
+                        if val_node:
+                            entry["default"] = get_text_fn(val_node)
+                        params.append(entry)
+            elif child.type == "typed_default_parameter":
+                # name: type = default
+                name_node = child.child_by_field_name("name")
+                type_node = child.child_by_field_name("type")
+                val_node = child.child_by_field_name("value")
+                if name_node:
+                    name = get_text_fn(name_node)
+                    if name not in ("self", "cls"):
+                        entry = {"name": name}
+                        if type_node:
+                            entry["type"] = get_text_fn(type_node)
+                        if val_node:
+                            entry["default"] = get_text_fn(val_node)
+                        params.append(entry)
+            elif child.type == "list_splat_pattern":  # *args
+                for sub in child.children:
+                    if sub.type == "identifier":
+                        params.append({"name": get_text_fn(sub), "variadic": True})
+                        break
+            elif child.type == "dictionary_splat_pattern":  # **kwargs
+                for sub in child.children:
+                    if sub.type == "identifier":
+                        params.append({"name": get_text_fn(sub), "variadic": True, "keyword": True})
+                        break
+        return params
 
     def _extract_decorator_path(self, decorator_node, get_text_fn) -> str:
         """Extract the URL path string from a decorator's call arguments.

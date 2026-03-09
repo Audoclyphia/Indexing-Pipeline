@@ -173,13 +173,13 @@ No explanations, no markdown, no extra text.
 Analyze the following code elements and return a JSON object.
 
 Rules:
-- The top-level JSON must be an object
-- Keys MUST be exactly the IDs provided
-- Each value must contain:
-  - purpose (string)
-  - feature_domain (string - the high-level user-facing feature this code contributes to (e.g., 'Authentication', 'Payment Processing', 'Data Export')) 
-- Use empty string "" if unknown
-- Do NOT add or remove keys
+The top-level JSON must be an object
+Keys MUST be exactly the IDs provided
+Each value must contain:
+purpose (string)
+feature_domain (string - the high-level user-facing feature this code contributes to (e.g., 'Authentication', 'Payment Processing', 'Data Export'))
+complexity_score (integer between 1-10, calculated as Cyclomatic Complexity: Start at 1, then add 1 for each if/elif, loop, case, catch, and logical &&/||)
+Do NOT add or remove keys
 
 Input:
 {json.dumps(batch_data, indent=2)}
@@ -217,8 +217,8 @@ Input:
             results[node.uri] = SemanticSummary(
                 purpose=summary.get("purpose") or "",
                 feature_domain=summary.get("feature_domain") or "",
+                complexity_score=int(summary.get("complexity_score") or 0),
                 # side_effects=summary.get("side_effects"),
-                # complexity_score=summary.get("complexity_score"),
                 # technical_tags=[],
                 # extracted_claims=[]
             )

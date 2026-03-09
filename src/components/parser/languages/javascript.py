@@ -100,7 +100,8 @@ class JavaScriptParser(ParserBase):
                             nodes.append(Node(
                                 uri=current_uri, name=c_name, kind=NodeKind("CLASS"),
                                 file_path=file_path, language="javascript", code_snippet=get_text(child),
-                                code_hash=self.compute_code_hash(get_text(child))
+                                code_hash=self.compute_code_hash(get_text(child)),
+                                metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                             ))
                             local_scope[c_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -116,7 +117,8 @@ class JavaScriptParser(ParserBase):
                             nodes.append(Node(
                                 uri=current_uri, name=c_name, kind=NodeKind("CLASS"),
                                 file_path=file_path, language="javascript", code_snippet=get_text(child),
-                                code_hash=self.compute_code_hash(get_text(child))
+                                code_hash=self.compute_code_hash(get_text(child)),
+                                metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                             ))
                             local_scope[c_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -137,7 +139,8 @@ class JavaScriptParser(ParserBase):
                             nodes.append(Node(
                                 uri=current_uri, name=disp_name, kind=NodeKind(kind),
                                 file_path=file_path, language="javascript", code_snippet=get_text(child),
-                                code_hash=self.compute_code_hash(get_text(child))
+                                code_hash=self.compute_code_hash(get_text(child)),
+                                metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                             ))
                             local_scope[f_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -173,7 +176,8 @@ class JavaScriptParser(ParserBase):
                         nodes.append(Node(
                             uri=current_uri, name=disp_name, kind=NodeKind(kind),
                             file_path=file_path, language="javascript", code_snippet=get_text(child),
-                            code_hash=self.compute_code_hash(get_text(child))
+                            code_hash=self.compute_code_hash(get_text(child)),
+                            metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                         ))
                         # Only store named functions in local_scope
                         if f_name and not f_name.startswith("anonymous_"):
@@ -196,7 +200,8 @@ class JavaScriptParser(ParserBase):
                             nodes.append(Node(
                                 uri=current_uri, name=disp_name, kind=NodeKind(kind),
                                 file_path=file_path, language="javascript", code_snippet=get_text(child),
-                                code_hash=self.compute_code_hash(get_text(child))
+                                code_hash=self.compute_code_hash(get_text(child)),
+                                metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                             ))
                             local_scope[m_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))

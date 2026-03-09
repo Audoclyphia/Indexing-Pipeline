@@ -24,4 +24,5 @@ mcp[cli]
 ragas
 networkx
 python-louvain
+tiktoken
 pytest

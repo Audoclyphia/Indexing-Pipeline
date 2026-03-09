@@ -66,6 +66,7 @@ class Orchestrator:
         
     def run(self):
         logger.info(f"🚀 Starting orchestration for task.")
+        self.timer = time.time()
         # phase 1: file processing separate added, modified, deleted files
         self.seprate_files()
         logger.info(f"Total files to process:  {len(self.added_files) + len(self.modified_files) + len(self.deleted_files)}")
@@ -110,7 +111,7 @@ class Orchestrator:
         """Flush accumulated LLM token stats to log file."""
         llm = self.settings.get_llm()
         if hasattr(llm, 'flush_stats'):
-            stats = llm.flush_stats(files=len(self.code_files), nodes=len(self.nodes), relations=len(self.relations))
+            stats = llm.flush_stats(files=len(self.code_files), nodes=len(self.nodes), relations=len(self.relations), total_time = time.time() - self.timer)
             if stats.get("call_count", 0) > 0:
                 logger.info(f"LLM Stats - Calls: {stats['call_count']}, Total Tokens: {stats['total_tokens']}, Total Latency: {stats['latency_ms']}ms")
         

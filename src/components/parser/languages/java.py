@@ -90,7 +90,8 @@ class JavaParser(ParserBase):
                             nodes.append(Node(
                                 uri=current_uri, name=c_name, kind=NodeKind("CLASS"),
                                 file_path=file_path, language="java", code_snippet=get_text(child),
-                                code_hash=self.compute_code_hash(get_text(child))
+                                code_hash=self.compute_code_hash(get_text(child)),
+                                metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                             ))
                             local_scope[c_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -106,7 +107,8 @@ class JavaParser(ParserBase):
                             nodes.append(Node(
                                 uri=current_uri, name=i_name, kind=NodeKind("INTERFACE"),
                                 file_path=file_path, language="java", code_snippet=get_text(child),
-                                code_hash=self.compute_code_hash(get_text(child))
+                                code_hash=self.compute_code_hash(get_text(child)),
+                                metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                             ))
                             local_scope[i_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -122,7 +124,8 @@ class JavaParser(ParserBase):
                             nodes.append(Node(
                                 uri=current_uri, name=e_name, kind=NodeKind("CLASS"),
                                 file_path=file_path, language="java", code_snippet=get_text(child),
-                                code_hash=self.compute_code_hash(get_text(child))
+                                code_hash=self.compute_code_hash(get_text(child)),
+                                metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                             ))
                             local_scope[e_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -141,7 +144,7 @@ class JavaParser(ParserBase):
                             unique_name = f"{parent_name}.{m_name}" if parent_name else m_name
                             current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
                             
-                            metadata = {}
+                            metadata = {"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                             if is_ep:
                                 # Combine base path from parent class @RequestMapping with method path
                                 full_url = (class_base_path.rstrip('/') + '/' + (ep_url or '').lstrip('/')) if ep_url else class_base_path
@@ -149,6 +152,10 @@ class JavaParser(ParserBase):
                                 metadata["http_method"] = method.upper()
                                 if full_url:
                                     metadata["url"] = full_url
+                            
+                            params = self._extract_java_params(child, get_text)
+                            if params:
+                                metadata["parameters"] = params
                             
                             nodes.append(Node(
                                 uri=current_uri, name=disp_name, kind=NodeKind(kind),
@@ -166,10 +173,15 @@ class JavaParser(ParserBase):
                             c_name = get_text(c_name_node)
                             unique_name = f"{parent_name}.{c_name}" if parent_name else c_name
                             current_uri = self._make_stable_uri(file_path=file_path, kind="FUNCTION", name=unique_name)
+                            params = self._extract_java_params(child, get_text)
+                            metadata = {"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
+                            if params:
+                                metadata["parameters"] = params
                             nodes.append(Node(
                                 uri=current_uri, name=c_name, kind=NodeKind("FUNCTION"),
                                 file_path=file_path, language="java", code_snippet=get_text(child),
-                                code_hash=self.compute_code_hash(get_text(child))
+                                code_hash=self.compute_code_hash(get_text(child)),
+                                metadata=metadata
                             ))
                             local_scope[c_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -434,6 +446,29 @@ class JavaParser(ParserBase):
                         elif type_name in scope:
                             relations.append(Relation(src=context_uri, dst=scope.get(type_name), type="USES"))
 
+            # 5. Parameter type dependencies (method/constructor → param type class)
+            if node.type in ("method_declaration", "constructor_declaration"):
+                name_node = node.child_by_field_name("name")
+                if name_node:
+                    member_name = get_text(name_node)
+                    member_uri = scope.get(member_name, context_uri)
+                    for param in self._extract_java_params(node, get_text):
+                        type_name = param.get("type")
+                        if not type_name or type_name in self.BUILTIN_BLACKLIST:
+                            continue
+                        if type_name in realname_import:
+                            real_name, dist = realname_import[type_name]
+                            relation_mapping.append(
+                                UnClearRelation(src=member_uri, node_name=real_name, dist=dist, type="USES")
+                            )
+                        elif type_name in scope:
+                            relations.append(Relation(src=member_uri, dst=scope[type_name], type="USES"))
+                        else:
+                            package = '.'.join(file_path.split('/')[:-1]).replace('/', '.')
+                            relation_mapping.append(
+                                UnClearRelation(src=member_uri, node_name=type_name, dist=package, type="USES")
+                            )
+
             # Update context for nested traversal
             child_context = context_uri
             if node.type == "method_declaration":
@@ -456,6 +491,40 @@ class JavaParser(ParserBase):
                 stack.append((child, child_context))
                 
         return relation_mapping, relations
+
+    def _extract_java_params(self, method_node, get_text_fn) -> list:
+        """Extract parameters from a Java method or constructor node.
+        Returns a list of dicts: [{"name": "id", "type": "Long"}, ...]
+        """
+        params = []
+        formal_params = method_node.child_by_field_name("parameters")
+        if not formal_params:
+            return params
+        for child in formal_params.children:
+            if child.type == "formal_parameter":
+                type_node = child.child_by_field_name("type")
+                name_node = child.child_by_field_name("name")
+                if name_node:
+                    entry = {"name": get_text_fn(name_node)}
+                    if type_node:
+                        entry["type"] = get_text_fn(type_node).split('<')[0].strip()
+                    params.append(entry)
+            elif child.type == "spread_parameter":  # varargs: int... nums
+                # spread_parameter layout: <type> '...' <variable_declarator_id>
+                type_node = None
+                name_node = None
+                for sub in child.children:
+                    if sub.type in ("type_identifier", "integral_type", "floating_point_type",
+                                    "boolean_type", "array_type", "generic_type"):
+                        type_node = sub
+                    elif sub.type == "variable_declarator_id":
+                        name_node = sub
+                if name_node:
+                    entry = {"name": get_text_fn(name_node), "variadic": True}
+                    if type_node:
+                        entry["type"] = get_text_fn(type_node).split('<')[0].strip() + "[]"
+                    params.append(entry)
+        return params
 
     def _extract_annotation_path(self, annotation_node, get_text_fn) -> str:
         """Extract the path/value string from an annotation's argument list."""
