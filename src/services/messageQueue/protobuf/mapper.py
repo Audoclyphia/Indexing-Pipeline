@@ -88,9 +88,11 @@ class ProtobufMapper:
         """Convert domain TaskStatus to protobuf TaskStatus."""
         mapping = {
             TaskStatus.COMPLETED: pb.TaskResult.TaskStatus.SUCCESS,
+            TaskStatus.PARTIAL_SUCCESS: pb.TaskResult.TaskStatus.PARTIAL_SUCCESS,
             TaskStatus.FAILED: pb.TaskResult.TaskStatus.FAILED,
             TaskStatus.CANCELLED: pb.TaskResult.TaskStatus.CANCELLED,
-            TaskStatus.PENDING: pb.TaskResult.TaskStatus.SUCCESS,  # Map to closest
+            TaskStatus.TIMEOUT: pb.TaskResult.TaskStatus.TIMEOUT,
+            TaskStatus.PENDING: pb.TaskResult.TaskStatus.SUCCESS,
             TaskStatus.IN_PROGRESS: pb.TaskResult.TaskStatus.SUCCESS,
         }
         return mapping.get(status, pb.TaskResult.TaskStatus.FAILED)
@@ -127,6 +129,7 @@ class ProtobufMapper:
             task_type=cls.pb_task_type_to_domain(pb_meta.task_type),
             source_service=pb_meta.source_service or "unknown",
             created_at=cls.timestamp_to_datetime(pb_meta.created_at),
+            scheduled_for=cls.timestamp_to_datetime(pb_meta.scheduled_for) if pb_meta.HasField('scheduled_for') else None,
             priority=pb_meta.priority if pb_meta.priority else 5,
             labels=dict(pb_meta.labels),
         )
@@ -168,16 +171,12 @@ class ProtobufMapper:
         for fc in pb_task.sample_files:
             file_contents[fc.path] = cls.file_content_from_pb(fc)
         
-        # Extract config
-        config = cls._config_from_pb(pb_task.config) if pb_task.HasField('config') else {}
-        
         return DocumentationTask(
             metadata=metadata,
             repository=repository,
             installation_id=pb_task.installation.id if pb_task.HasField('installation') else "",
             file_changes=[],  # Initialize tasks don't have file changes
             file_contents=file_contents,
-            config=config,
             status=TaskStatus.PENDING,
         )
     
@@ -196,16 +195,12 @@ class ProtobufMapper:
             for path, fc in pb_task.file_contents.items()
         }
         
-        # Extract config
-        config = cls._config_from_pb(pb_task.config) if pb_task.HasField('config') else {}
-        
         return DocumentationTask(
             metadata=metadata,
             repository=repository,
             installation_id=pb_task.installation.id if pb_task.HasField('installation') else "",
             file_changes=file_changes,
             file_contents=file_contents,
-            config=config,
             status=TaskStatus.PENDING,
         )
     
@@ -220,25 +215,6 @@ class ProtobufMapper:
             return cls.task_from_update(wrapper.update_task)
         else:
             raise ValueError(f"Unknown task type in wrapper: {task_field}")
-    
-    @classmethod
-    def _config_from_pb(cls, pb_config: pb.DocumentationConfig) -> Dict[str, Any]:
-        """Extract configuration from protobuf."""
-        return {
-            'include_examples': pb_config.include_examples,
-            'include_diagrams': pb_config.include_diagrams,
-            'generate_api_docs': pb_config.generate_api_docs,
-            'generate_readme': pb_config.generate_readme,
-            'generate_contributing': pb_config.generate_contributing,
-            'generate_changelog': pb_config.generate_changelog,
-            'tone': pb_config.tone or 'technical',
-            'language': pb_config.language or 'en',
-            'target_branch': pb_config.target_branch,
-            'create_pull_request': pb_config.create_pull_request,
-            'model_name': pb_config.model_name,
-            'temperature': pb_config.temperature,
-            'max_tokens': pb_config.max_tokens,
-        }
     
     # ==================== To Protobuf ====================
     
