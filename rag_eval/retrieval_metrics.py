@@ -28,7 +28,7 @@ from ragas.metrics import (
 )
 from ragas.llms import LangchainLLMWrapper
 
-from langchain_openai import ChatOpenAI
+from local_llm import get_local_llm
 from openai import AsyncOpenAI
 from datetime import datetime, timezone
 
@@ -370,22 +370,16 @@ def aggregate_summary_metrics(
 def _build_ragas_llm(model_override: Optional[str] = None):
     """Build a LangchainLLMWrapper for Ragas metrics.
 
-    Uses OPENROUTER_EVAL_MODEL so evaluation doesn't bottleneck on a
+    Uses LOCAL_HF_MODEL so evaluation doesn't bottleneck on a
     slow reasoning model.
     """
     model = model_override or os.environ.get(
-        "OPENROUTER_EVAL_MODEL",
-        os.environ.get("OPENROUTER_MODEL", "nvidia/nemotron-nano-9b-v2:free"),
+        "LOCAL_HF_MODEL", "Qwen/Qwen2.5-3B-Instruct"
     )
     logger.info(f"Ragas eval LLM: {model}")
 
-    langchain_llm = ChatOpenAI(
-        model=model,
-        openai_api_key=os.environ.get("OPENROUTER_API_KEY"),
-        openai_api_base="https://openrouter.ai/api/v1",
-        timeout=120,
-        max_retries=3,
-    )
+    langchain_llm = get_local_llm()
+    from ragas.llms import LangchainLLMWrapper
     return LangchainLLMWrapper(langchain_llm)
 
 

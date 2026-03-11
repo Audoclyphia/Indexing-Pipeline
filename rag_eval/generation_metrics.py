@@ -20,7 +20,7 @@ load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
 
 # Ragas imports
 from ragas import SingleTurnSample
-from ragas.metrics.collections import (
+from ragas.metrics import (
     Faithfulness,
     # ResponseRelevancy, 
     FactualCorrectness,
@@ -30,7 +30,7 @@ from ragas.llms import LangchainLLMWrapper
 # from ragas.embeddings import LangchainEmbeddingsWrapper
 
 # LangChain for Ragas integration
-from langchain_openai import ChatOpenAI
+from local_llm import get_local_llm
 
 from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
 
@@ -66,17 +66,11 @@ class GenerationMetricsEvaluator:
             api_key: API key (defaults to OPENROUTER_API_KEY)
             base_url: API base URL
         """
-        self.model = model or os.environ.get("OPENROUTER_MODEL", "google/gemini-2.0-flash-001")
-        self.api_key = api_key or os.environ.get("OPENROUTER_API_KEY")
-        self.base_url = base_url
+        self.model = model or os.environ.get("LOCAL_HF_MODEL", "Qwen/Qwen2.5-3B-Instruct")
         
         # Initialize LangChain LLM for Ragas
-        self.llm = LangchainLLMWrapper(ChatOpenAI(
-            model=self.model,
-            openai_api_key=self.api_key,
-            openai_api_base=self.base_url,
-            temperature=0,
-        ))
+        from ragas.llms import LangchainLLMWrapper
+        self.llm = LangchainLLMWrapper(get_local_llm())
         
         try:
             self.embeddings = SentenceTransformerEmbedding()
@@ -123,32 +117,43 @@ class GenerationMetricsEvaluator:
             semantic_similarity=None,
         )
         
+        import logging
+        logger = logging.getLogger(__name__)
+        
         # Compute faithfulness
         try:
+            logger.info("  Computing Faithfulness...")
             results.faithfulness = await self.faithfulness.single_turn_ascore(sample)
+            logger.info(f"  Faithfulness: {results.faithfulness:.4f}")
         except Exception as e:
-            print(f"Faithfulness evaluation failed: {e}")
+            logger.error(f"  Faithfulness evaluation failed: {e}")
         
         # Compute response relevancy
-        if self.response_relevancy:
+        if hasattr(self, 'response_relevancy') and self.response_relevancy:
             try:
+                logger.info("  Computing Response Relevancy...")
                 results.response_relevancy = await self.response_relevancy.single_turn_ascore(sample)
+                logger.info(f"  Response Relevancy: {results.response_relevancy:.4f}")
             except Exception as e:
-                print(f"Response relevancy evaluation failed: {e}")
+                logger.error(f"  Response relevancy evaluation failed: {e}")
         
         # Compute factual correctness (requires reference)
         if reference:
             try:
+                logger.info("  Computing Factual Correctness...")
                 results.factual_correctness = await self.factual_correctness.single_turn_ascore(sample)
+                logger.info(f"  Factual Correctness: {results.factual_correctness:.4f}")
             except Exception as e:
-                print(f"Factual correctness evaluation failed: {e}")
+                logger.error(f"  Factual correctness evaluation failed: {e}")
         
         # Compute semantic similarity (requires reference)
-        if reference and self.semantic_similarity:
+        if reference and hasattr(self, 'semantic_similarity') and self.semantic_similarity:
             try:
+                logger.info("  Computing Semantic Similarity...")
                 results.semantic_similarity = await self.semantic_similarity.single_turn_ascore(sample)
+                logger.info(f"  Semantic Similarity: {results.semantic_similarity:.4f}")
             except Exception as e:
-                print(f"Semantic similarity evaluation failed: {e}")
+                logger.error(f"  Semantic similarity evaluation failed: {e}")
         
         return results
     

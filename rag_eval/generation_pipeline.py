@@ -11,7 +11,8 @@ from typing import List, Dict, Any, Optional
 from dataclasses import dataclass
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from local_llm import get_local_llm
+from langchain_core.messages import SystemMessage, HumanMessage
 
 # Load environment variables
 load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
@@ -48,23 +49,20 @@ class RAGGenerator:
     
     def __init__(
         self,
-        llm_client: Optional[OpenAI] = None,
+        llm_client=None,
         model: Optional[str] = None,
         include_code: bool = False,
         max_context_tokens: int = 4000,
     ):
         """
         Args:
-            llm_client: OpenAI-compatible client (defaults to OpenRouter)
-            model: Model name (defaults to OPENROUTER_MODEL env var)
+            llm_client: LangChain chat model (defaults to local Hugging Face model)
+            model: Model name (defaults to LOCAL_HF_MODEL env var)
             include_code: Whether to include code snippets in context
             max_context_tokens: Approximate max tokens for context
         """
-        self.client = llm_client or OpenAI(
-            base_url="https://openrouter.ai/api/v1",
-            api_key=os.environ.get("OPENROUTER_API_KEY")
-        )
-        self.model = model or os.environ.get("OPENROUTER_MODEL", "google/gemini-2.0-flash-001")
+        self.client = llm_client or get_local_llm()
+        self.model = model or os.environ.get("LOCAL_HF_MODEL", "Qwen/Qwen2.5-3B-Instruct")
         self.include_code = include_code
         self.max_context_tokens = max_context_tokens
     
@@ -170,16 +168,12 @@ Provide a clear, concise answer based on the code context above."""
         
         # Generate response
         try:
-            response = self.client.chat.completions.create(
-                model=self.model,
-                messages=[
-                    {"role": "system", "content": "You are a helpful code assistant."},
-                    {"role": "user", "content": prompt}
-                ],
-                temperature=0.1,
-                max_tokens=1000,
-            )
-            answer = response.choices[0].message.content.strip()
+            messages = [
+                SystemMessage(content="You are a helpful code assistant."),
+                HumanMessage(content=prompt)
+            ]
+            response = self.client.invoke(messages)
+            answer = response.content.strip()
         except Exception as e:
             answer = f"Generation failed: {str(e)}"
         

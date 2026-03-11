@@ -22,3 +22,4 @@ openai
 google-genai
 mcp[cli]
 rapidfuzz
+ragas<0.4.0
