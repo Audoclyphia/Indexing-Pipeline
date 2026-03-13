@@ -152,6 +152,9 @@ class CommunityDetectionStrategy:
         """Delete old clusters, run Louvain from scratch."""
         self._delete_existing_clusters()
 
+        old_nodes = self.kg.get_all_nodes(self.config.repository.identifier,self.repo_id)
+        nodes.extend(old_nodes)
+
         detector = LouvainCommunityDetection(self.config, nodes, relations)
         detector.detect()
         cluster_nodes, cluster_relations = detector.build_community_nodes(top_k=20)
