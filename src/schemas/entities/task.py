@@ -84,6 +84,7 @@ class DocumentationTask:
     file_changes: List[FileChange] = field(default_factory=list)
     file_contents: Dict[str, FileContent] = field(default_factory=dict)
     status: TaskStatus = TaskStatus.PENDING
+    commit_message: Optional[List[str]] = field(default="")
     
     @property
     def task_id(self) -> UUID:

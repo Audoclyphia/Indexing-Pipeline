@@ -44,6 +44,7 @@ class Orchestrator:
     def __init__(self, task: DocumentationTask):
         self.settings = Settings()
         self.settings.repository = task.repository
+        self.repo_id = self.settings.repository.identifier
         
         self.checker = FileChecker(self.settings)
         self.kg_writer = Writer(self.settings)
@@ -63,6 +64,10 @@ class Orchestrator:
         self.nodes: List[Node] = []
         self.relations: List[Relation] = []
         self.clusters: List[Node] = []
+        
+        self.added_nodes: List[str] = []
+        self.modified_nodes: List[Node] = []
+        self.deleted_nodes: List[Node] = []
         
     def run(self):
         logger.info(f"🚀 Starting orchestration for task.")
@@ -123,7 +128,8 @@ class Orchestrator:
             file_status[file.filename] = file.status
             if file.status == "DELETED":
                 self.deleted_files.append(File(path=file.filename, content="", status="DELETED"))
-                
+        
+        self.get_deleted_nodes()        
         
         for _, file in self.task.file_contents.items():
             if self.task_type == "initialize":
@@ -135,6 +141,15 @@ class Orchestrator:
             elif status == "MODIFIED":
                 self.modified_files.append(File(path=file.path, content=file.content, status="MODIFIED"))
         return
+    
+    def get_deleted_nodes(self):
+        file_paths = [
+            file.path
+            for file in self.deleted_files
+        ]
+        deleted_map: Dict[str, List[Node]] = self.kg_writer.get_file_nodes_batch(file_paths)
+        for _, nodes in deleted_map.items():
+            self.deleted_nodes.extend(nodes)
         
     def check_files(self):
         files = self.added_files + self.modified_files
@@ -144,8 +159,9 @@ class Orchestrator:
                 continue
             if self.checker.is_dependency_file(file_path):
                 file_name = file_path.split("/")[-1]
-                file_uri = f"repo://{self.settings.repository.full_name}/{file.path}#FILE:{file_name}"
-                self.dependencies.append(Node(uri=file_uri, file_path=file.path, code_snippet=file.content, name=file_name, kind=NodeKind.FILE))
+                file_uri = f"repo://{self.repo_id}/{file.path}#FILE:{file_name}"
+                self.dependencies.append(Node(uri=file_uri, repo_id=self.repo_id, file_path=file.path, code_snippet=file.content, name=file_name, kind=NodeKind.FILE))
+                self.added_nodes.append(file_uri)
                 continue
                 
             lang = self.checker.get_file_language(file_path)
@@ -161,8 +177,8 @@ class Orchestrator:
     def parsing_code_files(self):
         start_time = time.time()
 
-        modified_files_nodes: Dict[str, List[Node]] = {} # URI -> ParserResult
-        modified_files_URIs: List[str] = []
+        modified_files_nodes: Dict[str, List[Node]] = {} # file_path -> Nodes
+        modified_files_paths: List[str] = []
         unclear_relations: List[UnClearRelation] = []
         for file in self.code_files:
             parser = get_parser_for_language(file.language, self.settings)
@@ -171,18 +187,29 @@ class Orchestrator:
             self.relations.extend(parser_result.relations)
             unclear_relations.extend(parser_result.unclear_relations)
             if file.status == "MODIFIED":
-                file_uri = parser._make_stable_uri(file.path, "FILE", file_name)
-                modified_files_nodes[file_uri] = parser_result.nodes
-                modified_files_URIs.append(file_uri)
+                modified_files_nodes[file.path] = parser_result.nodes
+                modified_files_paths.append(file.path)
                 continue
             self.nodes.extend(parser_result.nodes)
+        
+        for node in self.nodes:
+            self.added_nodes.append(node.uri)
             
-        related_nodes = self.kg_writer.get_related_nodes_batch(modified_files_URIs, ["CONTAINS"])
+        related_nodes = self.kg_writer.get_file_nodes_batch(modified_files_paths)
         
         diff_analyzer = DiffAnalysis(self.settings)
         
-        self.modified_nodes = diff_analyzer.check_diff(modified_files_URIs, modified_files_nodes, related_nodes)
-        self.nodes.extend(self.modified_nodes)
+        added_nodes, modified_nodes, deleted_nodes = diff_analyzer.check_diff(modified_files_paths, modified_files_nodes, related_nodes)
+        self.nodes.extend(added_nodes)
+        self.nodes.extend(modified_nodes)
+        
+        for node in added_nodes:
+            self.added_nodes.append(node.uri)
+            
+        for node in modified_nodes:
+            self.modified_nodes.append(self.kg_writer.get_node_details(node.uri))
+            
+        self.deleted_nodes.extend(deleted_nodes)
         
         URIs = self.kg_writer.get_all_nodes_uri()
         linker = Linker()
@@ -278,7 +305,7 @@ class Orchestrator:
             self.kg_writer.build_graph(self.nodes, self.relations, self.dependencies)
         elif self.task_type == "update":
             self.kg_writer.delete_files(self.deleted_files)
-            self.kg_writer.delete_relations_with_nodes(self.modified_nodes)
+            self.kg_writer.delete_relations_with_nodes(self.modified_nodes + self.deleted_nodes)
             # add_node already uses MERGE, so it will update existing nodes
             self.kg_writer.add_dependencies(self.dependencies)
             self.kg_writer.add_nodes(self.nodes)

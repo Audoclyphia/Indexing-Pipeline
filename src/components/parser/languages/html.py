@@ -11,12 +11,12 @@ from src.core.config import Settings
 
 class HTMLParser(ParserBase):
     
-    def __init__(self, config: Settings = None):
+    def __init__(self, config: Settings):
         super().__init__(config)
 
     def parse(self, file_path: str, content: str, name: str) -> ParserResult:
         try:
-            node = Node(uri=self._make_stable_uri(file_path, kind="FILE", name=name), name=name, kind=NodeKind.FILE, file_path=file_path, code_snippet=content, code_hash=self.compute_code_hash(content))
+            node = Node(uri=self._make_stable_uri(file_path, kind="FILE", name=name), repo_id=self.repo_id, name=name, kind=NodeKind.FILE, file_path=file_path, code_snippet=content, code_hash=self.compute_code_hash(content))
             return ParserResult(nodes=[node], relations=[], unclear_relations=[])
         except Exception as e:
             # self.logger.error(f"Error parsing HTML file {file_path}: {e}")

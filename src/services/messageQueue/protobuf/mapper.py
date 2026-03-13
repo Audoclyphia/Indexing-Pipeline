@@ -5,6 +5,7 @@ Handles conversion between protobuf messages and Python domain entities.
 """
 
 from typing import Dict, Any, List, Optional
+from src.schemas.entities.indexing_result import IndexingResult
 from datetime import datetime, timezone
 from uuid import UUID
 import logging
@@ -22,6 +23,7 @@ from ....schemas.entities.task import (
 )
 from ....schemas.entities.repository import Repository
 from ....schemas.enums.task_type import TaskType, TaskStatus
+from ....schemas.node import Node
 
 
 logger = logging.getLogger(__name__)
@@ -83,6 +85,41 @@ class ProtobufMapper:
         }
         return mapping.get(pb_status, FileChangeStatus.MODIFIED)
     
+    @staticmethod
+    def domain_node_kind_to_pb(kind) -> pb.NodeKind:
+        """Convert domain NodeKind string to protobuf NodeKind."""
+        mapping = {
+            "REPOSITORY": pb.NodeKind.REPOSITORY,
+            "FILE": pb.NodeKind.FILE,
+            "MODULE": pb.NodeKind.MODULE,
+            "CLASS": pb.NodeKind.CLASS,
+            "INTERFACE": pb.NodeKind.INTERFACE,
+            "FUNCTION": pb.NodeKind.FUNCTION,
+            "ENDPOINT": pb.NodeKind.ENDPOINT,
+            "CLUSTER": pb.NodeKind.CLUSTER,
+        }
+        return mapping.get(str(kind), pb.NodeKind.FILE)
+
+    @classmethod
+    def node_to_pb(cls, node: Node) -> pb.Node:
+        """Convert domain Node to protobuf Node."""
+        pb_node = pb.Node()
+        pb_node.uri = node.uri
+        pb_node.repo_id = node.repo_id
+        pb_node.name = node.name
+        pb_node.kind = cls.domain_node_kind_to_pb(node.kind)
+        pb_node.file_path = node.file_path
+        if node.language:
+            pb_node.language = node.language
+        if node.code_snippet:
+            pb_node.code_snippet = node.code_snippet
+        if node.summary:
+            pb_node.semantic_summary.purpose = node.summary.purpose
+            pb_node.semantic_summary.feature_domain = node.summary.feature_domain
+            if node.summary.complexity_score is not None:
+                pb_node.semantic_summary.complexity_score = node.summary.complexity_score
+        return pb_node
+
     @staticmethod
     def domain_task_status_to_pb(status: TaskStatus) -> pb.TaskResult.TaskStatus:
         """Convert domain TaskStatus to protobuf TaskStatus."""
@@ -195,6 +232,9 @@ class ProtobufMapper:
             for path, fc in pb_task.file_contents.items()
         }
         
+        commit_messages = [commit.message for commit in pb_task.commits]
+        logger.info(f"Commit messages: {commit_messages}")
+        
         return DocumentationTask(
             metadata=metadata,
             repository=repository,
@@ -202,6 +242,7 @@ class ProtobufMapper:
             file_changes=file_changes,
             file_contents=file_contents,
             status=TaskStatus.PENDING,
+            commit_message=commit_messages,
         )
     
     @classmethod
@@ -246,61 +287,41 @@ class ProtobufMapper:
         cls,
         task: DocumentationTask,
         status: TaskStatus,
-        generated_files: List[Dict[str, Any]] = None,
-        errors: List[Dict[str, Any]] = None,
-        warnings: List[str] = None,
-        stats: Dict[str, Any] = None,
-        commit_sha: str = None,
+        commit_sha: List[str] = None,
+        commit_message: List[str] = None,
+        indexing_result: IndexingResult = None,
         pull_request_url: str = None,
+        errors: List[Dict[str, str]] = None
     ) -> pb.TaskResult:
         """Create a TaskResult protobuf message."""
         result = pb.TaskResult()
         
         # Task identifiers
         result.task_id = str(task.metadata.task_id)
-        result.correlation_id = task.metadata.correlation_id or ""
         result.status = cls.domain_task_status_to_pb(status)
         
         # Repository context
         result.repository.CopyFrom(cls.repository_to_pb(task.repository))
-        result.installation_id = task.installation_id
-        
-        # Generated files
-        if generated_files:
-            for file_data in generated_files:
-                doc_file = result.generated_files.add()
-                doc_file.path = file_data.get('path', '')
-                doc_file.content = file_data.get('content', '')
-                doc_file.is_main_readme = file_data.get('is_main_readme', False)
-                if 'warnings' in file_data:
-                    doc_file.warnings.extend(file_data['warnings'])
-        
-        # Errors
-        if errors:
-            for err in errors:
-                error_detail = result.errors.add()
-                error_detail.code = err.get('code', 'UNKNOWN')
-                error_detail.message = err.get('message', '')
-                if 'stack_trace' in err:
-                    error_detail.stack_trace = err['stack_trace']
-        
-        # Warnings
-        if warnings:
-            result.warnings.extend(warnings)
-        
-        # Stats
-        if stats:
-            result.stats.total_files = stats.get('total_files', 0)
-            result.stats.total_tokens = stats.get('total_tokens', 0)
-            result.stats.api_calls = stats.get('api_calls', 0)
-            result.stats.processing_time_seconds = stats.get('processing_time', 0.0)
         
         # Git info
         if commit_sha:
-            result.commit_sha = commit_sha
+            result.commit_sha.extend(commit_sha)
         if pull_request_url:
             result.pull_request_url = pull_request_url
-        
+        if commit_message:
+            result.commit_message.extend(commit_message)
+           
+        if indexing_result:
+            if indexing_result.project_id:
+                result.project_id = indexing_result.project_id
+            result.repo_id = indexing_result.repo_id
+            if indexing_result.added:
+                result.added.extend([n for n in indexing_result.added])
+            if indexing_result.modified:
+                result.modified.extend([cls.node_to_pb(n) for n in indexing_result.modified])
+            if indexing_result.deleted:
+                result.deleted.extend([cls.node_to_pb(n) for n in indexing_result.deleted])
+
         # Timestamps
         result.started_at.CopyFrom(cls.datetime_to_timestamp(task.metadata.created_at))
         result.completed_at.CopyFrom(cls.datetime_to_timestamp(datetime.now(timezone.utc)))

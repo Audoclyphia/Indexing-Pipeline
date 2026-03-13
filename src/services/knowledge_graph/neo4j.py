@@ -29,6 +29,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         username: str = None,
         password: str = None,
         database: str = None,
+        repo_id: Optional[str] = None,
         ensure_schema: bool = True,
         embedding_dimensions: Optional[int] = 768,
         embedding_similarity: str = "cosine",
@@ -37,6 +38,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         self.username = username or os.getenv("NEO4J_USERNAME")
         self.password = password or os.getenv("NEO4J_PASSWORD")
         self.database = database or os.getenv("NEO4J_DATABASE")
+        self.repo_id = repo_id
         self.embedding_dimensions = embedding_dimensions
         self.embedding_similarity = embedding_similarity
 
@@ -62,12 +64,28 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             REQUIRE n.uri IS UNIQUE
             """
         )
+        
+        self.kg.query(
+            """
+            CREATE INDEX kg_node_uri IF NOT EXISTS
+            FOR (n:KGNode)
+            ON (n.uri)
+            """
+        )
 
         self.kg.query(
             """
             CREATE INDEX kg_node_kind IF NOT EXISTS
             FOR (n:KGNode)
             ON (n.kind)
+            """
+        )
+        
+        self.kg.query(
+            """
+            CREATE INDEX kg_node_repo_id IF NOT EXISTS
+            FOR (n:KGNode)
+            ON (n.repo_id)
             """
         )
 
@@ -120,6 +138,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
 
         return {
             "uri": node.uri,
+            "repo_id": node.repo_id,
             "name": node.name,
             "kind": node.kind.value if isinstance(node.kind, NodeKind) else str(node.kind),
             "file_path": node.file_path,
@@ -173,6 +192,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
 
         return Node(
             uri=props["uri"],
+            repo_id=props.get("repo_id"),
             name=props.get("name") or "",
             kind=kind,
             file_path=props.get("file_path") or "",
@@ -199,6 +219,9 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
 
         return rel_type
 
+    def _resolve_repo_id(self, repo_id: Optional[str]) -> Optional[str]:
+        return self.repo_id if repo_id is None else repo_id
+
     def add_node(self, node: Node) -> None:
         params = self._node_to_params(node)
 
@@ -208,6 +231,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
           n.created_at = datetime()
         SET
           n.updated_at = datetime(),
+          n.repo_id = $repo_id,
           n.name = $name,
           n.kind = $kind,
           n.file_path = $file_path,
@@ -227,45 +251,55 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         """
         self.kg.query(cypher, params)
     
-    def get_related_nodes(self, node_uri, relation_type) -> List[Node]:
+    def get_related_nodes(self, node_uri, relation_type, repo_id: Optional[str] = None) -> List[Node]:
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND src.repo_id = $repo_id AND dst.repo_id = $repo_id" if resolved_repo_id else ""
         if relation_type:
             rel_type = self._validate_rel_type(relation_type)
             cypher = f"""
             MATCH (src:KGNode {{uri: $uri}})-[r:{rel_type}]->(dst:KGNode)
+            WHERE true{repo_filter}
             RETURN properties(dst) AS dst_props
             """
         else:
-            cypher = """
-            MATCH (src:KGNode {uri: $uri})-[r]->(dst:KGNode)
+            cypher = f"""
+            MATCH (src:KGNode {{uri: $uri}})-[r]->(dst:KGNode)
+            WHERE true{repo_filter}
             RETURN properties(dst) AS dst_props
             """
-        rows = self.kg.query(cypher, {"uri": node_uri}) or []
+        rows = self.kg.query(cypher, {"uri": node_uri, "repo_id": resolved_repo_id}) or []
         return [self._props_to_node(row["dst_props"]) for row in rows]
 
     
-    def get_related_nodes_batch(self, node_uris: List[str], relation_types: List[str] = None) -> Dict[str, List[Node]]:
+    def get_related_nodes_batch(
+        self,
+        node_uris: List[str],
+        relation_types: List[str] = None,
+        repo_id: Optional[str] = None,
+    ) -> Dict[str, List[Node]]:
         """Get related nodes for multiple URIs in a single query."""
         if not node_uris:
             return {}
-        
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND src.repo_id = $repo_id AND dst.repo_id = $repo_id" if resolved_repo_id else ""
         if relation_types:
             validated = [self._validate_rel_type(rt) for rt in relation_types]
             rel_pattern = "|".join(validated)
             cypher = f"""
             UNWIND $uris AS uri
-            MATCH (src:KGNode {{uri: uri}})-[r:{rel_pattern}]-(dst:KGNode)
-            WHERE dst.uri <> uri
+            MATCH (src:KGNode {{uri: uri}})-[r:{rel_pattern}]->(dst:KGNode)
+            WHERE dst.uri <> uri{repo_filter}
             RETURN uri, properties(dst) AS dst_props
             """
         else:
-            cypher = """
+            cypher = f"""
             UNWIND $uris AS uri
-            MATCH (src:KGNode {uri: uri})-[r]-(dst:KGNode)
-            WHERE dst.uri <> uri
+            MATCH (src:KGNode {{uri: uri}})-[r]-(dst:KGNode)
+            WHERE dst.uri <> uri{repo_filter}
             RETURN uri, properties(dst) AS dst_props
             """
-        
-        rows = self.kg.query(cypher, {"uris": node_uris}) or []
+
+        rows = self.kg.query(cypher, {"uris": node_uris, "repo_id": resolved_repo_id}) or []
         
         result = {uri: [] for uri in node_uris}
         seen = {uri: set() for uri in node_uris}
@@ -304,12 +338,15 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         """
         self.add_node(repository_node)
     
-    def delete_node(self, node_uri: str):
-        cypher = """
-        MATCH (n:KGNode {uri: $uri})
+    def delete_node(self, node_uri: str, repo_id: Optional[str] = None):
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND n.repo_id = $repo_id" if resolved_repo_id else ""
+        cypher = f"""
+        MATCH (n:KGNode {{uri: $uri}})
+        WHERE true{repo_filter}
         DETACH DELETE n
         """
-        self.kg.query(cypher, {"uri": node_uri})
+        self.kg.query(cypher, {"uri": node_uri, "repo_id": resolved_repo_id})
 
     
     def delete_relation(self, relation: Relation):
@@ -322,71 +359,207 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         self.kg.query(cypher, {"src": relation.src, "dst": relation.dst})
     
     
-    def get_all_nodes_uri(self, repo_name: str = None) -> List[str]:
+    def get_all_nodes_uri(self, repo_name: str = None, repo_id: Optional[str] = None) -> List[str]:
+        where_parts = []
         if repo_name:
-            cypher = """
-            MATCH (n:KGNode)
-            WHERE n.uri CONTAINS $repo_name
-            RETURN n.uri
-            """
-        else:
-            cypher = """
-            MATCH (n:KGNode)
-            RETURN n.uri
-            """
-        rows = self.kg.query(cypher, {"repo_name": repo_name})
+            where_parts.append("n.uri CONTAINS $repo_name")
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        if resolved_repo_id:
+            where_parts.append("n.repo_id = $repo_id")
+        where_clause = " WHERE " + " AND ".join(where_parts) if where_parts else ""
+        cypher = f"""
+        MATCH (n:KGNode)
+        {where_clause}
+        RETURN n.uri
+        """
+        rows = self.kg.query(cypher, {"repo_name": repo_name, "repo_id": resolved_repo_id})
         return [row["n.uri"] for row in rows]
 
-    def get_all_nodes(self, repo_name: str = None) -> List[Node]:
+    def get_all_nodes(self, repo_name: str = None, repo_id: Optional[str] = None) -> List[Node]:
+        where_parts = []
         if repo_name:
-            cypher = """
-            MATCH (n:KGNode)
-            WHERE n.uri CONTAINS $repo_name
-            RETURN properties(n) as node
-            """
-        else:
-            cypher = """
-            MATCH (n:KGNode)
-            RETURN properties(n) as node
-            """
-        rows = self.kg.query(cypher, {"repo_name": repo_name}) or []
+            where_parts.append("n.uri CONTAINS $repo_name")
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        if resolved_repo_id:
+            where_parts.append("n.repo_id = $repo_id")
+        where_clause = " WHERE " + " AND ".join(where_parts) if where_parts else ""
+        cypher = f"""
+        MATCH (n:KGNode)
+        {where_clause}
+        RETURN properties(n) as node
+        """
+        rows = self.kg.query(cypher, {"repo_name": repo_name, "repo_id": resolved_repo_id}) or []
         return [self._props_to_node(row["node"]) for row in rows]
     
-    def delete_file_and_contents(self, file_uri: str):
+    def delete_file_and_contents(self, file_uri: str, repo_id: Optional[str] = None):
         """Delete a file node and all nodes it contains (via CONTAINS relationship)."""
-        cypher = """
-        MATCH (file:KGNode {uri: $file_uri})
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND file.repo_id = $repo_id AND child.repo_id = $repo_id" if resolved_repo_id else ""
+        cypher = f"""
+        MATCH (file:KGNode {{uri: $file_uri}})
         OPTIONAL MATCH (file)-[:CONTAINS*]->(child:KGNode)
+        WHERE true{repo_filter}
         DETACH DELETE child, file
         """
-        self.kg.query(cypher, {"file_uri": file_uri})
+        self.kg.query(cypher, {"file_uri": file_uri, "repo_id": resolved_repo_id})
     
-    def delete_outgoing_relations(self, node_uris: List[str]):
+    def delete_outgoing_relations(self, node_uris: List[str], repo_id: Optional[str] = None):
         """Delete all outgoing relationships from the given nodes."""
         if not node_uris:
             return
-        
-        cypher = """
+
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND n.repo_id = $repo_id" if resolved_repo_id else ""
+        cypher = f"""
         UNWIND $uris AS uri
-        MATCH (n:KGNode {uri: uri})-[r]->()
+        MATCH (n:KGNode {{uri: uri}})-[r]->()
+        WHERE true{repo_filter}
         DELETE r
         """
-        self.kg.query(cypher, {"uris": node_uris})
+        self.kg.query(cypher, {"uris": node_uris, "repo_id": resolved_repo_id})
 
     def query(self, cypher: str, params: Dict[str, Any] = None):
         return self.kg.query(cypher, params)
 
-    def get_all_relations(self, repo_name = None) -> List[Relation]:
+    def get_all_relations(self, repo_name = None, repo_id: Optional[str] = None) -> List[Relation]:
+        where_parts = []
         if repo_name:
-            cypher = """
-            MATCH (a:KGNode)-[r]->(b:KGNode)
-            WHERE a.uri CONTAINS $repo_name AND b.uri CONTAINS $repo_name
-            RETURN a.uri AS src, type(r) AS type, b.uri AS dst
-            """
-        else:
-            cypher = """
-            MATCH (a:KGNode)-[r]->(b:KGNode)
-            RETURN a.uri AS src, type(r) AS type, b.uri AS dst
-            """
-        rows = self.kg.query(cypher, {"repo_name": repo_name}) or []
+            where_parts.append("a.uri CONTAINS $repo_name AND b.uri CONTAINS $repo_name")
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        if resolved_repo_id:
+            where_parts.append("a.repo_id = $repo_id AND b.repo_id = $repo_id")
+        where_clause = " WHERE " + " AND ".join(where_parts) if where_parts else ""
+        cypher = f"""
+        MATCH (a:KGNode)-[r]->(b:KGNode)
+        {where_clause}
+        RETURN a.uri AS src, type(r) AS type, b.uri AS dst
+        """
+        rows = self.kg.query(cypher, {"repo_name": repo_name, "repo_id": resolved_repo_id}) or []
         return [Relation(src=row["src"], type=row["type"], dst=row["dst"]) for row in rows]
+
+    def get_node_details(self, node_uri: str, repo_id: Optional[str] = None) -> Optional[Node]:
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND n.repo_id = $repo_id" if resolved_repo_id else ""
+        cypher = f"""
+        MATCH (n:KGNode {{uri: $uri}})
+        WHERE true{repo_filter}
+        RETURN properties(n) AS node
+        """
+        rows = self.kg.query(cypher, {"uri": node_uri, "repo_id": resolved_repo_id}) or []
+        if not rows:
+            return None
+        return self._props_to_node(rows[0]["node"])
+    
+    def get_subtree(self, root_uri: str, repo_id: Optional[str] = None) -> List[Node]:
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND root.repo_id = $repo_id AND descendant.repo_id = $repo_id" if resolved_repo_id else ""
+        cypher = f"""
+        MATCH (root:KGNode {{uri: $root_uri}})
+        OPTIONAL MATCH (root)-[*]->(descendant:KGNode)
+        WHERE descendant.kind <> 'CLUSTER'
+        AND descendant <> root{repo_filter}
+        RETURN properties(root) AS root,
+        collect(DISTINCT properties(descendant)) AS descendants
+        """
+        rows = self.kg.query(cypher, {"root_uri": root_uri, "repo_id": resolved_repo_id}) or []
+        if not rows:
+            return []
+        
+        root_node = self._props_to_node(rows[0]["root"])
+        descendant_nodes = [self._props_to_node(row) for row in rows[0]["descendants"] if row]
+        return [root_node] + descendant_nodes
+    
+    def get_subtree_batch(self, root_uris: List[str], repo_id: Optional[str] = None) -> Dict[str, List[Node]]:
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND root.repo_id = $repo_id AND descendant.repo_id = $repo_id" if resolved_repo_id else ""
+        cypher = f"""
+        UNWIND $root_uris AS root_uri
+        MATCH (root:KGNode {{uri: root_uri}})
+        OPTIONAL MATCH (root)-[*]->(descendant:KGNode)
+        WHERE descendant.kind <> 'CLUSTER'
+        AND descendant <> root{repo_filter}
+        RETURN root_uri,
+        properties(root) AS root,
+        collect(DISTINCT properties(descendant)) AS descendants
+        """
+        rows = self.kg.query(cypher, {"root_uris": root_uris, "repo_id": resolved_repo_id}) or []
+        
+        result = {}
+        for row in rows:
+            root_uri = row["root_uri"]
+            root_node = self._props_to_node(row["root"])
+            descendant_nodes = [self._props_to_node(r) for r in row["descendants"] if r]
+            result[root_uri] = [root_node] + descendant_nodes
+        
+        return result
+    
+    def get_file_nodes(self, file_path, repo_id: Optional[str] = None):
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND n.repo_id = $repo_id" if resolved_repo_id else ""
+        cypher = f"""
+        MATCH (n:KGNode {{file_path: $file_path}})
+        WHERE true{repo_filter}
+        RETURN properties(n) AS node
+        """
+        rows = self.kg.query(cypher, {"file_path": file_path, "repo_id": resolved_repo_id}) or []
+        return [self._props_to_node(row["node"]) for row in rows]
+    
+    def get_file_nodes_batch(self, file_paths: List[str], repo_id: Optional[str] = None) -> Dict[str, List[Node]]:
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND n.repo_id = $repo_id" if resolved_repo_id else ""
+        cypher = f"""
+        UNWIND $file_paths AS file_path
+        MATCH (n:KGNode {{file_path: file_path}})
+        WHERE true{repo_filter}
+        RETURN file_path, collect(properties(n)) AS nodes
+        """
+        rows = self.kg.query(cypher, {"file_paths": file_paths, "repo_id": resolved_repo_id}) or []
+
+        result = {}
+        for row in rows:
+            file_path = row["file_path"]
+            result[file_path] = [self._props_to_node(node) for node in row["nodes"]]
+
+        return result
+
+    def get_summary_edges(self, repo_id: Optional[str] = None) -> List[Dict[str, str]]:
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND n.repo_id = $repo_id AND m.repo_id = $repo_id" if resolved_repo_id else ""
+        cypher = f"""
+        MATCH (n:KGNode)-[r]->(m:KGNode)
+        WHERE n.summary_purpose IS NOT NULL
+        AND m.summary_purpose IS NOT NULL{repo_filter}
+        RETURN n.uri AS src, m.uri AS dst
+        """
+        return self.kg.query(cypher, {"repo_id": resolved_repo_id}) or []
+
+    def get_node_display_details(self, uris: List[str], repo_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        if not uris:
+            return []
+
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND n.repo_id = $repo_id" if resolved_repo_id else ""
+        cypher = f"""
+        MATCH (n:KGNode)
+        WHERE n.uri IN $uris{repo_filter}
+        RETURN n.uri AS uri,
+               n.name AS label,
+               n.summary_purpose AS description,
+               n.kind AS type
+        """
+        return self.kg.query(cypher, {"uris": uris, "repo_id": resolved_repo_id}) or []
+
+    def get_node_embeddings(self, uris: List[str], repo_id: Optional[str] = None) -> List[List[float]]:
+        if not uris:
+            return []
+
+        resolved_repo_id = self._resolve_repo_id(repo_id)
+        repo_filter = " AND n.repo_id = $repo_id" if resolved_repo_id else ""
+        cypher = f"""
+        MATCH (n:KGNode)
+        WHERE n.uri IN $uris
+        AND n.text_embedding IS NOT NULL{repo_filter}
+        RETURN n.text_embedding AS emb
+        """
+        rows = self.kg.query(cypher, {"uris": uris, "repo_id": resolved_repo_id}) or []
+        return [row["emb"] for row in rows if row.get("emb") is not None]

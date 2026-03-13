@@ -8,8 +8,9 @@ from src.schemas.relation import Relation
 from src.components.clustering.summarizer import Summarizer
 
 class ClusterGenerator:
-    def __init__(self, config: Settings = None, cluster_on_text: bool = True):
-        self.config = config if config else Settings()
+    def __init__(self, config: Settings, cluster_on_text: bool = True):
+        self.config = config
+        self.repo_id = self.config.repository.identifier
         self.embed_model = self.config.get_embed_model()
         self.cluster_on_text = cluster_on_text
         
@@ -94,6 +95,7 @@ class ClusterGenerator:
             cluster_uri = self._make_cluster_uri(cluster_id)
             cluster_node = Node(
                 uri=cluster_uri,
+                repo_id=self.repo_id,
                 name=f"Cluster_{cluster_id}",
                 kind=NodeKind.CLUSTER,
                 file_path="",
@@ -114,9 +116,7 @@ class ClusterGenerator:
         return cluster_nodes, cluster_relations
     
     def _make_cluster_uri(self, cluster_id: int) -> str:
-        repo = getattr(self.config, 'repository', None)
-        repo_id = repo.full_name if (repo and getattr(repo, 'full_name', None)) else "unknown"
-        return f"repo://{repo_id}#CLUSTER:{cluster_id}"
+        return f"repo://{self.repo_id}#CLUSTER:{cluster_id}"
     
     @staticmethod
     def _l2_normalize(X: np.ndarray) -> np.ndarray:

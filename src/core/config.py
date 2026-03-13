@@ -105,7 +105,8 @@ class Settings(BaseSettings):
         """Lazy-load knowledge graph service."""
         if self._knowledge_graph is None:
             from src.services.knowledge_graph.neo4j import Neo4jKnowledgeGraph
-            self._knowledge_graph = Neo4jKnowledgeGraph()
+            repo_id = self.repository.identifier if self.repository else None
+            self._knowledge_graph = Neo4jKnowledgeGraph(repo_id=repo_id)
         return self._knowledge_graph
 
 

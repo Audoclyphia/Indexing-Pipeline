@@ -42,6 +42,7 @@ class CommunityDetectionStrategy:
 
     def __init__(self, config: Settings):
         self.config = config
+        self.repo_id = self.config.repository.identifier
         self.kg = config.get_knowledge_graph()
         self.repo_id = (
             config.repository.full_name
@@ -321,6 +322,7 @@ class CommunityDetectionStrategy:
             updated_nodes.append(
                 Node(
                     uri=cluster_uri,
+                    repo_id=self.repo_id,
                     name="",
                     kind=NodeKind.CLUSTER,
                     file_path="",

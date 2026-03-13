@@ -21,11 +21,9 @@ class ParserBase(ABC):
     Parser interface: given a file path and its content produce nodes and relations.
     Implementations should produce stable_uri values that can be used to persist and re-link.
     """
-    def __init__(self, config: Settings = None):
-        self.config = config if config else Settings()
-        # repository may be None in some contexts; fall back to 'unknown'
-        repo = getattr(self.config, 'repository', None)
-        self.repo_id = repo.full_name if (repo and getattr(repo, 'full_name', None)) else "unknown"
+    def __init__(self, config: Settings):
+        self.config = config
+        self.repo_id = self.config.repository.identifier
 
     @abstractmethod
     def parse(self, file_path: str, content: str, name: str) -> ParserResult:
