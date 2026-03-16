@@ -12,7 +12,7 @@ import pika
 import logging
 import threading
 import time
-from typing import Callable, Optional, Dict, Any
+from typing import Callable, Optional, Dict, Any, List
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from contextlib import contextmanager
@@ -25,6 +25,8 @@ from ..protobuf.mapper import ProtobufMapper
 from ....core.config import get_settings
 from ....schemas.entities.task import DocumentationTask
 from ....schemas.enums.task_type import TaskStatus
+
+from src.schemas.entities.indexing_result import IndexingResult
 
 
 logger = logging.getLogger(__name__)
@@ -164,12 +166,13 @@ class RabbitMQService:
     
     # ==================== Publishing ====================
     
-    def publish_result(self, result: pb.TaskResult) -> bool:
+    def publish_result(self, result: pb.TaskResult, correlation_id: str = None) -> bool:
         """
         Publish a TaskResult to the results queue.
         
         Args:
             result: Protobuf TaskResult message
+            correlation_id: Optional correlation ID for message tracing
             
         Returns:
             True if published successfully, False otherwise
@@ -184,7 +187,7 @@ class RabbitMQService:
                 properties=pika.BasicProperties(
                     delivery_mode=2,  # Persistent
                     content_type='application/x-protobuf',
-                    correlation_id=result.correlation_id,
+                    correlation_id=correlation_id,
                     timestamp=int(time.time()),
                 )
             )
@@ -200,12 +203,11 @@ class RabbitMQService:
         self,
         task: DocumentationTask,
         status: TaskStatus,
-        generated_files: list = None,
-        errors: list = None,
-        warnings: list = None,
-        stats: dict = None,
-        commit_sha: str = None,
+        commit_sha: List[str] = None,
+        commit_messages: List[str] = None,
+        indexing_result: IndexingResult = None,
         pull_request_url: str = None,
+        errors: List[Dict[str, Any]] = None
     ) -> bool:
         """
         Convenience method to publish a task result.
@@ -215,14 +217,12 @@ class RabbitMQService:
         result = self.mapper.create_task_result(
             task=task,
             status=status,
-            generated_files=generated_files,
-            errors=errors,
-            warnings=warnings,
-            stats=stats,
             commit_sha=commit_sha,
-            pull_request_url=pull_request_url,
+            commit_message=commit_messages,
+            indexing_result=indexing_result,
+            pull_request_url=pull_request_url
         )
-        return self.publish_result(result)
+        return self.publish_result(result, correlation_id=task.metadata.correlation_id)
     
     def publish_to_generation(self, wrapper: pb.TaskWrapper) -> bool:
         """
@@ -384,21 +384,18 @@ class RabbitMQService:
                 pretty = json.dumps(result, default=lambda o: o.name if hasattr(o, "name") else str(o), indent=2)
             except Exception:
                 pretty = str(result)
-            logger.info(f"🔎 Handler result:\n{pretty}")
+            
+            indexing_result: IndexingResult = result.get('result')
             
             if result and result.get('status') == TaskStatus.COMPLETED:
-                # IMPORTANT: Forward the WRAPPER to generation queue for Multi-Agents service
-                # The wrapper contains all the original task data needed for doc generation
-                # Optionally enrich the wrapper with indexed data here if needed
-                self.publish_to_generation(wrapper)
-            else:
-                # Only publish TaskResult if there's an error
                 self.publish_task_result(
                     task=task,
-                    status=TaskStatus.FAILED,
-                    errors=result.get('errors', [{'code': 'INDEXING_FAILED', 'message': 'Indexing failed'}]) if result else [{'code': 'INDEXING_FAILED', 'message': 'No result returned'}]
+                    status=TaskStatus.COMPLETED,
+                    commit_messages=task.commit_message,
+                    indexing_result=indexing_result
                 )
-            
+
+                self.publish_to_generation(wrapper)
             # Acknowledge the message
             channel.basic_ack(delivery_tag=method.delivery_tag)
             logger.info(f"✅ Task {task.task_id} completed")

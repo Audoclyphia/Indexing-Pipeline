@@ -22,6 +22,8 @@ from src.schemas.enums.task_type import TaskStatus
 
 from src.pipeline.orchestrator import Orchestrator
 
+from src.schemas.entities.indexing_result import IndexingResult
+
 # from src.core.observability import benchmark, collector
 
 # Configure logging
@@ -55,11 +57,20 @@ def process_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
         # collector.export_results(f"benchmark_{task.task_id}.json")
         
         logger.info(f"✅ Task {task.task_id} processed successfully")
+                
+        indexing_result = IndexingResult(
+            project_id="",
+            repo_id=orchestrator.repo_id,
+            added=orchestrator.added_nodes,
+            modified=orchestrator.modified_nodes,
+            deleted=orchestrator.deleted_nodes
+        )
         
         return {
             "status": TaskStatus.COMPLETED,
             "task_id": str(task.task_id),
-            "message": "Indexing completed successfully"
+            "message": "Indexing completed successfully",
+            "result": indexing_result
         }
         
     except Exception as e:

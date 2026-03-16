@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from src.schemas.node import Node
 from src.schemas.relation import Relation
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 
 class KnowledgeGraphBase(ABC):
     @abstractmethod
@@ -9,11 +9,13 @@ class KnowledgeGraphBase(ABC):
         pass
     
     @abstractmethod
-    def get_related_nodes(self, node_uri: str, relation_type: str) -> List[Node]:
+    def get_related_nodes(self, node_uri: str, relation_type: str, repo_id: Optional[str] = None) -> List[Node]:
         pass
     
     @abstractmethod
-    def get_related_nodes_batch(self, node_uris: List[str], relation_types: List[str]) -> Dict[str, List[Node]]:
+    def get_related_nodes_batch(
+        self, node_uris: List[str], relation_types: List[str], repo_id: Optional[str] = None
+    ) -> Dict[str, List[Node]]:
         pass
 
     @abstractmethod
@@ -25,7 +27,7 @@ class KnowledgeGraphBase(ABC):
         pass
 
     @abstractmethod
-    def delete_node(self, node_uri: str):
+    def delete_node(self, node_uri: str, repo_id: Optional[str] = None):
         pass
 
     @abstractmethod
@@ -33,25 +35,57 @@ class KnowledgeGraphBase(ABC):
         pass
     
     @abstractmethod
-    def get_all_nodes_uri(self, repo_name: str = None) -> List[str]:
+    def get_all_nodes_uri(self, repo_name: str = None, repo_id: Optional[str] = None) -> List[str]:
         pass
     
     @abstractmethod
-    def delete_file_and_contents(self, file_uri: str):
+    def delete_file_and_contents(self, file_uri: str, repo_id: Optional[str] = None):
         pass
     
     @abstractmethod
-    def delete_outgoing_relations(self, node_uris: List[str]):
+    def delete_outgoing_relations(self, node_uris: List[str], repo_id: Optional[str] = None):
         pass
 
     @abstractmethod
-    def get_all_nodes(self, repo_name: str = None) -> List[Node]:
+    def get_all_nodes(self, repo_name: str = None, repo_id: Optional[str] = None) -> List[Node]:
         pass
     
     @abstractmethod
-    def get_all_relations(self, repo_name: str = None) -> List[Relation]:
+    def get_all_relations(self, repo_name: str = None, repo_id: Optional[str] = None) -> List[Relation]:
         pass
     
     @abstractmethod
     def query(self, cypher: str, params: Dict[str, Any] = None):
+        pass
+    
+    @abstractmethod
+    def get_node_details(self, node_uri: str, repo_id: Optional[str] = None) -> Optional[Node]:
+        pass
+    
+    @abstractmethod
+    def get_subtree(self, root_uri: str, repo_id: Optional[str] = None) -> List[Node]:
+        pass
+    
+    @abstractmethod
+    def get_subtree_batch(self, root_uris: List[str], repo_id: Optional[str] = None) -> Dict[str, List[Node]]:
+        pass
+    
+    @abstractmethod
+    def get_file_nodes(self, file_path: str, repo_id: Optional[str] = None) -> List[Node]:
+        pass
+    
+    @abstractmethod
+    def get_file_nodes_batch(self, file_paths: List[str], repo_id: Optional[str] = None) -> Dict[str, List[Node]]:
+        pass
+
+    @abstractmethod
+    def get_summary_edges(self, repo_id: Optional[str] = None) -> List[Dict[str, str]]:
+        pass
+
+    @abstractmethod
+    def get_node_display_details(self, uris: List[str], repo_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        pass
+
+    @abstractmethod
+    def get_node_embeddings(self, uris: List[str], repo_id: Optional[str] = None) -> List[List[float]]:
         pass

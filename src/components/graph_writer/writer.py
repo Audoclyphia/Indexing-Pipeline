@@ -8,14 +8,14 @@ from src.schemas.node import NodeKind
 from src.schemas.entities.file import File
 
 class Writer:
-    def __init__(self, config: Settings = None):
-        self.config = config if config else Settings()
-        self.knowledge_graph = config.get_knowledge_graph()
-        repo_full = self.config.repository.full_name if self.config.repository else ""
-        self.repository_uri = f"repo://{repo_full}"
+    def __init__(self, config: Settings):
+        self.config = config
+        self.knowledge_graph = self.config.get_knowledge_graph()
+        self.repo_id = self.config.repository.identifier
+        self.repository_uri = f"repo://{self.repo_id}"
 
     def build_graph(self, nodes: List[Node], relations: List[Relation], dependencies_nodes: List[Node]):
-        repository_node: Node = Node(uri=self.repository_uri, name=self.config.repository.name, kind=NodeKind("REPOSITORY"), file_path="/")
+        repository_node: Node = Node(uri=self.repository_uri, repo_id=self.repo_id, name=self.config.repository.name, kind=NodeKind("REPOSITORY"), file_path="/")
         self.knowledge_graph.build_graph(repository_node)
         
         self.add_dependencies(dependencies_nodes)
@@ -61,6 +61,17 @@ class Writer:
     def get_related_nodes_batch(self, nodes_uri: List[str], relation_types: List[str] = None):
         return self.knowledge_graph.get_related_nodes_batch(nodes_uri, relation_types)
     
+    def get_subtree(self, root_uri: str):
+        return self.knowledge_graph.get_subtree(root_uri)
+    
+    def get_subtree_batch(self, root_uris: List[str]):
+        return self.knowledge_graph.get_subtree_batch(root_uris)
+    
+    def get_file_nodes(self, file_path: str):
+        return self.knowledge_graph.get_file_nodes(file_path)
+    
+    def get_file_nodes_batch(self, file_paths: List[str]):
+        return self.knowledge_graph.get_file_nodes_batch(file_paths)
     
     def get_all_nodes_uri(self): 
         return self.knowledge_graph.get_all_nodes_uri(self.config.repository.full_name)
@@ -76,3 +87,6 @@ class Writer:
         """Delete all outgoing relations from the given nodes."""
         node_uris = [node.uri for node in nodes]
         self.knowledge_graph.delete_outgoing_relations(node_uris)
+        
+    def get_node_details(self, node_uri: str) -> Node:
+        return self.knowledge_graph.get_node_details(node_uri)

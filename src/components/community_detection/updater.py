@@ -42,6 +42,7 @@ class CommunityDetectionStrategy:
 
     def __init__(self, config: Settings):
         self.config = config
+        self.repo_id = self.config.repository.identifier
         self.kg = config.get_knowledge_graph()
         self.repo_id = (
             config.repository.full_name
@@ -150,6 +151,9 @@ class CommunityDetectionStrategy:
     ) -> Tuple[List[Node], List[Relation]]:
         """Delete old clusters, run Louvain from scratch."""
         self._delete_existing_clusters()
+
+        old_nodes = self.kg.get_all_nodes(self.config.repository.identifier,self.repo_id)
+        nodes.extend(old_nodes)
 
         detector = LouvainCommunityDetection(self.config, nodes, relations)
         detector.detect()
@@ -321,6 +325,7 @@ class CommunityDetectionStrategy:
             updated_nodes.append(
                 Node(
                     uri=cluster_uri,
+                    repo_id=self.repo_id,
                     name="",
                     kind=NodeKind.CLUSTER,
                     file_path="",

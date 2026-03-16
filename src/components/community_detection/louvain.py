@@ -27,12 +27,7 @@ class LouvainCommunityDetection:
         self.llm = config.get_llm()
         self.graph = nx.Graph()
         self.communities: Dict[str, int] = {}
-        self.repo_id = (
-            self.config.repository.full_name
-            if (self.config.repository
-                and getattr(self.config.repository, "full_name", None))
-            else "unknown"
-        )
+        self.repo_id = self.config.repository.identifier
 
         # ── Config ──
         self.resolution = 1.0
@@ -84,24 +79,10 @@ class LouvainCommunityDetection:
     def load_graph(self):
         self.graph.clear()
 
-        if self.repo_id != "unknown":
-            cypher = (
-                "MATCH (n:KGNode)-[r]->(m:KGNode) "
-                "WHERE n.uri CONTAINS $repo "
-                "AND n.summary_purpose IS NOT NULL "
-                "AND m.summary_purpose IS NOT NULL "
-                "RETURN n.uri, m.uri"
-            )
-            edges = self.kg.query(cypher, {"repo": self.repo_id})
-        else:
-            cypher = (
-                "MATCH (n:KGNode)-[r]->(m:KGNode) "
-                "RETURN n.uri, m.uri"
-            )
-            edges = self.kg.query(cypher)
+        edges = self.kg.get_summary_edges(repo_id=self.repo_id)
 
         for edge in edges:
-            self.graph.add_edge(edge["n.uri"], edge["m.uri"])
+            self.graph.add_edge(edge["src"], edge["dst"])
 
         print(f"Loaded graph: {self.graph.number_of_nodes()} nodes, "
               f"{self.graph.number_of_edges()} edges")
@@ -265,6 +246,7 @@ class LouvainCommunityDetection:
 
             community_nodes.append(Node(
                 uri=community_uri,
+                repo_id=self.repo_id,
                 name=f"Cluster_{comm_id}",
                 kind=NodeKind.CLUSTER,
                 file_path="",
@@ -400,29 +382,18 @@ Communities:
         if self._node_cache:
             return [self._node_cache[uri] for uri in uris if uri in self._node_cache]
 
-        cypher = (
-            "MATCH (n:KGNode) WHERE n.uri IN $uris "
-            "RETURN n.uri AS uri, n.name AS label, "
-            "       n.summary_purpose AS description, "
-            "       n.kind AS type"
-        )
-        return self.kg.query(cypher, {"uris": uris})
+        return self.kg.get_node_display_details(uris, repo_id=self.repo_id)
 
     def _make_uri(self, comm_id: int) -> str:
         return f"repo://{self.repo_id}#CLUSTER:{comm_id}"
     
     def _compute_centroid(self, member_uris: List[str]) -> Optional[List[float]]:
         """Average embedding of all members to produce a cluster centroid."""
-        q = """
-        MATCH (n:KGNode)
-        WHERE n.uri IN $uris AND n.text_embedding IS NOT NULL
-        RETURN n.text_embedding AS emb
-        """
-        rows = self.kg.query(q, {"uris": member_uris})
-        if not rows:
+        embeddings = self.kg.get_node_embeddings(member_uris, repo_id=self.repo_id)
+        if not embeddings:
             return None
 
-        vectors = [np.array(r["emb"]) for r in rows]
+        vectors = [np.array(emb) for emb in embeddings]
         centroid = np.mean(vectors, axis=0)
         return centroid.tolist()
 

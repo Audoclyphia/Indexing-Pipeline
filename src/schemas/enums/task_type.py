@@ -16,6 +16,8 @@ class TaskStatus(str, Enum):
     COMPLETED = "completed"
     FAILED = "failed"
     CANCELLED = "cancelled"
+    TIMEOUT = "timeout"
+    PARTIAL_SUCCESS = "partial_success"
 
 
 class DocumentationSection(str, Enum):

@@ -44,6 +44,7 @@ class Node(BaseModel):
         ..., 
         description="The Stable ID: repo://<repo_id>/<file_path>#<signature>"
     )
+    repo_id: str = Field(..., description="Unique identifier for the repository (GitHub repo full name)")
     name: str = Field(..., description="The symbol name (e.g., 'processRequest')")
     kind: NodeKind
     file_path: str = Field(..., description="Relative path from repo root")

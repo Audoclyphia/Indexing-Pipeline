@@ -32,7 +32,7 @@ class JavaScriptParser(ParserBase):
         'hasOwnProperty', 'toString', 'valueOf', 'length', 'prototype'
     }
     
-    def __init__(self, config: Settings = None):
+    def __init__(self, config: Settings):
         super().__init__(config)
 
     def parse(self, file_path: str, content: str, name: str) -> ParserResult:
@@ -63,7 +63,7 @@ class JavaScriptParser(ParserBase):
                     
                     if not any(n.uri == current_uri for n in nodes):
                         nodes.append(Node(
-                            uri=current_uri, name=dir_name, kind=NodeKind("MODULE"),
+                            uri=current_uri, repo_id=self.repo_id, name=dir_name, kind=NodeKind("MODULE"),
                             file_path='/'.join(path_parts[:i+1])
                         ))
                 else:
@@ -77,7 +77,7 @@ class JavaScriptParser(ParserBase):
             local_scope: Dict[str, str] = {}
 
             nodes.append(Node(
-                uri=file_uri, name=name, kind=NodeKind("FILE"),
+                uri=file_uri, repo_id=self.repo_id, name=name, kind=NodeKind("FILE"),
                 file_path=file_path, language="javascript", code_snippet=content,
                 code_hash=self.compute_code_hash(content)
             ))
@@ -98,7 +98,7 @@ class JavaScriptParser(ParserBase):
                             current_name = c_name
                             
                             nodes.append(Node(
-                                uri=current_uri, name=c_name, kind=NodeKind("CLASS"),
+                                uri=current_uri, repo_id=self.repo_id, name=c_name, kind=NodeKind("CLASS"),
                                 file_path=file_path, language="javascript", code_snippet=get_text(child),
                                 code_hash=self.compute_code_hash(get_text(child)),
                                 metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
@@ -115,7 +115,7 @@ class JavaScriptParser(ParserBase):
                             current_name = c_name
                             
                             nodes.append(Node(
-                                uri=current_uri, name=c_name, kind=NodeKind("CLASS"),
+                                uri=current_uri, repo_id=self.repo_id, name=c_name, kind=NodeKind("CLASS"),
                                 file_path=file_path, language="javascript", code_snippet=get_text(child),
                                 code_hash=self.compute_code_hash(get_text(child)),
                                 metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
@@ -137,7 +137,7 @@ class JavaScriptParser(ParserBase):
                             unique_name = f"{parent_name}.{f_name}" if parent_name else f_name
                             current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
                             nodes.append(Node(
-                                uri=current_uri, name=disp_name, kind=NodeKind(kind),
+                                uri=current_uri, repo_id=self.repo_id, name=disp_name, kind=NodeKind(kind),
                                 file_path=file_path, language="javascript", code_snippet=get_text(child),
                                 code_hash=self.compute_code_hash(get_text(child)),
                                 metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
@@ -174,7 +174,7 @@ class JavaScriptParser(ParserBase):
                         unique_name = f"{parent_name}.{f_name}" if parent_name else f_name
                         current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
                         nodes.append(Node(
-                            uri=current_uri, name=disp_name, kind=NodeKind(kind),
+                            uri=current_uri, repo_id=self.repo_id, name=disp_name, kind=NodeKind(kind),
                             file_path=file_path, language="javascript", code_snippet=get_text(child),
                             code_hash=self.compute_code_hash(get_text(child)),
                             metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
@@ -198,7 +198,7 @@ class JavaScriptParser(ParserBase):
                             unique_name = f"{parent_name}.{m_name}" if parent_name else m_name
                             current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
                             nodes.append(Node(
-                                uri=current_uri, name=disp_name, kind=NodeKind(kind),
+                                uri=current_uri, repo_id=self.repo_id, name=disp_name, kind=NodeKind(kind),
                                 file_path=file_path, language="javascript", code_snippet=get_text(child),
                                 code_hash=self.compute_code_hash(get_text(child)),
                                 metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
