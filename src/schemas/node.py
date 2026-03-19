@@ -24,6 +24,7 @@ class SemanticSummary(BaseModel):
     feature_domain: str = Field(
         default="", description="The domain of functionality (e.g., 'User Management', 'Payment Processing').")
     complexity_score: Optional[int] = Field(None, description="Complexity score of each node from 1 to 10")
+    is_cross_repo_candidate: str = Field("F", description="Check if the node is using/used_by nodes in different repo/s")
     # side_effects: Optional[str] = Field(None, description="External systems or state modified by this code.")
     # technical_tags: List[str] = Field(default_factory=list, description="Keywords (e.g., 'Auth', 'Database', 'Utility').")
     
@@ -44,6 +45,7 @@ class Node(BaseModel):
         ..., 
         description="The Stable ID: repo://<repo_id>/<file_path>#<signature>"
     )
+    project_id: Optional[str] = Field(default="", description="Unique identifier for the project")
     repo_id: str = Field(..., description="Unique identifier for the repository (GitHub repo full name)")
     name: str = Field(..., description="The symbol name (e.g., 'processRequest')")
     kind: NodeKind

@@ -105,6 +105,7 @@ class ProtobufMapper:
         """Convert domain Node to protobuf Node."""
         pb_node = pb.Node()
         pb_node.uri = node.uri
+        pb_node.project_id = node.project_id
         pb_node.repo_id = node.repo_id
         pb_node.name = node.name
         pb_node.kind = cls.domain_node_kind_to_pb(node.kind)
@@ -251,11 +252,14 @@ class ProtobufMapper:
         task_field = wrapper.WhichOneof('task')
         
         if task_field == 'initialize_task':
-            return cls.task_from_initialize(wrapper.initialize_task)
+            task = cls.task_from_initialize(wrapper.initialize_task)
         elif task_field == 'update_task':
-            return cls.task_from_update(wrapper.update_task)
+            task = cls.task_from_update(wrapper.update_task)
         else:
             raise ValueError(f"Unknown task type in wrapper: {task_field}")
+        logger.info(f"Project ID: {wrapper.project_id}")
+        task.project_id = wrapper.project_id
+        return task
     
     # ==================== To Protobuf ====================
     

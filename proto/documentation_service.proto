@@ -207,15 +207,16 @@ message UpdateTask {
 // ============================================================
 
 message TaskWrapper {
+  string project_id = 1;
   oneof task {
-    InitializeTask initialize_task = 1;
-    UpdateTask update_task = 2;
+    InitializeTask initialize_task = 2;
+    UpdateTask update_task = 3;
   }
 
   // Retry bookkeeping
-  int32 retry_count = 3;
-  google.protobuf.Timestamp first_attempt_at = 4;
-  string dead_letter_reason = 5;
+  int32 retry_count = 4;
+  google.protobuf.Timestamp first_attempt_at = 5;
+  string dead_letter_reason = 6;
 }
 
 
@@ -281,13 +282,14 @@ message SemanticSummary {
 
 message Node {
   string uri = 1;
-  string repo_id = 2;
-  string name = 3;
-  NodeKind kind = 4;
-  string file_path = 5;
-  optional string language = 6;
-  optional string code_snippet = 7;
-  optional SemanticSummary semantic_summary = 8;
+  string project_id = 2;
+  string repo_id = 3;
+  string name = 4;
+  NodeKind kind = 5;
+  string file_path = 6;
+  optional string language = 7;
+  optional string code_snippet = 8;
+  optional SemanticSummary semantic_summary = 9;
 }
 
 message TaskResult {

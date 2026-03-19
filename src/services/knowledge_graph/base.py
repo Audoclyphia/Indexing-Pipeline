@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from src.schemas.node import Node
 from src.schemas.relation import Relation
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional, Tuple
 
 class KnowledgeGraphBase(ABC):
     @abstractmethod
@@ -88,4 +88,16 @@ class KnowledgeGraphBase(ABC):
 
     @abstractmethod
     def get_node_embeddings(self, uris: List[str], repo_id: Optional[str] = None) -> List[List[float]]:
+        pass
+    
+    @abstractmethod
+    def get_cross_repo_candidates(self, repo_id: str) -> List[Node]:
+        pass
+    
+    @abstractmethod
+    def get_all_repo_ids(self, project_id: str) -> List[Node]:
+        pass
+
+    @abstractmethod
+    def get_graph(self, repo_id: Optional[str] = None) -> Tuple[List[Node], List[Relation]]:
         pass

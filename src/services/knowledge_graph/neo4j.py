@@ -88,12 +88,28 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             ON (n.repo_id)
             """
         )
+        
+        self.kg.query(
+            """
+            CREATE INDEX kg_node_project_id IF NOT EXISTS
+            FOR (n:KGNode)
+            ON (n.project_id)
+            """
+        )
 
         self.kg.query(
             """
             CREATE INDEX kg_node_file_path IF NOT EXISTS
             FOR (n:KGNode)
             ON (n.file_path)
+            """
+        )
+
+        self.kg.query(
+            """
+            CREATE INDEX kg_node_cross_repo IF NOT EXISTS
+            FOR (n:KGNode)
+            ON (n.summary_is_cross_repo_candidate)
             """
         )
 
@@ -139,6 +155,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         return {
             "uri": node.uri,
             "repo_id": node.repo_id,
+            "project_id": node.project_id,
             "name": node.name,
             "kind": node.kind.value if isinstance(node.kind, NodeKind) else str(node.kind),
             "file_path": node.file_path,
@@ -150,6 +167,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             "summary_purpose": summary.purpose if summary else None,
             "summary_feature_domain": summary.feature_domain if summary else None,
             "summary_complexity_score": summary.complexity_score if summary else None,
+            "summary_is_cross_repo_candidate": summary.is_cross_repo_candidate if summary else None,
             # "summary_side_effects": summary.side_effects if summary else None,
             # "summary_technical_tags": summary.technical_tags if summary else [],
             # "summary_extracted_claims": summary.extracted_claims if summary else [],
@@ -177,8 +195,9 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         if summary_purpose is not None:
             summary = SemanticSummary(
                 purpose=summary_purpose,
-                feature_domain=props.get("summary_feature_domain"),
+                feature_domain=props.get("summary_feature_domain") or "",
                 complexity_score=props.get("summary_complexity_score"),
+                is_cross_repo_candidate=props.get("summary_is_cross_repo_candidate"),
                 # side_effects=props.get("summary_side_effects"),
                 # technical_tags=props.get("summary_technical_tags") or [],
                 # extracted_claims=props.get("summary_extracted_claims") or [],
@@ -193,6 +212,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         return Node(
             uri=props["uri"],
             repo_id=props.get("repo_id"),
+            project_id=props.get("project_id"),
             name=props.get("name") or "",
             kind=kind,
             file_path=props.get("file_path") or "",
@@ -232,6 +252,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         SET
           n.updated_at = datetime(),
           n.repo_id = $repo_id,
+          n.project_id = $project_id,
           n.name = $name,
           n.kind = $kind,
           n.file_path = $file_path,
@@ -242,6 +263,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
           n.summary_purpose = $summary_purpose,
           n.summary_feature_domain = $summary_feature_domain,
           n.summary_complexity_score = $summary_complexity_score,
+          n.summary_is_cross_repo_candidate = $summary_is_cross_repo_candidate,
 
           n.text_embedding = $text_embedding,
           n.centroid = $centroid,
@@ -563,3 +585,34 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         """
         rows = self.kg.query(cypher, {"uris": uris, "repo_id": resolved_repo_id}) or []
         return [row["emb"] for row in rows if row.get("emb") is not None]
+
+    def get_cross_repo_candidates(self, repo_id: str) -> List[Node]:
+        cypher = """
+        MATCH (n:KGNode {repo_id: $repo_id})
+        WHERE n.summary_is_cross_repo_candidate = T
+        RETURN properties(n) AS node
+        """
+        rows = self.kg.query(cypher, {"repo_id": repo_id}) or []
+        return [self._props_to_node(row["node"]) for row in rows]
+    
+    def get_all_repo_ids(self, project_id: str) -> List[str]:
+        cypher = """
+        Match(n:KGNode {project_id: $project_id})
+        WHERE n.kind = 'REPOSITORY'
+        RETURN DISTINCT n.repo_id AS repo_id
+        """
+        rows = self.kg.query(cypher, {"project_id": project_id}) or []
+        return [row["repo_id"] for row in rows]
+
+    def get_graph(self, repo_id = None):
+        cypher = """
+        MATCH (a:KGNode)-[r]->(b:KGNode)
+        WHERE a.repo_id = $repo_id AND b.repo_id = $repo_id
+        RETURN a.uri AS src, type(r) AS type, b.uri AS dst,
+               properties(a) AS src_props, properties(b) AS dst_props
+        """
+        rows = self.kg.query(cypher, {"repo_id": repo_id}) or []
+
+        relations = [Relation(src=row["src"], type=row["type"], dst=row["dst"]) for row in rows]
+        nodes = [self._props_to_node(row["src_props"]) for row in rows] + [self._props_to_node(row["dst_props"]) for row in rows]
+        return nodes, relations
