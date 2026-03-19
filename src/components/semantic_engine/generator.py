@@ -47,8 +47,17 @@ class SemanticEngine:
         schema_hint = {
             "purpose": "string",
             "feature_domain": "string",
+            "complexity_score": "integer between 1-10, calculated as Cyclomatic Complexity: Start at 1, then add 1 for each if/elif, loop, case, catch, and logical &&/||",
+            "is_cross_repo_candidate": """set to T if this node shows ANY of these signals:
+  * Makes HTTP or gRPC calls to an external URL or service
+  * Publishes or consumes messages on a queue (RabbitMQ, Kafka, SQS, etc.)
+  * Uses a service client class (e.g. PaymentClient, AuthServiceStub, EmailService)
+  * Reads a service URL or endpoint from environment variables (os.getenv, os.environ)
+  * Imports a package that appears to be a client SDK for an external service
+  * Contains hardcoded URLs to other services (http://, https://, grpc://)
+Set to F if the node is purely internal logic with no external service communication.
+""",
             # "side_effects": "string|null",
-            # "complexity_score": "High|Medium|Low|null",
             # "technical_tags": ["string", "..."],
             # "extracted_claims": ["string", "..."],
         }

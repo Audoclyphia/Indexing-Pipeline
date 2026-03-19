@@ -81,6 +81,7 @@ class DocumentationTask:
     metadata: TaskMetadata
     repository: Repository
     installation_id: str
+    project_id: str = field(default="")
     file_changes: List[FileChange] = field(default_factory=list)
     file_contents: Dict[str, FileContent] = field(default_factory=dict)
     status: TaskStatus = TaskStatus.PENDING

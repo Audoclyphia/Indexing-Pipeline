@@ -10,7 +10,7 @@ class SmartBatchSemanticEngine(SemanticEngine):
     def __init__(self, config: Settings = None, relations: List[Relation] = None, existing_semantics: Dict[str, SemanticSummary] = None):
         self.config = config if config else Settings()
         self.threshold = int(os.getenv("SEMANTIC_NODE_BATCH_MAX_INPUT_TOKENS", "10000"))
-        self.max_nodes = int(os.getenv("SEMANTIC_NODE_BATCH_MAX_NODES", "10"))
+        self.max_nodes = int(os.getenv("BATCH_MAX_NODES", "10"))
         self.llm = self.config.get_llm()
         self.allowed_relation_types = {"INHERITS", "USES", "IMPLEMENTS"}
         self.relations: List[Relation] = relations
@@ -179,6 +179,14 @@ Each value must contain:
 purpose (string)
 feature_domain (string - the high-level user-facing feature this code contributes to (e.g., 'Authentication', 'Payment Processing', 'Data Export'))
 complexity_score (integer between 1-10, calculated as Cyclomatic Complexity: Start at 1, then add 1 for each if/elif, loop, case, catch, and logical &&/||)
+is_cross_repo_candidate (string) — set to T if this node shows ANY of these signals:
+  * Makes HTTP or gRPC calls to an external URL or service
+  * Publishes or consumes messages on a queue (RabbitMQ, Kafka, SQS, etc.)
+  * Uses a service client class (e.g. PaymentClient, AuthServiceStub, EmailService)
+  * Reads a service URL or endpoint from environment variables (os.getenv, os.environ)
+  * Imports a package that appears to be a client SDK for an external service
+  * Contains hardcoded URLs to other services (http://, https://, grpc://)
+Set to F if the node is purely internal logic with no external service communication.
 Do NOT add or remove keys
 
 Input:
@@ -218,6 +226,7 @@ Input:
                 purpose=summary.get("purpose") or "",
                 feature_domain=summary.get("feature_domain") or "",
                 complexity_score=int(summary.get("complexity_score") or 0),
+                is_cross_repo_candidate=summary.get("is_cross_repo_candidate"),
                 # side_effects=summary.get("side_effects"),
                 # technical_tags=[],
                 # extracted_claims=[]

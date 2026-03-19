@@ -29,6 +29,8 @@ from src.components.graph_writer.writer import Writer
 from src.components.clustering.strategy import ClusteringStrategy
 from src.components.community_detection.updater import CommunityDetectionStrategy
 
+from src.components.cross_repo_linker.cross_repo_linker import CrossRepoLinker
+
 # Observability
 # from src.core.observability import benchmark, collector, node_count, cluster_count
 import time
@@ -44,10 +46,13 @@ class Orchestrator:
     def __init__(self, task: DocumentationTask):
         self.settings = Settings()
         self.settings.repository = task.repository
+        self.project_id = task.project_id
         self.repo_id = self.settings.repository.identifier
         
+        print(f"Initialized Orchestrator with repo_id: {self.repo_id} and project_id: {self.project_id}")
+
         self.checker = FileChecker(self.settings)
-        self.kg_writer = Writer(self.settings)
+        self.kg_writer = Writer(self.settings, self.project_id)
         self.embedder = Embedder(self.settings)
         
         self.task = task
@@ -98,17 +103,18 @@ class Orchestrator:
         self.embedding_generation()
         logger.info(f"Embedding generation completed for nodes.")
 
-        # phase 6: generate clusters
+
+        # phase 6: store nodes and relations to knowledge graph
+        logger.info(f"Writing to knowledge graph..")
+        self.kg_write()
+        logger.info(f"Knowledge graph write completed.")
+        
+        # phase 7: generate clusters
         logger.info(f"Generating clusters..")
         # self.generate_clusters()
         self.generate_communities()
         logger.info(f"Generated {len(self.clusters)} clusters.")
 
-        # phase 7: store nodes and relations to knowledge graph
-        logger.info(f"Writing to knowledge graph..")
-        self.kg_write()
-        logger.info(f"Knowledge graph write completed.")
-        
         # phase 8: flush LLM token stats for the entire task
         self._flush_llm_stats()
     
@@ -296,8 +302,8 @@ class Orchestrator:
         )
         for node in self.clusters:
             node.text_embedding = self.embedder.embed_text(node)
-        self.nodes.extend(self.clusters)
-        self.relations.extend(cluster_relations)
+        self.kg_writer.add_nodes(self.clusters)
+        self.kg_writer.add_relations(cluster_relations)
             
             
     def kg_write(self):
@@ -310,5 +316,13 @@ class Orchestrator:
             self.kg_writer.add_dependencies(self.dependencies)
             self.kg_writer.add_nodes(self.nodes)
             self.kg_writer.add_relations(self.relations)
+        
+        return
+    
+    def link_repos(self): 
+        repo_ids = self.kg.get_all_repo_ids(self.task.project_id)
+        cross_repo_linker = CrossRepoLinker(self.settings, repo_ids)
+        cros_relations = cross_repo_linker.repo_linking()
+        self.kg_writer.add_relations(cros_relations)
         
         return

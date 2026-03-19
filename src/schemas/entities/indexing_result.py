@@ -4,7 +4,7 @@ from src.schemas.node import Node
 
 @dataclass
 class IndexingResult:
-    project_id: Optional[str] = field(default="")
+    project_id: str = field(default="")
     
     repo_id: str = field(default="")
     

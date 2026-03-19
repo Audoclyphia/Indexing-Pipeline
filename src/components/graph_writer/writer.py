@@ -8,14 +8,15 @@ from src.schemas.node import NodeKind
 from src.schemas.entities.file import File
 
 class Writer:
-    def __init__(self, config: Settings):
+    def __init__(self, config: Settings, project_id: str):
         self.config = config
         self.knowledge_graph = self.config.get_knowledge_graph()
         self.repo_id = self.config.repository.identifier
         self.repository_uri = f"repo://{self.repo_id}"
+        self.project_id = project_id
 
     def build_graph(self, nodes: List[Node], relations: List[Relation], dependencies_nodes: List[Node]):
-        repository_node: Node = Node(uri=self.repository_uri, repo_id=self.repo_id, name=self.config.repository.name, kind=NodeKind("REPOSITORY"), file_path="/")
+        repository_node: Node = Node(uri=self.repository_uri, project_id=self.project_id, repo_id=self.repo_id, name=self.config.repository.name, kind=NodeKind("REPOSITORY"), file_path="/")
         self.knowledge_graph.build_graph(repository_node)
         
         self.add_dependencies(dependencies_nodes)
@@ -28,6 +29,7 @@ class Writer:
         relations: List[Relation] = []
         for node in dependencies:
             relations.append(Relation(src=self.repository_uri, dst=node.uri, type="DEPENDS"))
+            node.project_id = self.project_id
             self.knowledge_graph.add_node(node)
         self.add_relations(relations)
         
@@ -37,7 +39,7 @@ class Writer:
         for node in nodes:
             if node.kind in (NodeKind.MODULE, NodeKind.FILE):
                 relations.append(Relation(src=self.repository_uri, dst=node.uri, type="CONTAINS"))
-
+            node.project_id = self.project_id
             self.knowledge_graph.add_node(node)
             
         self.add_relations(relations)
