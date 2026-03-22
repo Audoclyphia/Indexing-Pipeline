@@ -1,6 +1,6 @@
 from enum import Enum
 from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from dataclasses import dataclass, field
 
 class NodeKind(str, Enum):
@@ -24,7 +24,47 @@ class SemanticSummary(BaseModel):
     feature_domain: str = Field(
         default="", description="The domain of functionality (e.g., 'User Management', 'Payment Processing').")
     complexity_score: Optional[int] = Field(None, description="Complexity score of each node from 1 to 10")
-    is_cross_repo_candidate: str = Field("F", description="Check if the node is using/used_by nodes in different repo/s")
+    is_cross_repo_candidate: str = Field("F", description="'T' if node is cross-repo candidate, otherwise 'F'")
+    outbound_calls: List[str] = Field(
+        default_factory=list,
+        description="List of concise outbound integration call descriptors (e.g., 'HTTP POST /api/login').",
+    )
+    inbound_contracts: List[str] = Field(
+        default_factory=list,
+        description="List of concise inbound contract descriptors (e.g., 'HTTP endpoint POST /api/login').",
+    )
+
+    @field_validator("is_cross_repo_candidate", mode="before")
+    @classmethod
+    def normalize_cross_repo_candidate(cls, value):
+        if isinstance(value, bool):
+            return "T" if value else "F"
+        if value is None:
+            return "F"
+        text = str(value).strip().upper()
+        if text in {"T", "TRUE", "YES", "Y", "1"}:
+            return "T"
+        if text in {"F", "FALSE", "NO", "N", "0"}:
+            return "F"
+        return "F"
+
+    @field_validator("outbound_calls", "inbound_contracts", mode="before")
+    @classmethod
+    def normalize_signal_list(cls, value):
+        if value is None:
+            return []
+        if isinstance(value, str):
+            item = value.strip()
+            return [item] if item else []
+        if isinstance(value, (list, tuple, set)):
+            result = []
+            for item in value:
+                text = str(item).strip()
+                if text:
+                    result.append(text)
+            return result
+        text = str(value).strip()
+        return [text] if text else []
     # side_effects: Optional[str] = Field(None, description="External systems or state modified by this code.")
     # technical_tags: List[str] = Field(default_factory=list, description="Keywords (e.g., 'Auth', 'Database', 'Utility').")
     

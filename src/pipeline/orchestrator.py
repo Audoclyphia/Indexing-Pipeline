@@ -108,14 +108,19 @@ class Orchestrator:
         logger.info(f"Writing to knowledge graph..")
         self.kg_write()
         logger.info(f"Knowledge graph write completed.")
+
+        # phase 7: link related nodes across repositories in the same project
+        logger.info("Linking repositories across project..")
+        self.link_repos()
+        logger.info("Cross-repository linking completed.")
         
-        # phase 7: generate clusters
+        # phase 8: generate clusters
         logger.info(f"Generating clusters..")
         # self.generate_clusters()
         self.generate_communities()
         logger.info(f"Generated {len(self.clusters)} clusters.")
 
-        # phase 8: flush LLM token stats for the entire task
+        # phase 9: flush LLM token stats for the entire task
         self._flush_llm_stats()
     
     def _flush_llm_stats(self):
@@ -320,9 +325,14 @@ class Orchestrator:
         return
     
     def link_repos(self): 
-        repo_ids = self.kg.get_all_repo_ids(self.task.project_id)
+        repo_ids = self.kg_writer.knowledge_graph.get_all_repo_ids(self.task.project_id)
+        if len(repo_ids) < 2:
+            logger.info("Cross-repo linking skipped: fewer than 2 repositories in project.")
+            return
+
         cross_repo_linker = CrossRepoLinker(self.settings, repo_ids)
         cros_relations = cross_repo_linker.repo_linking()
-        self.kg_writer.add_relations(cros_relations)
+        if cros_relations:
+            self.kg_writer.add_relations(cros_relations)
         
         return

@@ -1,6 +1,6 @@
 import os
 import time
-from typing import List, Optional
+from typing import Any, List, Optional
 
 from openai import OpenAI
 from transformers import AutoTokenizer
@@ -59,6 +59,73 @@ class OpenRouter(LLMBase):
         # Rough estimate: ~4 characters per token for most models
         return len(text) // 4
 
+    @staticmethod
+    def _extract_text_from_response(response: Any) -> str:
+        """Extract text robustly from OpenRouter/OpenAI SDK response variants."""
+        choices = getattr(response, "choices", None)
+        if not choices and isinstance(response, dict):
+            choices = response.get("choices")
+
+        if not choices:
+            # Bubble up useful error detail when upstream returns a non-standard shape.
+            error_obj = getattr(response, "error", None)
+            if error_obj is None and isinstance(response, dict):
+                error_obj = response.get("error")
+            raise ValueError(f"OpenRouter response missing choices. error={error_obj}, response={response}")
+
+        first_choice = choices[0]
+
+        message = getattr(first_choice, "message", None)
+        if message is None and isinstance(first_choice, dict):
+            message = first_choice.get("message")
+
+        content = None
+        if message is not None:
+            content = getattr(message, "content", None)
+            if content is None and isinstance(message, dict):
+                content = message.get("content")
+
+        if content is None:
+            # Some providers expose plain text in choice.text.
+            content = getattr(first_choice, "text", None)
+            if content is None and isinstance(first_choice, dict):
+                content = first_choice.get("text")
+
+        if isinstance(content, str):
+            text = content.strip()
+            if text:
+                return text
+            raise ValueError("OpenRouter response content is empty string")
+
+        if isinstance(content, list):
+            parts: List[str] = []
+            for item in content:
+                if isinstance(item, str):
+                    if item.strip():
+                        parts.append(item.strip())
+                    continue
+                if isinstance(item, dict):
+                    val = item.get("text") or item.get("content") or ""
+                    val = str(val).strip()
+                    if val:
+                        parts.append(val)
+                    continue
+                val = str(item).strip()
+                if val:
+                    parts.append(val)
+
+            text = "\n".join(parts).strip()
+            if text:
+                return text
+            raise ValueError("OpenRouter response content list has no textual parts")
+
+        if content is not None:
+            text = str(content).strip()
+            if text:
+                return text
+
+        raise ValueError(f"Unable to extract text from OpenRouter response choice: {first_choice}")
+
 
     # ------------------------------------------------------------------ #
     #  Core call                                                          #
@@ -82,7 +149,7 @@ class OpenRouter(LLMBase):
 
                 latency_ms = int((time.time() - t0) * 1000)
 
-                text = response.choices[0].message.content
+                text = self._extract_text_from_response(response)
 
                 if response.usage:
                     prompt_tokens = response.usage.prompt_tokens

@@ -63,7 +63,7 @@ class Settings(BaseSettings):
     
     # Configuration
     supported_languages: dict = {"python": ["py"], "java": ["java"], "javascript": ["js", "jsx", "mjs", "cjs"], "html": ["html"]}
-    dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml", "pom.xml"]
+    dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml", "pom.xml", "package.json", "package-lock.json"]
     irrelevant_directories: list = ["__pycache__", ".venv", "venv", ".git"]
 
     repository: Optional[Repository] = None
