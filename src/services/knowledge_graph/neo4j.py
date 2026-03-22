@@ -19,6 +19,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         "INHERITS",
         "BELONGS_TO",
         "IMPLEMENTS",
+        "EXTERNAL_REPO_CALL",
     }
 
     _RELTYPE_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
@@ -168,6 +169,8 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
             "summary_feature_domain": summary.feature_domain if summary else None,
             "summary_complexity_score": summary.complexity_score if summary else None,
             "summary_is_cross_repo_candidate": summary.is_cross_repo_candidate if summary else None,
+            "summary_outbound_calls": summary.outbound_calls if summary else [],
+            "summary_inbound_contracts": summary.inbound_contracts if summary else [],
             # "summary_side_effects": summary.side_effects if summary else None,
             # "summary_technical_tags": summary.technical_tags if summary else [],
             # "summary_extracted_claims": summary.extracted_claims if summary else [],
@@ -198,6 +201,8 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
                 feature_domain=props.get("summary_feature_domain") or "",
                 complexity_score=props.get("summary_complexity_score"),
                 is_cross_repo_candidate=props.get("summary_is_cross_repo_candidate"),
+                outbound_calls=props.get("summary_outbound_calls") or [],
+                inbound_contracts=props.get("summary_inbound_contracts") or [],
                 # side_effects=props.get("summary_side_effects"),
                 # technical_tags=props.get("summary_technical_tags") or [],
                 # extracted_claims=props.get("summary_extracted_claims") or [],
@@ -264,6 +269,8 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
           n.summary_feature_domain = $summary_feature_domain,
           n.summary_complexity_score = $summary_complexity_score,
           n.summary_is_cross_repo_candidate = $summary_is_cross_repo_candidate,
+          n.summary_outbound_calls = $summary_outbound_calls,
+          n.summary_inbound_contracts = $summary_inbound_contracts,
 
           n.text_embedding = $text_embedding,
           n.centroid = $centroid,
@@ -589,7 +596,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
     def get_cross_repo_candidates(self, repo_id: str) -> List[Node]:
         cypher = """
         MATCH (n:KGNode {repo_id: $repo_id})
-        WHERE n.summary_is_cross_repo_candidate = T
+        WHERE n.summary_is_cross_repo_candidate IN ['T', 't', 'TRUE', 'True', true]
         RETURN properties(n) AS node
         """
         rows = self.kg.query(cypher, {"repo_id": repo_id}) or []
@@ -605,6 +612,7 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         return [row["repo_id"] for row in rows]
 
     def get_graph(self, repo_id = None):
+        repo_id = self._resolve_repo_id(repo_id)
         cypher = """
         MATCH (a:KGNode)-[r]->(b:KGNode)
         WHERE a.repo_id = $repo_id AND b.repo_id = $repo_id
@@ -614,5 +622,15 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         rows = self.kg.query(cypher, {"repo_id": repo_id}) or []
 
         relations = [Relation(src=row["src"], type=row["type"], dst=row["dst"]) for row in rows]
-        nodes = [self._props_to_node(row["src_props"]) for row in rows] + [self._props_to_node(row["dst_props"]) for row in rows]
-        return nodes, relations
+        unique_nodes: Dict[str, Node] = {}
+
+        for row in rows:
+            src_node = self._props_to_node(row["src_props"])
+            dst_node = self._props_to_node(row["dst_props"])
+
+            if src_node.uri not in unique_nodes:
+                unique_nodes[src_node.uri] = src_node
+            if dst_node.uri not in unique_nodes:
+                unique_nodes[dst_node.uri] = dst_node
+
+        return list(unique_nodes.values()), relations

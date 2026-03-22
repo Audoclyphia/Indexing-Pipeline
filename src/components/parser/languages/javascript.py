@@ -5,7 +5,7 @@ from src.components.parser.base import ParserBase, ParserResult
 import re
 from tree_sitter import Language, Parser
 import tree_sitter_javascript as tsjavascript
-from typing import List, Dict, Tuple
+from typing import List, Dict, Tuple, Optional
 from src.core.config import Settings
 
 
@@ -44,6 +44,93 @@ class JavaScriptParser(ParserBase):
 
             def get_text(node):
                 return bytes_content[node.start_byte:node.end_byte].decode("utf8")
+
+            def _safe_name(name: str) -> str:
+                return re.sub(r'[^a-zA-Z0-9_.$]+', '_', name).strip('_') or "anonymous"
+
+            def _extract_callable_name(node) -> Tuple[Optional[str], str]:
+                """Return (name, source) for function-like nodes."""
+                # Function declarations/methods and some function expressions expose name as a field.
+                name_node = node.child_by_field_name("name")
+                if name_node:
+                    return get_text(name_node), "name_field"
+
+                # In some grammars, function_expression keeps the identifier as direct child.
+                if node.type == "function_expression":
+                    for subchild in node.children:
+                        if subchild.type == "identifier":
+                            return get_text(subchild), "identifier_child"
+
+                return None, ""
+
+            def _infer_anonymous_name(node) -> Tuple[str, str]:
+                """Infer a stable, meaningful label for anonymous callables from surrounding syntax."""
+                parent = node.parent
+                if parent:
+                    # const handler = () => {}
+                    if parent.type == "variable_declarator":
+                        name_node = parent.child_by_field_name("name")
+                        if name_node:
+                            return _safe_name(get_text(name_node)), "variable_declarator"
+
+                    # this.handler = function() {} / obj.fn = () => {}
+                    if parent.type == "assignment_expression":
+                        left_node = parent.child_by_field_name("left")
+                        if left_node:
+                            return _safe_name(get_text(left_node)), "assignment_expression"
+
+                    # { transform: () => {} }
+                    if parent.type in ("pair", "pair_pattern"):
+                        key_node = parent.child_by_field_name("key")
+                        if key_node:
+                            return _safe_name(get_text(key_node)), "object_property"
+
+                    # app.use((req, res) => {})
+                    if parent.type == "arguments":
+                        call_node = parent.parent
+                        if call_node and call_node.type == "call_expression":
+                            callee = call_node.child_by_field_name("function")
+                            if callee:
+                                arg_nodes = list(parent.named_children)
+                                try:
+                                    arg_index = arg_nodes.index(node)
+                                except ValueError:
+                                    arg_index = 0
+                                callee_name = _safe_name(get_text(callee))
+
+                                # Include route/path hint when first arg is a string to reduce collisions
+                                # across many route handlers such as server.post('/x', ...).
+                                route_hint = ""
+                                if arg_nodes:
+                                    first_arg = arg_nodes[0]
+                                    if first_arg.type in ("string", "template_string"):
+                                        route_hint_raw = get_text(first_arg).strip("'\"`")
+                                        if route_hint_raw:
+                                            route_hint = f"_{_safe_name(route_hint_raw)}"
+
+                                line_no = node.start_point[0] + 1
+                                return (
+                                    f"callback_{callee_name}{route_hint}_arg{arg_index}_line{line_no}",
+                                    "call_argument",
+                                )
+
+                line_no = node.start_point[0] + 1
+                return f"anonymous_line_{line_no}_{node.start_byte}", "location_fallback"
+
+            def _extract_node_snippet(node) -> str:
+                """Best-effort source snippet extraction for callable nodes."""
+                snippet = get_text(node)
+                if snippet and snippet.strip():
+                    return snippet
+
+                # Rare fallback: include parent expression/declaration if callable slice is empty.
+                parent = node.parent
+                if parent:
+                    parent_snippet = get_text(parent)
+                    if parent_snippet and parent_snippet.strip():
+                        return parent_snippet
+
+                return ""
 
             nodes: List[Node] = []
             relations: List[Relation] = []
@@ -128,7 +215,7 @@ class JavaScriptParser(ParserBase):
                         f_name_node = child.child_by_field_name("name")
                         if f_name_node:
                             f_name = get_text(f_name_node)
-                            is_ep, method = self._check_is_endpoint(child, get_text)
+                            is_ep, method, ep_url = self._check_is_endpoint(child, get_text)
                             
                             kind = "ENDPOINT" if is_ep else "FUNCTION"
                             disp_name = f"{f_name} [{method.upper()}]" if is_ep else f_name
@@ -136,51 +223,53 @@ class JavaScriptParser(ParserBase):
                             # Include parent class name to make URI unique
                             unique_name = f"{parent_name}.{f_name}" if parent_name else f_name
                             current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
+                            metadata = {"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
+                            if is_ep:
+                                metadata["http_method"] = method.upper()
+                                metadata["url"] = ep_url if ep_url else "/"
                             nodes.append(Node(
                                 uri=current_uri, repo_id=self.repo_id, name=disp_name, kind=NodeKind(kind),
                                 file_path=file_path, language="javascript", code_snippet=get_text(child),
                                 code_hash=self.compute_code_hash(get_text(child)),
-                                metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
+                                metadata=metadata
                             ))
                             local_scope[f_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
                     
-                    # Handle function expressions (including callbacks like function() {})
-                    elif child.type in ("function", "function_expression"):
-                        # Function expression (named or anonymous)
-                        # For function_expression, the name is a direct identifier child, not via field
-                        f_name = None
-                        if child.type == "function_expression":
-                            # Look for identifier child (the function name)
-                            for subchild in child.children:
-                                if subchild.type == "identifier":
-                                    f_name = get_text(subchild)
-                                    break
+                    # Handle function expressions/arrow functions (including anonymous callbacks)
+                    elif child.type in ("function", "function_expression", "arrow_function"):
+                        explicit_name, name_source = _extract_callable_name(child)
+                        inferred_name_source = ""
+                        if explicit_name:
+                            f_name = explicit_name
                         else:
-                            # For "function" type, use field name
-                            f_name_node = child.child_by_field_name("name")
-                            if f_name_node:
-                                f_name = get_text(f_name_node)
+                            f_name, inferred_name_source = _infer_anonymous_name(child)
+                        is_anonymous = explicit_name is None
                         
-                        if not f_name:
-                            # Anonymous function: generate a unique name based on location
-                            f_name = f"anonymous_{child.start_byte}"
-                        
-                        is_ep, method = self._check_is_endpoint(child, get_text)
+                        is_ep, method, ep_url = self._check_is_endpoint(child, get_text)
                         
                         kind = "ENDPOINT" if is_ep else "FUNCTION"
                         disp_name = f"{f_name} [{method.upper()}]" if is_ep else f_name
                         
                         unique_name = f"{parent_name}.{f_name}" if parent_name else f_name
+                        snippet = _extract_node_snippet(child)
                         current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
                         nodes.append(Node(
                             uri=current_uri, repo_id=self.repo_id, name=disp_name, kind=NodeKind(kind),
-                            file_path=file_path, language="javascript", code_snippet=get_text(child),
-                            code_hash=self.compute_code_hash(get_text(child)),
-                            metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
+                            file_path=file_path, language="javascript", code_snippet=snippet,
+                            code_hash=self.compute_code_hash(snippet) if snippet else None,
+                            metadata={
+                                "start_line": child.start_point[0] + 1,
+                                "end_line": child.end_point[0] + 1,
+                                "is_anonymous": is_anonymous,
+                                "callable_syntax": child.type,
+                                "name_source": name_source if explicit_name else inferred_name_source,
+                                "http_method": method.upper() if is_ep else "",
+                                "url": (ep_url if ep_url else "/") if is_ep else "",
+                            }
                         ))
-                        # Only store named functions in local_scope
-                        if f_name and not f_name.startswith("anonymous_"):
+                        # Keep local scope for explicitly named functions only.
+                        if explicit_name:
                             local_scope[f_name] = current_uri
                         relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
                     
@@ -189,7 +278,7 @@ class JavaScriptParser(ParserBase):
                         m_name_node = child.child_by_field_name("name")
                         if m_name_node:
                             m_name = get_text(m_name_node)
-                            is_ep, method = self._check_is_endpoint(child, get_text)
+                            is_ep, method, ep_url = self._check_is_endpoint(child, get_text)
                             
                             kind = "ENDPOINT" if is_ep else "FUNCTION"
                             disp_name = f"{m_name} [{method.upper()}]" if is_ep else m_name
@@ -197,11 +286,15 @@ class JavaScriptParser(ParserBase):
                             # Include parent class name to make URI unique
                             unique_name = f"{parent_name}.{m_name}" if parent_name else m_name
                             current_uri = self._make_stable_uri(file_path=file_path, kind=kind, name=unique_name)
+                            metadata = {"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
+                            if is_ep:
+                                metadata["http_method"] = method.upper()
+                                metadata["url"] = ep_url if ep_url else "/"
                             nodes.append(Node(
                                 uri=current_uri, repo_id=self.repo_id, name=disp_name, kind=NodeKind(kind),
                                 file_path=file_path, language="javascript", code_snippet=get_text(child),
                                 code_hash=self.compute_code_hash(get_text(child)),
-                                metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
+                                metadata=metadata
                             ))
                             local_scope[m_name] = current_uri
                             relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
@@ -264,6 +357,41 @@ class JavaScriptParser(ParserBase):
         relation_mapping = []
         relations = []
 
+        def _normalize_module_path(module_path: str) -> str:
+            return (module_path or "").strip().strip("'\"").replace("\\", "/")
+
+        def _emit_module_file_unclear_relation(src_uri: str, module_path: str) -> None:
+            """Emit unclear USES relation pointing to imported module FILE node(s)."""
+            normalized = _normalize_module_path(module_path)
+            if not normalized:
+                return
+
+            # Ignore package imports (e.g., express, next) and focus on local/module paths.
+            if not (normalized.startswith("./") or normalized.startswith("../") or normalized.startswith("/")):
+                return
+
+            parts = [p for p in normalized.split("/") if p and p != "."]
+            if not parts:
+                return
+
+            module_name = parts[-1]
+            parent_dist = '/'.join(parts[:-1])
+            dist = parent_dist.replace('/', '.') if parent_dist else ""
+
+            # Candidate names to match FILE nodes generated from extensionless imports.
+            name_candidates = [module_name]
+            if '.' not in module_name:
+                name_candidates.append(f"{module_name}.js")
+            elif module_name.endswith('.mjs') or module_name.endswith('.cjs'):
+                # Common file-node naming can still be .js in repositories.
+                base = module_name.rsplit('.', 1)[0]
+                name_candidates.append(f"{base}.js")
+
+            for candidate in name_candidates:
+                relation_mapping.append(
+                    UnClearRelation(src=src_uri, node_name=candidate, dist=dist, type="USES")
+                )
+
         while stack:
             node, context_uri = stack.pop()
 
@@ -310,6 +438,9 @@ class JavaScriptParser(ParserBase):
                 module_path = ""
                 if source_node:
                     module_path = get_text(source_node).strip("'\"")
+
+                # Link current file/scope to imported module FILE node even if symbols are never used.
+                _emit_module_file_unclear_relation(context_uri, module_path)
                 
                 # Handle different import styles
                 for child in node.children:
@@ -352,6 +483,9 @@ class JavaScriptParser(ParserBase):
                             for arg in args.children:
                                 if arg.type == "string":
                                     module_path = get_text(arg).strip("'\"")
+
+                                    # Link current file/scope to required module FILE node.
+                                    _emit_module_file_unclear_relation(context_uri, module_path)
                                     
                                     # Handle destructuring: const { a, b } = require('module')
                                     if name_node.type == "object_pattern":
@@ -516,13 +650,26 @@ class JavaScriptParser(ParserBase):
                 if f_name_node:
                     f_name = get_text(f_name_node)
                     child_context = scope.get(f_name, context_uri)
-            elif node.type == "function":  # function expression
+            elif node.type in ("function", "function_expression"):  # function expressions
                 f_name_node = node.child_by_field_name("name")
                 if f_name_node:
                     f_name = get_text(f_name_node)
                     child_context = scope.get(f_name, context_uri)
                 else:
-                    child_context = context_uri  # anonymous functions keep same context
+                    # function_expression may hold a direct identifier child
+                    f_name = None
+                    if node.type == "function_expression":
+                        for subchild in node.children:
+                            if subchild.type == "identifier":
+                                f_name = get_text(subchild)
+                                break
+                    if f_name:
+                        child_context = scope.get(f_name, context_uri)
+                    else:
+                        child_context = context_uri  # anonymous functions keep same context
+            elif node.type == "arrow_function":
+                # Arrow functions are anonymous by syntax unless inferred from parent.
+                child_context = context_uri  # anonymous functions keep same context
             elif node.type == "method_definition":
                 m_name_node = node.child_by_field_name("name")
                 if m_name_node:
@@ -539,8 +686,46 @@ class JavaScriptParser(ParserBase):
                 
         return relation_mapping, relations
 
+    def _extract_endpoint_path(self, call_node, get_text_fn) -> Optional[str]:
+        """Extract endpoint path from call args, e.g. server.get('/users', handler)."""
+        args = call_node.child_by_field_name("arguments")
+        if not args:
+            return None
+
+        for arg in args.named_children:
+            if arg.type in ("string", "template_string"):
+                return get_text_fn(arg).strip("'\"`")
+            # Express can use regex route paths. Keep raw text for traceability.
+            if arg.type in ("regex", "regular_expression"):
+                return get_text_fn(arg)
+
+        return None
+
+    def _is_direct_route_callback(self, node, call_node) -> bool:
+        """Return True only when node is directly passed as one of call arguments.
+
+        This prevents nested lambdas inside an endpoint body from being treated as
+        endpoints just because an ancestor call is server.get/server.post/etc.
+        """
+        args = call_node.child_by_field_name("arguments")
+        if not args:
+            return False
+
+        # Fast path: direct argument node.
+        if node in args.named_children:
+            return True
+
+        # Handle lightweight wrappers like parentheses around the callback argument.
+        wrapper = node.parent
+        if wrapper and wrapper in args.named_children and wrapper.type == "parenthesized_expression":
+            return True
+
+        return False
+
     def _check_is_endpoint(self, node, get_text_fn):
-        """Check if function is an Express.js or similar framework endpoint handler"""
+        """Check if function is an Express.js or similar framework endpoint handler.
+        Returns (is_endpoint, http_method, url_path).
+        """
         parent = node.parent
         
         while parent and parent.type != "program":
@@ -552,8 +737,10 @@ class JavaScriptParser(ParserBase):
                     if prop_node:
                         method_name = get_text_fn(prop_node).lower()
                         if method_name in ['get', 'post', 'put', 'delete', 'patch', 'all', 'use']:
-                            return True, method_name
+                            if self._is_direct_route_callback(node, parent):
+                                endpoint_path = self._extract_endpoint_path(parent, get_text_fn)
+                                return True, method_name, endpoint_path
             
             parent = parent.parent
         
-        return False, ""
+        return False, "", None

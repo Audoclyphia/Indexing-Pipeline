@@ -141,6 +141,11 @@ class SmartBatchSemanticEngine(SemanticEngine):
                     "name": node_by_uri[relation.dst].name,
                     "kind": node_by_uri[relation.dst].kind.value
                 })
+                related_map[relation.dst].append({
+                    "type": f"IS_{relation.type}_BY",
+                    "name": node_by_uri[relation.src].name,
+                    "kind": node_by_uri[relation.src].kind.value
+                })
             elif src_in and relation.dst in existing_semantics:
                 # Related node not in batch but has existing semantic
                 related_map[relation.src].append({
@@ -179,14 +184,27 @@ Each value must contain:
 purpose (string)
 feature_domain (string - the high-level user-facing feature this code contributes to (e.g., 'Authentication', 'Payment Processing', 'Data Export'))
 complexity_score (integer between 1-10, calculated as Cyclomatic Complexity: Start at 1, then add 1 for each if/elif, loop, case, catch, and logical &&/||)
-is_cross_repo_candidate (string) — set to T if this node shows ANY of these signals:
+outbound_calls (array of strings - concise outbound integration descriptors, e.g., "HTTP POST /api/login")
+inbound_contracts (array of strings - concise inbound contract descriptors, e.g., "HTTP endpoint POST /api/login")
+is_cross_repo_candidate (string) — return ONLY "T" or "F".
+Set to T if this node is likely to participate in cross-repository integration in EITHER direction:
+
+OUTBOUND/CONSUMER signals (this node calls outside):
   * Makes HTTP or gRPC calls to an external URL or service
   * Publishes or consumes messages on a queue (RabbitMQ, Kafka, SQS, etc.)
   * Uses a service client class (e.g. PaymentClient, AuthServiceStub, EmailService)
   * Reads a service URL or endpoint from environment variables (os.getenv, os.environ)
   * Imports a package that appears to be a client SDK for an external service
   * Contains hardcoded URLs to other services (http://, https://, grpc://)
-Set to F if the node is purely internal logic with no external service communication.
+
+INBOUND/PROVIDER signals (other repos could call/use this node):
+    * Defines API handlers/endpoints/controllers/RPC services
+    * Defines public interfaces/contracts/DTOs/schemas/events likely shared
+    * Defines reusable service/utility components with stable exported/public methods
+    * If related_nodes contain inbound relations like IS_USES_BY / IS_IMPLEMENTS_BY / IS_INHERITS_BY, treat this as strong provider evidence
+
+Set to F only when the node is clearly private/internal implementation logic with no realistic cross-repo usage surface.
+When no outbound_calls or inbound_contracts are present, return empty arrays.
 Do NOT add or remove keys
 
 Input:
@@ -226,7 +244,9 @@ Input:
                 purpose=summary.get("purpose") or "",
                 feature_domain=summary.get("feature_domain") or "",
                 complexity_score=int(summary.get("complexity_score") or 0),
-                is_cross_repo_candidate=summary.get("is_cross_repo_candidate"),
+                outbound_calls=self._normalize_string_list(summary.get("outbound_calls")),
+                inbound_contracts=self._normalize_string_list(summary.get("inbound_contracts")),
+                is_cross_repo_candidate=self._normalize_cross_repo_candidate(summary.get("is_cross_repo_candidate"), node.kind),
                 # side_effects=summary.get("side_effects"),
                 # technical_tags=[],
                 # extracted_claims=[]

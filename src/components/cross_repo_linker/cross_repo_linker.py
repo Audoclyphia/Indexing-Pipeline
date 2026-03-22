@@ -1,258 +1,292 @@
+from itertools import product
+import json
+import logging
+import os
+from typing import Any, Dict, List, Tuple
+
 from src.core.config import Settings
-from typing import List, Dict, Tuple
 from src.schemas.node import Node
 from src.schemas.relation import Relation
 from src.services.knowledge_graph.base import KnowledgeGraphBase
 from src.services.llm.base import LLMBase
-import logging
-from itertools import product
-import math
-import os
-import json
 
 logger = logging.getLogger(__name__)
 
 class CrossRepoLinker:
+    RELATION_TYPE = "EXTERNAL_REPO_CALL"
+
     def __init__(self, config: Settings, repo_ids: List[str]):
         self.config: Settings = config
         self.kg: KnowledgeGraphBase = self.config.get_knowledge_graph()
         self.llm: LLMBase = self.config.get_llm()
         self.repo_ids: List[str] = repo_ids  # List of repo_ids to link
         self.batch_size: int = int(os.getenv("BATCH_MAX_NODES", "20"))
-
-
+        self.max_nodes_per_repo_prompt: int = int(
+            os.getenv("CROSS_REPO_MAX_NODES_PER_REPO_PROMPT", "100")
+        )
+        self.min_confidence: float = float(os.getenv("CROSS_REPO_MIN_CONFIDENCE", "0.25"))
 
     def repo_linking(self) -> List[Relation]:
-        """
-        Run the full cross-repo linking pipeline.
-        Returns the list of inferred cross-repo relations (already written to KG).
-        """
+        """Run the full cross-repo linking pipeline and return inferred relations."""
+        if len(self.repo_ids) < 2:
+            logger.info("Cross-repo linking skipped: fewer than 2 repositories available.")
+            return []
 
-        logger.info(f"Starting cross-repo linking for repos: {', '.join(self.repo_ids)}")
-        # 1. Fetch candidate nodes from KG
-        candidate_nodes_per_repo = {}
+        logger.info("Starting cross-repo linking for repos: %s", ", ".join(self.repo_ids))
+
+        candidate_nodes_per_repo: Dict[str, List[Node]] = {}
         for repo in self.repo_ids:
             candidate_nodes_per_repo[repo] = self._fetch_candidate_nodes(repo)
-        # 2. Build candidate pairs and generate linking features
+
         if not candidate_nodes_per_repo:
             logger.info("No candidate nodes found for cross-repo linking.")
             return []
-        candidate_pairs = self._build_candidate_pairs(candidate_nodes_per_repo) 
-        # 3. Use LLM to predict if pairs are cross-repo links
-        all_relations = []
-        batches = self._batch_pairs(candidate_pairs, self.batch_size)
-        for batch in batches:
-            all_relations.extend(self.infer_relations(batch))
 
-        logger.info(f"Inferred {len(all_relations)} cross-repo relations. Writing to KG...")
-        return all_relations
+        all_relations: List[Relation] = []
+        repo_list = list(candidate_nodes_per_repo.keys())
+        for i, repo_a in enumerate(repo_list):
+            for repo_b in repo_list[i + 1 :]:
+                nodes_a = self._linkable_nodes(candidate_nodes_per_repo[repo_a])
+                nodes_b = self._linkable_nodes(candidate_nodes_per_repo[repo_b])
 
+                if not nodes_a or not nodes_b:
+                    continue
 
-    # Helper methods for each step would go here
-    # Fetch candidate nodes
+                chunks_a = self._chunk_nodes(nodes_a, self.max_nodes_per_repo_prompt)
+                chunks_b = self._chunk_nodes(nodes_b, self.max_nodes_per_repo_prompt)
+
+                for chunk_a, chunk_b in product(chunks_a, chunks_b):
+                    all_relations.extend(
+                        self.infer_relations_from_node_sets(repo_a, chunk_a, repo_b, chunk_b)
+                    )
+
+        # Keep deterministic unique relations per run.
+        deduped: Dict[Tuple[str, str, str], Relation] = {}
+        for relation in all_relations:
+            deduped[(relation.src, relation.dst, relation.type)] = relation
+
+        final_relations = list(deduped.values())
+        logger.info("Inferred %s cross-repo relations.", len(final_relations))
+        return final_relations
+
     def _fetch_candidate_nodes(self, repo_id: str) -> List[Node]:
-        """
-        Instead of fetching all CLASSes/FUNCTIONs, only fetch nodes that
-        the LLM flagged as cross-repo candidates during semantic generation.
-        """
+        """Fetch only semantic-engine marked candidates from KG."""
         return self.kg.get_cross_repo_candidates(repo_id=repo_id)
 
-    # Build candidate pairs
-    def _build_candidate_pairs(self, nodes_per_repo: Dict[str, List[Node]]) -> List[Tuple[Node, Node]]:
-        """Create pairs of nodes across different repos, but only if they show signals of being cross-repo candidates, to save LLM tokens."""
-        # Create pairs of nodes across different repos
-        pairs = []
-        repo_list = list(nodes_per_repo.keys())
-        for i, repo_a in enumerate(repo_list):
-            for repo_b in repo_list[i+1:]:
-                nodes_a = nodes_per_repo[repo_a]
-                nodes_b = nodes_per_repo[repo_b]
-
-                for node_a, node_b in product(nodes_a, nodes_b):
-                    if self._should_consider_pair(node_a, node_b):
-                        pairs.append((node_a, node_b))  
-        return pairs
-
-    def _should_consider_pair(self, node_a: Node, node_b: Node) -> bool:
-        """Apply heuristic rules to filter out pairs that are unlikely to be cross-repo links, to save LLM tokens."""
-        if node_a.text_embedding and node_b.text_embedding:
-            sim = self._cosine_similarity(node_a.text_embedding, node_b.text_embedding)
-            return sim >= float(0.6)  # configurable threshold
-
-        return False  # no signal found — skip to save tokens
-    
-    def _cosine_similarity(self, vec_a: List[float], vec_b: List[float]) -> float:
-        dot = sum(a * b for a, b in zip(vec_a, vec_b))
-        mag_a = math.sqrt(sum(a * a for a in vec_a))
-        mag_b = math.sqrt(sum(b * b for b in vec_b))
-        if mag_a == 0 or mag_b == 0:
-            return 0.0
-        return dot / (mag_a * mag_b)
-    
-    # Batch pairs
     @staticmethod
-    def _batch_pairs(
-        pairs: List[Tuple[Node, Node]], batch_size: int
-    ) -> List[List[Tuple[Node, Node]]]:
-        return [pairs[i: i + batch_size] for i in range(0, len(pairs), batch_size)]
-    
-    # Infer relations using LLM
-    def infer_relations(self, pairs: List[Tuple[Node, Node]]) -> List[Relation]:
-        """
-        Sends a batch of (src_node, dst_node) pairs to the LLM and asks it
-        to decide which relations exist and of what type.
-        """
-        prompt = self._build_prompt(pairs)
+    def _has_outbound(node: Node) -> bool:
+        return bool(node.summary and node.summary.outbound_calls and len(node.summary.outbound_calls) > 0)
+
+    @staticmethod
+    def _has_inbound(node: Node) -> bool:
+        return bool(node.summary and node.summary.inbound_contracts and len(node.summary.inbound_contracts) > 0)
+
+    def _linkable_nodes(self, nodes: List[Node]) -> List[Node]:
+        """Keep nodes that have at least one useful integration signal."""
+        return [node for node in nodes if self._has_outbound(node) or self._has_inbound(node)]
+
+    @staticmethod
+    def _chunk_nodes(nodes: List[Node], chunk_size: int) -> List[List[Node]]:
+        return [nodes[i : i + chunk_size] for i in range(0, len(nodes), chunk_size)]
+
+    def infer_relations_from_node_sets(
+        self,
+        repo_a: str,
+        nodes_a: List[Node],
+        repo_b: str,
+        nodes_b: List[Node],
+    ) -> List[Relation]:
+        """Send two repo node sets to the LLM and let it infer cross-repo pairs."""
+        prompt = self._build_repo_pair_prompt(repo_a, nodes_a, repo_b, nodes_b)
+        node_lookup = {node.uri: node for node in (nodes_a + nodes_b)}
 
         raw = None
         for attempt in range(3):
             try:
                 raw = self.llm.call(prompt)
-                parsed = self._parse_llm_response(raw, pairs)
-                return parsed
-            except (json.JSONDecodeError, KeyError, ValueError) as e:
-                logger.warning(f"  LLM batch attempt {attempt + 1} failed: {e}")
+                return self._parse_node_set_response(raw, node_lookup)
+            except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+                logger.warning("LLM batch attempt %s failed: %s", attempt + 1, exc)
 
-        logger.error(f"  All 3 attempts failed for batch. Raw: {raw[:300] if raw else 'None'}")
+        logger.error("All 3 attempts failed for batch. Raw: %s", raw[:300] if raw else "None")
         return []
-    
-    def _build_prompt(self, pairs: List[Tuple[Node, Node]]) -> str:
-        """
-        Constructs the LLM prompt with all candidate pairs for this batch.
-        Each pair is given an index. The LLM only returns entries for pairs
-        where a real relation exists (it can skip pairs with no relation).
-        """
-        ALLOWED_TYPES = [
-            "External_REPO_CALL",
-        ]
 
-        pairs_data = {}
-        for idx, (src, dst) in enumerate(pairs):
-            pairs_data[str(idx)] = {
-                "src": {
-                    "uri": src.uri,
-                    "name": src.name,
-                    "kind": src.kind.value,
-                    "repo_id": src.repo_id,
-                    "purpose": src.summary.purpose if src.summary else "",
-                    "feature_domain": src.summary.feature_domain if src.summary else "",
-                },
-                "dst": {
-                    "uri": dst.uri,
-                    "name": dst.name,
-                    "kind": dst.kind.value,
-                    "repo_id": dst.repo_id,
-                    "purpose": dst.summary.purpose if dst.summary else "",
-                    "feature_domain": dst.summary.feature_domain if dst.summary else "",
-                },
+    def _build_repo_pair_prompt(
+        self,
+        repo_a: str,
+        nodes_a: List[Node],
+        repo_b: str,
+        nodes_b: List[Node],
+    ) -> str:
+        """Construct a repo-pair prompt where the LLM discovers matching pairs itself."""
+
+        def serialize(node: Node) -> Dict[str, Any]:
+            return {
+                "uri": node.uri,
+                "name": node.name,
+                "kind": node.kind.value,
+                "repo_id": node.repo_id,
+                "file_path": node.file_path,
+                "purpose": node.summary.purpose if node.summary else "",
+                "outbound_calls": node.summary.outbound_calls if node.summary else [],
+                "inbound_contracts": node.summary.inbound_contracts if node.summary else [],
+                "endpoint_path": (node.metadata or {}).get("url", "") if isinstance(node.metadata, dict) else "",
             }
+
+        payload = {
+            "repo_a": repo_a,
+            "repo_b": repo_b,
+            "nodes": {
+                "repo_a_nodes": [serialize(node) for node in nodes_a],
+                "repo_b_nodes": [serialize(node) for node in nodes_b],
+            },
+        }
 
         schema_hint = {
-            "<pair_index>": {
-                "src_uri": "string — URI of the SOURCE node (must be one of the input URIs)",
-                "dst_uri": "string — URI of the DESTINATION node (must be one of the input URIs)",
-                "confidence": "number between 0.0 and 1.0",
-                "reasoning": "string — one sentence explaining why this relation exists",
-            }
+            "relations": [
+                {
+                    "src_uri": "string - URI of caller/client/producer",
+                    "dst_uri": "string - URI of provider/receiver",
+                    "confidence": "number between 0.0 and 1.0",
+                    "evidence_type": "one of: explicit_http_call | explicit_rpc_call | explicit_queue_producer_consumer | explicit_sdk_client_call",
+                    "reasoning": "string - one sentence explaining why this relation exists",
+                }
+            ]
         }
 
         return f"""
 You are an expert software architect analyzing a multi-repository system.
 
-You are given pairs of code nodes from DIFFERENT repositories.
-Your job is to determine whether a meaningful cross-service relation exists between them.
+You are given TWO repositories and their nodes with semantic signals.
+Your job is to discover all meaningful DIRECT cross-service relations between nodes across repo boundaries.
 
 RULES:
-- Only return pairs where a REAL cross-service relation is highly likely.
-- If no relation exists for a pair, do NOT include it in the output.
-- The src and dst must come from DIFFERENT repositories.
-- Directionality matters: src INITIATES the relation toward dst.
-- Return ONLY valid JSON — no markdown, no extra text.
+- Return only positive relations in the output (do not include non-matches).
+- Never infer relations from semantic similarity, shared feature domain, similar names, architecture assumptions, or transitive chains.
+- Do not create transitive links (A -> B because A -> C and C -> B). Only direct invocations are allowed.
+- src and dst must come from DIFFERENT repositories ({repo_a} and {repo_b}).
+- Directionality is strict: src is caller/client/producer and dst is provider/receiver.
+- Prefer HIGH RECALL among valid direct links.
+- Use normalized matching for routes/contracts. Treat '/api/users/{{id}}', '/api/users/:id', and '/api/users/123' as equivalent route families.
+- A valid match can be based on aligned protocol + route/topic/method semantics even if strings are not identical.
+- Favor nodes where src.outbound_calls aligns with dst.inbound_contracts.
+- Return ONLY valid JSON - no markdown, no extra text.
 - Output schema: {json.dumps(schema_hint, indent=2)}
 
-CANDIDATE PAIRS:
-{json.dumps(pairs_data, indent=2)}
+Allowed evidence examples:
+- HTTP: fetch('/api/users'), axios.post('https://service-x/...'), requests.get('http://...')
+- RPC/SDK: grpc stub call, service client method that clearly targets dst service
+- Queue: publish/send in src and matching consumer intent in dst
 
-Return only the JSON object. Omit pairs with no relation.
+Rejected examples:
+- "Both are in Auth domain"
+- "Names look related"
+- "They are probably connected"
+- "Backend probably calls frontend"
+- "A chain suggests they are connected"
+- Any relation without explicit signal support from outbound_calls/inbound_contracts
+
+INPUT NODES:
+{json.dumps(payload, indent=2)}
+
+Return only the JSON object.
 """.strip()
-    
-    def _parse_llm_response(
-        self, raw: str, pairs: List[Tuple[Node, Node]]
-    ) -> List[Relation]:
-        """
-        Parses the LLM JSON response and validates each inferred relation.
-        """
-        # Build a lookup of all valid URIs in this batch for validation
-        valid_uris = {node.uri for pair in pairs for node in pair}
+
+    def _parse_node_set_response(self, raw: str, node_lookup: Dict[str, Node]) -> List[Relation]:
+        """Parse and validate inferred relations from node-set LLM output."""
 
         cleaned = self._extract_json(raw)
         data = json.loads(cleaned)
+        if not isinstance(data, dict):
+            raise ValueError("LLM response root must be a JSON object")
 
-        relations = []
-        for idx_str, entry in data.items():
+        entries = data.get("relations", [])
+        if not isinstance(entries, list):
+            raise ValueError("LLM response must include 'relations' as a list")
+
+        relations: List[Relation] = []
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+
             src_uri = entry.get("src_uri", "")
             dst_uri = entry.get("dst_uri", "")
-            confidence = float(entry.get("confidence", 0.0))
+            try:
+                confidence = float(entry.get("confidence", 0.0))
+            except (TypeError, ValueError):
+                confidence = 0.0
+            evidence_type = str(entry.get("evidence_type", "") or "")
             reasoning = entry.get("reasoning", "")
 
-            # Validate URIs are from the input batch
-            if src_uri not in valid_uris:
-                logger.warning(f"  Skipping: src_uri '{src_uri}' not in batch.")
-                continue
-            if dst_uri not in valid_uris:
-                logger.warning(f"  Skipping: dst_uri '{dst_uri}' not in batch.")
+            src_node = node_lookup.get(src_uri)
+            dst_node = node_lookup.get(dst_uri)
+            if src_node is None or dst_node is None:
+                logger.warning("Skipping relation: URI not in provided node sets.")
                 continue
 
-            # Validate repos are different (cross-repo only)
             src_repo = self._extract_repo(src_uri)
             dst_repo = self._extract_repo(dst_uri)
             if src_repo == dst_repo:
-                logger.warning(f"  Skipping: src and dst are in the same repo '{src_repo}'.")
+                logger.warning("Skipping relation: src and dst are in same repo '%s'.", src_repo)
                 continue
 
-            # Confidence threshold — discard weak guesses
-            if confidence < 0.5:
-                logger.debug(f"  Skipping low-confidence relation: {src_uri} -External_REPO_CALL-> {dst_uri} ({confidence})")
+            if not self._has_outbound(src_node) or not self._has_inbound(dst_node):
+                logger.warning("Skipping relation: src/dst do not satisfy outbound->inbound signal requirement.")
+                continue
+
+            if confidence < self.min_confidence:
+                logger.debug(
+                    "Skipping low-confidence relation: %s -%s-> %s (%s)",
+                    src_uri,
+                    self.RELATION_TYPE,
+                    dst_uri,
+                    confidence,
+                )
                 continue
 
             relation = Relation(
                 src=src_uri,
                 dst=dst_uri,
-                type="External_REPO_CALL",
+                type=self.RELATION_TYPE,
                 props={
                     "confidence": confidence,
+                    "evidence_type": evidence_type,
                     "reasoning": reasoning,
                     "inferred_by": "llm_cross_repo_linker",
                 },
             )
             logger.info(
-                f"  ✔ {src_repo}: {src_uri.split('#')[-1]} "
-                f"--[External_REPO_CALL]--> "
-                f"{dst_repo}: {dst_uri.split('#')[-1]} "
-                f"(conf={confidence:.2f})"
+                "  %s: %s --[%s]--> %s: %s (conf=%.2f)",
+                src_repo,
+                src_uri.split("#")[-1],
+                self.RELATION_TYPE,
+                dst_repo,
+                dst_uri.split("#")[-1],
+                confidence,
             )
             relations.append(relation)
 
         return relations
-    
+
     @staticmethod
     def _extract_json(text: str) -> str:
         """Extract JSON content from LLM response, stripping markdown fences."""
         import re
+
         match = re.search(r"```(?:json)?\s*([\s\S]+?)```", text)
         if match:
             return match.group(1).strip()
-        # Find the first { and last }
+
         start = text.find("{")
         end = text.rfind("}") + 1
         if start != -1 and end > start:
             return text[start:end]
+
         return text.strip()
-    
+
     @staticmethod
     def _extract_repo(uri: str) -> str:
         """Extract 'owner/repo' from 'repo://owner/repo/path#KIND:name'."""
-        # uri format: repo://owner/repo-name/...
         without_scheme = uri.replace("repo://", "")
         parts = without_scheme.split("/")
         if len(parts) >= 2:
