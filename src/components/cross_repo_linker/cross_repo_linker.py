@@ -1,6 +1,6 @@
-from itertools import product
 import json
 import logging
+import math
 import os
 from typing import Any, Dict, List, Tuple
 
@@ -19,10 +19,14 @@ class CrossRepoLinker:
         self.config: Settings = config
         self.kg: KnowledgeGraphBase = self.config.get_knowledge_graph()
         self.llm: LLMBase = self.config.get_llm()
+        self.embed_model = self.config.get_embed_model()
         self.repo_ids: List[str] = repo_ids  # List of repo_ids to link
-        self.batch_size: int = int(os.getenv("BATCH_MAX_NODES", "20"))
-        self.max_nodes_per_repo_prompt: int = int(
-            os.getenv("CROSS_REPO_MAX_NODES_PER_REPO_PROMPT", "100")
+        self.batch_size: int = int(os.getenv("BATCH_MAX_NODES", "80"))
+        self.embedding_similarity_threshold: float = float(
+            os.getenv("CROSS_REPO_EMBEDDING_SIMILARITY_THRESHOLD", "0.62")
+        )
+        self.max_candidate_pairs_per_repo_pair: int = int(
+            os.getenv("CROSS_REPO_MAX_CANDIDATE_PAIRS_PER_REPO_PAIR", "0")
         )
         self.min_confidence: float = float(os.getenv("CROSS_REPO_MIN_CONFIDENCE", "0.25"))
 
@@ -46,18 +50,26 @@ class CrossRepoLinker:
         repo_list = list(candidate_nodes_per_repo.keys())
         for i, repo_a in enumerate(repo_list):
             for repo_b in repo_list[i + 1 :]:
-                nodes_a = self._linkable_nodes(candidate_nodes_per_repo[repo_a])
-                nodes_b = self._linkable_nodes(candidate_nodes_per_repo[repo_b])
+                nodes_a = [node for node in self._linkable_nodes(candidate_nodes_per_repo[repo_a]) if self._has_outbound(node)]
+                nodes_b = [node for node in self._linkable_nodes(candidate_nodes_per_repo[repo_b]) if self._has_inbound(node)]
 
                 if not nodes_a or not nodes_b:
                     continue
 
-                chunks_a = self._chunk_nodes(nodes_a, self.max_nodes_per_repo_prompt)
-                chunks_b = self._chunk_nodes(nodes_b, self.max_nodes_per_repo_prompt)
+                candidate_pairs = self._build_embedding_candidates(nodes_a, nodes_b)
+                if not candidate_pairs:
+                    logger.info(
+                        "No embedding candidates above threshold for repo pair %s <-> %s (threshold=%.2f).",
+                        repo_a,
+                        repo_b,
+                        self.embedding_similarity_threshold,
+                    )
+                    continue
 
-                for chunk_a, chunk_b in product(chunks_a, chunks_b):
+                pair_batches = self._chunk_items(candidate_pairs, self.batch_size)
+                for pair_batch in pair_batches:
                     all_relations.extend(
-                        self.infer_relations_from_node_sets(repo_a, chunk_a, repo_b, chunk_b)
+                        self.infer_relations_from_candidate_pairs(repo_a, repo_b, pair_batch)
                     )
 
         # Keep deterministic unique relations per run.
@@ -86,19 +98,128 @@ class CrossRepoLinker:
         return [node for node in nodes if self._has_outbound(node) or self._has_inbound(node)]
 
     @staticmethod
-    def _chunk_nodes(nodes: List[Node], chunk_size: int) -> List[List[Node]]:
-        return [nodes[i : i + chunk_size] for i in range(0, len(nodes), chunk_size)]
+    def _chunk_items(items: List[Any], chunk_size: int) -> List[List[Any]]:
+        if chunk_size <= 0:
+            return [items]
+        return [items[i : i + chunk_size] for i in range(0, len(items), chunk_size)]
 
-    def infer_relations_from_node_sets(
+    def _build_embedding_candidates(self, src_nodes: List[Node], dst_nodes: List[Node]) -> List[Dict[str, Any]]:
+        """Build candidate node pairs by comparing outbound_calls to inbound_contracts embeddings."""
+        outbound_signals: List[Tuple[Node, str]] = []
+        inbound_signals: List[Tuple[Node, str]] = []
+
+        for node in src_nodes:
+            if not node.summary:
+                continue
+            for signal in node.summary.outbound_calls or []:
+                text = str(signal).strip()
+                if text:
+                    outbound_signals.append((node, text))
+
+        for node in dst_nodes:
+            if not node.summary:
+                continue
+            for signal in node.summary.inbound_contracts or []:
+                text = str(signal).strip()
+                if text:
+                    inbound_signals.append((node, text))
+
+        if not outbound_signals or not inbound_signals:
+            return []
+
+        embeddings = self._embed_signal_texts([text for _, text in outbound_signals + inbound_signals])
+        candidates: Dict[Tuple[str, str], Dict[str, Any]] = {}
+        total_compared = 0
+
+        for src_node, outbound_signal in outbound_signals:
+            src_emb = embeddings.get(outbound_signal)
+            if not src_emb:
+                continue
+
+            for dst_node, inbound_signal in inbound_signals:
+                dst_emb = embeddings.get(inbound_signal)
+                if not dst_emb:
+                    continue
+                total_compared += 1
+
+                score = self._cosine_similarity(src_emb, dst_emb)
+                if score < self.embedding_similarity_threshold:
+                    continue
+
+                key = (src_node.uri, dst_node.uri)
+                existing = candidates.get(key)
+                if existing is None or score > existing["embedding_similarity"]:
+                    candidates[key] = {
+                        "src_node": src_node,
+                        "dst_node": dst_node,
+                        "embedding_similarity": score,
+                        "matched_outbound_signal": outbound_signal,
+                        "matched_inbound_contract": inbound_signal,
+                    }
+
+        candidate_list = sorted(
+            candidates.values(),
+            key=lambda item: item["embedding_similarity"],
+            reverse=True,
+        )
+
+        if self.max_candidate_pairs_per_repo_pair > 0:
+            candidate_list = candidate_list[: self.max_candidate_pairs_per_repo_pair]
+
+        logger.info(
+            "Embedding prefilter: outbound=%s inbound=%s compared=%s passed=%s threshold=%.2f",
+            len(outbound_signals),
+            len(inbound_signals),
+            total_compared,
+            len(candidate_list),
+            self.embedding_similarity_threshold,
+        )
+        return candidate_list
+
+    def _embed_signal_texts(self, signal_texts: List[str]) -> Dict[str, List[float]]:
+        unique_texts = list(dict.fromkeys(signal_texts))
+        return {text: self.embed_model.encode(text) for text in unique_texts}
+
+    @staticmethod
+    def _cosine_similarity(a: List[float], b: List[float]) -> float:
+        if not a or not b:
+            return 0.0
+        if len(a) != len(b):
+            return 0.0
+
+        dot = 0.0
+        norm_a = 0.0
+        norm_b = 0.0
+        for i in range(len(a)):
+            av = float(a[i])
+            bv = float(b[i])
+            dot += av * bv
+            norm_a += av * av
+            norm_b += bv * bv
+
+        denominator = math.sqrt(norm_a) * math.sqrt(norm_b)
+        if denominator <= 1e-12:
+            return 0.0
+        return dot / denominator
+
+    def infer_relations_from_candidate_pairs(
         self,
         repo_a: str,
-        nodes_a: List[Node],
         repo_b: str,
-        nodes_b: List[Node],
+        candidate_pairs: List[Dict[str, Any]],
     ) -> List[Relation]:
-        """Send two repo node sets to the LLM and let it infer cross-repo pairs."""
-        prompt = self._build_repo_pair_prompt(repo_a, nodes_a, repo_b, nodes_b)
-        node_lookup = {node.uri: node for node in (nodes_a + nodes_b)}
+        """Send embedding-selected candidate pairs to the LLM for strict validation."""
+        prompt = self._build_candidate_pair_prompt(repo_a, repo_b, candidate_pairs)
+        node_lookup = {
+            pair["src_node"].uri: pair["src_node"]
+            for pair in candidate_pairs
+        }
+        node_lookup.update(
+            {
+                pair["dst_node"].uri: pair["dst_node"]
+                for pair in candidate_pairs
+            }
+        )
 
         raw = None
         for attempt in range(3):
@@ -106,19 +227,18 @@ class CrossRepoLinker:
                 raw = self.llm.call(prompt)
                 return self._parse_node_set_response(raw, node_lookup)
             except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
-                logger.warning("LLM batch attempt %s failed: %s", attempt + 1, exc)
+                logger.warning("LLM candidate-batch attempt %s failed: %s", attempt + 1, exc)
 
-        logger.error("All 3 attempts failed for batch. Raw: %s", raw[:300] if raw else "None")
+        logger.error("All 3 attempts failed for candidate batch. Raw: %s", raw[:300] if raw else "None")
         return []
 
-    def _build_repo_pair_prompt(
+    def _build_candidate_pair_prompt(
         self,
         repo_a: str,
-        nodes_a: List[Node],
         repo_b: str,
-        nodes_b: List[Node],
+        candidate_pairs: List[Dict[str, Any]],
     ) -> str:
-        """Construct a repo-pair prompt where the LLM discovers matching pairs itself."""
+        """Construct a prompt where LLM validates only embedding-selected candidate pairs."""
 
         def serialize(node: Node) -> Dict[str, Any]:
             return {
@@ -133,14 +253,22 @@ class CrossRepoLinker:
                 "endpoint_path": (node.metadata or {}).get("url", "") if isinstance(node.metadata, dict) else "",
             }
 
-        payload = {
-            "repo_a": repo_a,
-            "repo_b": repo_b,
-            "nodes": {
-                "repo_a_nodes": [serialize(node) for node in nodes_a],
-                "repo_b_nodes": [serialize(node) for node in nodes_b],
-            },
-        }
+        unique_nodes: Dict[str, Node] = {}
+        serialized_pairs: List[Dict[str, Any]] = []
+        for pair in candidate_pairs:
+            src_node: Node = pair["src_node"]
+            dst_node: Node = pair["dst_node"]
+            unique_nodes[src_node.uri] = src_node
+            unique_nodes[dst_node.uri] = dst_node
+            serialized_pairs.append(
+                {
+                    "src_uri": src_node.uri,
+                    "dst_uri": dst_node.uri,
+                    "embedding_similarity": round(float(pair["embedding_similarity"]), 4),
+                    "matched_outbound_signal": pair["matched_outbound_signal"],
+                    "matched_inbound_contract": pair["matched_inbound_contract"],
+                }
+            )
 
         schema_hint = {
             "relations": [
@@ -154,39 +282,30 @@ class CrossRepoLinker:
             ]
         }
 
-        return f"""
-You are an expert software architect analyzing a multi-repository system.
+        payload = {
+            "repo_a": repo_a,
+            "repo_b": repo_b,
+            "nodes": [serialize(node) for node in unique_nodes.values()],
+            "candidate_pairs": serialized_pairs,
+        }
 
-You are given TWO repositories and their nodes with semantic signals.
-Your job is to discover all meaningful DIRECT cross-service relations between nodes across repo boundaries.
+        return f"""
+You are an expert software architect validating cross-repository integration relations.
+
+You are given embedding-selected candidate pairs from two repositories.
+Your job is to keep only DIRECT and evidence-supported relations.
 
 RULES:
-- Return only positive relations in the output (do not include non-matches).
-- Never infer relations from semantic similarity, shared feature domain, similar names, architecture assumptions, or transitive chains.
-- Do not create transitive links (A -> B because A -> C and C -> B). Only direct invocations are allowed.
+- Only evaluate the provided candidate_pairs.
+- Return only positive validated relations.
+- Never infer relations from semantic similarity alone; require explicit support in outbound_calls/inbound_contracts.
 - src and dst must come from DIFFERENT repositories ({repo_a} and {repo_b}).
 - Directionality is strict: src is caller/client/producer and dst is provider/receiver.
-- Prefer HIGH RECALL among valid direct links.
-- Use normalized matching for routes/contracts. Treat '/api/users/{{id}}', '/api/users/:id', and '/api/users/123' as equivalent route families.
-- A valid match can be based on aligned protocol + route/topic/method semantics even if strings are not identical.
-- Favor nodes where src.outbound_calls aligns with dst.inbound_contracts.
+- Do not create transitive links.
 - Return ONLY valid JSON - no markdown, no extra text.
 - Output schema: {json.dumps(schema_hint, indent=2)}
 
-Allowed evidence examples:
-- HTTP: fetch('/api/users'), axios.post('https://service-x/...'), requests.get('http://...')
-- RPC/SDK: grpc stub call, service client method that clearly targets dst service
-- Queue: publish/send in src and matching consumer intent in dst
-
-Rejected examples:
-- "Both are in Auth domain"
-- "Names look related"
-- "They are probably connected"
-- "Backend probably calls frontend"
-- "A chain suggests they are connected"
-- Any relation without explicit signal support from outbound_calls/inbound_contracts
-
-INPUT NODES:
+INPUT:
 {json.dumps(payload, indent=2)}
 
 Return only the JSON object.
