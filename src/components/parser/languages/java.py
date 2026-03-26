@@ -385,6 +385,7 @@ class JavaParser(ParserBase):
                 object_node = node.child_by_field_name("object")
                 
                 if method_name_node:
+                    line_num = node.start_point[0] + 1
                     method_name = get_text(method_name_node)
                     
                     if method_name not in self.BUILTIN_BLACKLIST:
@@ -397,54 +398,111 @@ class JavaParser(ParserBase):
                             if base_obj in realname_import:
                                 real_name, dist = realname_import[base_obj]
                                 relation_mapping.append(
-                                    UnClearRelation(src=context_uri, node_name=real_name, dist=dist, type="USES")
+                                    UnClearRelation(
+                                        src=context_uri,
+                                        node_name=real_name,
+                                        dist=dist,
+                                        type="USES",
+                                        line_num=line_num,
+                                    )
                                 )
                             elif base_obj in scope:
-                                relations.append(Relation(src=context_uri, dst=scope.get(base_obj), type="USES"))
+                                relations.append(
+                                    Relation(
+                                        src=context_uri,
+                                        dst=scope.get(base_obj),
+                                        type="USES",
+                                        props={"line_num": line_num},
+                                    )
+                                )
                             
                             elif base_obj in field_types:
                                 type_name = field_types[base_obj]
                                 if type_name in realname_import:
                                     real_name, dist = realname_import[type_name]
                                     relation_mapping.append(
-                                        UnClearRelation(src=context_uri, node_name=real_name,
-                                                        dist=dist, type="USES"))
+                                        UnClearRelation(
+                                            src=context_uri,
+                                            node_name=real_name,
+                                            dist=dist,
+                                            type="USES",
+                                            line_num=line_num,
+                                        )
+                                    )
                                 elif type_name in scope:
                                     relations.append(
-                                        Relation(src=context_uri, dst=scope[type_name],
-                                                type="USES"))
+                                        Relation(
+                                            src=context_uri,
+                                            dst=scope[type_name],
+                                            type="USES",
+                                            props={"line_num": line_num},
+                                        )
+                                    )
                                 else:
                                     # Assume same package as current file
                                     package = '.'.join(file_path.split('/')[:-1]).replace('/', '.')
                                     relation_mapping.append(
-                                        UnClearRelation(src=context_uri, node_name=type_name,
-                                                        dist=package, type="USES"))
+                                        UnClearRelation(
+                                            src=context_uri,
+                                            node_name=type_name,
+                                            dist=package,
+                                            type="USES",
+                                            line_num=line_num,
+                                        )
+                                    )
                             else:
                                 # No resolution found – create unclear relation with base_obj
                                 package = '.'.join(file_path.split('/')[:-1]).replace('/', '.')
                                 relation_mapping.append(
-                                    UnClearRelation(src=context_uri, node_name=base_obj,
-                                                    dist=package, type="USES"))
+                                    UnClearRelation(
+                                        src=context_uri,
+                                        node_name=base_obj,
+                                        dist=package,
+                                        type="USES",
+                                        line_num=line_num,
+                                    )
+                                )
 
                         else:
                             # Direct method call - check local scope
                             if method_name in scope:
-                                relations.append(Relation(src=context_uri, dst=scope.get(method_name), type="USES"))
+                                relations.append(
+                                    Relation(
+                                        src=context_uri,
+                                        dst=scope.get(method_name),
+                                        type="USES",
+                                        props={"line_num": line_num},
+                                    )
+                                )
 
             # 4. Object Creation (new ClassName())
             elif node.type == "object_creation_expression":
                 type_node = node.child_by_field_name("type")
                 if type_node:
+                    line_num = node.start_point[0] + 1
                     type_name = get_text(type_node).split('<')[0].strip()
                     
                     if type_name not in self.BUILTIN_BLACKLIST:
                         if type_name in realname_import:
                             real_name, dist = realname_import[type_name]
                             relation_mapping.append(
-                                UnClearRelation(src=context_uri, node_name=real_name, dist=dist, type="USES")
+                                UnClearRelation(
+                                    src=context_uri,
+                                    node_name=real_name,
+                                    dist=dist,
+                                    type="USES",
+                                    line_num=line_num,
+                                )
                             )
                         elif type_name in scope:
-                            relations.append(Relation(src=context_uri, dst=scope.get(type_name), type="USES"))
+                            relations.append(
+                                Relation(
+                                    src=context_uri,
+                                    dst=scope.get(type_name),
+                                    type="USES",
+                                    props={"line_num": line_num},
+                                )
+                            )
 
             # 5. Parameter type dependencies (method/constructor → param type class)
             if node.type in ("method_declaration", "constructor_declaration"):

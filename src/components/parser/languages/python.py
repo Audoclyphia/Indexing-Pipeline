@@ -186,6 +186,7 @@ class PythonParser(ParserBase):
             elif node.type == "call":
                 func_node = node.child_by_field_name("function")
                 if func_node:
+                    line_num = node.start_point[0] + 1
                     raw_call_name = get_text(func_node)
                     call_name = raw_call_name.split('.')
                     
@@ -194,12 +195,27 @@ class PythonParser(ParserBase):
                             # Priority 1: Check if it was imported
                             if call_name[i] in realname_import:
                                 real_name, dist = realname_import[call_name[i]]
-                                relation_mapping.append(UnClearRelation(src=context_uri, node_name=real_name, dist=dist, type="USES"))
+                                relation_mapping.append(
+                                    UnClearRelation(
+                                        src=context_uri,
+                                        node_name=real_name,
+                                        dist=dist,
+                                        type="USES",
+                                        line_num=line_num,
+                                    )
+                                )
                                 break
                             
                             # Priority 2: Check if it is a local class/function defined in this file
                             elif call_name[i] in scope:
-                                relations.append(Relation(src=context_uri, dst=scope.get(call_name[i]), type="USES"))
+                                relations.append(
+                                    Relation(
+                                        src=context_uri,
+                                        dst=scope.get(call_name[i]),
+                                        type="USES",
+                                        props={"line_num": line_num},
+                                    )
+                                )
                                 break
 
             # 4. Parameter type dependencies (function → param type class)

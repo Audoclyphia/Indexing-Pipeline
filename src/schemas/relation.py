@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 
 @dataclass
 class Relation:
@@ -14,3 +14,4 @@ class UnClearRelation:
     node_name: str
     dist: str
     type: str  # e.g., "USES", "INHERITS"
+    line_num: Optional[int] = None

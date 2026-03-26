@@ -508,6 +508,7 @@ class JavaScriptParser(ParserBase):
             elif node.type == "call_expression":
                 func_node = node.child_by_field_name("function")
                 if func_node:
+                    line_num = node.start_point[0] + 1
                     # Case 1: Simple identifier (function call)
                     if func_node.type == "identifier":
                         call_name = get_text(func_node)
@@ -515,10 +516,23 @@ class JavaScriptParser(ParserBase):
                             if call_name in realname_import:
                                 real_name, dist = realname_import[call_name]
                                 relation_mapping.append(
-                                    UnClearRelation(src=context_uri, node_name=real_name, dist=dist, type="USES")
+                                    UnClearRelation(
+                                        src=context_uri,
+                                        node_name=real_name,
+                                        dist=dist,
+                                        type="USES",
+                                        line_num=line_num,
+                                    )
                                 )
                             elif call_name in scope:
-                                relations.append(Relation(src=context_uri, dst=scope.get(call_name), type="USES"))
+                                relations.append(
+                                    Relation(
+                                        src=context_uri,
+                                        dst=scope.get(call_name),
+                                        type="USES",
+                                        props={"line_num": line_num},
+                                    )
+                                )
                     
                     # Case 2: Member expression (obj.method())
                     elif func_node.type == "member_expression":
@@ -539,31 +553,65 @@ class JavaScriptParser(ParserBase):
                                         if type_name in realname_import:
                                             real_name, dist = realname_import[type_name]
                                             relation_mapping.append(
-                                                UnClearRelation(src=context_uri, node_name=real_name, dist=dist, type="USES")
+                                                UnClearRelation(
+                                                    src=context_uri,
+                                                    node_name=real_name,
+                                                    dist=dist,
+                                                    type="USES",
+                                                    line_num=line_num,
+                                                )
                                             )
                                         elif type_name in scope:
                                             relations.append(
-                                                Relation(src=context_uri, dst=scope[type_name], type="USES")
+                                                Relation(
+                                                    src=context_uri,
+                                                    dst=scope[type_name],
+                                                    type="USES",
+                                                    props={"line_num": line_num},
+                                                )
                                             )
                                         else:
                                             package = '.'.join(file_path.split('/')[:-1]).replace('/', '.')
                                             relation_mapping.append(
-                                                UnClearRelation(src=context_uri, node_name=type_name, dist=package, type="USES")
+                                                UnClearRelation(
+                                                    src=context_uri,
+                                                    node_name=type_name,
+                                                    dist=package,
+                                                    type="USES",
+                                                    line_num=line_num,
+                                                )
                                             )
                                     elif base_obj in realname_import:
                                         real_name, dist = realname_import[base_obj]
                                         relation_mapping.append(
-                                            UnClearRelation(src=context_uri, node_name=real_name, dist=dist, type="USES")
+                                            UnClearRelation(
+                                                src=context_uri,
+                                                node_name=real_name,
+                                                dist=dist,
+                                                type="USES",
+                                                line_num=line_num,
+                                            )
                                         )
                                     elif base_obj in scope:
                                         relations.append(
-                                            Relation(src=context_uri, dst=scope[base_obj], type="USES")
+                                            Relation(
+                                                src=context_uri,
+                                                dst=scope[base_obj],
+                                                type="USES",
+                                                props={"line_num": line_num},
+                                            )
                                         )
                                     else:
                                         # No resolution found – create unclear relation with base_obj
                                         package = '.'.join(file_path.split('/')[:-1]).replace('/', '.')
                                         relation_mapping.append(
-                                            UnClearRelation(src=context_uri, node_name=base_obj, dist=package, type="USES")
+                                            UnClearRelation(
+                                                src=context_uri,
+                                                node_name=base_obj,
+                                                dist=package,
+                                                type="USES",
+                                                line_num=line_num,
+                                            )
                                         )
                                 
                                 # Case B: object is a member expression itself (like this.service)
@@ -586,22 +634,45 @@ class JavaScriptParser(ParserBase):
                                                 if type_name in realname_import:
                                                     real_name, dist = realname_import[type_name]
                                                     relation_mapping.append(
-                                                        UnClearRelation(src=context_uri, node_name=real_name, dist=dist, type="USES")
+                                                        UnClearRelation(
+                                                            src=context_uri,
+                                                            node_name=real_name,
+                                                            dist=dist,
+                                                            type="USES",
+                                                            line_num=line_num,
+                                                        )
                                                     )
                                                 elif type_name in scope:
                                                     relations.append(
-                                                        Relation(src=context_uri, dst=scope[type_name], type="USES")
+                                                        Relation(
+                                                            src=context_uri,
+                                                            dst=scope[type_name],
+                                                            type="USES",
+                                                            props={"line_num": line_num},
+                                                        )
                                                     )
                                                 else:
                                                     package = '.'.join(file_path.split('/')[:-1]).replace('/', '.')
                                                     relation_mapping.append(
-                                                        UnClearRelation(src=context_uri, node_name=type_name, dist=package, type="USES")
+                                                        UnClearRelation(
+                                                            src=context_uri,
+                                                            node_name=type_name,
+                                                            dist=package,
+                                                            type="USES",
+                                                            line_num=line_num,
+                                                        )
                                                     )
                                             else:
                                                 # field not found in var_types, fallback to unclear on field_name
                                                 package = '.'.join(file_path.split('/')[:-1]).replace('/', '.')
                                                 relation_mapping.append(
-                                                    UnClearRelation(src=context_uri, node_name=field_name, dist=package, type="USES")
+                                                    UnClearRelation(
+                                                        src=context_uri,
+                                                        node_name=field_name,
+                                                        dist=package,
+                                                        type="USES",
+                                                        line_num=line_num,
+                                                    )
                                                 )
                                         else:
                                             # Other nested member expressions (e.g., config.api) – not handled in depth
@@ -609,14 +680,26 @@ class JavaScriptParser(ParserBase):
                                             base_obj = get_text(obj_node)
                                             package = '.'.join(file_path.split('/')[:-1]).replace('/', '.')
                                             relation_mapping.append(
-                                                UnClearRelation(src=context_uri, node_name=base_obj, dist=package, type="USES")
+                                                UnClearRelation(
+                                                    src=context_uri,
+                                                    node_name=base_obj,
+                                                    dist=package,
+                                                    type="USES",
+                                                    line_num=line_num,
+                                                )
                                             )
                                     else:
                                         # Malformed member expression? fallback
                                         base_obj = get_text(obj_node)
                                         package = '.'.join(file_path.split('/')[:-1]).replace('/', '.')
                                         relation_mapping.append(
-                                            UnClearRelation(src=context_uri, node_name=base_obj, dist=package, type="USES")
+                                            UnClearRelation(
+                                                src=context_uri,
+                                                node_name=base_obj,
+                                                dist=package,
+                                                type="USES",
+                                                line_num=line_num,
+                                            )
                                         )
                                 else:
                                     # Object is something else (e.g., call expression result)
@@ -627,20 +710,40 @@ class JavaScriptParser(ParserBase):
             elif node.type == "new_expression":
                 constructor = node.child_by_field_name("constructor")
                 if constructor:
+                    line_num = node.start_point[0] + 1
                     class_name = get_text(constructor).split('(')[0]
                     
                     if class_name not in self.BUILTIN_BLACKLIST:
                         if class_name in realname_import:
                             real_name, dist = realname_import[class_name]
                             relation_mapping.append(
-                                UnClearRelation(src=context_uri, node_name=real_name, dist=dist, type="USES")
+                                UnClearRelation(
+                                    src=context_uri,
+                                    node_name=real_name,
+                                    dist=dist,
+                                    type="USES",
+                                    line_num=line_num,
+                                )
                             )
                         elif class_name in scope:
-                            relations.append(Relation(src=context_uri, dst=scope.get(class_name), type="USES"))
+                            relations.append(
+                                Relation(
+                                    src=context_uri,
+                                    dst=scope.get(class_name),
+                                    type="USES",
+                                    props={"line_num": line_num},
+                                )
+                            )
                         else:
                             package = '.'.join(file_path.split('/')[:-1]).replace('/', '.')
                             relation_mapping.append(
-                                UnClearRelation(src=context_uri, node_name=class_name, dist=package, type="USES")
+                                UnClearRelation(
+                                    src=context_uri,
+                                    node_name=class_name,
+                                    dist=package,
+                                    type="USES",
+                                    line_num=line_num,
+                                )
                             )
 
             # Update context for nested traversal

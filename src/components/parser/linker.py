@@ -38,10 +38,12 @@ class Linker:
             
             # Use the best match (CLASS/INTERFACE preferred)
             if matches:
+                props = {"line_num": relation.line_num} if relation.line_num is not None else {}
                 relations.append(Relation(
                     src=relation.src,
                     dst=matches[0],
-                    type=relation.type
+                    type=relation.type,
+                    props=props
                 ))
         
         return relations

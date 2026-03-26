@@ -65,7 +65,7 @@ class Validator:
     def remove_duplicate_relations(self, relations: List[Relation]) -> List[Relation]:
         unique_relations = {}
         for relation in relations:
-            key = (relation.src, relation.dst, relation.type)
+            key = (relation.src, relation.dst, relation.type, relation.props.get("line_num"))
             if key not in unique_relations:
                 unique_relations[key] = relation
         return list(unique_relations.values())
