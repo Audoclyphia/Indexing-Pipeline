@@ -4,15 +4,13 @@ Protobuf <-> Domain Entity Mapper
 Handles conversion between protobuf messages and Python domain entities.
 """
 
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any, List
 from src.schemas.entities.indexing_result import IndexingResult
 from datetime import datetime, timezone
 from uuid import UUID
 import logging
 
 from google.protobuf.timestamp_pb2 import Timestamp
-from google.protobuf.message import Message
-
 from .generated import documentation_service_pb2 as pb
 from ....schemas.entities.task import (
     DocumentationTask,
@@ -122,18 +120,18 @@ class ProtobufMapper:
         return pb_node
 
     @staticmethod
-    def domain_task_status_to_pb(status: TaskStatus) -> pb.TaskResult.TaskStatus:
-        """Convert domain TaskStatus to protobuf TaskStatus."""
+    def domain_task_status_to_pb(status: TaskStatus) -> pb.MultiAgentTask.TaskStatus:
+        """Convert domain TaskStatus to MultiAgentTask protobuf TaskStatus."""
         mapping = {
-            TaskStatus.COMPLETED: pb.TaskResult.TaskStatus.SUCCESS,
-            TaskStatus.PARTIAL_SUCCESS: pb.TaskResult.TaskStatus.PARTIAL_SUCCESS,
-            TaskStatus.FAILED: pb.TaskResult.TaskStatus.FAILED,
-            TaskStatus.CANCELLED: pb.TaskResult.TaskStatus.CANCELLED,
-            TaskStatus.TIMEOUT: pb.TaskResult.TaskStatus.TIMEOUT,
-            TaskStatus.PENDING: pb.TaskResult.TaskStatus.SUCCESS,
-            TaskStatus.IN_PROGRESS: pb.TaskResult.TaskStatus.SUCCESS,
+            TaskStatus.COMPLETED: pb.MultiAgentTask.TaskStatus.SUCCESS,
+            TaskStatus.PARTIAL_SUCCESS: pb.MultiAgentTask.TaskStatus.PARTIAL_SUCCESS,
+            TaskStatus.FAILED: pb.MultiAgentTask.TaskStatus.FAILED,
+            TaskStatus.CANCELLED: pb.MultiAgentTask.TaskStatus.CANCELLED,
+            TaskStatus.TIMEOUT: pb.MultiAgentTask.TaskStatus.TIMEOUT,
+            TaskStatus.PENDING: pb.MultiAgentTask.TaskStatus.SUCCESS,
+            TaskStatus.IN_PROGRESS: pb.MultiAgentTask.TaskStatus.SUCCESS,
         }
-        return mapping.get(status, pb.TaskResult.TaskStatus.FAILED)
+        return mapping.get(status, pb.MultiAgentTask.TaskStatus.FAILED)
     
     # ==================== From Protobuf ====================
     
@@ -255,6 +253,10 @@ class ProtobufMapper:
             task = cls.task_from_initialize(wrapper.initialize_task)
         elif task_field == 'update_task':
             task = cls.task_from_update(wrapper.update_task)
+        elif task_field == 'project_init_task':
+            raise ValueError("project_init_task is not supported by the indexing worker")
+        elif task_field == 'multi_agent_task':
+            raise ValueError("multi_agent_task is an outbound message and cannot be consumed as DocumentationTask")
         else:
             raise ValueError(f"Unknown task type in wrapper: {task_field}")
         logger.info(f"Project ID: {wrapper.project_id}")
@@ -287,7 +289,7 @@ class ProtobufMapper:
         return pb_repo
     
     @classmethod
-    def create_task_result(
+    def create_multi_agent_task(
         cls,
         task: DocumentationTask,
         status: TaskStatus,
@@ -295,42 +297,65 @@ class ProtobufMapper:
         commit_message: List[str] = None,
         indexing_result: IndexingResult = None,
         pull_request_url: str = None,
-        errors: List[Dict[str, str]] = None
-    ) -> pb.TaskResult:
-        """Create a TaskResult protobuf message."""
-        result = pb.TaskResult()
+        errors: List[Dict[str, Any]] = None
+    ) -> pb.MultiAgentTask:
+        """Create a MultiAgentTask protobuf message."""
+        multi_agent_task = pb.MultiAgentTask()
         
         # Task identifiers
-        result.task_id = str(task.metadata.task_id)
-        result.status = cls.domain_task_status_to_pb(status)
+        multi_agent_task.task_id = str(task.metadata.task_id)
+        multi_agent_task.task_type = cls.domain_task_type_to_pb(task.metadata.task_type)
+        multi_agent_task.status = cls.domain_task_status_to_pb(status)
+        multi_agent_task.repo_id = task.repository.identifier
         
         # Repository context
-        result.repository.CopyFrom(cls.repository_to_pb(task.repository))
+        multi_agent_task.repository.CopyFrom(cls.repository_to_pb(task.repository))
+        multi_agent_task.installation_id = task.installation_id or ""
         
         # Git info
         if commit_sha:
-            result.commit_sha.extend(commit_sha)
+            multi_agent_task.commit_sha.extend(commit_sha)
         if pull_request_url:
-            result.pull_request_url = pull_request_url
+            multi_agent_task.pull_request_url = pull_request_url
         if commit_message:
-            result.commit_message.extend(commit_message)
+            multi_agent_task.commit_message.extend(commit_message)
            
         if indexing_result:
-            if indexing_result.project_id:
-                result.project_id = indexing_result.project_id
-            result.repo_id = indexing_result.repo_id
+            if indexing_result.repo_id:
+                multi_agent_task.repo_id = indexing_result.repo_id
+
             if indexing_result.added:
-                result.added.extend([n for n in indexing_result.added])
+                for added_item in indexing_result.added:
+                    if isinstance(added_item, Node):
+                        multi_agent_task.added.append(added_item.uri)
+                    else:
+                        multi_agent_task.added.append(str(added_item))
+
             if indexing_result.modified:
-                result.modified.extend([cls.node_to_pb(n) for n in indexing_result.modified])
+                multi_agent_task.modified.extend([cls.node_to_pb(n) for n in indexing_result.modified])
+
             if indexing_result.deleted:
-                result.deleted.extend([cls.node_to_pb(n) for n in indexing_result.deleted])
+                multi_agent_task.deleted.extend([cls.node_to_pb(n) for n in indexing_result.deleted])
+
+        if errors:
+            for err in errors:
+                pb_error = multi_agent_task.errors.add()
+                pb_error.code = str(err.get('code', 'UNKNOWN_ERROR'))
+                pb_error.message = str(err.get('message', 'Unknown error'))
+
+                stack_trace = err.get('stack_trace')
+                if stack_trace:
+                    pb_error.stack_trace = str(stack_trace)
+
+                context = err.get('context')
+                if isinstance(context, dict):
+                    pb_error.context.update({str(k): str(v) for k, v in context.items()})
 
         # Timestamps
-        result.started_at.CopyFrom(cls.datetime_to_timestamp(task.metadata.created_at))
-        result.completed_at.CopyFrom(cls.datetime_to_timestamp(datetime.now(timezone.utc)))
+        multi_agent_task.started_at.CopyFrom(cls.datetime_to_timestamp(task.metadata.created_at))
+        multi_agent_task.completed_at.CopyFrom(cls.datetime_to_timestamp(datetime.now(timezone.utc)))
         
-        return result
+        return multi_agent_task
 
 
 # Singleton instance for convenience

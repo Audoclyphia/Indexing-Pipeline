@@ -331,7 +331,7 @@ class Orchestrator:
             return
 
         cross_repo_linker = CrossRepoLinker(self.settings, repo_ids)
-        cros_relations = cross_repo_linker.repo_linking()
+        cros_relations = cross_repo_linker.repo_linking(self.repo_id)
         if cros_relations:
             self.kg_writer.add_relations(cros_relations)
         

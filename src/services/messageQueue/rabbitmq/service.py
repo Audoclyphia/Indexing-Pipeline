@@ -14,9 +14,7 @@ import threading
 import time
 from typing import Callable, Optional, Dict, Any, List
 from dataclasses import dataclass
-from datetime import datetime, timezone
-from contextlib import contextmanager
-import json
+from datetime import datetime
 
 from google.protobuf.message import DecodeError
 
@@ -163,6 +161,20 @@ class RabbitMQService:
     def _task_from_protobuf(self, wrapper: pb.TaskWrapper) -> DocumentationTask:
         """Convert TaskWrapper to domain DocumentationTask."""
         return self.mapper.task_from_wrapper(wrapper)
+
+    @staticmethod
+    def _extract_task_id(wrapper: pb.TaskWrapper) -> str:
+        """Extract task_id from whichever oneof task is set on the wrapper."""
+        task_field = wrapper.WhichOneof('task')
+        if task_field == 'initialize_task':
+            return wrapper.initialize_task.metadata.task_id
+        if task_field == 'update_task':
+            return wrapper.update_task.metadata.task_id
+        if task_field == 'project_init_task':
+            return wrapper.project_init_task.metadata.task_id
+        if task_field == 'multi_agent_task':
+            return wrapper.multi_agent_task.task_id
+        return "unknown"
     
     # ==================== Publishing ====================
     
@@ -199,7 +211,7 @@ class RabbitMQService:
             logger.error(f"❌ Failed to publish result: {e}")
             return False
     
-    def publish_task_result(
+    def publish_multi_agent_task(
         self,
         task: DocumentationTask,
         status: TaskStatus,
@@ -207,22 +219,36 @@ class RabbitMQService:
         commit_messages: List[str] = None,
         indexing_result: IndexingResult = None,
         pull_request_url: str = None,
-        errors: List[Dict[str, Any]] = None
+        errors: List[Dict[str, Any]] = None,
+        project_id: str = "",
+        retry_count: int = 0,
+        first_attempt_at: Optional[datetime] = None,
+        dead_letter_reason: Optional[str] = None,
     ) -> bool:
         """
-        Convenience method to publish a task result.
-        
-        Builds the protobuf result and publishes it.
+        Build and publish a TaskWrapper whose task is multi_agent_task.
         """
-        result = self.mapper.create_task_result(
+        multi_agent_task = self.mapper.create_multi_agent_task(
             task=task,
             status=status,
             commit_sha=commit_sha,
             commit_message=commit_messages,
             indexing_result=indexing_result,
-            pull_request_url=pull_request_url
+            pull_request_url=pull_request_url,
+            errors=errors,
         )
-        return self.publish_result(result, correlation_id=task.metadata.correlation_id)
+
+        wrapper = pb.TaskWrapper()
+        wrapper.project_id = project_id or task.project_id
+        wrapper.multi_agent_task.CopyFrom(multi_agent_task)
+        wrapper.retry_count = retry_count
+
+        if first_attempt_at:
+            wrapper.first_attempt_at.CopyFrom(self.mapper.datetime_to_timestamp(first_attempt_at))
+        if dead_letter_reason:
+            wrapper.dead_letter_reason = dead_letter_reason
+
+        return self.publish_to_generation(wrapper)
     
     def publish_to_generation(self, wrapper: pb.TaskWrapper) -> bool:
         """
@@ -253,13 +279,7 @@ class RabbitMQService:
             )
             
             # Get task_id for logging
-            task_field = wrapper.WhichOneof('task')
-            if task_field == 'initialize_task':
-                task_id = wrapper.initialize_task.metadata.task_id
-            elif task_field == 'update_task':
-                task_id = wrapper.update_task.metadata.task_id
-            else:
-                task_id = "unknown"
+            task_id = self._extract_task_id(wrapper)
             
             logger.info(f"📤 Forwarded task {task_id} to generation queue")
             return True
@@ -280,13 +300,7 @@ class RabbitMQService:
             wrapper = pb.TaskWrapper()
             try:
                 wrapper.ParseFromString(body)
-                task_field = wrapper.WhichOneof('task')
-                if task_field == 'initialize_task':
-                    task_id = wrapper.initialize_task.metadata.task_id
-                elif task_field == 'update_task':
-                    task_id = wrapper.update_task.metadata.task_id
-                else:
-                    task_id = "unknown"
+                task_id = self._extract_task_id(wrapper)
             except DecodeError:
                 task_id = "unparseable"
             
@@ -367,12 +381,18 @@ class RabbitMQService:
     ) -> None:
         """Handle a single message from the queue."""
         task = None
+        wrapper = None
         
         try:
             # Parse the protobuf message
             wrapper = self._parse_task_wrapper(body)
             task = self._task_from_protobuf(wrapper)
             retry_count = wrapper.retry_count
+            first_attempt_at = (
+                self.mapper.timestamp_to_datetime(wrapper.first_attempt_at)
+                if wrapper.HasField('first_attempt_at')
+                else None
+            )
             
             repo_name = task.repository.full_name if getattr(task, 'repository', None) else "unknown"
             logger.info(f"⚡ Received task: {task.task_id} (type: {task.metadata.task_type.value})")
@@ -380,25 +400,45 @@ class RabbitMQService:
             
             # Execute the handler (indexing/enrichment logic)
             result = handler(task)
-            try:
-                pretty = json.dumps(result, default=lambda o: o.name if hasattr(o, "name") else str(o), indent=2)
-            except Exception:
-                pretty = str(result)
-            
-            indexing_result: IndexingResult = result.get('result')
-            
+            indexing_result: IndexingResult = result.get('result') if result else None
+
             if result and result.get('status') == TaskStatus.COMPLETED:
-                self.publish_task_result(
+                self.publish_multi_agent_task(
                     task=task,
                     status=TaskStatus.COMPLETED,
                     commit_messages=task.commit_message,
-                    indexing_result=indexing_result
+                    indexing_result=indexing_result,
+                    project_id=wrapper.project_id,
+                    retry_count=retry_count,
+                    first_attempt_at=first_attempt_at,
+                    dead_letter_reason=wrapper.dead_letter_reason or None,
                 )
+                logger.info(f"✅ Task {task.task_id} completed")
+            else:
+                error_message = "Task handler returned no result"
+                if result:
+                    error_message = str(result.get('error') or result.get('message') or error_message)
 
-                self.publish_to_generation(wrapper)
+                self.publish_multi_agent_task(
+                    task=task,
+                    status=TaskStatus.FAILED,
+                    commit_messages=task.commit_message,
+                    indexing_result=indexing_result,
+                    errors=[
+                        {
+                            'code': 'PROCESSING_ERROR',
+                            'message': error_message,
+                        }
+                    ],
+                    project_id=wrapper.project_id,
+                    retry_count=retry_count,
+                    first_attempt_at=first_attempt_at,
+                    dead_letter_reason=wrapper.dead_letter_reason or None,
+                )
+                logger.warning(f"⚠️ Task {task.task_id} failed in handler")
+
             # Acknowledge the message
             channel.basic_ack(delivery_tag=method.delivery_tag)
-            logger.info(f"✅ Task {task.task_id} completed")
             
         except DecodeError as e:
             logger.error(f"❌ Failed to parse protobuf message: {e}")
@@ -410,9 +450,18 @@ class RabbitMQService:
             
             # Publish error result if we have the task
             if task:
-                self.publish_task_result(
+                first_attempt_at = (
+                    self.mapper.timestamp_to_datetime(wrapper.first_attempt_at)
+                    if wrapper and wrapper.HasField('first_attempt_at')
+                    else None
+                )
+                self.publish_multi_agent_task(
                     task=task,
                     status=TaskStatus.FAILED,
+                    project_id=wrapper.project_id if wrapper else task.project_id,
+                    retry_count=wrapper.retry_count if wrapper else 0,
+                    first_attempt_at=first_attempt_at,
+                    dead_letter_reason=wrapper.dead_letter_reason if wrapper and wrapper.dead_letter_reason else None,
                     errors=[{
                         'code': 'PROCESSING_ERROR',
                         'message': str(e),

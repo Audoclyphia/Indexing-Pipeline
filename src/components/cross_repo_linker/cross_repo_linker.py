@@ -30,7 +30,7 @@ class CrossRepoLinker:
         )
         self.min_confidence: float = float(os.getenv("CROSS_REPO_MIN_CONFIDENCE", "0.25"))
 
-    def repo_linking(self) -> List[Relation]:
+    def repo_linking(self, target_repo: str = None) -> List[Relation]:
         """Run the full cross-repo linking pipeline and return inferred relations."""
         if len(self.repo_ids) < 2:
             logger.info("Cross-repo linking skipped: fewer than 2 repositories available.")
@@ -48,20 +48,22 @@ class CrossRepoLinker:
 
         all_relations: List[Relation] = []
         repo_list = list(candidate_nodes_per_repo.keys())
-        for i, repo_a in enumerate(repo_list):
-            for repo_b in repo_list[i + 1 :]:
-                nodes_a = [node for node in self._linkable_nodes(candidate_nodes_per_repo[repo_a]) if self._has_outbound(node)]
-                nodes_b = [node for node in self._linkable_nodes(candidate_nodes_per_repo[repo_b]) if self._has_inbound(node)]
+        if target_repo:
+            for repo in repo_list:
+                if repo == target_repo:
+                    continue
+                src_nodes = [node for node in self._linkable_nodes(candidate_nodes_per_repo[repo] + candidate_nodes_per_repo[target_repo]) if self._has_outbound(node)]
+                dst_nodes = [node for node in self._linkable_nodes(candidate_nodes_per_repo[repo] + candidate_nodes_per_repo[target_repo]) if self._has_inbound(node)]
 
-                if not nodes_a or not nodes_b:
+                if not src_nodes or not dst_nodes:
                     continue
 
-                candidate_pairs = self._build_embedding_candidates(nodes_a, nodes_b)
+                candidate_pairs = self._build_embedding_candidates(src_nodes, dst_nodes)
                 if not candidate_pairs:
                     logger.info(
                         "No embedding candidates above threshold for repo pair %s <-> %s (threshold=%.2f).",
-                        repo_a,
-                        repo_b,
+                        target_repo,
+                        repo,
                         self.embedding_similarity_threshold,
                     )
                     continue
@@ -69,8 +71,32 @@ class CrossRepoLinker:
                 pair_batches = self._chunk_items(candidate_pairs, self.batch_size)
                 for pair_batch in pair_batches:
                     all_relations.extend(
-                        self.infer_relations_from_candidate_pairs(repo_a, repo_b, pair_batch)
+                        self.infer_relations_from_candidate_pairs(target_repo, repo, pair_batch)
                     )
+        else:
+            for i, repo_a in enumerate(repo_list):
+                for repo_b in repo_list[i + 1 :]:
+                    src_nodes = [node for node in self._linkable_nodes(candidate_nodes_per_repo[repo_a] + candidate_nodes_per_repo[repo_b]) if self._has_outbound(node)]
+                    dst_nodes = [node for node in self._linkable_nodes(candidate_nodes_per_repo[repo_b] + candidate_nodes_per_repo[repo_a]) if self._has_inbound(node)]
+
+                    if not src_nodes or not dst_nodes:
+                        continue
+
+                    candidate_pairs = self._build_embedding_candidates(src_nodes, dst_nodes)
+                    if not candidate_pairs:
+                        logger.info(
+                            "No embedding candidates above threshold for repo pair %s <-> %s (threshold=%.2f).",
+                            repo_a,
+                            repo_b,
+                            self.embedding_similarity_threshold,
+                        )
+                        continue
+
+                    pair_batches = self._chunk_items(candidate_pairs, self.batch_size)
+                    for pair_batch in pair_batches:
+                        all_relations.extend(
+                            self.infer_relations_from_candidate_pairs(repo_a, repo_b, pair_batch)
+                        )
 
         # Keep deterministic unique relations per run.
         deduped: Dict[Tuple[str, str, str], Relation] = {}
@@ -137,6 +163,8 @@ class CrossRepoLinker:
                 continue
 
             for dst_node, inbound_signal in inbound_signals:
+                if dst_node.repo_id == src_node.repo_id:
+                    continue
                 dst_emb = embeddings.get(inbound_signal)
                 if not dst_emb:
                     continue
