@@ -23,7 +23,7 @@ class CrossRepoLinker:
         self.repo_ids: List[str] = repo_ids  # List of repo_ids to link
         self.batch_size: int = int(os.getenv("BATCH_MAX_NODES", "80"))
         self.embedding_similarity_threshold: float = float(
-            os.getenv("CROSS_REPO_EMBEDDING_SIMILARITY_THRESHOLD", "0.62")
+            os.getenv("CROSS_REPO_EMBEDDING_SIMILARITY_THRESHOLD", "0.70")
         )
         self.max_candidate_pairs_per_repo_pair: int = int(
             os.getenv("CROSS_REPO_MAX_CANDIDATE_PAIRS_PER_REPO_PAIR", "0")
