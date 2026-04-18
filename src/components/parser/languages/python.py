@@ -59,11 +59,13 @@ class PythonParser(ParserBase):
             # Map names to URIs within this file scope for local resolution
             local_scope: Dict[str, str] = {} 
 
+            file_signature_snippet = self._strip_python_implementations(content)
+
             
             nodes.append(Node(
                 uri=file_uri, repo_id=self.repo_id, name=name, kind=NodeKind("FILE"),
-                file_path=file_path, language="python", code_snippet=content,
-                code_hash=self.compute_code_hash(content)
+                file_path=file_path, language="python", code_snippet=file_signature_snippet,
+                code_hash=self.compute_code_hash(file_signature_snippet)
             ))
 
             # --- Pass 1: Node Discovery & Structural Hierarchy ---
@@ -77,11 +79,13 @@ class PythonParser(ParserBase):
                         c_name = get_text(child.child_by_field_name("name"))
                         current_uri = self._make_stable_uri(file_path=file_path, kind="CLASS", name=c_name)
                         current_name = c_name
+                        class_code = get_text(child)
+                        class_signature_snippet = self._strip_python_implementations(class_code)
                         
                         nodes.append(Node(
                             uri=current_uri, repo_id=self.repo_id, name=c_name, kind=NodeKind("CLASS"),
-                            file_path=file_path, language="python", code_snippet=get_text(child),
-                            code_hash=self.compute_code_hash(get_text(child)),
+                            file_path=file_path, language="python", code_snippet=class_signature_snippet,
+                            code_hash=self.compute_code_hash(class_signature_snippet),
                             metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                         ))
                         local_scope[c_name] = current_uri
@@ -131,6 +135,49 @@ class PythonParser(ParserBase):
         except Exception as e:
             print(f"Error: {e}")
             pass
+
+    def _strip_python_implementations(self, source_code: str) -> str:
+        """Return source with class bodies collapsed and function bodies stripped to pass."""
+        try:
+            py_language = Language(tspython.language())
+            parser = Parser(py_language)
+            source_bytes = source_code.encode("utf8")
+            tree = parser.parse(source_bytes)
+
+            replacements: List[Tuple[int, int, bytes]] = []
+            stack = [tree.root_node]
+
+            while stack:
+                node = stack.pop()
+                if node.type == "class_definition":
+                    body = node.child_by_field_name("body")
+                    if body is not None:
+                        replacements.append((body.start_byte, node.end_byte, b"pass"))
+                        continue
+                elif node.type in ("function_definition", "async_function_definition"):
+                    body = node.child_by_field_name("body")
+                    if body is not None:
+                        replacements.append((body.start_byte, node.end_byte, b"pass"))
+                        continue
+                for child in node.children:
+                    stack.append(child)
+
+            if not replacements:
+                return source_code
+
+            replacements.sort(key=lambda item: item[0])
+
+            parts: List[bytes] = []
+            cursor = 0
+            for start, end, replacement in replacements:
+                parts.append(source_bytes[cursor:start])
+                parts.append(replacement)
+                cursor = end
+            parts.append(source_bytes[cursor:])
+
+            return b"".join(parts).decode("utf8")
+        except Exception:
+            return source_code
 
     def _extract_logic_relations(self, root_node, file_uri, get_text, file_name, scope):
         stack = [(root_node, file_uri)]
