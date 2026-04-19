@@ -63,10 +63,12 @@ class JavaParser(ParserBase):
             # Map names to URIs within this file scope for local resolution
             local_scope: Dict[str, str] = {}
 
+            file_signature_snippet = self._strip_java_implementations(content, keep_type_members=False)
+
             nodes.append(Node(
                 uri=file_uri, repo_id=self.repo_id, name=name, kind=NodeKind("FILE"),
-                file_path=file_path, language="java", code_snippet=content,
-                code_hash=self.compute_code_hash(content)
+                file_path=file_path, language="java", code_snippet=file_signature_snippet,
+                code_hash=self.compute_code_hash(file_signature_snippet)
             ))
 
             # --- Pass 1: Node Discovery & Structural Hierarchy ---
@@ -86,11 +88,13 @@ class JavaParser(ParserBase):
                             # Update base path for methods inside this class
                             nonlocal class_base_path
                             class_base_path = class_base_paths.get(c_name, "")
+                            class_code = get_text(child)
+                            class_signature_snippet = self._strip_java_implementations(class_code, keep_type_members=True)
                             
                             nodes.append(Node(
                                 uri=current_uri, repo_id=self.repo_id, name=c_name, kind=NodeKind("CLASS"),
-                                file_path=file_path, language="java", code_snippet=get_text(child),
-                                code_hash=self.compute_code_hash(get_text(child)),
+                                file_path=file_path, language="java", code_snippet=class_signature_snippet,
+                                code_hash=self.compute_code_hash(class_signature_snippet),
                                 metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                             ))
                             local_scope[c_name] = current_uri
@@ -103,11 +107,13 @@ class JavaParser(ParserBase):
                             i_name = get_text(i_name_node)
                             current_uri = self._make_stable_uri(file_path=file_path, kind="INTERFACE", name=i_name)
                             current_name = i_name
+                            interface_code = get_text(child)
+                            interface_signature_snippet = self._strip_java_implementations(interface_code, keep_type_members=True)
                             
                             nodes.append(Node(
                                 uri=current_uri, repo_id=self.repo_id, name=i_name, kind=NodeKind("INTERFACE"),
-                                file_path=file_path, language="java", code_snippet=get_text(child),
-                                code_hash=self.compute_code_hash(get_text(child)),
+                                file_path=file_path, language="java", code_snippet=interface_signature_snippet,
+                                code_hash=self.compute_code_hash(interface_signature_snippet),
                                 metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                             ))
                             local_scope[i_name] = current_uri
@@ -120,11 +126,13 @@ class JavaParser(ParserBase):
                             e_name = get_text(e_name_node)
                             current_uri = self._make_stable_uri(file_path=file_path, kind="CLASS", name=e_name)
                             current_name = e_name
+                            enum_code = get_text(child)
+                            enum_signature_snippet = self._strip_java_implementations(enum_code, keep_type_members=True)
                             
                             nodes.append(Node(
                                 uri=current_uri, repo_id=self.repo_id, name=e_name, kind=NodeKind("CLASS"),
-                                file_path=file_path, language="java", code_snippet=get_text(child),
-                                code_hash=self.compute_code_hash(get_text(child)),
+                                file_path=file_path, language="java", code_snippet=enum_signature_snippet,
+                                code_hash=self.compute_code_hash(enum_signature_snippet),
                                 metadata={"start_line": child.start_point[0] + 1, "end_line": child.end_point[0] + 1}
                             ))
                             local_scope[e_name] = current_uri
@@ -246,6 +254,53 @@ class JavaParser(ParserBase):
         except Exception as e:
             print(f"Error: {e}")
             pass
+
+    def _strip_java_implementations(self, source_code: str, keep_type_members: bool = True) -> str:
+        """Strip Java implementations while preserving signatures.
+
+        - keep_type_members=True: preserve type members; strip method/ctor bodies.
+        - keep_type_members=False: collapse class/interface/enum bodies for file-level snippets.
+        """
+        try:
+            java_language = Language(tsjava.language())
+            parser = Parser(java_language)
+            source_bytes = source_code.encode("utf8")
+            tree = parser.parse(source_bytes)
+
+            replacements: List[Tuple[int, int, bytes]] = []
+            stack = [tree.root_node]
+
+            while stack:
+                node = stack.pop()
+                if not keep_type_members and node.type in ("class_declaration", "interface_declaration", "enum_declaration"):
+                    body = node.child_by_field_name("body")
+                    if body is not None:
+                        replacements.append((body.start_byte, body.end_byte, b"{}"))
+                        continue
+                elif node.type in ("method_declaration", "constructor_declaration"):
+                    body = node.child_by_field_name("body")
+                    if body is not None:
+                        replacements.append((body.start_byte, body.end_byte, b"{}"))
+                        continue
+                for child in node.children:
+                    stack.append(child)
+
+            if not replacements:
+                return source_code
+
+            replacements.sort(key=lambda item: item[0])
+
+            parts: List[bytes] = []
+            cursor = 0
+            for start, end, replacement in replacements:
+                parts.append(source_bytes[cursor:start])
+                parts.append(replacement)
+                cursor = end
+            parts.append(source_bytes[cursor:])
+
+            return b"".join(parts).decode("utf8")
+        except Exception:
+            return source_code
 
     def _extract_logic_relations(self, root_node, file_uri, get_text, file_name, scope, field_types):
         stack = [(root_node, file_uri)]

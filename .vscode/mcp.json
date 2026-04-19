@@ -5,11 +5,11 @@
       "command": "${workspaceFolder}/.venv/Scripts/python.exe",
       "args": ["-m", "mcp_test"],
       "env": {
-        "NEO4J_URI": "neo4j+ssc://2828ffd9.databases.neo4j.io",
-        "NEO4J_USERNAME": "neo4j",
-        "NEO4J_PASSWORD": "${input:neo4j_password}",
-        "NEO4J_DATABASE": "neo4j",
-        "HUGGINGFACE_API_TOKEN": "${input:hf_token}",
+        "NEO4J_URI": "neo4j+ssc://1cc4f6ec.databases.neo4j.io",
+        "NEO4J_USERNAME": "1cc4f6ec",
+        "NEO4J_PASSWORD": "${input:neo4j_password_v2}",
+        "NEO4J_DATABASE": "1cc4f6ec",
+        "HUGGINGFACE_API_TOKEN": "${input:hf_token_v2}",
         "HUGGINGFACE_REPO_ID": "deepseek-ai/DeepSeek-V3.1-Terminus",
         "HUGGINGFACE_TASK": "text-generation",
         "EMBEDDING_MODEL_NAME": "sentence-transformers/all-mpnet-base-v2"
@@ -18,13 +18,13 @@
   },
   "inputs": [
     {
-      "id": "neo4j_password",
+      "id": "neo4j_password_v2",
       "type": "promptString",
       "description": "Neo4j password",
       "password": true
     },
     {
-      "id": "hf_token",
+      "id": "hf_token_v2",
       "type": "promptString",
       "description": "HuggingFace API token",
       "password": true

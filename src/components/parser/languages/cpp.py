@@ -98,6 +98,8 @@ class CppParser(ParserBase):
 
             local_scope: Dict[str, str] = {}
 
+            file_signature_snippet = self._strip_cpp_implementations(content, keep_type_members=False)
+
             nodes.append(
                 Node(
                     uri=file_uri,
@@ -106,8 +108,8 @@ class CppParser(ParserBase):
                     kind=NodeKind("FILE"),
                     file_path=file_path,
                     language="cpp",
-                    code_snippet=content,
-                    code_hash=self.compute_code_hash(content),
+                    code_snippet=file_signature_snippet,
+                    code_hash=self.compute_code_hash(file_signature_snippet),
                 )
             )
 
@@ -150,6 +152,8 @@ class CppParser(ParserBase):
                             unique_name = f"{parent_name}.{class_name}" if parent_name else class_name
                             current_uri = self._make_stable_uri(file_path=file_path, kind="CLASS", name=unique_name)
                             current_name = unique_name
+                            class_code = get_text(child)
+                            class_signature_snippet = self._strip_cpp_implementations(class_code, keep_type_members=True)
                             nodes.append(
                                 Node(
                                     uri=current_uri,
@@ -158,8 +162,8 @@ class CppParser(ParserBase):
                                     kind=NodeKind("CLASS"),
                                     file_path=file_path,
                                     language="cpp",
-                                    code_snippet=get_text(child),
-                                    code_hash=self.compute_code_hash(get_text(child)),
+                                    code_snippet=class_signature_snippet,
+                                    code_hash=self.compute_code_hash(class_signature_snippet),
                                     metadata={
                                         "start_line": child.start_point[0] + 1,
                                         "end_line": child.end_point[0] + 1,
@@ -231,6 +235,55 @@ class CppParser(ParserBase):
         except Exception as e:
             print(f"Error: {e}")
             return ParserResult(nodes=[], relations=[], unclear_relations=[])
+
+    def _strip_cpp_implementations(self, source_code: str, keep_type_members: bool = True) -> str:
+        """Strip C++ implementations while preserving signatures.
+
+        - keep_type_members=True: preserve class/struct members; strip function bodies.
+        - keep_type_members=False: collapse class/struct bodies for file-level snippets.
+        """
+        try:
+            cpp_language = Language(tscpp.language())
+            parser = Parser(cpp_language)
+            source_bytes = source_code.encode("utf8")
+            tree = parser.parse(source_bytes)
+
+            replacements: List[Tuple[int, int, bytes]] = []
+            stack = [tree.root_node]
+
+            while stack:
+                node = stack.pop()
+                if not keep_type_members and node.type in ("class_specifier", "struct_specifier"):
+                    body = node.child_by_field_name("body")
+                    if body is None:
+                        body = self._find_first_node_by_type(node, "field_declaration_list")
+                    if body is not None:
+                        replacements.append((body.start_byte, body.end_byte, b"{}"))
+                        continue
+                elif node.type == "function_definition":
+                    body = node.child_by_field_name("body")
+                    if body is not None:
+                        replacements.append((body.start_byte, body.end_byte, b"{}"))
+                        continue
+                for child in node.children:
+                    stack.append(child)
+
+            if not replacements:
+                return source_code
+
+            replacements.sort(key=lambda item: item[0])
+
+            parts: List[bytes] = []
+            cursor = 0
+            for start, end, replacement in replacements:
+                parts.append(source_bytes[cursor:start])
+                parts.append(replacement)
+                cursor = end
+            parts.append(source_bytes[cursor:])
+
+            return b"".join(parts).decode("utf8")
+        except Exception:
+            return source_code
 
     def _extract_logic_relations(self, root_node, file_uri, get_text, file_name, scope, file_path):
         stack = [(root_node, file_uri)]
