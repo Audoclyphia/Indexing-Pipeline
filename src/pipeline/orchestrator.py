@@ -24,6 +24,7 @@ from src.components.embedder.embedder import Embedder
 from src.components.semantic_engine.generator import SemanticEngine
 from src.components.semantic_engine.batch_generator import BatchSemanticEngine
 from src.components.semantic_engine.smart_batch_generator import SmartBatchSemanticEngine
+from src.components.semantic_engine.topological_semantic_generator import TopologicalSemanticGenerator
 from src.components.graph_writer.writer import Writer
 
 from src.components.clustering.strategy import ClusteringStrategy
@@ -248,17 +249,22 @@ class Orchestrator:
         existing_semantics: Dict[str, SemanticSummary] = {}
         
         node_uris = [node.uri for node in self.nodes]
+        node_uri_set = set(node_uris)
         related_nodes_map = self.kg_writer.get_related_nodes_batch(
-            node_uris, ["USES", "INHERITS"]
+            node_uris, ["USES", "INHERITS", "IMPLEMENTS"]
         )
         
         # Flatten and dedupe related nodes, extract their existing semantics
-        for uri, related_nodes in related_nodes_map.items():
+        for _, related_nodes in related_nodes_map.items():
             for related_node in related_nodes:
-                if related_node.summary and related_node.uri not in existing_semantics:
+                if (
+                    related_node.summary
+                    and related_node.uri not in node_uri_set
+                    and related_node.uri not in existing_semantics
+                ):
                     existing_semantics[related_node.uri] = related_node.summary
         
-        semantic_engine = SmartBatchSemanticEngine(self.settings, self.relations, existing_semantics)
+        semantic_engine = TopologicalSemanticGenerator(self.settings, self.relations, existing_semantics)
         results = semantic_engine.generate_semantics(self.nodes)
         for node in self.nodes:
             if node.uri in results:
