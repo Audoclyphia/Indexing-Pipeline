@@ -59,7 +59,7 @@ class PythonParser(ParserBase):
             # Map names to URIs within this file scope for local resolution
             local_scope: Dict[str, str] = {} 
 
-            file_signature_snippet = self._strip_python_implementations(content)
+            file_signature_snippet = self._strip_python_implementations(content, keep_class_members=False)
 
             
             nodes.append(Node(
@@ -80,7 +80,7 @@ class PythonParser(ParserBase):
                         current_uri = self._make_stable_uri(file_path=file_path, kind="CLASS", name=c_name)
                         current_name = c_name
                         class_code = get_text(child)
-                        class_signature_snippet = self._strip_python_implementations(class_code)
+                        class_signature_snippet = self._strip_python_implementations(class_code, keep_class_members=True)
                         
                         nodes.append(Node(
                             uri=current_uri, repo_id=self.repo_id, name=c_name, kind=NodeKind("CLASS"),
@@ -136,8 +136,12 @@ class PythonParser(ParserBase):
             print(f"Error: {e}")
             pass
 
-    def _strip_python_implementations(self, source_code: str) -> str:
-        """Return source with class bodies collapsed and function bodies stripped to pass."""
+    def _strip_python_implementations(self, source_code: str, keep_class_members: bool = True) -> str:
+        """Strip implementations while preserving signatures.
+
+        - keep_class_members=True: preserve class members and strip function bodies to ``pass``.
+        - keep_class_members=False: collapse class bodies so file snippets keep only class declarations.
+        """
         try:
             py_language = Language(tspython.language())
             parser = Parser(py_language)
@@ -149,15 +153,16 @@ class PythonParser(ParserBase):
 
             while stack:
                 node = stack.pop()
-                if node.type == "class_definition":
+                if not keep_class_members and node.type == "class_definition":
                     body = node.child_by_field_name("body")
                     if body is not None:
-                        replacements.append((body.start_byte, node.end_byte, b"pass"))
+                        # Keep only the class header in file-level snippets.
+                        replacements.append((body.start_byte, body.end_byte, b"\n"))
                         continue
                 elif node.type in ("function_definition", "async_function_definition"):
                     body = node.child_by_field_name("body")
                     if body is not None:
-                        replacements.append((body.start_byte, node.end_byte, b"pass"))
+                        replacements.append((body.start_byte, body.end_byte, b"pass"))
                         continue
                 for child in node.children:
                     stack.append(child)

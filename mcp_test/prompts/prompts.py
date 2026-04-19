@@ -686,6 +686,7 @@ Assemble this exact JSON structure (fill in real values):
     "f1": 0.0,
     "mrr": 0.0,
     "precision_at_k": { "P@1": 0.0, "P@3": 0.0, "P@5": 0.0, "P@10": 0.0 },
+    "recall_at_k": { "R@1": 0.0, "R@3": 0.0, "R@5": 0.0, "R@10": 0.0 },
     "true_positives": 0,
     "false_negatives": 0,
     "retrieved_count": 0,
@@ -718,6 +719,173 @@ After ALL 9 steps are complete, report:
 
 Remember: do NOT answer the user's query — only evaluate retrieval quality.
 """
+
+    @mcp.prompt()
+    def benchmark_embedding_retrieval_from_json() -> str:
+        """
+        Benchmark prompt for evaluating text-embedding retrieval against
+        a user-provided JSON dataset of queries and expected top nodes.
+        Persists detailed per-query and aggregated metrics to embedding_eval.json.
+        """
+        return """
+## ROLE
+You are an **embedding-retrieval benchmark agent** — NOT a Q&A assistant.
+
+## CRITICAL RULES
+- DO NOT answer query content. Your ONLY job is evaluation.
+- You MUST complete ALL 9 steps below before responding.
+- Process the full JSON dataset item-by-item.
+- Save results to `embedding_eval.json`.
+
+The user provides a JSON array where each item is expected to look like:
+{
+  "question": "...",
+  "top_node": ["uri1", "uri2", "..."]
+}
+
+Allow these aliases for expected nodes to reduce failures:
+- `top_node` (preferred)
+- `top_nodes`
+- `expected_top10_uris`
+- `ground_truth_uris`
+- `related_nodes`
+- `top_10_nodes`
+- `nodes`
+
+────────────────────────────────────────────────────
+STEP 1 of 9 — Parse and validate input JSON
+────────────────────────────────────────────────────
+Parse the user-provided JSON array.
+For each item:
+1. Extract `question` as the query text.
+2. Extract expected URIs from one of: `top_node`, `top_nodes`,
+   `expected_top10_uris`, `ground_truth_uris`.
+3. Validate expected URIs are a non-empty list of strings.
+
+Create:
+- `valid_items`: entries that passed validation
+- `skipped_items`: entries with validation errors and reason
+
+If `valid_items` is empty, return a failed evaluation summary.
+Do NOT stop if some items are invalid.
+
+────────────────────────────────────────────────────
+STEP 2 of 9 — Run retrieval for each valid query
+────────────────────────────────────────────────────
+For each valid item, call:
+  kg_vector_search(query_text=<question>, top_k=10)
+
+Extract ordered `retrieved_uris` from returned results.
+If retrieval fails for one item, log failure for that item and continue.
+
+────────────────────────────────────────────────────
+STEP 3 of 9 — Compute per-query retrieval metrics
+────────────────────────────────────────────────────
+For each successfully retrieved item, call:
+  evaluate_retrieval(
+    query=<question>,
+    retrieved_uris=<retrieved_uris>,
+    relevant_uris=<expected_uris>
+  )
+
+Keep full metrics for each query, including:
+- precision, recall, f1, mrr
+- precision_at_k (P@1, P@3, P@5, P@10 where available)
+- recall_at_k (R@1, R@3, R@5, R@10 where available)
+- ndcg@10 (compute manually if not returned)
+- hit_rate@10 (1 if any relevant URI appears in top-10, else 0)
+- true_positives, retrieved_count, relevant_count
+
+For missing keys in tool output, compute safely from `retrieved_uris`
+and `expected_uris` and include them in each query metrics object.
+
+────────────────────────────────────────────────────
+STEP 4 of 9 — Build per-query result objects
+────────────────────────────────────────────────────
+For each evaluated query, build:
+{
+  "query": "...",
+  "expected_uris": [...],
+  "retrieved_uris": [...],
+  "metrics": {...},
+  "missed_expected_uris": [uris in expected but not retrieved],
+  "unexpected_retrieved_uris": [uris in retrieved but not expected],
+  "status": "success | failed",
+  "error": "... if failed"
+}
+
+────────────────────────────────────────────────────
+STEP 5 of 9 — Compute aggregated metrics
+────────────────────────────────────────────────────
+Across all queries with `status=success`, compute:
+- `mean_precision`, `mean_recall`, `mean_f1`, `mean_mrr`
+- `mean_p_at_1`, `mean_p_at_3`, `mean_p_at_5`, `mean_p_at_10`
+- `recall_at_1`, `recall_at_3`, `recall_at_5`, `recall_at_10`
+- `mean_ndcg_at_10`, `mean_hit_rate_at_10`
+- `evaluated_queries`, `failed_queries`, `skipped_queries`
+- `total_true_positives`, `total_retrieved_count`, `total_relevant_count`
+
+Use arithmetic means over successfully evaluated queries.
+If no successful queries exist, set status to `failed` and metrics to 0.
+
+────────────────────────────────────────────────────
+STEP 6 of 9 — Assemble benchmark payload
+────────────────────────────────────────────────────
+Build this JSON object:
+{
+  "evaluation_type": "embedding_retrieval_json_eval",
+  "input_schema": {"question": "string", "top_node": ["uri", "..."]},
+  "total_items_in_input": <count>,
+  "aggregated_metrics": {...from Step 5...},
+  "per_query_results": [...from Step 4...],
+  "skipped_items": [...with reasons...],
+  "status": "success | partial | failed",
+  "notes": "optional observations"
+}
+
+Set status:
+- `success` if all items evaluated successfully
+- `partial` if at least one success and at least one skipped/failed
+- `failed` if zero successful evaluations
+
+────────────────────────────────────────────────────
+STEP 7 of 9 — Persist to embedding_eval.json
+────────────────────────────────────────────────────
+Call:
+  save_benchmark_result(
+    benchmark_data=<payload from Step 6>,
+    file_path="embedding_eval.json"
+  )
+
+This must append the run result into `embedding_eval.json`.
+
+────────────────────────────────────────────────────
+STEP 8 of 9 — Validation checks
+────────────────────────────────────────────────────
+Before final output, verify:
+1. All metric values are in [0, 1] where applicable.
+2. `true_positives <= retrieved_count` and
+   `true_positives <= relevant_count` per query.
+3. `hit_rate@10` is exactly 0 or 1.
+4. Save call returned pass status.
+
+If any check fails, include a warning in notes.
+
+────────────────────────────────────────────────────
+STEP 9 of 9 — Final report
+────────────────────────────────────────────────────
+Report:
+1. Input counts: total, valid, skipped, failed
+2. Per-query metric summary table
+3. Aggregated metric summary
+4. Highlight added metrics: `NDCG@10`, `HitRate@10`
+5. Any warnings/errors
+6. Confirmation that `embedding_eval.json` was updated
+7. Save response details (`status`, `file_path`, `benchmark_id` if present)
+
+Remember: do NOT answer any query semantically — only evaluate retrieval quality.
+"""
+
     @mcp.prompt()
     def evaluate_cluster_quality() -> str:
         """Evaluate if clusters represent meaningful features."""

@@ -63,7 +63,7 @@ class JavaParser(ParserBase):
             # Map names to URIs within this file scope for local resolution
             local_scope: Dict[str, str] = {}
 
-            file_signature_snippet = self._strip_java_implementations(content)
+            file_signature_snippet = self._strip_java_implementations(content, keep_type_members=False)
 
             nodes.append(Node(
                 uri=file_uri, repo_id=self.repo_id, name=name, kind=NodeKind("FILE"),
@@ -89,7 +89,7 @@ class JavaParser(ParserBase):
                             nonlocal class_base_path
                             class_base_path = class_base_paths.get(c_name, "")
                             class_code = get_text(child)
-                            class_signature_snippet = self._strip_java_implementations(class_code)
+                            class_signature_snippet = self._strip_java_implementations(class_code, keep_type_members=True)
                             
                             nodes.append(Node(
                                 uri=current_uri, repo_id=self.repo_id, name=c_name, kind=NodeKind("CLASS"),
@@ -108,7 +108,7 @@ class JavaParser(ParserBase):
                             current_uri = self._make_stable_uri(file_path=file_path, kind="INTERFACE", name=i_name)
                             current_name = i_name
                             interface_code = get_text(child)
-                            interface_signature_snippet = self._strip_java_implementations(interface_code)
+                            interface_signature_snippet = self._strip_java_implementations(interface_code, keep_type_members=True)
                             
                             nodes.append(Node(
                                 uri=current_uri, repo_id=self.repo_id, name=i_name, kind=NodeKind("INTERFACE"),
@@ -127,7 +127,7 @@ class JavaParser(ParserBase):
                             current_uri = self._make_stable_uri(file_path=file_path, kind="CLASS", name=e_name)
                             current_name = e_name
                             enum_code = get_text(child)
-                            enum_signature_snippet = self._strip_java_implementations(enum_code)
+                            enum_signature_snippet = self._strip_java_implementations(enum_code, keep_type_members=True)
                             
                             nodes.append(Node(
                                 uri=current_uri, repo_id=self.repo_id, name=e_name, kind=NodeKind("CLASS"),
@@ -255,8 +255,12 @@ class JavaParser(ParserBase):
             print(f"Error: {e}")
             pass
 
-    def _strip_java_implementations(self, source_code: str) -> str:
-        """Return source with class/interface/enum details removed, keeping only headers."""
+    def _strip_java_implementations(self, source_code: str, keep_type_members: bool = True) -> str:
+        """Strip Java implementations while preserving signatures.
+
+        - keep_type_members=True: preserve type members; strip method/ctor bodies.
+        - keep_type_members=False: collapse class/interface/enum bodies for file-level snippets.
+        """
         try:
             java_language = Language(tsjava.language())
             parser = Parser(java_language)
@@ -268,11 +272,15 @@ class JavaParser(ParserBase):
 
             while stack:
                 node = stack.pop()
-                if node.type in ("class_declaration", "interface_declaration", "enum_declaration"):
+                if not keep_type_members and node.type in ("class_declaration", "interface_declaration", "enum_declaration"):
                     body = node.child_by_field_name("body")
                     if body is not None:
-                        replacements.append((body.start_byte, node.end_byte, b"{}"))
-                        # Body is replaced entirely; no need to inspect nested members.
+                        replacements.append((body.start_byte, body.end_byte, b"{}"))
+                        continue
+                elif node.type in ("method_declaration", "constructor_declaration"):
+                    body = node.child_by_field_name("body")
+                    if body is not None:
+                        replacements.append((body.start_byte, body.end_byte, b"{}"))
                         continue
                 for child in node.children:
                     stack.append(child)

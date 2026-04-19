@@ -163,7 +163,7 @@ class JavaScriptParser(ParserBase):
             # Map names to URIs within this file scope for local resolution
             local_scope: Dict[str, str] = {}
 
-            file_signature_snippet = self._strip_javascript_implementations(content)
+            file_signature_snippet = self._strip_javascript_implementations(content, keep_type_members=False)
 
             nodes.append(Node(
                 uri=file_uri, repo_id=self.repo_id, name=name, kind=NodeKind("FILE"),
@@ -186,7 +186,7 @@ class JavaScriptParser(ParserBase):
                             current_uri = self._make_stable_uri(file_path=file_path, kind="CLASS", name=c_name)
                             current_name = c_name
                             class_code = get_text(child)
-                            class_signature_snippet = self._strip_javascript_implementations(class_code)
+                            class_signature_snippet = self._strip_javascript_implementations(class_code, keep_type_members=True)
                             
                             nodes.append(Node(
                                 uri=current_uri, repo_id=self.repo_id, name=c_name, kind=NodeKind("CLASS"),
@@ -205,7 +205,7 @@ class JavaScriptParser(ParserBase):
                             current_uri = self._make_stable_uri(file_path=file_path, kind="CLASS", name=c_name)
                             current_name = c_name
                             class_expr_code = get_text(child)
-                            class_expr_signature_snippet = self._strip_javascript_implementations(class_expr_code)
+                            class_expr_signature_snippet = self._strip_javascript_implementations(class_expr_code, keep_type_members=True)
                             
                             nodes.append(Node(
                                 uri=current_uri, repo_id=self.repo_id, name=c_name, kind=NodeKind("CLASS"),
@@ -357,8 +357,12 @@ class JavaScriptParser(ParserBase):
             # In production, you might want to log and re-raise or return empty result
             return ParserResult(nodes=[], relations=[], unclear_relations=[])
 
-    def _strip_javascript_implementations(self, source_code: str) -> str:
-        """Return source with class bodies collapsed and function bodies replaced with empty blocks."""
+    def _strip_javascript_implementations(self, source_code: str, keep_type_members: bool = True) -> str:
+        """Strip JavaScript implementations while preserving signatures.
+
+        - keep_type_members=True: preserve class members; strip callable bodies.
+        - keep_type_members=False: collapse class bodies for file-level snippets.
+        """
         try:
             js_language = Language(tsjavascript.language())
             parser = Parser(js_language)
@@ -370,7 +374,7 @@ class JavaScriptParser(ParserBase):
 
             while stack:
                 node = stack.pop()
-                if node.type in ("class_declaration", "class"):
+                if not keep_type_members and node.type in ("class_declaration", "class"):
                     body = node.child_by_field_name("body")
                     if body is None:
                         for child in node.children:
@@ -378,7 +382,7 @@ class JavaScriptParser(ParserBase):
                                 body = child
                                 break
                     if body is not None:
-                        replacements.append((body.start_byte, node.end_byte, b"{}"))
+                        replacements.append((body.start_byte, body.end_byte, b"{}"))
                         continue
                 elif node.type in (
                     "function_declaration",
@@ -389,7 +393,7 @@ class JavaScriptParser(ParserBase):
                 ):
                     body = node.child_by_field_name("body")
                     if body is not None:
-                        replacements.append((body.start_byte, node.end_byte, b"{}"))
+                        replacements.append((body.start_byte, body.end_byte, b"{}"))
                         continue
                 for child in node.children:
                     stack.append(child)

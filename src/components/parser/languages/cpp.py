@@ -98,7 +98,7 @@ class CppParser(ParserBase):
 
             local_scope: Dict[str, str] = {}
 
-            file_signature_snippet = self._strip_cpp_implementations(content)
+            file_signature_snippet = self._strip_cpp_implementations(content, keep_type_members=False)
 
             nodes.append(
                 Node(
@@ -153,7 +153,7 @@ class CppParser(ParserBase):
                             current_uri = self._make_stable_uri(file_path=file_path, kind="CLASS", name=unique_name)
                             current_name = unique_name
                             class_code = get_text(child)
-                            class_signature_snippet = self._strip_cpp_implementations(class_code)
+                            class_signature_snippet = self._strip_cpp_implementations(class_code, keep_type_members=True)
                             nodes.append(
                                 Node(
                                     uri=current_uri,
@@ -236,8 +236,12 @@ class CppParser(ParserBase):
             print(f"Error: {e}")
             return ParserResult(nodes=[], relations=[], unclear_relations=[])
 
-    def _strip_cpp_implementations(self, source_code: str) -> str:
-        """Return source with class/struct bodies collapsed and function bodies replaced with empty blocks."""
+    def _strip_cpp_implementations(self, source_code: str, keep_type_members: bool = True) -> str:
+        """Strip C++ implementations while preserving signatures.
+
+        - keep_type_members=True: preserve class/struct members; strip function bodies.
+        - keep_type_members=False: collapse class/struct bodies for file-level snippets.
+        """
         try:
             cpp_language = Language(tscpp.language())
             parser = Parser(cpp_language)
@@ -249,17 +253,17 @@ class CppParser(ParserBase):
 
             while stack:
                 node = stack.pop()
-                if node.type in ("class_specifier", "struct_specifier"):
+                if not keep_type_members and node.type in ("class_specifier", "struct_specifier"):
                     body = node.child_by_field_name("body")
                     if body is None:
                         body = self._find_first_node_by_type(node, "field_declaration_list")
                     if body is not None:
-                        replacements.append((body.start_byte, node.end_byte, b"{}"))
+                        replacements.append((body.start_byte, body.end_byte, b"{}"))
                         continue
                 elif node.type == "function_definition":
                     body = node.child_by_field_name("body")
                     if body is not None:
-                        replacements.append((body.start_byte, node.end_byte, b"{}"))
+                        replacements.append((body.start_byte, body.end_byte, b"{}"))
                         continue
                 for child in node.children:
                     stack.append(child)
