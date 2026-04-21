@@ -63,7 +63,8 @@ def process_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
             repo_id=orchestrator.repo_id,
             added=orchestrator.added_nodes,
             modified=orchestrator.modified_nodes,
-            deleted=orchestrator.deleted_nodes
+            deleted=orchestrator.deleted_nodes,
+            code_files=orchestrator.code_files,
         )
         
         return {

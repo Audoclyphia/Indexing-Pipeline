@@ -19,6 +19,7 @@ from ....schemas.entities.task import (
     FileContent,
     FileChangeStatus
 )
+from ....schemas.entities.file import File
 from ....schemas.entities.repository import Repository
 from ....schemas.enums.task_type import TaskType, TaskStatus
 from ....schemas.node import Node
@@ -132,6 +133,35 @@ class ProtobufMapper:
             TaskStatus.IN_PROGRESS: pb.MultiAgentTask.TaskStatus.SUCCESS,
         }
         return mapping.get(status, pb.MultiAgentTask.TaskStatus.FAILED)
+
+    @staticmethod
+    def domain_change_status_to_pb(status: Any) -> pb.ChangeStatus:
+        """Convert domain/file status to protobuf ChangeStatus."""
+        mapping = {
+            FileChangeStatus.ADDED: pb.ChangeStatus.ADDED,
+            FileChangeStatus.MODIFIED: pb.ChangeStatus.MODIFIED,
+            FileChangeStatus.DELETED: pb.ChangeStatus.DELETED,
+            FileChangeStatus.RENAMED: pb.ChangeStatus.RENAMED,
+            "ADDED": pb.ChangeStatus.ADDED,
+            "MODIFIED": pb.ChangeStatus.MODIFIED,
+            "DELETED": pb.ChangeStatus.DELETED,
+            "RENAMED": pb.ChangeStatus.RENAMED,
+        }
+
+        if isinstance(status, str):
+            status = status.upper()
+
+        return mapping.get(status, pb.ChangeStatus.MODIFIED)
+
+    @classmethod
+    def code_file_to_pb(cls, code_file: File) -> pb.CodeFile:
+        """Convert domain File to protobuf CodeFile."""
+        pb_file = pb.CodeFile()
+        pb_file.path = code_file.path or ""
+        pb_file.content = code_file.content or ""
+        pb_file.language = str(code_file.language or "")
+        pb_file.state = cls.domain_change_status_to_pb(code_file.status)
+        return pb_file
     
     # ==================== From Protobuf ====================
     
@@ -336,6 +366,11 @@ class ProtobufMapper:
 
             if indexing_result.deleted:
                 multi_agent_task.deleted.extend([cls.node_to_pb(n) for n in indexing_result.deleted])
+
+            if indexing_result.code_files:
+                multi_agent_task.files.extend([
+                    cls.code_file_to_pb(code_file) for code_file in indexing_result.code_files
+                ])
 
         if errors:
             for err in errors:
