@@ -77,6 +77,9 @@ class Orchestrator:
         
     def run(self):
         logger.info(f"🚀 Starting orchestration for task.")
+        if self.task_type == "reparse":
+            self.reparse()
+            return
         self.timer = time.time()
         # phase 1: file processing separate added, modified, deleted files
         self.seprate_files()
@@ -342,3 +345,37 @@ class Orchestrator:
             self.kg_writer.add_relations(cros_relations)
         
         return
+    
+    def reparse(self):
+        logger.info("🔁 Starting reparse task.")
+        for _, file in self.task.file_contents.items():
+            self.modified_files.append(File(path=file.path, content=file.content, status="MODIFIED"))
+
+        self.check_files()
+        logger.info(f"Total code files to reparse: {len(self.code_files)}")
+
+        for file in self.code_files:
+            parser = get_parser_for_language(file.language, self.settings)
+            file_name = file.path.split("/")[-1]
+            parser_result = parser.parse(file.path, file.content, file_name)
+            self.nodes.extend(parser_result.nodes)
+
+        # Preserve existing node fields; only code_snippet/code_hash are refreshed.
+        file_paths = [file.path for file in self.code_files]
+        existing_nodes_by_file = self.kg_writer.get_file_nodes_batch(file_paths)
+        existing_nodes_by_uri = {
+            node.uri: node
+            for nodes in existing_nodes_by_file.values()
+            for node in nodes
+        }
+        for node in self.nodes:
+            existing = existing_nodes_by_uri.get(node.uri)
+            if existing:
+                node.summary = existing.summary
+                node.text_embedding = existing.text_embedding
+                node.centroid = existing.centroid
+                node.metadata = existing.metadata
+
+        self.kg_writer.add_nodes(self.nodes)
+
+        logger.info("Reparse task completed.")

@@ -58,6 +58,7 @@ class ProtobufMapper:
             pb.TaskType.UPDATE: TaskType.UPDATE,
             pb.TaskType.REGENERATE: TaskType.REGENERATE,
             pb.TaskType.VALIDATE: TaskType.UNKNOWN,  # Map to closest
+            pb.TaskType.REPARSE: TaskType.REPARSE,
         }
         return mapping.get(pb_type, TaskType.UNKNOWN)
     
@@ -69,6 +70,7 @@ class ProtobufMapper:
             TaskType.INITIALIZE: pb.TaskType.INITIALIZE,
             TaskType.UPDATE: pb.TaskType.UPDATE,
             TaskType.REGENERATE: pb.TaskType.REGENERATE,
+            TaskType.REPARSE: pb.TaskType.REPARSE,
             TaskType.PARTIAL: pb.TaskType.UPDATE,  # Map to closest
         }
         return mapping.get(domain_type, pb.TaskType.UNKNOWN_TASK)
@@ -289,8 +291,8 @@ class ProtobufMapper:
             raise ValueError("multi_agent_task is an outbound message and cannot be consumed as DocumentationTask")
         else:
             raise ValueError(f"Unknown task type in wrapper: {task_field}")
-        logger.info(f"Project ID: {wrapper.project_id}")
-        task.project_id = wrapper.project_id
+        task.project_id = "Audoclyphia"
+        logger.info(f"Project ID: {task.project_id}")
         return task
     
     # ==================== To Protobuf ====================

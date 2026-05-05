@@ -140,6 +140,24 @@ class JavaParser(ParserBase):
                         
                     # Handle method declarations
                     elif child.type == "method_declaration":
+                        # Skip abstract/interface method declarations: they have no implementation body
+                        # or are members of an interface and should not become executable-function nodes.
+                        if "#INTERFACE:" in parent_uri:
+                            continue
+                        if child.child_by_field_name("body") is None:
+                            continue
+                        is_abstract_method = False
+                        for mod_container in child.children:
+                            if mod_container.type == "modifiers":
+                                for mod in mod_container.children:
+                                    if mod.type == "abstract":
+                                        is_abstract_method = True
+                                        break
+                                if is_abstract_method:
+                                    break
+                        if is_abstract_method:
+                            continue
+
                         m_name_node = child.child_by_field_name("name")
                         if m_name_node:
                             m_name = get_text(m_name_node)

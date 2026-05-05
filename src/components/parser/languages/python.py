@@ -92,6 +92,11 @@ class PythonParser(ParserBase):
                         relations.append(Relation(src=parent_uri, dst=current_uri, type="CONTAINS"))
                         
                     elif child.type == "function_definition":
+                        if self._is_abstract_python_method(child, get_text):
+                            continue
+                        if self._is_in_interface_like_python_class(child, get_text):
+                            continue
+
                         f_name = get_text(child.child_by_field_name("name"))
                         is_ep, method, ep_url = self._check_is_endpoint(child, get_text)
                         
@@ -405,3 +410,35 @@ class PythonParser(ParserBase):
                         url = self._extract_decorator_path(child, get_text_fn)
                         return True, p, url or None
         return False, "", None
+
+    def _is_abstract_python_method(self, node, get_text_fn) -> bool:
+        """Detect @abstractmethod-decorated function definitions."""
+        parent = node.parent
+        if not parent or parent.type != "decorated_definition":
+            return False
+
+        for child in parent.children:
+            if child.type == "decorator":
+                dec_text = get_text_fn(child).lower()
+                if "abstractmethod" in dec_text:
+                    return True
+        return False
+
+    def _is_in_interface_like_python_class(self, node, get_text_fn) -> bool:
+        """Treat Protocol/ABC-like classes as interfaces and skip their methods."""
+        current = node.parent
+        while current and current.type != "class_definition":
+            current = current.parent
+
+        if not current:
+            return False
+
+        bases = current.child_by_field_name("superclasses")
+        if not bases:
+            return False
+
+        bases_text = get_text_fn(bases).lower()
+        return (
+            "protocol" in bases_text
+            or "interface" in bases_text
+        )

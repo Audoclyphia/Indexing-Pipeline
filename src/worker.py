@@ -59,7 +59,7 @@ def process_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
         logger.info(f"✅ Task {task.task_id} processed successfully")
                 
         indexing_result = IndexingResult(
-            project_id="",
+            project_id=task.project_id,
             repo_id=orchestrator.repo_id,
             added=orchestrator.added_nodes,
             modified=orchestrator.modified_nodes,

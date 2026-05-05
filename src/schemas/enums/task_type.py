@@ -5,6 +5,7 @@ class TaskType(str, Enum):
     INITIALIZE = "initialize"      # New repository, generate from scratch
     UPDATE = "update"              # Update existing docs based on changes
     REGENERATE = "regenerate"      # Full regeneration of docs
+    REPARSE = "reparse"            # Reparse code to refresh snippets/hashes
     PARTIAL = "partial"            # Partial update (specific sections)
     UNKNOWN = "unknown"
 

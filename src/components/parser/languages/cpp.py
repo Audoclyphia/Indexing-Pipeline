@@ -463,11 +463,9 @@ class CppParser(ParserBase):
         return ""
 
     def _is_function_like_node(self, node) -> bool:
-        if node.type == "function_definition":
-            return True
-        if node.type in ("declaration", "field_declaration"):
-            return self._find_first_node_by_type(node, "function_declarator") is not None
-        return False
+        # Only real implementations should become callable nodes.
+        # Declaration-only signatures (e.g., in headers/classes) are intentionally skipped.
+        return node.type == "function_definition"
 
     def _extract_function_name(self, node, get_text_fn) -> str:
         # Prefer declarator tree if available.

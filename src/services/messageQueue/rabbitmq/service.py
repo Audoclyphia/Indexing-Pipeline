@@ -402,6 +402,12 @@ class RabbitMQService:
             result = handler(task)
             indexing_result: IndexingResult = result.get('result') if result else None
 
+            task_type_value = getattr(task.metadata.task_type, "value", task.metadata.task_type)
+            if task_type_value == "reparse":
+                logger.info(f"ℹ️ Reparse task {task.task_id} completed; skipping publish.")
+                channel.basic_ack(delivery_tag=method.delivery_tag)
+                return
+
             if result and result.get('status') == TaskStatus.COMPLETED:
                 self.publish_multi_agent_task(
                     task=task,
