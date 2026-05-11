@@ -218,6 +218,9 @@ class JavaScriptParser(ParserBase):
                         
                     # Handle function declarations
                     elif child.type == "function_declaration":
+                        if not self._has_javascript_implementation(child):
+                            continue
+
                         f_name_node = child.child_by_field_name("name")
                         if f_name_node:
                             f_name = get_text(f_name_node)
@@ -244,6 +247,9 @@ class JavaScriptParser(ParserBase):
                     
                     # Handle function expressions/arrow functions (including anonymous callbacks)
                     elif child.type in ("function", "function_expression", "arrow_function"):
+                        if not self._has_javascript_implementation(child):
+                            continue
+
                         explicit_name, name_source = _extract_callable_name(child)
                         inferred_name_source = ""
                         if explicit_name:
@@ -253,6 +259,8 @@ class JavaScriptParser(ParserBase):
                         is_anonymous = explicit_name is None
                         
                         is_ep, method, ep_url = self._check_is_endpoint(child, get_text)
+                        if self._should_skip_small_callable(child, explicit_name, is_ep):
+                            continue
                         
                         kind = "ENDPOINT" if is_ep else "FUNCTION"
                         disp_name = f"{f_name} [{method.upper()}]" if is_ep else f_name
@@ -281,6 +289,9 @@ class JavaScriptParser(ParserBase):
                     
                     # Handle method definitions in classes
                     elif child.type == "method_definition":
+                        if not self._has_javascript_implementation(child):
+                            continue
+
                         m_name_node = child.child_by_field_name("name")
                         if m_name_node:
                             m_name = get_text(m_name_node)
@@ -867,6 +878,53 @@ class JavaScriptParser(ParserBase):
                 return get_text_fn(arg)
 
         return None
+
+    def _has_javascript_implementation(self, node) -> bool:
+        """Return True when a callable node has a concrete body/expression."""
+        body = node.child_by_field_name("body")
+        return body is not None
+
+    def _is_inline_argument_callable(self, node) -> bool:
+        """Return True when callable is an inline callback passed as call argument."""
+        parent = node.parent
+        if not parent:
+            return False
+
+        if parent.type == "arguments":
+            return True
+
+        if parent.type == "parenthesized_expression" and parent.parent and parent.parent.type == "arguments":
+            return True
+
+        return False
+
+    def _should_skip_small_callable(self, node, explicit_name: Optional[str], is_endpoint: bool) -> bool:
+        """Filter tiny anonymous inline callbacks to reduce graph noise."""
+        if is_endpoint:
+            return False
+        if explicit_name:
+            return False
+        if node.type not in ("function", "function_expression", "arrow_function"):
+            return False
+        if not self._is_inline_argument_callable(node):
+            return False
+
+        body = node.child_by_field_name("body")
+        if body is None:
+            return False
+
+        # Most noisy lambdas are expression-bodied callbacks: (x) => x.id == y
+        if body.type != "statement_block":
+            return True
+
+        # Also skip tiny block callbacks like (x) => { return x.id == y; }
+        statements = list(body.named_children)
+        if len(statements) == 1 and statements[0].type in ("return_statement", "expression_statement"):
+            span_lines = node.end_point[0] - node.start_point[0] + 1
+            if span_lines <= 2:
+                return True
+
+        return False
 
     def _is_direct_route_callback(self, node, call_node) -> bool:
         """Return True only when node is directly passed as one of call arguments.
