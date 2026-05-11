@@ -2,74 +2,76 @@
 
 ARG PYTHON_VERSION=3.11
 
-# ---------------------------------------------------------
-# Builder Stage
-# ---------------------------------------------------------
+# =========================================================
+# Builder
+# =========================================================
 FROM python:${PYTHON_VERSION}-slim AS builder
+
+COPY --from=ghcr.io/astral-sh/uv:0.8.13 /uv /bin/uv
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONIOENCODING=utf-8 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    PIP_NO_CACHE_DIR=1
+    UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_SYSTEM_PYTHON=1
 
-WORKDIR /build
+WORKDIR /app
 
-# Build tooling for native deps (e.g., hdbscan, scikit-learn)
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        build-essential \
-        gcc \
-        g++ \
-        python3-dev \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    gcc \
+    g++ \
+    python3-dev \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt .
+# ---------------------------------------------------------
+# Install deps FIRST
+# ---------------------------------------------------------
 
-RUN python -m pip install --upgrade pip setuptools wheel \
-    && pip wheel --wheel-dir /build/wheels -r requirements.txt
+COPY requirements.lock .
+
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv pip install -r requirements.lock \
+    --system
 
 # ---------------------------------------------------------
-# Runtime Stage
+# Copy source AFTER deps
 # ---------------------------------------------------------
+
+COPY src ./src
+COPY proto ./proto
+COPY mcp_test ./mcp_test
+
+# =========================================================
+# Runtime
+# =========================================================
 FROM python:${PYTHON_VERSION}-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONIOENCODING=utf-8 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    PIP_NO_CACHE_DIR=1 \
     PYTHONPATH=/app
 
 WORKDIR /app
 
-# Runtime libs for scientific/ML deps (OpenMP)
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-        libgomp1 \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-# Create a non-root user
 RUN addgroup --system --gid 1000 appgroup \
-    && adduser --system --uid 1000 --ingroup appgroup --home /home/appuser appuser
+    && adduser --system --uid 1000 \
+       --ingroup appgroup \
+       --home /home/appuser \
+       appuser
 
-COPY --from=builder /build/wheels /tmp/wheels
-COPY requirements.txt .
+COPY --from=builder /usr/local /usr/local
 
-RUN python -m pip install --upgrade pip \
-    && pip install --no-index /tmp/wheels/* \
-    && rm -rf /tmp/wheels requirements.txt
-
-# Copy source code
-COPY --chown=appuser:appgroup ./src /app/src
-COPY --chown=appuser:appgroup ./mcp_test /app/mcp_test
-COPY --chown=appuser:appgroup ./proto /app/proto
-
-RUN chown -R appuser:appgroup /app
+COPY --from=builder --chown=appuser:appgroup /app/src ./src
+COPY --from=builder --chown=appuser:appgroup /app/proto ./proto
+COPY --from=builder --chown=appuser:appgroup /app/mcp_test ./mcp_test
 
 USER appuser
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
-    CMD python -c "import sys; import src.worker; sys.exit(0)" || exit 1
+    CMD python -c "import src.worker"
 
 CMD ["python", "src/worker.py"]

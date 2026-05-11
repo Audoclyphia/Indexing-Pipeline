@@ -1,0 +1,27 @@
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual envs
+.venv
+venv
+
+# HuggingFace cache
+.cache
+huggingface
+
+# Git
+.git
+
+# Local env
+.env
+
+# Tests
+tests
+evals
+
+# Docs
+docs
+*.md
