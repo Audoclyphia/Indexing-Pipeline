@@ -19,7 +19,7 @@ class DiffAnalysis:
                 for old_node in old_nodes.get(file_path, []):
                     if node.uri == old_node.uri:
                         found = True
-                        if node.code_hash == old_node.code_hash:
+                        if self._is_equal(node, old_node):
                             changed = False
                         break
                 if found:
@@ -39,3 +39,10 @@ class DiffAnalysis:
                     deleted_nodes.append(old_node)
             
         return added_nodes, modified_nodes, deleted_nodes
+    
+    def _is_equal(self, node1: Node, node2: Node) -> bool:
+        return (node1.uri == node2.uri and 
+                node1.code_hash == node2.code_hash and
+                node1.name == node2.name and
+                node1.kind == node2.kind and
+                node1.metadata == node2.metadata)

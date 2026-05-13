@@ -9,6 +9,7 @@ from src.schemas.entities.indexing_result import IndexingResult
 from datetime import datetime, timezone
 from uuid import UUID
 import logging
+import json
 
 from google.protobuf.timestamp_pb2 import Timestamp
 from .generated import documentation_service_pb2 as pb
@@ -99,7 +100,10 @@ class ProtobufMapper:
             "ENDPOINT": pb.NodeKind.ENDPOINT,
             "CLUSTER": pb.NodeKind.CLUSTER,
         }
-        return mapping.get(str(kind), pb.NodeKind.FILE)
+        kind_str = kind.value if hasattr(kind, 'value') else str(kind)
+        if isinstance(kind_str, str) and "." in kind_str:
+            kind_str = kind_str.split(".")[-1]
+        return mapping.get(str(kind_str).upper(), pb.NodeKind.FILE)
 
     @classmethod
     def node_to_pb(cls, node: Node) -> pb.Node:
@@ -120,6 +124,8 @@ class ProtobufMapper:
             pb_node.semantic_summary.feature_domain = node.summary.feature_domain
             if node.summary.complexity_score is not None:
                 pb_node.semantic_summary.complexity_score = node.summary.complexity_score
+        if node.metadata:
+            pb_node.metadata = json.dumps(node.metadata)
         return pb_node
 
     @staticmethod
