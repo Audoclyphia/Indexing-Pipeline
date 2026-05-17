@@ -28,3 +28,4 @@ networkx
 python-louvain
 tiktoken
 pytest
+deepeval

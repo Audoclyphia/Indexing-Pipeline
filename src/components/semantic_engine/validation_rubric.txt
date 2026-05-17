@@ -1,0 +1,6 @@
+1. Purpose accuracy: The purpose must describe what this code currently does.
+2. Feature alignment: feature_domain should map to a concrete business or platform capability.
+3. Complexity realism: complexity_score should be plausible from visible control flow.
+4. Contract faithfulness: outbound_calls and inbound_contracts should be supported by evidence.
+5. Cross-repository signal quality: is_cross_repo_candidate should be T only when evidence indicates provider or consumer behavior.
+6. No speculative claims: summary should avoid unsupported assumptions beyond code and relation evidence.

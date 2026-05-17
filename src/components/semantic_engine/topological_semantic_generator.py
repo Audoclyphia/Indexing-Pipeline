@@ -2,6 +2,8 @@ from typing import Any, Dict, List, Optional, Set
 from src.schemas.node import Node, SemanticSummary, NodeKind
 from src.schemas.relation import Relation
 from src.components.semantic_engine.generator import SemanticEngine
+from src.components.semantic_engine.validator import SemanticValidator
+from src.components.semantic_engine.deep_eval import DeepEvaluator
 from src.core.config import Settings
 import json
 import os
@@ -20,6 +22,7 @@ class TopologicalSemanticGenerator(SemanticEngine):
         self.relations: List[Relation] = relations or []
         # Unchanged/previously-known summaries keyed by node uri.
         self.existing_semantics: Dict[str, Any] = existing_semantics or {}
+        self.validator = SemanticValidator(self.config)
         
 
     def generate_semantics(
@@ -46,6 +49,18 @@ class TopologicalSemanticGenerator(SemanticEngine):
 
         for batch in batches:
             batch_results = self.generate_batch(batch, self.relations, self.existing_semantics)
+            # deep_eval = DeepEvaluator(self.llm)
+            # summaries = [batch_results[node.uri] for node in batch if node.uri in batch_results]
+            # code_snippets = [node.code_snippet for node in batch if node.uri in batch_results]
+            # eval_results = deep_eval.evaluate_batch(code_snippets, summaries)
+            # deep_eval._print_summary_report(eval_results)
+
+            # batch_results = self.validator.validate_batch(
+            #     nodes=batch,
+            #     summaries=batch_results,
+            #     relations=self.relations,
+            #     existing_semantics=self.existing_semantics,
+            # )
             results.update(batch_results)
             # Let subsequent batches use newly-generated summaries as external context.
             for uri, summary in batch_results.items():
