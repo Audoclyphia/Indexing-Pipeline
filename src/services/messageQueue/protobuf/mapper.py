@@ -294,7 +294,36 @@ class ProtobufMapper:
         elif task_field == 'project_init_task':
             raise ValueError("project_init_task is not supported by the indexing worker")
         elif task_field == 'multi_agent_task':
-            raise ValueError("multi_agent_task is an outbound message and cannot be consumed as DocumentationTask")
+            pb_task = wrapper.multi_agent_task
+            metadata = TaskMetadata(
+                task_id=UUID(pb_task.task_id) if pb_task.task_id else None,
+                correlation_id=None,
+                task_type=TaskType.UPDATE,
+                source_service="multi_agent_retry",
+                created_at=cls.timestamp_to_datetime(pb_task.started_at) if pb_task.HasField('started_at') else datetime.now(timezone.utc),
+                priority=5,
+                labels={},
+            )
+            repository = cls.repository_from_pb(pb_task.repository)
+            file_contents = {}
+            for fc in pb_task.files:
+                file_contents[fc.path] = FileContent(
+                    path=fc.path,
+                    content=fc.content,
+                    name=fc.path.split("/")[-1] if "/" in fc.path else fc.path,
+                    encoding="utf-8",
+                    size=len(fc.content.encode('utf-8')) if fc.content else 0,
+                    sha=None
+                )
+            task = DocumentationTask(
+                metadata=metadata,
+                repository=repository,
+                installation_id=pb_task.installation_id,
+                file_changes=[],
+                file_contents=file_contents,
+                status=TaskStatus.PENDING,
+                commit_message=list(pb_task.commit_message),
+            )
         else:
             raise ValueError(f"Unknown task type in wrapper: {task_field}")
         task.project_id = "Audoclyphia"
