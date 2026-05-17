@@ -297,7 +297,7 @@ class ProtobufMapper:
             raise ValueError("multi_agent_task is an outbound message and cannot be consumed as DocumentationTask")
         else:
             raise ValueError(f"Unknown task type in wrapper: {task_field}")
-        task.project_id = "Audoclyphia"
+        task.project_id = wrapper.project_id
         logger.info(f"Project ID: {task.project_id}")
         return task
     
