@@ -69,10 +69,50 @@ class Settings(BaseSettings):
         "cpp": ["cpp", "cc", "cxx", "h", "hpp"],
         "html": ["html"],
     }
-    dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml", "pom.xml", "package.json", "package-lock.json"]
+    dependency_file_names: list = [
+        "requirements.txt", "Pipfile", "pyproject.toml", "pom.xml", 
+        "package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml",
+        ".proto", "Dockerfile", "docker-compose.yml", "docker-compose.yaml", "Makefile"
+    ]
     irrelevant_directories: list = ["__pycache__", ".venv", "venv", ".git"]
 
     repository: Optional[Repository] = None
+    semantic_validation_enabled: bool = Field(
+        default=True,
+        description="Enable semantic summary validation after each generated batch"
+    )
+    semantic_validation_faithfulness_threshold: float = Field(
+        default=0.75,
+        description="Minimum accepted faithfulness score"
+    )
+    semantic_validation_truthfulness_threshold: float = Field(
+        default=0.75,
+        description="Minimum accepted truthfulness score"
+    )
+    semantic_validation_rubric_threshold: float = Field(
+        default=0.70,
+        description="Minimum accepted rubric score"
+    )
+    semantic_validation_max_retries: int = Field(
+        default=2,
+        description="Maximum validation and repair attempts per batch"
+    )
+    semantic_validation_max_nodes_per_call: int = Field(
+        default=10, # to be checked
+        description="Maximum nodes included in a single validator LLM call"
+    )
+    semantic_validation_fail_open: bool = Field(
+        default=True,
+        description="Keep generated summaries if validator cannot reach a passing result"
+    )
+    semantic_validation_max_code_chars: int = Field(
+        default=5000, # to be checked
+        description="Maximum code snippet characters used for validation evidence extraction"
+    )
+    semantic_validation_rubric_path: str = Field(
+        default="",
+        description="Optional path to a custom semantic validation rubric file"
+    )
     # Hugging Face models (comma-separated in env or list)
     # huggingface_models: List[str] = Field(default_factory=lambda: [
     #     "google/flan-t5-small",
