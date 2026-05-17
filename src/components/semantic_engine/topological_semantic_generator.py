@@ -55,12 +55,12 @@ class TopologicalSemanticGenerator(SemanticEngine):
             # eval_results = deep_eval.evaluate_batch(code_snippets, summaries)
             # deep_eval._print_summary_report(eval_results)
 
-            # batch_results = self.validator.validate_batch(
-            #     nodes=batch,
-            #     summaries=batch_results,
-            #     relations=self.relations,
-            #     existing_semantics=self.existing_semantics,
-            # )
+            batch_results = self.validator.validate_batch(
+                nodes=batch,
+                summaries=batch_results,
+                relations=self.relations,
+                existing_semantics=self.existing_semantics,
+            )
             results.update(batch_results)
             # Let subsequent batches use newly-generated summaries as external context.
             for uri, summary in batch_results.items():
@@ -229,6 +229,10 @@ class TopologicalSemanticGenerator(SemanticEngine):
         prompt = f"""
 You MUST return valid JSON only.
 No explanations, no markdown, no extra text.
+
+Important Context:
+1. For FILE and CLASS nodes, method bodies are intentionally stubbed out (`pass` or empty). DO NOT penalize them for lacking implementation bodies. Instead, evaluate their purpose and functionality by examining their `related_nodes` (which contain their child functions/methods), along with their signatures and structure.
+2. Rely primarily on code logic, structure, and signatures rather than comments, which may be inaccurate or outdated.
 
 Analyze the following code elements and return a JSON object.
 

@@ -15,11 +15,12 @@ logger = logging.getLogger(__name__)
 
 
 DEFAULT_VALIDATION_RUBRIC = """
-1. Purpose accuracy: The purpose must describe what the code does, not what it should do.
-2. Feature alignment: The feature_domain should represent a user-facing or platform capability.
-3. Complexity realism: complexity_score should roughly match branch and control flow density.
-4. Interface correctness: outbound_calls and inbound_contracts should reflect observable integration signals.
-5. Cross-repo judgment: is_cross_repo_candidate should be T only with realistic provider/consumer evidence.
+1. Purpose accuracy: The purpose must describe what the code does, not what it should do. Rely on code structure, signatures, and logic rather than comments.
+2. Stubbed Nodes: For FILE and CLASS nodes, method bodies may be stubbed (empty or `pass`). Do not penalize or fail them for lack of implementation body. Instead, judge their purpose and functionality by examining their related child nodes (functions/methods provided in the evidence), along with their signatures and structure.
+3. Feature alignment: The feature_domain should represent a user-facing or platform capability.
+4. Complexity realism: complexity_score should roughly match branch and control flow density.
+5. Interface correctness: outbound_calls and inbound_contracts should reflect observable integration signals.
+6. Cross-repo judgment: is_cross_repo_candidate should be T only with realistic provider/consumer evidence.
 """.strip()
 
 
@@ -42,7 +43,7 @@ class SemanticValidator(SemanticEngine):
 		self.fail_open = bool(self.config.semantic_validation_fail_open)
 		self.max_code_chars = max(300, int(self.config.semantic_validation_max_code_chars))
 		self.rubric = self._load_rubric(self.config.semantic_validation_rubric_path)
-		self.reports_path = os.path.join(os.path.dirname(__file__), "reports.json")
+		self.reports_path = os.path.join(os.path.dirname(__file__), "reports.jsonl")
 		self.llm = self.config.get_llm() if self.enabled else None
 
 	def validate_batch(
@@ -64,24 +65,20 @@ class SemanticValidator(SemanticEngine):
 
 			final_report: Dict[str, Dict[str, Any]] = {}
 			attempts_used = 0
+			nodes_to_validate = nodes
+
 			for attempt in range(1, self.max_retries + 1):
 				attempts_used = attempt
-				precheck = self._run_prechecks(nodes, working)
-				judged, judge_ok = self._judge_batch(nodes, working, relations, existing_semantics, precheck)
-				if not judge_ok:
-					self._attach_validation_metadata(nodes, {}, attempts_used, status_override="skipped")
-					self._persist_final_report(
-						final_report={},
-						nodes=nodes,
-						attempts_used=attempts_used,
-						status="skipped",
-						note="judge output was invalid JSON",
-					)
-					logger.warning(
-						"Semantic validation skipped for batch because judge output was invalid JSON"
-					)
-					return working
-				final_report = self._merge_reports(working, precheck, judged)
+				precheck = self._run_prechecks(nodes_to_validate, working)
+				judged, judge_ok = self._judge_batch(nodes_to_validate, working, relations, existing_semantics, precheck)
+
+				# Update final_report with only the newly judged ones
+				current_report = self._merge_reports(
+					{uri: working[uri] for uri in precheck.keys()},
+					precheck,
+					judged
+				)
+				final_report.update(current_report)
 
 				failed_uris = [uri for uri, report in final_report.items() if not report.get("passed", False)]
 				if not failed_uris:
@@ -103,6 +100,9 @@ class SemanticValidator(SemanticEngine):
 
 				for uri, repaired_summary in repaired.items():
 					working[uri] = repaired_summary
+
+				# Only re-evaluate repaired nodes on the next attempt
+				nodes_to_validate = [n for n in nodes if n.uri in repaired]
 
 			self._attach_validation_metadata(nodes, final_report, attempts_used)
 
@@ -163,19 +163,9 @@ class SemanticValidator(SemanticEngine):
 			entry["note"] = note
 
 		try:
-			reports_data: List[Dict[str, Any]] = []
-			if os.path.exists(self.reports_path):
-				with open(self.reports_path, "r", encoding="utf-8") as handle:
-					loaded = json.load(handle)
-					if isinstance(loaded, list):
-						reports_data = loaded
-					elif isinstance(loaded, dict):
-						reports_data = [loaded]
-
-			reports_data.append(entry)
-			with open(self.reports_path, "w", encoding="utf-8") as handle:
-				json.dump(reports_data, handle, ensure_ascii=True, indent=2)
-		except (OSError, json.JSONDecodeError, TypeError) as exc:
+			with open(self.reports_path, "a", encoding="utf-8") as handle:
+				handle.write(json.dumps(entry, ensure_ascii=True) + "\n")
+		except OSError as exc:
 			logger.warning("Failed to persist semantic validation report to %s: %s", self.reports_path, exc)
 
 	def _run_prechecks(
@@ -261,13 +251,12 @@ class SemanticValidator(SemanticEngine):
 		for idx in range(0, len(all_items), self.max_nodes_per_call):
 			chunk = dict(all_items[idx: idx + self.max_nodes_per_call])
 			parsed_chunk = self._judge_payload(chunk)
-			if parsed_chunk is None:
-				return {}, False
-			if not isinstance(parsed_chunk, dict):
-				return {}, False
-			merged.update(parsed_chunk)
+			if parsed_chunk and isinstance(parsed_chunk, dict):
+				merged.update(parsed_chunk)
+			else:
+				logger.warning("Failed to judge a chunk of nodes, falling back to heuristics for this chunk.")
 
-		return merged, True
+		return merged, len(merged) > 0 or not all_items
 
 	def _judge_payload(self, batch_payload: Dict[str, Dict[str, Any]]) -> Optional[Dict[str, Dict[str, Any]]]:
 		if not batch_payload:
@@ -279,6 +268,10 @@ Return JSON only, no markdown and no explanation.
 
 Global rubric:
 {self.rubric}
+
+Important Notes:
+1. For FILE and CLASS nodes, method bodies are intentionally stubbed out (`pass` or empty). DO NOT penalize them for lacking implementation bodies. Instead, evaluate their purpose and functionality by examining their related nodes (child functions/methods provided in the evidence), along with their signatures and structure.
+2. Rely primarily on code logic and structure rather than comments.
 
 Task:
 Score each summary against evidence and rubric.
@@ -423,6 +416,10 @@ For each top-level key (node URI), output a corrected summary object with exactl
 Use evidence and issues to repair unsupported claims.
 Do not add or remove top-level keys.
 
+Important Notes:
+1. For FILE and CLASS nodes, method bodies are intentionally stubbed out (`pass` or empty). DO NOT penalize them for lacking implementation bodies. Instead, evaluate their purpose and functionality by examining their related nodes (child functions/methods provided in the evidence), along with their signatures and structure.
+2. Rely primarily on code logic and structure rather than comments.
+
 Input:
 {json.dumps(repair_payload, ensure_ascii=True)}
 """
@@ -530,9 +527,10 @@ Input:
 			return 0
 		patterns = [
 			r"https?://",
-			r"\b(requests\.|httpx\.|aiohttp\.|grpc\.)",
+			r"\b(requests\.|httpx\.|aiohttp\.|grpc\.|fetch\b|axios\.|urllib\.)",
 			r"\b(rabbitmq|kafka|queue|topic|publish|consume|sqs|pubsub)\b",
 			r"@(app|router|bp)\.(get|post|put|delete|patch)\b",
+			r"\b(api\.|client\.|service\.)"
 		]
 		count = 0
 		for pattern in patterns:

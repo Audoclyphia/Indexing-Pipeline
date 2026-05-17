@@ -1,6 +1,6 @@
-1. Purpose accuracy: The purpose must describe what this code currently does.
-2. Feature alignment: feature_domain should map to a concrete business or platform capability.
-3. Complexity realism: complexity_score should be plausible from visible control flow.
-4. Contract faithfulness: outbound_calls and inbound_contracts should be supported by evidence.
-5. Cross-repository signal quality: is_cross_repo_candidate should be T only when evidence indicates provider or consumer behavior.
-6. No speculative claims: summary should avoid unsupported assumptions beyond code and relation evidence.
+1. Purpose accuracy: The purpose must describe what the code does, not what it should do. Rely on code structure, signatures, and logic rather than comments.
+2. Stubbed Nodes: For FILE and CLASS nodes, method bodies may be stubbed (empty or `pass`). Do not penalize or fail them for lack of implementation body. Instead, judge their purpose and functionality by examining their related child nodes (functions/methods provided in the evidence), along with their signatures and structure.
+3. Feature alignment: The feature_domain should represent a user-facing or platform capability.
+4. Complexity realism: complexity_score should roughly match branch and control flow density.
+5. Interface correctness: outbound_calls and inbound_contracts should reflect observable integration signals.
+6. Cross-repo judgment: is_cross_repo_candidate should be T only with realistic provider/consumer evidence.

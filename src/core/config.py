@@ -69,7 +69,11 @@ class Settings(BaseSettings):
         "cpp": ["cpp", "cc", "cxx", "h", "hpp"],
         "html": ["html"],
     }
-    dependency_file_names: list = ["requirements.txt", "Pipfile", "pyproject.toml", "pom.xml", "package.json", "package-lock.json"]
+    dependency_file_names: list = [
+        "requirements.txt", "Pipfile", "pyproject.toml", "pom.xml", 
+        "package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml",
+        ".proto", "Dockerfile", "docker-compose.yml", "docker-compose.yaml", "Makefile"
+    ]
     irrelevant_directories: list = ["__pycache__", ".venv", "venv", ".git"]
 
     repository: Optional[Repository] = None
