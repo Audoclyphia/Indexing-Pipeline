@@ -6,6 +6,7 @@ class TaskType(str, Enum):
     UPDATE = "update"              # Update existing docs based on changes
     REGENERATE = "regenerate"      # Full regeneration of docs
     REPARSE = "reparse"            # Reparse code to refresh snippets/hashes
+    DELETE = "delete"              # Remove repository or project from KG
     PARTIAL = "partial"            # Partial update (specific sections)
     UNKNOWN = "unknown"
 

@@ -47,6 +47,14 @@ class KnowledgeGraphBase(ABC):
         pass
 
     @abstractmethod
+    def delete_repo(self, repo_id: str, project_id: Optional[str] = None):
+        pass
+
+    @abstractmethod
+    def delete_project(self, project_id: str):
+        pass
+
+    @abstractmethod
     def get_all_nodes(self, repo_name: str = None, repo_id: Optional[str] = None) -> List[Node]:
         pass
     

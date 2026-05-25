@@ -31,6 +31,14 @@ class RabbitMQSettings(BaseSettings):
         default="amqp://guest:guest@localhost:5672/",
         description="RabbitMQ connection URL"
     )
+    heartbeat_seconds: int = Field(
+        default=60,
+        description="Heartbeat interval in seconds"
+    )
+    blocked_connection_timeout_seconds: int = Field(
+        default=300,
+        description="Timeout for blocked connection in seconds"
+    )
     input_queue: str = Field(
         default="audoc_indexing",
         description="Queue for receiving indexing tasks from GitHub backend"
@@ -46,6 +54,10 @@ class RabbitMQSettings(BaseSettings):
     retry_delay_seconds: int = Field(
         default=5,
         description="Delay between reconnection attempts"
+    )
+    publish_retry_count: int = Field(
+        default=3,
+        description="Number of publish retries on transient connection errors"
     )
 
 

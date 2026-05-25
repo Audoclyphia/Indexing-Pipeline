@@ -18,7 +18,8 @@ from typing import Dict, Any, Optional
 
 from src.services.messageQueue import get_mq_service, RabbitMQService
 from src.schemas.entities.task import DocumentationTask
-from src.schemas.enums.task_type import TaskStatus
+from src.schemas.enums.task_type import TaskStatus, TaskType
+from src.services.knowledge_graph.neo4j import Neo4jKnowledgeGraph
 
 from src.pipeline.orchestrator import Orchestrator
 
@@ -32,6 +33,46 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+
+def process_delete_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
+    """Delete repository or project nodes from the knowledge graph."""
+    repo_id = task.delete_repo_id
+    project_id = task.project_id
+
+    logger.info(
+        "Processing delete task",
+        extra={"project_id": project_id, "repo_id": repo_id, "delete_project": task.delete_project}
+    )
+
+    if not repo_id and not task.delete_project:
+        raise ValueError("Delete task missing repo_id or delete_project flag")
+
+    kg = Neo4jKnowledgeGraph()
+    if repo_id:
+        kg.delete_repo(repo_id, project_id=project_id or None)
+        logger.info(f"Deleted KG data for repo {repo_id} (project: {project_id})")
+    elif task.delete_project:
+        if not project_id:
+            raise ValueError("Delete project task requires project_id")
+        kg.delete_project(project_id)
+        logger.info(f"Deleted KG data for project {project_id}")
+
+    indexing_result = IndexingResult(
+        project_id=project_id or "",
+        repo_id=repo_id or "",
+        added=[],
+        modified=[],
+        deleted=[],
+        code_files=[],
+    )
+
+    return {
+        "status": TaskStatus.COMPLETED,
+        "task_id": str(task.task_id),
+        "message": "Delete completed successfully",
+        "result": indexing_result,
+    }
 
 # @benchmark("task_processing")
 def process_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
@@ -50,6 +91,9 @@ def process_task(task: DocumentationTask) -> Optional[Dict[str, Any]]:
     logger.info(f"   Task type: {task.metadata.task_type}")
     
     try:
+        if task.metadata.task_type == TaskType.DELETE:
+            return process_delete_task(task)
+
         orchestrator = Orchestrator(task)
         orchestrator.run()
         

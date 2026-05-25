@@ -447,6 +447,30 @@ class Neo4jKnowledgeGraph(KnowledgeGraphBase):
         """
         self.kg.query(cypher, {"uris": node_uris, "repo_id": resolved_repo_id})
 
+    def delete_repo(self, repo_id: str, project_id: Optional[str] = None):
+        """Delete all nodes for a repository (and their relationships)."""
+        if not repo_id:
+            return
+
+        project_filter = " AND n.project_id = $project_id" if project_id else ""
+        cypher = f"""
+        MATCH (n:KGNode {{repo_id: $repo_id}})
+        WHERE true{project_filter}
+        DETACH DELETE n
+        """
+        self.kg.query(cypher, {"repo_id": repo_id, "project_id": project_id})
+
+    def delete_project(self, project_id: str):
+        """Delete all nodes for a project (and their relationships)."""
+        if not project_id:
+            return
+
+        cypher = """
+        MATCH (n:KGNode {project_id: $project_id})
+        DETACH DELETE n
+        """
+        self.kg.query(cypher, {"project_id": project_id})
+
     def query(self, cypher: str, params: Dict[str, Any] = None):
         return self.kg.query(cypher, params)
 

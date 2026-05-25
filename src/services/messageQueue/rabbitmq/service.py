@@ -177,6 +177,8 @@ class RabbitMQService:
             return wrapper.project_init_task.metadata.task_id
         if task_field == 'multi_agent_task':
             return wrapper.multi_agent_task.task_id
+        if task_field == 'delete_task':
+            return wrapper.delete_task.metadata.task_id or "unknown"
         return "unknown"
 
     # ==================== Publishing ====================
@@ -384,8 +386,9 @@ class RabbitMQService:
             indexing_result: IndexingResult = result.get('result') if result else None
 
             task_type_value = getattr(task.metadata.task_type, "value", task.metadata.task_type)
-            if task_type_value == "reparse":
-                logger.info(f"ℹ️ Reparse task {task.task_id} completed; skipping publish.")
+            if task_type_value in ("reparse", "delete"):
+                logger.info(f"Skipping publish for {task_type_value} task {task.task_id}.")
+                logger.info(f"✅ Task {task.task_id} completed")
                 channel.basic_ack(delivery_tag=method.delivery_tag)
                 return
 

@@ -60,6 +60,7 @@ class ProtobufMapper:
             pb.TaskType.REGENERATE: TaskType.REGENERATE,
             pb.TaskType.VALIDATE: TaskType.UNKNOWN,  # Map to closest
             pb.TaskType.REPARSE: TaskType.REPARSE,
+            pb.TaskType.DELETE: TaskType.DELETE,
         }
         return mapping.get(pb_type, TaskType.UNKNOWN)
     
@@ -72,6 +73,7 @@ class ProtobufMapper:
             TaskType.UPDATE: pb.TaskType.UPDATE,
             TaskType.REGENERATE: pb.TaskType.REGENERATE,
             TaskType.REPARSE: pb.TaskType.REPARSE,
+            TaskType.DELETE: pb.TaskType.DELETE,
             TaskType.PARTIAL: pb.TaskType.UPDATE,  # Map to closest
         }
         return mapping.get(domain_type, pb.TaskType.UNKNOWN_TASK)
@@ -193,6 +195,36 @@ class ProtobufMapper:
             watchers_count=pb_repo.watchers_count,
             open_issues_count=pb_repo.open_issues_count,
         )
+
+    @staticmethod
+    def repository_from_delete(repo_full_name: str, project_id: str) -> Repository:
+        """Build a minimal repository object for delete tasks."""
+        full_name = repo_full_name or (f"project://{project_id}" if project_id else "project://unknown")
+        owner = ""
+        name = ""
+
+        if repo_full_name and "/" in repo_full_name:
+            owner, name = repo_full_name.split("/", 1)
+        elif repo_full_name:
+            name = repo_full_name
+
+        return Repository(
+            name=name or full_name,
+            owner=owner or "unknown",
+            full_name=full_name,
+            clone_url="",
+            html_url="",
+            default_branch="main",
+            description=None,
+            language=None,
+            topics=[],
+            is_private=False,
+            size=0,
+            forks_count=0,
+            stargazers_count=0,
+            watchers_count=0,
+            open_issues_count=0,
+        )
     
     @classmethod
     def task_metadata_from_pb(cls, pb_meta: pb.TaskMetadata) -> TaskMetadata:
@@ -281,6 +313,35 @@ class ProtobufMapper:
             status=TaskStatus.PENDING,
             commit_message=commit_messages,
         )
+
+    @classmethod
+    def task_from_delete(cls, pb_task: pb.DeleteTask) -> DocumentationTask:
+        """Convert DeleteTask protobuf to domain DocumentationTask."""
+        metadata = cls.task_metadata_from_pb(pb_task.metadata)
+        target = pb_task.WhichOneof("target")
+
+        repo_full_name = ""
+        delete_project = False
+        if target == "repo":
+            repo_full_name = pb_task.repo.repo_id
+        elif target == "project":
+            delete_project = pb_task.project.delete_project
+        else:
+            raise ValueError("DeleteTask is missing a target")
+
+        repository = cls.repository_from_delete(repo_full_name, pb_task.project_id)
+
+        return DocumentationTask(
+            metadata=metadata,
+            repository=repository,
+            installation_id="",
+            project_id=pb_task.project_id,
+            delete_repo_id=repo_full_name or None,
+            delete_project=bool(delete_project),
+            file_changes=[],
+            file_contents={},
+            status=TaskStatus.PENDING,
+        )
     
     @classmethod
     def task_from_wrapper(cls, wrapper: pb.TaskWrapper) -> DocumentationTask:
@@ -291,6 +352,8 @@ class ProtobufMapper:
             task = cls.task_from_initialize(wrapper.initialize_task)
         elif task_field == 'update_task':
             task = cls.task_from_update(wrapper.update_task)
+        elif task_field == 'delete_task':
+            task = cls.task_from_delete(wrapper.delete_task)
         elif task_field == 'project_init_task':
             raise ValueError("project_init_task is not supported by the indexing worker")
         elif task_field == 'multi_agent_task':
