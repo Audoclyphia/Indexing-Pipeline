@@ -28,4 +28,14 @@ networkx
 python-louvain
 tiktoken
 pytest
+# deepeval>=2.x hard-imports llama_index.core.query_engine at the top level.
+# We satisfy this with a minimal stub created in the Dockerfile (no llama-index-core needed).
 deepeval
+
+# ---- Compatibility Fixes ----
+# pyarrow>=14,<16 is needed: >=14 for datasets/sentence-transformers, <16 avoids PyExtensionType removal
+pyarrow>=14.0.1,<16.0.0
+# datasets>=2.18 has IterableDataset; must match pyarrow constraint
+datasets>=2.18.0,<3.0.0
+# numpy 1.x for binary compat with hdbscan/umap-learn C extensions
+numpy<2.0.0
