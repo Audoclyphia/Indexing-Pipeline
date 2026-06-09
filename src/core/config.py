@@ -47,6 +47,10 @@ class RabbitMQSettings(BaseSettings):
         default="audoc_generation",
         description="Queue for sending results to Multi-Agents service"
     )
+    backend_queue: str = Field(
+        default="audoc_backend",
+        description="Queue for sending repository state updates to Platform Backend"
+    )
     prefetch_count: int = Field(
         default=1,
         description="Number of messages to prefetch"

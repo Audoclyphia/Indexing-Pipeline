@@ -113,6 +113,18 @@ class RabbitMQService:
         except Exception as e:
             logger.warning(f"   ⚠️ Output queue issue (may already exist): {e}")
 
+        try:
+            # Ensure backend queue exists (audoc_backend — state updates to Platform Backend)
+            backend_queue = getattr(self.settings, "backend_queue", "audoc_backend")
+            self.consume_channel.queue_declare(
+                queue=backend_queue,
+                durable=True,
+                passive=False,
+            )
+            logger.info(f"   ✅ Queue ready: {backend_queue}")
+        except Exception as e:
+            logger.warning(f"   ⚠️ Backend queue issue (may already exist): {e}")
+
     def disconnect(self) -> None:
         """Gracefully close the connection."""
         with self._lock:
@@ -282,6 +294,39 @@ class RabbitMQService:
         except Exception as e:
             logger.error(f"❌ Failed to forward task to generation: {e}")
             return False
+        
+    def publish_state_update(self, repo_id: str, state: pb.RepositoryStateUpdate.State) -> bool:
+        """
+        Publish a repository state update to the backend queue (audoc_backend).
+        """
+        try:
+            self._ensure_connected()
+
+            update = pb.RepositoryStateUpdate()
+            update.repo_id = repo_id
+            update.state = state
+
+            backend_queue = getattr(self.settings, "backend_queue", "audoc_backend")
+
+            self.publish_channel.basic_publish(
+                exchange='',
+                routing_key=backend_queue,
+                body=update.SerializeToString(),
+                properties=pika.BasicProperties(
+                    delivery_mode=2,  # Persistent
+                    content_type='application/x-protobuf',
+                    headers={
+                        'x-message-type': 'documentation.RepositoryStateUpdate',
+                    },
+                ),
+            )
+
+            logger.info(f"📤 Published repository state update for repo {repo_id}: {pb.RepositoryStateUpdate.State.Name(state)}")
+            return True
+
+        except Exception as e:
+            logger.error(f"❌ Failed to publish repository state update: {e}")
+            return False
 
     def _log_failed_message(
         self,
@@ -377,6 +422,15 @@ class RabbitMQService:
                 else None
             )
 
+            # publish state indexing to the backend
+            task_type_value = getattr(task.metadata.task_type, "value", task.metadata.task_type)
+            repo_id_for_update = task.repository.full_name
+            if task_type_value not in ("reparse", "delete"):
+                self.publish_state_update(
+                    repo_id=repo_id_for_update,
+                    state=pb.RepositoryStateUpdate.State.INDEXING,
+                )
+
             repo_name = task.repository.full_name if getattr(task, 'repository', None) else "unknown"
             logger.info(f"⚡ Received task: {task.task_id} (type: {task.metadata.task_type.value})")
             logger.info(f"   Repository: {repo_name}")
@@ -385,7 +439,6 @@ class RabbitMQService:
             result = handler(task)
             indexing_result: IndexingResult = result.get('result') if result else None
 
-            task_type_value = getattr(task.metadata.task_type, "value", task.metadata.task_type)
             if task_type_value in ("reparse", "delete"):
                 logger.info(f"Skipping publish for {task_type_value} task {task.task_id}.")
                 logger.info(f"✅ Task {task.task_id} completed")
@@ -403,6 +456,12 @@ class RabbitMQService:
                     first_attempt_at=first_attempt_at,
                     dead_letter_reason=wrapper.dead_letter_reason or None,
                 )
+
+                self.publish_state_update(
+                    repo_id=repo_id_for_update,
+                    state=pb.RepositoryStateUpdate.State.GENERATING,
+                )
+
                 logger.info(f"✅ Task {task.task_id} completed")
             else:
                 error_message = "Task handler returned no result"
