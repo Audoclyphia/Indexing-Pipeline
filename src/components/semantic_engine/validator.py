@@ -2,6 +2,7 @@ import json
 import logging
 import os
 import re
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
@@ -42,6 +43,7 @@ class SemanticValidator(SemanticEngine):
 		self.max_nodes_per_call = max(1, int(self.config.semantic_validation_max_nodes_per_call))
 		self.fail_open = bool(self.config.semantic_validation_fail_open)
 		self.max_code_chars = max(300, int(self.config.semantic_validation_max_code_chars))
+		self.max_workers = max(1, int(self.config.semantic_validation_max_workers))
 		self.rubric = self._load_rubric(self.config.semantic_validation_rubric_path)
 		self.reports_path = os.path.join(os.path.dirname(__file__), "reports.jsonl")
 		self.llm = self.config.get_llm() if self.enabled else None
@@ -248,13 +250,21 @@ class SemanticValidator(SemanticEngine):
 
 		all_items = list(batch_payload.items())
 		merged: Dict[str, Dict[str, Any]] = {}
-		for idx in range(0, len(all_items), self.max_nodes_per_call):
-			chunk = dict(all_items[idx: idx + self.max_nodes_per_call])
-			parsed_chunk = self._judge_payload(chunk)
-			if parsed_chunk and isinstance(parsed_chunk, dict):
-				merged.update(parsed_chunk)
-			else:
-				logger.warning("Failed to judge a chunk of nodes, falling back to heuristics for this chunk.")
+		
+		# Process chunks in parallel using ThreadPoolExecutor
+		with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
+			futures = {}
+			for idx in range(0, len(all_items), self.max_nodes_per_call):
+				chunk = dict(all_items[idx: idx + self.max_nodes_per_call])
+				future = executor.submit(self._judge_payload, chunk)
+				futures[future] = chunk
+			
+			for future in as_completed(futures):
+				parsed_chunk = future.result()
+				if parsed_chunk and isinstance(parsed_chunk, dict):
+					merged.update(parsed_chunk)
+				else:
+					logger.warning("Failed to judge a chunk of nodes, falling back to heuristics for this chunk.")
 
 		return merged, len(merged) > 0 or not all_items
 
@@ -385,10 +395,18 @@ Input:
 
 		all_items = list(repair_payload.items())
 		repaired: Dict[str, SemanticSummary] = {}
-		for idx in range(0, len(all_items), self.max_nodes_per_call):
-			chunk_payload = dict(all_items[idx: idx + self.max_nodes_per_call])
-			chunk_repaired = self._repair_payload_chunk(chunk_payload, node_by_uri, summaries)
-			repaired.update(chunk_repaired)
+		
+		# Process chunks in parallel using ThreadPoolExecutor
+		with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
+			futures = {}
+			for idx in range(0, len(all_items), self.max_nodes_per_call):
+				chunk_payload = dict(all_items[idx: idx + self.max_nodes_per_call])
+				future = executor.submit(self._repair_payload_chunk, chunk_payload, node_by_uri, summaries)
+				futures[future] = chunk_payload
+			
+			for future in as_completed(futures):
+				chunk_repaired = future.result()
+				repaired.update(chunk_repaired)
 
 		return repaired
 

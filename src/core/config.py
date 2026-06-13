@@ -110,7 +110,7 @@ class Settings(BaseSettings):
         description="Minimum accepted rubric score"
     )
     semantic_validation_max_retries: int = Field(
-        default=2,
+        default=1,
         description="Maximum validation and repair attempts per batch"
     )
     semantic_validation_max_nodes_per_call: int = Field(
@@ -128,6 +128,10 @@ class Settings(BaseSettings):
     semantic_validation_rubric_path: str = Field(
         default="",
         description="Optional path to a custom semantic validation rubric file"
+    )
+    semantic_validation_max_workers: int = Field(
+        default=3,
+        description="Maximum parallel workers for LLM-based validation operations"
     )
     # Hugging Face models (comma-separated in env or list)
     # huggingface_models: List[str] = Field(default_factory=lambda: [
