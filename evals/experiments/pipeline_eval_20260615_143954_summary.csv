@@ -1,0 +1,6 @@
+query,precision@1,precision@5,precision@10,precision@20,recall@1,recall@5,recall@10,recall@20,mrr,ndcg@10,hit_rate@10,faithfulness,response_relevancy,factual_correctness,cost_usd,latency_seconds,num_retrieved,num_ground_truth
+"How are the different user roles (Admin, Instructor, Student) modelled in the LMS, and what is the s",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.8928571428571429,,0.18,0.002463,38.03,30,27
+"How does the LMS generate and validate JWT tokens, and how does the JWT authentication filter interc",0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4666666666666667,,0.28,0.002086,24.76,30,21
+
+=== AGGREGATED METRICS ===
+MEAN / TOTAL,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6797619047619048,,0.23,Total: 0.004549 / Mean: 0.002275,Total: 62.80 / Mean: 31.40

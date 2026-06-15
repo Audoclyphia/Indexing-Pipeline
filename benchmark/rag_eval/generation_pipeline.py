@@ -6,6 +6,7 @@ Takes retrieved nodes and generates answers using LLM.
 
 import os
 import sys
+import time
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 from dataclasses import dataclass
@@ -21,6 +22,16 @@ project_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project_root))
 
 from mcp_test.tools.kg_tools import KG_tools
+
+
+def _estimate_tokens(text: str) -> int:
+    """Estimate token count using tiktoken when available, else fallback to character length."""
+    try:
+        import tiktoken
+        enc = tiktoken.get_encoding("cl100k_base")
+        return len(enc.encode(str(text)))
+    except ImportError:
+        return max(1, int(len(str(text)) / 3.5))
 
 
 @dataclass
@@ -41,6 +52,10 @@ class GenerationResult:
     answer: str
     contexts: List[GenerationContext]
     context_text: str  # Formatted context string sent to LLM
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cost_usd: float = 0.0
+    latency_seconds: float = 0.0
 
 
 class RAGGenerator:
@@ -159,6 +174,8 @@ Provide a clear, concise answer based on the code context above."""
         Returns:
             GenerationResult with answer and context information
         """
+        start_time = time.perf_counter()
+        
         # Fetch node details
         contexts = self._fetch_node_details(retrieved_uris[:max_contexts])
         
@@ -167,6 +184,9 @@ Provide a clear, concise answer based on the code context above."""
         
         # Build prompt
         prompt = self._build_prompt(query, context_text)
+        
+        input_tokens = 0
+        output_tokens = 0
         
         # Generate response
         try:
@@ -180,14 +200,35 @@ Provide a clear, concise answer based on the code context above."""
                 max_tokens=1000,
             )
             answer = response.choices[0].message.content.strip()
+            
+            # Extract token usage if available
+            if hasattr(response, "usage") and response.usage:
+                input_tokens = getattr(response.usage, "prompt_tokens", 0) or 0
+                output_tokens = getattr(response.usage, "completion_tokens", 0) or 0
+            else:
+                input_tokens = _estimate_tokens(prompt)
+                output_tokens = _estimate_tokens(answer)
         except Exception as e:
             answer = f"Generation failed: {str(e)}"
+            input_tokens = _estimate_tokens(prompt)
+            output_tokens = _estimate_tokens(answer)
+            
+        latency_seconds = time.perf_counter() - start_time
+        
+        # Cost calculation ($0.14 per 1M input tokens, $0.28 per 1M output tokens)
+        input_cost = (input_tokens / 1_000_000) * 0.14
+        output_cost = (output_tokens / 1_000_000) * 0.28
+        cost_usd = input_cost + output_cost
         
         return GenerationResult(
             query=query,
             answer=answer,
             contexts=contexts,
             context_text=context_text,
+            input_tokens=input_tokens,
+            output_tokens=output_tokens,
+            cost_usd=cost_usd,
+            latency_seconds=latency_seconds,
         )
 
 

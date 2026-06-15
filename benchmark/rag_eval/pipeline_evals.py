@@ -8,6 +8,7 @@ Evaluates:
 
 import os
 import sys
+import time
 import json
 import asyncio
 import logging
@@ -24,6 +25,7 @@ load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
 # Add paths
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from retrieval_metrics import (
     IndexingPipelineRetriever,
@@ -62,6 +64,10 @@ class EvaluationResult:
     
     # Metadata
     timestamp: str
+    
+    # Cost and Latency
+    cost_usd: float = 0.0
+    latency_seconds: float = 0.0
 
 
 class PipelineEvaluator:
@@ -109,6 +115,7 @@ class PipelineEvaluator:
         logger.info(f"Evaluating: {query[:50]}...")
         
         # Step 1: Retrieve nodes
+        retrieval_start = time.perf_counter()
         try:
             retrieval_result = self.retriever.retrieve(query, top_k=self.top_k)
             retrieved_uris = retrieval_result.retrieved_uris
@@ -117,6 +124,7 @@ class PipelineEvaluator:
             logger.error(f"Retrieval failed: {e}")
             retrieved_uris = []
             retrieval_scores = []
+        retrieval_latency = time.perf_counter() - retrieval_start
         
         # Step 2: Compute retrieval metrics
         retrieval_metrics = compute_all_retrieval_metrics(retrieved_uris, ground_truth_uris)
@@ -124,11 +132,17 @@ class PipelineEvaluator:
         # Step 3: Generate answer
         generated_answer = ""
         generation_metrics = {}
+        gen_latency = 0.0
+        gen_cost = 0.0
+        eval_latency = 0.0
+        eval_cost = 0.0
         
         if self.evaluate_generation and retrieved_uris:
             try:
                 gen_result = self.generator.generate(query, retrieved_uris)
                 generated_answer = gen_result.answer
+                gen_latency = gen_result.latency_seconds
+                gen_cost = gen_result.cost_usd
                 
                 # Step 4: Evaluate generation
                 if self.gen_evaluator:
@@ -140,9 +154,14 @@ class PipelineEvaluator:
                         reference=grading_notes,  # Use grading notes as reference
                     )
                     generation_metrics = gen_metrics.to_dict()
+                    eval_latency = gen_metrics.latency_seconds
+                    eval_cost = gen_metrics.cost_usd
             except Exception as e:
                 logger.error(f"Generation evaluation failed: {e}")
                 generation_metrics = {"error": str(e)}
+        
+        total_latency = retrieval_latency + gen_latency + eval_latency
+        total_cost = gen_cost + eval_cost
         
         return EvaluationResult(
             query=query,
@@ -153,6 +172,8 @@ class PipelineEvaluator:
             retrieval_metrics=retrieval_metrics.to_dict(),
             generated_answer=generated_answer,
             generation_metrics=generation_metrics,
+            cost_usd=total_cost,
+            latency_seconds=total_latency,
             timestamp=datetime.utcnow().isoformat() + "Z",
         )
     
@@ -205,6 +226,13 @@ class PipelineEvaluator:
         agg_retrieval = aggregate_metrics(retrieval_metrics_list) if retrieval_metrics_list else {}
         agg_generation = aggregate_generation_metrics(generation_metrics_list) if generation_metrics_list else {}
         
+        # Aggregate Cost & Latency
+        valid_results = [r for r in results if "error" not in r]
+        total_experiment_cost = sum(r.get("cost_usd", 0.0) for r in valid_results)
+        total_experiment_latency = sum(r.get("latency_seconds", 0.0) for r in valid_results)
+        mean_cost = total_experiment_cost / len(valid_results) if valid_results else 0.0
+        mean_latency = total_experiment_latency / len(valid_results) if valid_results else 0.0
+
         final_results = {
             "experiment_name": f"pipeline_eval_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
             "timestamp": datetime.utcnow().isoformat() + "Z",
@@ -216,6 +244,10 @@ class PipelineEvaluator:
             "aggregated_metrics": {
                 "retrieval": agg_retrieval,
                 "generation": agg_generation,
+                "total_cost_usd": total_experiment_cost,
+                "mean_cost_usd": mean_cost,
+                "total_latency_seconds": total_experiment_latency,
+                "mean_latency_seconds": mean_latency,
             },
             "individual_results": results,
         }
@@ -234,21 +266,29 @@ class PipelineEvaluator:
             logger.info(f"Results saved to: {filepath}")
             
             # Also save as CSV for easy viewing
-            self._save_csv_summary(results, agg_retrieval, agg_generation, output_path)
+            self._save_csv_summary(final_results, output_path)
         
         return final_results
     
     def _save_csv_summary(
         self,
-        results: List[Dict],
-        agg_retrieval: Dict,
-        agg_generation: Dict,
+        final_results: Dict[str, Any],
         output_path: Path
     ):
         """Save a CSV summary of results."""
         import csv
         
-        filename = f"pipeline_eval_{datetime.now().strftime('%Y%m%d_%H%M%S')}_summary.csv"
+        results = final_results["individual_results"]
+        agg_metrics = final_results["aggregated_metrics"]
+        agg_retrieval = agg_metrics.get("retrieval", {})
+        agg_generation = agg_metrics.get("generation", {})
+        
+        total_cost = agg_metrics.get("total_cost_usd", 0.0)
+        mean_cost = agg_metrics.get("mean_cost_usd", 0.0)
+        total_latency = agg_metrics.get("total_latency_seconds", 0.0)
+        mean_latency = agg_metrics.get("mean_latency_seconds", 0.0)
+        
+        filename = f"{final_results['experiment_name']}_summary.csv"
         filepath = output_path / filename
         
         with open(filepath, 'w', newline='', encoding='utf-8') as f:
@@ -261,6 +301,7 @@ class PipelineEvaluator:
                 "recall@1", "recall@5", "recall@10", "recall@20",
                 "mrr", "ndcg@10", "hit_rate@10",
                 "faithfulness", "response_relevancy", "factual_correctness",
+                "cost_usd", "latency_seconds",
                 "num_retrieved", "num_ground_truth"
             ])
             
@@ -288,6 +329,8 @@ class PipelineEvaluator:
                     gm.get("faithfulness", ""),
                     gm.get("response_relevancy", ""),
                     gm.get("factual_correctness", ""),
+                    f"{r.get('cost_usd', 0.0):.6f}",
+                    f"{r.get('latency_seconds', 0.0):.2f}",
                     len(r.get("retrieved_uris", [])),
                     len(r.get("ground_truth_uris", [])),
                 ])
@@ -296,7 +339,7 @@ class PipelineEvaluator:
             writer.writerow([])
             writer.writerow(["=== AGGREGATED METRICS ==="])
             writer.writerow([
-                "MEAN",
+                "MEAN / TOTAL",
                 agg_retrieval.get("mean_precision_at_1", ""),
                 agg_retrieval.get("mean_precision_at_5", ""),
                 agg_retrieval.get("mean_precision_at_10", ""),
@@ -311,6 +354,8 @@ class PipelineEvaluator:
                 agg_generation.get("mean_faithfulness", ""),
                 agg_generation.get("mean_response_relevancy", ""),
                 agg_generation.get("mean_factual_correctness", ""),
+                f"Total: {total_cost:.6f} / Mean: {mean_cost:.6f}",
+                f"Total: {total_latency:.2f} / Mean: {mean_latency:.2f}",
             ])
         
         logger.info(f"CSV summary saved to: {filepath}")
@@ -359,6 +404,12 @@ async def main():
     for k, v in results["aggregated_metrics"]["generation"].items():
         if v is not None:
             print(f"  {k}: {v:.4f}")
+            
+    print("\n💰 Cost & Latency Metrics:")
+    print(f"  Total Cost (USD):  ${results['aggregated_metrics']['total_cost_usd']:.6f}")
+    print(f"  Mean Cost (USD):   ${results['aggregated_metrics']['mean_cost_usd']:.6f}")
+    print(f"  Total Latency (s): {results['aggregated_metrics']['total_latency_seconds']:.2f}s")
+    print(f"  Mean Latency (s):  {results['aggregated_metrics']['mean_latency_seconds']:.2f}s")
     
     print(f"\n✅ Results saved to: {args.output_dir}/")
 

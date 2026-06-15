@@ -9,6 +9,7 @@ Uses Ragas metrics:
 
 import os
 import sys
+import time
 from pathlib import Path
 from typing import List, Dict, Any, Optional
 from dataclasses import dataclass
@@ -31,6 +32,7 @@ from ragas.embeddings import LangchainEmbeddingsWrapper
 
 # LangChain for Ragas integration
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_community.callbacks.manager import get_openai_callback
 
 from src.services.embedding.sentence_transformer import SentenceTransformerEmbedding
 
@@ -41,13 +43,17 @@ class GenerationMetricsResult:
     response_relevancy: Optional[float]
     factual_correctness: Optional[float]
     semantic_similarity: Optional[float]
+    cost_usd: float = 0.0
+    latency_seconds: float = 0.0
     
-    def to_dict(self) -> Dict[str, Optional[float]]:
+    def to_dict(self) -> Dict[str, Any]:
         return {
             "faithfulness": self.faithfulness,
             "response_relevancy": self.response_relevancy,
             "factual_correctness": self.factual_correctness,
             "semantic_similarity": self.semantic_similarity,
+            "cost_usd": self.cost_usd,
+            "latency_seconds": self.latency_seconds,
         }
 
 
@@ -121,34 +127,46 @@ class GenerationMetricsEvaluator:
             response_relevancy=None,
             factual_correctness=None,
             semantic_similarity=None,
+            cost_usd=0.0,
+            latency_seconds=0.0,
         )
         
-        # Compute faithfulness
-        try:
-            results.faithfulness = await self.faithfulness.single_turn_ascore(sample)
-        except Exception as e:
-            print(f"Faithfulness evaluation failed: {e}")
+        start_time = time.perf_counter()
         
-        # Compute response relevancy
-        if self.response_relevancy:
+        with get_openai_callback() as cb:
+            # Compute faithfulness
             try:
-                results.response_relevancy = await self.response_relevancy.single_turn_ascore(sample)
+                results.faithfulness = await self.faithfulness.single_turn_ascore(sample)
             except Exception as e:
-                print(f"Response relevancy evaluation failed: {e}")
+                print(f"Faithfulness evaluation failed: {e}")
+            
+            # Compute response relevancy
+            if self.response_relevancy:
+                try:
+                    results.response_relevancy = await self.response_relevancy.single_turn_ascore(sample)
+                except Exception as e:
+                    print(f"Response relevancy evaluation failed: {e}")
+            
+            # Compute factual correctness (requires reference)
+            if reference:
+                try:
+                    results.factual_correctness = await self.factual_correctness.single_turn_ascore(sample)
+                except Exception as e:
+                    print(f"Factual correctness evaluation failed: {e}")
+            
+            # Compute semantic similarity (requires reference)
+            if reference and self.semantic_similarity:
+                try:
+                    results.semantic_similarity = await self.semantic_similarity.single_turn_ascore(sample)
+                except Exception as e:
+                    print(f"Semantic similarity evaluation failed: {e}")
         
-        # Compute factual correctness (requires reference)
-        if reference:
-            try:
-                results.factual_correctness = await self.factual_correctness.single_turn_ascore(sample)
-            except Exception as e:
-                print(f"Factual correctness evaluation failed: {e}")
+        results.latency_seconds = time.perf_counter() - start_time
         
-        # Compute semantic similarity (requires reference)
-        if reference and self.semantic_similarity:
-            try:
-                results.semantic_similarity = await self.semantic_similarity.single_turn_ascore(sample)
-            except Exception as e:
-                print(f"Semantic similarity evaluation failed: {e}")
+        # Calculate cost using standard $0.14/$0.28 per million input/output tokens
+        input_cost = (cb.prompt_tokens / 1_000_000) * 0.14
+        output_cost = (cb.completion_tokens / 1_000_000) * 0.28
+        results.cost_usd = input_cost + output_cost
         
         return results
     
