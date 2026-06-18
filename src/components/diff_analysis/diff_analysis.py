@@ -25,7 +25,7 @@ class DiffAnalysis:
                 if found:
                     if changed:
                         modified_nodes.append(node)
-                else:
+                elif node.kind != "MODULE":
                     added_nodes.append(node)
             
             # Searching for deleted nodes
@@ -41,8 +41,27 @@ class DiffAnalysis:
         return added_nodes, modified_nodes, deleted_nodes
     
     def _is_equal(self, node1: Node, node2: Node) -> bool:
-        return (node1.uri == node2.uri and 
-                node1.code_hash == node2.code_hash and
-                node1.name == node2.name and
-                node1.kind == node2.kind and
-                node1.metadata == node2.metadata)
+        """Compare two nodes for equality.
+
+        Equality is based on core identity fields and a filtered view of the metadata.
+        Certain metadata entries (e.g., line numbers, validation results) are considered
+        non‑essential for diff purposes and are therefore ignored during comparison.
+        """
+        # Core identity checks – if any differ, nodes are not equal.
+        if not (
+            node1.uri == node2.uri
+            and node1.code_hash == node2.code_hash
+            and node1.name == node2.name
+            and node1.kind == node2.kind
+        ):
+            return False
+
+        # Define metadata keys that should be ignored for equality checks.
+        # This set can be extended as new dynamic fields are introduced.
+        ignored_keys = {"start_line", "end_line", "semantic_validation", "last_modified", "checksum"}
+
+        # Filter out ignored keys from both nodes' metadata.
+        meta1 = {k: v for k, v in node1.metadata.items() if k not in ignored_keys}
+        meta2 = {k: v for k, v in node2.metadata.items() if k not in ignored_keys}
+
+        return meta1 == meta2
