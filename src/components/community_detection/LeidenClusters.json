@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Cluster_26",
+    "summary": "This community defines the UserData DTO for transferring user information between application layers. It includes a constructor to map User entities to the DTO format."
+  },
+  {
+    "name": "Cluster_20",
+    "summary": "This community represents the Lesson entity, which tracks lesson data including attendance verification via OTP. It provides getter and setter methods for the OTP field."
+  },
+  {
+    "name": "Cluster_27",
+    "summary": "This community represents the core Spring Boot application entry point, handling the launch and initialization of the Learning Management System (LMS). It includes the main application class and its startup method, serving as the foundational component for the entire application."
+  },
+  {
+    "name": "Cluster_30",
+    "summary": "This community focuses on JWT-based authentication security, implementing a filter to validate and authenticate incoming requests. It ensures secure access by processing JWT tokens, forming a critical part of the application's security layer."
+  },
+  {
+    "name": "Cluster_16",
+    "summary": "This community handles lesson-related operations within the LMS, providing endpoints for adding lessons, attending lessons via OTP, and retrieving lessons for courses. It manages the core functionality for course content delivery and student participation."
+  },
+  {
+    "name": "Cluster_22",
+    "summary": "This community manages user authentication endpoints, including user registration and login with JWT token generation. It serves as the gateway for user access control and session management within the system."
+  },
+  {
+    "name": "Cluster_11",
+    "summary": "This community centers on assignment management, enabling instructors to create, grade, and retrieve submissions, while allowing students to submit assignments. It facilitates the workflow for academic tasks and evaluation in the LMS."
+  },
+  {
+    "name": "Cluster_28",
+    "summary": "This community defines the Notification entity for managing user notification messages with read status tracking. It includes a method to check if a notification has been read."
+  },
+  {
+    "name": "Cluster_23",
+    "summary": "This community handles the FileEntity for storing file metadata associated with courses. It provides methods to set and retrieve file names."
+  },
+  {
+    "name": "Cluster_32",
+    "summary": "This community defines the SubmissionResponse DTO for representing assignment submission details, including associated file entities. It includes a constructor to map submission entities to the DTO."
+  },
+  {
+    "name": "Cluster_24",
+    "summary": "This community represents course entity management, defining the Course class and its relationships to assignments, quizzes, files, students, and lessons. It includes constructor and accessor methods for handling course data and enrollment."
+  },
+  {
+    "name": "Cluster_21",
+    "summary": "This community focuses on file operation services, implementing file saving and retrieval functionality. It handles persisting file metadata to the database and accessing files by ID with proper exception handling."
+  },
+  {
+    "name": "Cluster_1",
+    "summary": "This community encompasses comprehensive course management services including assignment, lesson, and email operations. It provides functions for creating assignments, grading submissions, tracking attendance, and sending notifications."
+  },
+  {
+    "name": "Cluster_2",
+    "summary": "This community handles course service operations including creation, enrollment, and management. It provides methods for saving, updating, and retrieving courses while managing file uploads and student associations."
+  },
+  {
+    "name": "Cluster_19",
+    "summary": "This community focuses on user authentication services, handling sign-in and sign-up operations. It validates credentials and generates JWT tokens for session management and role assignment."
+  },
+  {
+    "name": "Cluster_6",
+    "summary": "This community manages administrator operations including user role management and CRUD functionality. It provides methods for adding, updating, and deleting admin users while maintaining role assignments."
+  },
+  {
+    "name": "Cluster_7",
+    "summary": "This community handles instructor management operations with full CRUD functionality. It provides methods for adding, updating, retrieving, and deleting instructors with email validation."
+  },
+  {
+    "name": "Cluster_5",
+    "summary": "This community handles admin-specific user management operations, including adding, updating, deleting, and retrieving admin users, with strict authority restrictions. It ensures administrative control over user roles and system access."
+  },
+  {
+    "name": "Cluster_8",
+    "summary": "This community manages instructor-related user operations, providing endpoints for adding, updating, deleting, and retrieving instructors, restricted to admin authority. It supports the administrative management of teaching staff within the system."
+  },
+  {
+    "name": "Cluster_4",
+    "summary": "This community focuses on course management, handling operations like enrollment, creation, updates, and file uploads, with role-based access control. It serves as the central hub for course-related activities and student-instructor interactions."
+  },
+  {
+    "name": "Cluster_15",
+    "summary": "This community defines the security configuration for the application, including authentication providers, filter chains, and password encoding. It establishes the foundational security framework for protecting routes and managing user access."
+  },
+  {
+    "name": "Cluster_12",
+    "summary": "This community manages notification-related endpoints, allowing users to retrieve, mark as read, and send notifications. It ensures effective communication and updates within the LMS for all user roles."
+  },
+  {
+    "name": "Cluster_0",
+    "summary": "This community defines the core user management system, including user roles (Student, Instructor, Admin) and authentication via Spring Security. It also covers data repositories for persisting user and quiz-related entities."
+  },
+  {
+    "name": "Cluster_31",
+    "summary": "This community focuses on the QuestionData DTO, which represents quiz question data for API responses. It includes a constructor for mapping from a Question entity to the DTO."
+  },
+  {
+    "name": "Cluster_25",
+    "summary": "This community handles the HTTP endpoints for managing quiz questions, centered around the QuestionController. It provides an endpoint to add new questions to a course quiz."
+  },
+  {
+    "name": "Cluster_10",
+    "summary": "This community manages student-related HTTP operations through the StudentController. It defines endpoints for retrieving, adding, updating, and deleting student users."
+  },
+  {
+    "name": "Cluster_17",
+    "summary": "This community controls quiz-related HTTP endpoints for adding quizzes, submitting answers, and viewing submissions. It uses the QuizController to handle these operations with role-based access."
+  },
+  {
+    "name": "Cluster_13",
+    "summary": "This community manages notification services including retrieval, sending, and status tracking. It provides functions for getting user notifications, marking them as read, and sending new notifications."
+  },
+  {
+    "name": "Cluster_29",
+    "summary": "This community focuses on question bank management for courses. It provides functionality for adding questions to a course's question bank through a dedicated service implementation."
+  },
+  {
+    "name": "Cluster_14",
+    "summary": "This community handles user service operations including authentication and user retrieval. It implements Spring Security user details service and provides methods for loading user information by email or ID."
+  },
+  {
+    "name": "Cluster_9",
+    "summary": "This community focuses on student management services, including CRUD operations like retrieving, adding, updating, and deleting students. It encompasses the StudentServiceImpl class and its functions for handling student data within the system."
+  },
+  {
+    "name": "Cluster_3",
+    "summary": "This community centers on JWT token management, providing services for token generation, extraction, validation, and expiration checks. It includes the JwtServiceImpl class with functions for handling claims, signing keys, and user authentication details."
+  },
+  {
+    "name": "Cluster_18",
+    "summary": "This community deals with quiz management services, covering creation, submission, and retrieval of quizzes and their submissions. It features the QuizServiceImpl class with functions for adding quizzes, submitting attempts, and calculating scores."
+  }
+]

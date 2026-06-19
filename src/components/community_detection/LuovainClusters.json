@@ -1,0 +1,286 @@
+[
+  {
+    "name": "Cluster_0",
+    "summary": "This community defines the AssignmentService interface, which outlines the contract for managing assignments. It covers operations such as creation, submission, retrieval, and grading of assignments within the system."
+  },
+  {
+    "name": "Cluster_1",
+    "summary": "This community represents the Assignment entity, which models an assignment within a course. It includes relationships to courses and submissions, serving as the core data structure for assignment management."
+  },
+  {
+    "name": "Cluster_2",
+    "summary": "This community encompasses the user management domain, including base user entities, role definitions, and specific user types like Instructor, Student, and Admin. It integrates with Spring Security for authentication and role-based access control."
+  },
+  {
+    "name": "Cluster_45",
+    "summary": "This community implements core business logic services for course and assignment management, including enrollment, grading, and file uploads. It also integrates email notifications and handles various service operations for system functionality."
+  },
+  {
+    "name": "Cluster_4",
+    "summary": "This community defines the JwtService interface, which specifies operations for JWT token management. It includes methods for token extraction, generation, and validation for secure authentication."
+  },
+  {
+    "name": "Cluster_5",
+    "summary": "This community defines the UserService interface, which outlines the contract for user management operations. It includes retrieving user details by ID or email for various system functions."
+  },
+  {
+    "name": "Cluster_65",
+    "summary": "This community implements lesson management services, including adding lessons, attendance tracking, and OTP generation for verification. It handles lesson retrieval and attendance recording for courses."
+  },
+  {
+    "name": "Cluster_7",
+    "summary": "This community represents the JWT authentication response DTO, which structures the data returned after successful authentication. It encapsulates token and user information for client-side processing."
+  },
+  {
+    "name": "Cluster_8",
+    "summary": "This community handles lesson-related HTTP endpoints, including adding lessons, retrieving lessons for a course, and recording attendance via OTP. It manages the web interface for lesson operations."
+  },
+  {
+    "name": "Cluster_9",
+    "summary": "This community represents the QuizData DTO, which structures quiz information for API responses. It serves as a data transfer object for quiz-related operations."
+  },
+  {
+    "name": "Cluster_10",
+    "summary": "This community manages admin-related HTTP endpoints for user and role management. It includes operations for retrieving, updating, adding, and deleting admin users with role-based access control."
+  },
+  {
+    "name": "Cluster_11",
+    "summary": "This community defines the QuizRepo interface, which provides repository access for Quiz entities. It implements Spring Data JPA for database operations on quizzes."
+  },
+  {
+    "name": "Cluster_12",
+    "summary": "This community defines the CourseService interface, which outlines the contract for course management operations. It includes creation, retrieval, update, deletion, enrollment, and file uploads for courses."
+  },
+  {
+    "name": "Cluster_13",
+    "summary": "This community implements JWT service operations, including token generation, extraction, and validation. It handles claims, signing keys, and token expiration for secure authentication."
+  },
+  {
+    "name": "Cluster_14",
+    "summary": "This community handles student-related HTTP endpoints for CRUD operations. It includes endpoints for adding, retrieving, updating, and deleting student users."
+  },
+  {
+    "name": "Cluster_15",
+    "summary": "This community defines the AdminService interface, which specifies operations for admin management. It includes adding, getting, updating, deleting admins and setting user roles."
+  },
+  {
+    "name": "Cluster_16",
+    "summary": "This community implements quiz service operations, including creation, submission, and retrieval of quizzes. It handles quiz attempts, scoring, and managing quiz submissions."
+  },
+  {
+    "name": "Cluster_17",
+    "summary": "This community implements student service operations for CRUD functionality. It handles retrieving, adding, updating, and deleting student entities with validation."
+  },
+  {
+    "name": "Cluster_18",
+    "summary": "This community defines the StudentService interface, which outlines the contract for student management operations. It includes retrieval, creation, listing, update, and deletion of students."
+  },
+  {
+    "name": "Cluster_19",
+    "summary": "This community implements authentication services for user sign-in and sign-up operations. It handles credential validation, role assignment, and JWT token generation for session management."
+  },
+  {
+    "name": "Cluster_20",
+    "summary": "This community implements user service operations, including authentication and user retrieval. It provides UserDetailsService implementation for Spring Security and handles user loading by email."
+  },
+  {
+    "name": "Cluster_21",
+    "summary": "This community defines the QuestionService interface, which specifies operations for adding questions to courses. It serves as the contract for question management in the system."
+  },
+  {
+    "name": "Cluster_22",
+    "summary": "This community implements notification management services, including retrieval and sending of notifications. It handles unread notifications, marking as read, and sending new notifications to users."
+  },
+  {
+    "name": "Cluster_23",
+    "summary": "This community represents the SignUpRequest DTO, which structures user signup data for API requests. It encapsulates registration information for new user accounts."
+  },
+  {
+    "name": "Cluster_26",
+    "summary": "This community implements question service operations for adding questions to course question banks. It handles the addition of questions to specific courses."
+  },
+  {
+    "name": "Cluster_27",
+    "summary": "This community handles course-related HTTP endpoints for enrollment, deletion, updates, and file uploads. It manages the web interface for course operations with role-based access control."
+  },
+  {
+    "name": "Cluster_28",
+    "summary": "This community represents the UserData DTO, which structures user information for transfer between application layers. It maps user entity data for data transfer purposes."
+  },
+  {
+    "name": "Cluster_29",
+    "summary": "This community implements JWT authentication filtering for Spring Security. It validates and authenticates JWT tokens on incoming HTTP requests."
+  },
+  {
+    "name": "Cluster_30",
+    "summary": "This community represents the Lesson entity, which models lesson data with attendance tracking and OTP verification. It includes methods for OTP management for attendance recording."
+  },
+  {
+    "name": "Cluster_33",
+    "summary": "This community defines the QuizService interface, which specifies operations for quiz management. It includes adding quizzes, submitting answers, and retrieving submissions."
+  },
+  {
+    "name": "Cluster_34",
+    "summary": "This community represents the FileEntity class and its associated getter/setter methods, which handle file metadata for course-related files. It encapsulates the core file management entity within the educational system."
+  },
+  {
+    "name": "Cluster_35",
+    "summary": "This community centers on the AuthenticationService interface, defining the core authentication operations like sign-in and sign-up. It serves as the foundational contract for user authentication services."
+  },
+  {
+    "name": "Cluster_36",
+    "summary": "This community focuses on the AssignmentRepo interface, which provides Spring Data JPA repository access for Assignment entities. It facilitates CRUD operations for managing course assignments."
+  },
+  {
+    "name": "Cluster_37",
+    "summary": "This community defines the NotificationRepo interface, enabling database queries for notifications by user and read status. It supports the persistence and retrieval of user notification data."
+  },
+  {
+    "name": "Cluster_38",
+    "summary": "This community represents the AdminServiceImpl class, handling admin operations like role management and user administration. It provides service-level logic for managing admin users and their permissions."
+  },
+  {
+    "name": "Cluster_39",
+    "summary": "This community centers on the CourseRepo interface, offering CRUD operations and custom queries for Course entities. It manages the persistence and retrieval of course data, including instructor associations."
+  },
+  {
+    "name": "Cluster_40",
+    "summary": "This community defines the Question entity class, representing quiz questions linked to courses and quizzes. It serves as the data model for storing and managing quiz question content."
+  },
+  {
+    "name": "Cluster_42",
+    "summary": "This community represents the InstructorServiceImpl class, handling instructor-related CRUD operations. It provides service logic for managing instructor data, including validation and persistence."
+  },
+  {
+    "name": "Cluster_43",
+    "summary": "This community defines the QuizSubmission entity class, representing a student's quiz submission with grade information. It models the data for tracking student performance in quizzes."
+  },
+  {
+    "name": "Cluster_44",
+    "summary": "This community focuses on the QuizSubmissionRepo interface, providing Spring Data JPA repository access for quiz submissions. It enables CRUD operations for managing student quiz submissions."
+  },
+  {
+    "name": "Cluster_46",
+    "summary": "This community defines the FileService interface, specifying operations for saving and retrieving files. It serves as the contract for file management services within the system."
+  },
+  {
+    "name": "Cluster_47",
+    "summary": "This community represents the QuizController class, handling HTTP endpoints for quiz management and submissions. It provides RESTful API endpoints for adding, submitting, and viewing quiz data."
+  },
+  {
+    "name": "Cluster_48",
+    "summary": "This community defines the Notification entity class, representing user notifications with read status tracking. It models the data structure for managing and tracking user notifications."
+  },
+  {
+    "name": "Cluster_49",
+    "summary": "This community centers on the AuthenticationController class, handling user authentication endpoints. It provides RESTful API endpoints for user sign-in and registration."
+  },
+  {
+    "name": "Cluster_50",
+    "summary": "This community defines the InstructorService interface, specifying operations for managing instructor data. It serves as the contract for instructor-related services in the system."
+  },
+  {
+    "name": "Cluster_51",
+    "summary": "This community represents the Quiz entity class, modeling quizzes with relationships to courses, questions, and submissions. It serves as the core data model for quiz management."
+  },
+  {
+    "name": "Cluster_52",
+    "summary": "This community defines the QuestionData DTO class, representing question data for API responses. It facilitates data transfer between the service layer and client applications."
+  },
+  {
+    "name": "Cluster_53",
+    "summary": "This community represents the SecurityConfig class, defining security configuration beans for authentication and authorization. It configures JWT-based security with password encoding and filter chains."
+  },
+  {
+    "name": "Cluster_54",
+    "summary": "This community defines the Course entity class, representing courses with relationships to assignments, quizzes, files, and students. It serves as the central data model for course management."
+  },
+  {
+    "name": "Cluster_55",
+    "summary": "This community represents the InstructorController class, handling HTTP requests for instructor management. It provides RESTful API endpoints for instructor CRUD operations with admin authority restrictions."
+  },
+  {
+    "name": "Cluster_56",
+    "summary": "This community defines the AssignmentSubmission entity class, representing student submissions with grades and attached files. It models the data for tracking assignment submissions and evaluations."
+  },
+  {
+    "name": "Cluster_57",
+    "summary": "This community focuses on the QuestionRepo interface, providing Spring Data JPA repository access for question entities. It enables CRUD operations for managing quiz questions."
+  },
+  {
+    "name": "Cluster_58",
+    "summary": "This community defines the SignInRequest class, representing authentication data for sign-in requests. It models the data structure for user authentication credentials."
+  },
+  {
+    "name": "Cluster_59",
+    "summary": "This community represents the AssignmentController class, handling HTTP endpoints for assignment management. It provides RESTful API endpoints for submitting, grading, and retrieving assignment data."
+  },
+  {
+    "name": "Cluster_60",
+    "summary": "This community defines the NotificationController class, handling HTTP endpoints for notification management. It provides RESTful API endpoints for retrieving, marking as read, and sending notifications."
+  },
+  {
+    "name": "Cluster_61",
+    "summary": "This community focuses on the StudentRepo interface, providing Spring Data JPA repository access for student entities. It enables CRUD operations and custom queries for managing student data."
+  },
+  {
+    "name": "Cluster_62",
+    "summary": "This community defines the NotificationService interface, specifying operations for managing notifications. It serves as the contract for notification-related services in the system."
+  },
+  {
+    "name": "Cluster_64",
+    "summary": "This community represents the QuestionController class, handling HTTP endpoints for question management. It provides RESTful API endpoints for adding questions to course quizzes."
+  },
+  {
+    "name": "Cluster_66",
+    "summary": "This community defines the AttendanceData DTO class, representing attendance data with student ID and OTP. It models the data structure for attendance tracking."
+  },
+  {
+    "name": "Cluster_67",
+    "summary": "This community focuses on the AdminRepo interface, providing Spring Data JPA repository access for admin entities. It enables CRUD operations and email lookup for managing admin users."
+  },
+  {
+    "name": "Cluster_68",
+    "summary": "This community defines the AssignmentSubmissionRepo interface, which provides CRUD operations for AssignmentSubmission entities using Spring Data JPA. It includes the corresponding Java file that contains the interface definition."
+  },
+  {
+    "name": "Cluster_69",
+    "summary": "This community defines the UserRepo interface, which provides CRUD operations and a custom query for email lookup for User entities. It includes the corresponding Java file that contains the interface definition."
+  },
+  {
+    "name": "Cluster_70",
+    "summary": "This community implements a FileService that handles file operations, including saving multipart files to the filesystem and retrieving file metadata by ID. It contains the FileServiceImpl class and its methods for file persistence and retrieval."
+  },
+  {
+    "name": "Cluster_32",
+    "summary": "This community defines the LessonService interface, which specifies operations for adding lessons, retrieving lessons for a course, and attending lessons. It includes the corresponding Java file containing the interface definition."
+  },
+  {
+    "name": "Cluster_3",
+    "summary": "This community defines the LessonRepo interface, which provides CRUD operations and custom queries for retrieving lessons by course. It includes the corresponding Java file that contains the interface definition."
+  },
+  {
+    "name": "Cluster_6",
+    "summary": "This community defines the SubmissionResponse DTO, which encapsulates submission details and file entities for API responses. It includes a constructor to create the DTO from an assignment submission entity and the corresponding Java file."
+  },
+  {
+    "name": "Cluster_41",
+    "summary": "This community defines the main Spring Boot application class, LmsApplication, which serves as the entry point for the application. It includes the main method that launches the Spring Boot application."
+  },
+  {
+    "name": "Cluster_24",
+    "summary": "This community defines the CourseData DTO class, which represents course data for API responses. It includes the corresponding Java file containing the DTO definition."
+  },
+  {
+    "name": "Cluster_25",
+    "summary": "This community defines the FileRepo interface, which provides CRUD operations for FileEntity entities using Spring Data JPA. It includes the corresponding Java file that contains the interface definition."
+  },
+  {
+    "name": "Cluster_63",
+    "summary": "This community defines the QuizSubmissionData DTO, which represents the result of a quiz submission, including grade and total score. It includes the corresponding Java file containing the DTO definition."
+  },
+  {
+    "name": "Cluster_31",
+    "summary": "This community defines the InstructorRepo interface, which provides CRUD operations and custom queries for email and deletion for Instructor entities. It includes the corresponding Java file that contains the interface definition."
+  }
+]
