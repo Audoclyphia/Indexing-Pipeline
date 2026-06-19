@@ -26,6 +26,8 @@ mcp[cli]
 ragas
 networkx
 python-louvain
+leidenalg
+python-igraph
 tiktoken
 pytest
 # deepeval>=2.x hard-imports llama_index.core.query_engine at the top level.

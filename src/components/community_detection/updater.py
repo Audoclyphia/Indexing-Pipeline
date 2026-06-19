@@ -15,6 +15,7 @@ from src.core.config import Settings
 from src.schemas.node import Node, NodeKind, SemanticSummary
 from src.schemas.relation import Relation
 from src.components.community_detection.louvain import LouvainCommunityDetection
+from src.components.community_detection.leiden import LeidenCommunityDetection
 
 logger = logging.getLogger(__name__)
 
@@ -154,7 +155,7 @@ class CommunityDetectionStrategy:
 
         nodes, relations = self.kg.get_graph(self.repo_id)
 
-        detector = LouvainCommunityDetection(self.config, nodes, relations)
+        detector = LeidenCommunityDetection(self.config, nodes, relations)
         detector.detect()
         cluster_nodes, cluster_relations = detector.build_community_nodes(top_k=20)
 
@@ -291,9 +292,9 @@ class CommunityDetectionStrategy:
     ) -> List[Node]:
         """
         Re-generate LLM summaries only for clusters whose membership
-        changed. Uses LouvainCommunityDetection's batched LLM path.
+        changed. Uses LeidenCommunityDetection's batched LLM path.
         """
-        detector = LouvainCommunityDetection(self.config)
+        detector = LeidenCommunityDetection(self.config)
         updated_nodes: List[Node] = []
 
         context_map: Dict[int, str] = {}
