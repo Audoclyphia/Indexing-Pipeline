@@ -195,19 +195,47 @@ class RabbitMQService:
 
     # ==================== Publishing ====================
 
+    def _publish_with_retry(self, exchange: str, routing_key: str, body: bytes, properties: pika.BasicProperties, max_retries: int = 5, delay: float = 2.0) -> bool:
+        """Helper method to publish messages with retry logic."""
+        last_error: Optional[BaseException] = None
+        for attempt in range(1, max_retries + 1):
+            try:
+                self._ensure_connected()
+                publish_chan = getattr(self, "publish_channel", None) or getattr(self, "channel", None)
+                if publish_chan is None:
+                    raise RuntimeError("No publish channel available for RabbitMQ")
+
+                publish_chan.basic_publish(
+                    exchange=exchange,
+                    routing_key=routing_key,
+                    body=body,
+                    properties=properties,
+                )
+                return True
+            except Exception as e:
+                last_error = e
+                logger.warning(f"⚠️ Publish failed to {routing_key} (attempt {attempt}/{max_retries}): {e}")
+                
+                # Close the connection so _ensure_connected will recreate it
+                try:
+                    self.disconnect()
+                except Exception:
+                    pass
+                
+                if attempt < max_retries:
+                    time.sleep(delay)
+        logger.error(f"❌ Exhausted retries for publishing to {routing_key}. Last error: {last_error}")
+        if last_error is not None:
+            raise last_error
+        else:
+            raise RuntimeError("Failed to publish message after retries")
+
     def publish_result(self, result: pb.TaskResult, correlation_id: str = None) -> bool:
         """
         Publish a TaskResult to the results queue.
         """
         try:
-            self._ensure_connected()
-
-            # Publish on dedicated publish channel (fall back to legacy `channel`)
-            publish_chan = getattr(self, "publish_channel", None) or getattr(self, "channel", None)
-            if publish_chan is None:
-                raise RuntimeError("No publish channel available for RabbitMQ")
-
-            publish_chan.basic_publish(
+            success = self._publish_with_retry(
                 exchange='',
                 routing_key=self.settings.output_queue,
                 body=result.SerializeToString(),
@@ -218,9 +246,9 @@ class RabbitMQService:
                     timestamp=int(time.time()),
                 ),
             )
-
-            logger.info(f"📤 Published result for task {result.task_id} (status: {pb.TaskResult.TaskStatus.Name(result.status)})")
-            return True
+            if success:
+                logger.info(f"📤 Published result for task {result.task_id} (status: {pb.TaskResult.TaskStatus.Name(result.status)})")
+            return success
 
         except Exception as e:
             logger.error(f"❌ Failed to publish result: {e}")
@@ -270,10 +298,7 @@ class RabbitMQService:
         Forward the enriched TaskWrapper to the generation queue.
         """
         try:
-            self._ensure_connected()
-
-            # Use publish channel to avoid blocking consumers
-            self.publish_channel.basic_publish(
+            success = self._publish_with_retry(
                 exchange='',
                 routing_key=self.settings.output_queue,  # Publish to Multi-Agents service
                 body=wrapper.SerializeToString(),
@@ -286,10 +311,10 @@ class RabbitMQService:
                     },
                 ),
             )
-
-            task_id = self._extract_task_id(wrapper)
-            logger.info(f"📤 Forwarded task {task_id} to generation queue")
-            return True
+            if success:
+                task_id = self._extract_task_id(wrapper)
+                logger.info(f"📤 Forwarded task {task_id} to generation queue")
+            return success
 
         except Exception as e:
             logger.error(f"❌ Failed to forward task to generation: {e}")
@@ -300,15 +325,13 @@ class RabbitMQService:
         Publish a repository state update to the backend queue (audoc_backend).
         """
         try:
-            self._ensure_connected()
-
             update = pb.RepositoryStateUpdate()
             update.repo_id = repo_id
             update.state = state
 
             backend_queue = getattr(self.settings, "backend_queue", "audoc_backend")
 
-            self.publish_channel.basic_publish(
+            success = self._publish_with_retry(
                 exchange='',
                 routing_key=backend_queue,
                 body=update.SerializeToString(),
@@ -320,9 +343,9 @@ class RabbitMQService:
                     },
                 ),
             )
-
-            logger.info(f"📤 Published repository state update for repo {repo_id}: {pb.RepositoryStateUpdate.State.Name(state)}")
-            return True
+            if success:
+                logger.info(f"📤 Published repository state update for repo {repo_id}: {pb.RepositoryStateUpdate.State.Name(state)}")
+            return success
 
         except Exception as e:
             logger.error(f"❌ Failed to publish repository state update: {e}")
@@ -435,8 +458,38 @@ class RabbitMQService:
             logger.info(f"⚡ Received task: {task.task_id} (type: {task.metadata.task_type.value})")
             logger.info(f"   Repository: {repo_name}")
 
-            # Execute the handler (indexing/enrichment logic)
-            result = handler(task)
+            # Execute the handler (indexing/enrichment logic) in a separate thread
+            # This allows the main thread to process heartbeats and prevent connection drops
+            result = None
+            handler_error = None
+
+            def _run_handler():
+                nonlocal result, handler_error
+                try:
+                    result = handler(task)
+                except Exception as e:
+                    handler_error = e
+
+            worker_thread = threading.Thread(target=_run_handler)
+            worker_thread.start()
+
+            # Keep connection alive while the handler runs
+            while worker_thread.is_alive():
+                try:
+                    if self.connection and getattr(self.connection, "is_open", False):
+                        # Process data events (sends heartbeats) without blocking
+                        self.connection.process_data_events(time_limit=0)
+                except Exception as e:
+                    # If connection is lost, just wait for the worker thread to finish
+                    # The publish methods have retry logic and will reconnect.
+                    pass
+                
+                # Wait for the thread up to 0.5 seconds
+                worker_thread.join(timeout=0.5)
+
+            if handler_error:
+                raise handler_error
+
             indexing_result: IndexingResult = result.get('result') if result else None
 
             if task_type_value in ("reparse", "delete"):

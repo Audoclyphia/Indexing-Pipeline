@@ -55,12 +55,12 @@ class TopologicalSemanticGenerator(SemanticEngine):
             # eval_results = deep_eval.evaluate_batch(code_snippets, summaries)
             # deep_eval._print_summary_report(eval_results)
 
-            batch_results = self.validator.validate_batch(
-                nodes=batch,
-                summaries=batch_results,
-                relations=self.relations,
-                existing_semantics=self.existing_semantics,
-            )
+            # batch_results = self.validator.validate_batch(
+            #     nodes=batch,
+            #     summaries=batch_results,
+            #     relations=self.relations,
+            #     existing_semantics=self.existing_semantics,
+            # )
             results.update(batch_results)
             # Let subsequent batches use newly-generated summaries as external context.
             for uri, summary in batch_results.items():

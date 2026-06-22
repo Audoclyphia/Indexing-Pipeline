@@ -1,6 +1,6 @@
 from src.core.config import Settings
 from typing import List, Dict
-from src.schemas.node import Node
+from src.schemas.node import Node, NodeKind
 
 class DiffAnalysis:
     def __init__(self, config: Settings = None):
@@ -25,7 +25,7 @@ class DiffAnalysis:
                 if found:
                     if changed:
                         modified_nodes.append(node)
-                elif node.kind != "MODULE":
+                elif node.kind != NodeKind.MODULE:
                     added_nodes.append(node)
             
             # Searching for deleted nodes

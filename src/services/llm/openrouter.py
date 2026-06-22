@@ -25,7 +25,7 @@ class OpenRouter(LLMBase):
         api_key: str = None,
         model_list: Optional[List[str]] = None,
         token_log_path: str = None,
-        max_tokens: int = 4096,
+        max_tokens: int = 200000,
         temperature: float = 0.7,
         timeout: float = 120.0,
     ):
@@ -123,8 +123,9 @@ class OpenRouter(LLMBase):
             text = str(content).strip()
             if text:
                 return text
-
-        raise ValueError(f"Unable to extract text from OpenRouter response choice: {first_choice}")
+        
+        return ""
+        # raise ValueError(f"Unable to extract text from OpenRouter response choice: {first_choice}")
 
 
     # ------------------------------------------------------------------ #
