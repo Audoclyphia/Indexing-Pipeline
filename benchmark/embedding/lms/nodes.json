@@ -1,0 +1,1387 @@
+[
+  {
+    "uri": "repo://Marcelino-10/test/lms/LmsApplication.java#FILE:LmsApplication.java",
+    "name": "LmsApplication.java",
+    "purpose": "Java source file for the Spring Boot application."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/LmsApplication.java#CLASS:LmsApplication",
+    "name": "LmsApplication",
+    "purpose": "Main Spring Boot application class."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/LmsApplication.java#FUNCTION:LmsApplication.main",
+    "name": "main",
+    "purpose": "Entry point method that launches the Spring Boot application."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/config/JwtAuthenticationFilter.java#FILE:JwtAuthenticationFilter.java",
+    "name": "JwtAuthenticationFilter.java",
+    "purpose": "Java source file for JWT authentication filter configuration."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/config/JwtAuthenticationFilter.java#CLASS:JwtAuthenticationFilter",
+    "name": "JwtAuthenticationFilter",
+    "purpose": "Spring component for JWT-based authentication filtering."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/config/JwtAuthenticationFilter.java#FUNCTION:JwtAuthenticationFilter.doFilterInternal",
+    "name": "doFilterInternal",
+    "purpose": "Filter to validate and authenticate JWT tokens on incoming requests."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/LessonController.java#FILE:LessonController.java",
+    "name": "LessonController.java",
+    "purpose": "Java source file for the LessonController."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/LessonController.java#CLASS:LessonController",
+    "name": "LessonController",
+    "purpose": "Controller handling lesson-related HTTP requests."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/LessonController.java#ENDPOINT:LessonController.addLessonToCourse",
+    "name": "addLessonToCourse [POST]",
+    "purpose": "Endpoint to add a lesson to a specific course."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/LessonController.java#ENDPOINT:LessonController.getLessonsForCourse",
+    "name": "getLessonsForCourse [GET]",
+    "purpose": "Endpoint to retrieve all lessons for a specific course."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/LessonController.java#ENDPOINT:LessonController.attendLesson",
+    "name": "attendLesson [POST]",
+    "purpose": "Endpoint for a student to attend a lesson using an OTP."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AuthenticationController.java#FILE:AuthenticationController.java",
+    "name": "AuthenticationController.java",
+    "purpose": "Java source file for the AuthenticationController."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AuthenticationController.java#CLASS:AuthenticationController",
+    "name": "AuthenticationController",
+    "purpose": "Controller handling user authentication endpoints."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AuthenticationController.java#ENDPOINT:AuthenticationController.signup",
+    "name": "signup [POST]",
+    "purpose": "Endpoint to register a new user account."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AuthenticationController.java#ENDPOINT:AuthenticationController.signIn",
+    "name": "signIn [POST]",
+    "purpose": "Endpoint to authenticate an existing user and return a JWT."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AssignmentController.java#FILE:AssignmentController.java",
+    "name": "AssignmentController.java",
+    "purpose": "Controller handling assignment-related HTTP requests."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AssignmentController.java#CLASS:AssignmentController",
+    "name": "AssignmentController",
+    "purpose": "Controller handling assignment-related HTTP requests."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.addAssignment",
+    "name": "addAssignment [POST]",
+    "purpose": "Endpoint for an instructor to add an assignment to a course."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.submitAssignment",
+    "name": "submitAssignment [POST]",
+    "purpose": "Endpoint for a student to submit an assignment file."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.getSubmissions",
+    "name": "getSubmissions [GET]",
+    "purpose": "Endpoint for an instructor to retrieve submissions for an assignment."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.gradeSubmission",
+    "name": "gradeSubmission [PATCH]",
+    "purpose": "Endpoint for an instructor to grade a submission."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AdminController.java#FILE:AdminController.java",
+    "name": "AdminController.java",
+    "purpose": "File containing AdminController class for admin-related HTTP endpoints."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AdminController.java#CLASS:AdminController",
+    "name": "AdminController",
+    "purpose": "Controller handling admin-related HTTP requests for user and role management."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.setUserRole",
+    "name": "setUserRole [POST]",
+    "purpose": "Sets user role by ID via POST request, restricted to ADMIN authority."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.addAdmin",
+    "name": "addAdmin [POST]",
+    "purpose": "Adds a new admin user via POST request, restricted to ADMIN authority."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.deleteAdmin",
+    "name": "deleteAdmin [DELETE]",
+    "purpose": "Deletes an admin user by ID via DELETE request, restricted to ADMIN authority."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.getAdmin",
+    "name": "getAdmin [GET]",
+    "purpose": "Retrieves an admin user by ID via GET request, restricted to ADMIN authority."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.getAllAdmin",
+    "name": "getAllAdmin [GET]",
+    "purpose": "Retrieves all admin users via GET request, restricted to ADMIN authority."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.updateAdmin",
+    "name": "updateAdmin [PATCH]",
+    "purpose": "Updates the current admin's own profile via PATCH request, using JWT token for authentication."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/InstructorController.java#FILE:InstructorController.java",
+    "name": "InstructorController.java",
+    "purpose": "File containing InstructorController class for instructor-related HTTP endpoints."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/InstructorController.java#CLASS:InstructorController",
+    "name": "InstructorController",
+    "purpose": "Controller handling instructor-related HTTP requests for user management."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/InstructorController.java#ENDPOINT:InstructorController.addInstructor",
+    "name": "addInstructor [POST]",
+    "purpose": "Adds a new instructor user via POST request, restricted to ADMIN authority."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/InstructorController.java#ENDPOINT:InstructorController.deleteInstructor",
+    "name": "deleteInstructor [DELETE]",
+    "purpose": "Deletes an instructor user by ID via DELETE request, restricted to ADMIN authority."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/InstructorController.java#ENDPOINT:InstructorController.updateInstructor",
+    "name": "updateInstructor [PATCH]",
+    "purpose": "Updates an instructor user by ID via PATCH request, restricted to ADMIN authority."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/InstructorController.java#ENDPOINT:InstructorController.getInstructor",
+    "name": "getInstructor [GET]",
+    "purpose": "Retrieves an instructor user by ID via GET request, restricted to ADMIN authority."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/InstructorController.java#ENDPOINT:InstructorController.getInstructors",
+    "name": "getInstructors [GET]",
+    "purpose": "Retrieves all instructor users via GET request, restricted to ADMIN authority."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/CourseController.java#FILE:CourseController.java",
+    "name": "CourseController.java",
+    "purpose": "File containing CourseController class definition and imports for course management endpoints"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/CourseController.java#CLASS:CourseController",
+    "name": "CourseController",
+    "purpose": "REST controller handling course-related HTTP endpoints including enrollment, deletion, and updates"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/CourseController.java#ENDPOINT:CourseController.addCourse",
+    "name": "addCourse [POST]",
+    "purpose": "Creates a new course via POST request, extracting instructor ID from JWT token."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/CourseController.java#ENDPOINT:CourseController.uploadFile",
+    "name": "uploadFile [POST]",
+    "purpose": "Uploads a file for a specific course via POST request, restricted to INSTRUCTOR authority."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/CourseController.java#ENDPOINT:CourseController.getCourseById",
+    "name": "getCourseById [GET]",
+    "purpose": "Retrieves a course by ID via GET request, accessible to INSTRUCTOR, ADMIN, and STUDENT roles."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/CourseController.java#ENDPOINT:CourseController.getAllCourses",
+    "name": "getAllCourses [GET]",
+    "purpose": "Retrieves all courses via GET request, accessible to INSTRUCTOR, ADMIN, and STUDENT roles."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/CourseController.java#ENDPOINT:CourseController.enrollInCourse",
+    "name": "enrollInCourse [POST]",
+    "purpose": "Endpoint to enroll a student in a course by extracting user info from JWT token and calling service method"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/CourseController.java#ENDPOINT:CourseController.deleteCourse",
+    "name": "deleteCourse [DELETE]",
+    "purpose": "Endpoint to delete a course by ID, restricted to instructors and admins"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/CourseController.java#ENDPOINT:CourseController.updateCourse",
+    "name": "updateCourse [PATCH]",
+    "purpose": "Endpoint to update a course by ID with new course data, restricted to instructors and admins"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/config/SecurityConfig.java#FILE:SecurityConfig.java",
+    "name": "SecurityConfig.java",
+    "purpose": "File containing SecurityConfig class definition and imports for security configuration"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/config/SecurityConfig.java#CLASS:SecurityConfig",
+    "name": "SecurityConfig",
+    "purpose": "Security configuration class defining beans for authentication, authorization, and filter chain"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/config/SecurityConfig.java#FUNCTION:SecurityConfig.securityFilterChain",
+    "name": "securityFilterChain",
+    "purpose": "Bean defining security filter chain with CSRF disable, authorization rules, and JWT filter"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/config/SecurityConfig.java#FUNCTION:SecurityConfig.passwordEncoder",
+    "name": "passwordEncoder",
+    "purpose": "Bean providing password encoder using BCrypt for secure password hashing"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/config/SecurityConfig.java#FUNCTION:SecurityConfig.authenticationProvider",
+    "name": "authenticationProvider",
+    "purpose": "Bean configuring authentication provider with user details service and password encoder"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/config/SecurityConfig.java#FUNCTION:SecurityConfig.authenticationManager",
+    "name": "authenticationManager",
+    "purpose": "Bean providing authentication manager from configuration"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/NotificationController.java#FILE:NotificationController.java",
+    "name": "NotificationController.java",
+    "purpose": "File containing NotificationController class definition and imports for notification endpoints"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/NotificationController.java#CLASS:NotificationController",
+    "name": "NotificationController",
+    "purpose": "REST controller handling notification-related HTTP endpoints for retrieval, marking as read, and sending"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/NotificationController.java#ENDPOINT:NotificationController.getNotificationsByUser",
+    "name": "getNotificationsByUser [GET]",
+    "purpose": "Endpoint to retrieve all notifications for the authenticated user"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/NotificationController.java#ENDPOINT:NotificationController.getUnreadNotificationsByUser",
+    "name": "getUnreadNotificationsByUser [GET]",
+    "purpose": "Endpoint to retrieve unread notifications for the authenticated user"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/NotificationController.java#ENDPOINT:NotificationController.markAsRead",
+    "name": "markAsRead [PUT]",
+    "purpose": "Endpoint to mark a specific notification as read by ID"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/NotificationController.java#ENDPOINT:NotificationController.sendNotification",
+    "name": "sendNotification [POST]",
+    "purpose": "Endpoint to send a notification to a specific user by ID"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/AttendanceData.java#FILE:AttendanceData.java",
+    "name": "AttendanceData.java",
+    "purpose": "File containing AttendanceData DTO class definition"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/AttendanceData.java#CLASS:AttendanceData",
+    "name": "AttendanceData",
+    "purpose": "DTO class representing attendance data with student ID and OTP"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/QuestionData.java#FILE:QuestionData.java",
+    "name": "QuestionData.java",
+    "purpose": "File containing QuestionData DTO class definition"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/QuestionData.java#CLASS:QuestionData",
+    "name": "QuestionData",
+    "purpose": "DTO class representing question data for API responses"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/QuestionData.java#FUNCTION:QuestionData.QuestionData",
+    "name": "QuestionData",
+    "purpose": "Constructor function to initialize QuestionData from a Question entity"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/QuestionController.java#FILE:QuestionController.java",
+    "name": "QuestionController.java",
+    "purpose": "File containing QuestionController class definition"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/QuestionController.java#CLASS:QuestionController",
+    "name": "QuestionController",
+    "purpose": "Controller class handling question-related HTTP requests"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/QuestionController.java#ENDPOINT:QuestionController.addQuestion",
+    "name": "addQuestion [POST]",
+    "purpose": "HTTP endpoint to add a question to a course quiz"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dao/request/SignUpRequest.java#FILE:SignUpRequest.java",
+    "name": "SignUpRequest.java",
+    "purpose": "File containing SignUpRequest DTO class definition"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dao/request/SignUpRequest.java#CLASS:SignUpRequest",
+    "name": "SignUpRequest",
+    "purpose": "DTO class representing user signup request data"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/QuizData.java#FILE:QuizData.java",
+    "name": "QuizData.java",
+    "purpose": "File containing QuizData DTO class definition"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/QuizData.java#CLASS:QuizData",
+    "name": "QuizData",
+    "purpose": "DTO class representing quiz data for API responses"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/StudentController.java#FILE:StudentController.java",
+    "name": "StudentController.java",
+    "purpose": "File containing StudentController class definition"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/StudentController.java#CLASS:StudentController",
+    "name": "StudentController",
+    "purpose": "Controller class handling student-related HTTP requests"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/StudentController.java#ENDPOINT:StudentController.addStudent",
+    "name": "addStudent [POST]",
+    "purpose": "HTTP endpoint to add a new student user"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/StudentController.java#ENDPOINT:StudentController.deleteStudent",
+    "name": "deleteStudent [DELETE]",
+    "purpose": "HTTP endpoint to delete a student user"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/StudentController.java#ENDPOINT:StudentController.updateStudent",
+    "name": "updateStudent [PATCH]",
+    "purpose": "HTTP endpoint to update a student user"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/StudentController.java#ENDPOINT:StudentController.getStudent",
+    "name": "getStudent [GET]",
+    "purpose": "HTTP endpoint to retrieve a specific student user"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/StudentController.java#ENDPOINT:StudentController.getAllStudents",
+    "name": "getAllStudents [GET]",
+    "purpose": "HTTP endpoint to retrieve all student users"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dao/response/JwtAuthenticationResponse.java#FILE:JwtAuthenticationResponse.java",
+    "name": "JwtAuthenticationResponse.java",
+    "purpose": "File containing JwtAuthenticationResponse DTO class definition"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dao/response/JwtAuthenticationResponse.java#CLASS:JwtAuthenticationResponse",
+    "name": "JwtAuthenticationResponse",
+    "purpose": "DTO class representing JWT authentication response"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/CourseData.java#FILE:CourseData.java",
+    "name": "CourseData.java",
+    "purpose": "File containing CourseData DTO class definition"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/CourseData.java#CLASS:CourseData",
+    "name": "CourseData",
+    "purpose": "DTO class representing course data for API responses"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/QuizController.java#FILE:QuizController.java",
+    "name": "QuizController.java",
+    "purpose": "File defining the QuizController class, importing necessary services and DTOs for quiz operations."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/QuizController.java#CLASS:QuizController",
+    "name": "QuizController",
+    "purpose": "Controller class handling quiz-related HTTP endpoints for adding, submitting, and viewing quiz submissions."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/QuizController.java#ENDPOINT:QuizController.addQuiz",
+    "name": "addQuiz [POST]",
+    "purpose": "Endpoint to add a new quiz to a course, requiring instructor authority."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/QuizController.java#ENDPOINT:QuizController.submitQuiz",
+    "name": "submitQuiz [POST]",
+    "purpose": "Endpoint for a student to submit answers to a quiz, extracting user info from JWT token."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/controller/QuizController.java#ENDPOINT:QuizController.getSubmissions",
+    "name": "getSubmissions [GET]",
+    "purpose": "Endpoint to retrieve all submissions for a specific quiz, accessible by instructors."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dao/request/SignInRequest.java#FILE:SignInRequest.java",
+    "name": "SignInRequest.java",
+    "purpose": "File defining the SignInRequest class for authentication data structure."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dao/request/SignInRequest.java#CLASS:SignInRequest",
+    "name": "SignInRequest",
+    "purpose": "Data class representing a sign-in request with email and password fields."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/QuizSubmissionData.java#FILE:QuizSubmissionData.java",
+    "name": "QuizSubmissionData.java",
+    "purpose": "File defining the QuizSubmissionData DTO for quiz submission results."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/QuizSubmissionData.java#CLASS:QuizSubmissionData",
+    "name": "QuizSubmissionData",
+    "purpose": "Data class representing the result of a quiz submission, including grade and total score."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/UserData.java#FILE:UserData.java",
+    "name": "UserData.java",
+    "purpose": "File defining the UserData DTO for user data representation."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/UserData.java#CLASS:UserData",
+    "name": "UserData",
+    "purpose": "Data class representing user information for transfer between layers."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/UserData.java#FUNCTION:UserData.UserData",
+    "name": "UserData",
+    "purpose": "Constructor to create a UserData DTO from a User entity, mapping id and name."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/quiz_related/Question.java#FILE:Question.java",
+    "name": "Question.java",
+    "purpose": "File defining the Question entity for database persistence of quiz questions."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/quiz_related/Question.java#CLASS:Question",
+    "name": "Question",
+    "purpose": "Entity representing a quiz question, linked to a course and associated with quizzes."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/Lesson.java#FILE:Lesson.java",
+    "name": "Lesson.java",
+    "purpose": "File defining the Lesson entity for database persistence of lesson data."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/Lesson.java#CLASS:Lesson",
+    "name": "Lesson",
+    "purpose": "Entity representing a lesson, including attendance tracking and OTP for attendance verification."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/Lesson.java#FUNCTION:Lesson.setOtp",
+    "name": "setOtp",
+    "purpose": "Setter method for OTP field in Lesson entity."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/Lesson.java#FUNCTION:Lesson.getOtp",
+    "name": "getOtp",
+    "purpose": "Getter method for OTP field in Lesson entity."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/Notification.java#FILE:Notification.java",
+    "name": "Notification.java",
+    "purpose": "Entity representing a notification message for a user, with read status tracking."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/Notification.java#CLASS:Notification",
+    "name": "Notification",
+    "purpose": "Entity representing a notification message for a user, with read status tracking."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/Notification.java#FUNCTION:Notification.isRead",
+    "name": "isRead",
+    "purpose": "Getter method to check if a notification has been read."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/assignment_related/Assignment.java#FILE:Assignment.java",
+    "name": "Assignment.java",
+    "purpose": "Entity representing an assignment within a course, with relationships to course and submissions."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/assignment_related/Assignment.java#CLASS:Assignment",
+    "name": "Assignment",
+    "purpose": "Entity representing an assignment within a course, with relationships to course and submissions."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/FileEntity.java#FILE:FileEntity.java",
+    "name": "FileEntity.java",
+    "purpose": "Entity representing a file associated with a course, storing metadata like name, type, and path."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/FileEntity.java#CLASS:FileEntity",
+    "name": "FileEntity",
+    "purpose": "Entity representing a file associated with a course, storing metadata like name, type, and path."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/FileEntity.java#FUNCTION:FileEntity.getFileName",
+    "name": "getFileName",
+    "purpose": "Getter method to retrieve the name of a file entity."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/FileEntity.java#FUNCTION:FileEntity.setFileName",
+    "name": "setFileName",
+    "purpose": "Setter method to set the name of a file entity."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/assignment_related/AssignmentSubmission.java#FILE:AssignmentSubmission.java",
+    "name": "AssignmentSubmission.java",
+    "purpose": "Entity representing a student's submission for an assignment, including grade, status, and attached file."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/assignment_related/AssignmentSubmission.java#CLASS:AssignmentSubmission",
+    "name": "AssignmentSubmission",
+    "purpose": "Entity representing a student's submission for an assignment, including grade, status, and attached file."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#FILE:SubmissionResponse.java",
+    "name": "SubmissionResponse.java",
+    "purpose": "Data Transfer Object (DTO) for submission response, containing submission details and file entity."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#CLASS:SubmissionResponse",
+    "name": "SubmissionResponse",
+    "purpose": "Data Transfer Object (DTO) for submission response, containing submission details and file entity."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#FUNCTION:SubmissionResponse.SubmissionResponse",
+    "name": "SubmissionResponse",
+    "purpose": "Constructor to create a response DTO from an assignment submission entity."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/Course.java#FILE:Course.java",
+    "name": "Course.java",
+    "purpose": "Entity representing a course, with relationships to assignments, quizzes, files, students, and lessons."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/Course.java#CLASS:Course",
+    "name": "Course",
+    "purpose": "Entity representing a course, with relationships to assignments, quizzes, files, students, and lessons."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/Course.java#FUNCTION:Course.Course",
+    "name": "Course",
+    "purpose": "Constructor to create a course entity from course data and an instructor."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/Course.java#FUNCTION:Course.Registered_student",
+    "name": "Registered_student",
+    "purpose": "Getter method to retrieve list of student IDs enrolled in the course."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/User.java#FILE:User.java",
+    "name": "User.java",
+    "purpose": "File containing the base User entity class definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/User.java#CLASS:User",
+    "name": "User",
+    "purpose": "Base user entity implementing Spring Security UserDetails for authentication and role-based access control."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/User.java#FUNCTION:User.getAuthorities",
+    "name": "getAuthorities",
+    "purpose": "Method to return granted authorities based on user role for Spring Security."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/User.java#FUNCTION:User.getUsername",
+    "name": "getUsername",
+    "purpose": "Method to return the username (email) for Spring Security."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/User.java#FUNCTION:User.isAccountNonExpired",
+    "name": "isAccountNonExpired",
+    "purpose": "Method to indicate if the user account is non-expired for Spring Security."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/User.java#FUNCTION:User.isAccountNonLocked",
+    "name": "isAccountNonLocked",
+    "purpose": "Checks if the user account is not locked for Spring Security authentication."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/User.java#FUNCTION:User.isCredentialsNonExpired",
+    "name": "isCredentialsNonExpired",
+    "purpose": "Checks if the user credentials are not expired for Spring Security authentication."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/User.java#FUNCTION:User.isEnabled",
+    "name": "isEnabled",
+    "purpose": "Checks if the user account is enabled for Spring Security authentication."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/Instructor.java#FILE:Instructor.java",
+    "name": "Instructor.java",
+    "purpose": "File containing the Instructor entity class definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/Instructor.java#CLASS:Instructor",
+    "name": "Instructor",
+    "purpose": "Represents an Instructor user type, inheriting from User, with associated courses."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/Instructor.java#FUNCTION:Instructor.getCourses",
+    "name": "getCourses",
+    "purpose": "Retrieves a map of course IDs and titles associated with the instructor."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/AssignmentRepo.java#FILE:AssignmentRepo.java",
+    "name": "AssignmentRepo.java",
+    "purpose": "File containing the Assignment repository interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/AssignmentRepo.java#INTERFACE:AssignmentRepo",
+    "name": "AssignmentRepo",
+    "purpose": "Spring Data JPA repository interface for accessing Assignment entities."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/Student.java#FILE:Student.java",
+    "name": "Student.java",
+    "purpose": "File containing the Student entity class definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/Student.java#CLASS:Student",
+    "name": "Student",
+    "purpose": "Represents a Student user type, inheriting from User, with submissions and attendance records."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/Student.java#FUNCTION:Student.getAttendedLessonIds",
+    "name": "getAttendedLessonIds",
+    "purpose": "Retrieves a list of lesson IDs attended by the student."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/AdminRepo.java#FILE:AdminRepo.java",
+    "name": "AdminRepo.java",
+    "purpose": "File containing the Admin repository interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/AdminRepo.java#INTERFACE:AdminRepo",
+    "name": "AdminRepo",
+    "purpose": "Spring Data JPA repository interface for accessing Admin entities, with email lookup."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/Admin.java#FILE:Admin.java",
+    "name": "Admin.java",
+    "purpose": "File containing the Admin entity class definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/Admin.java#CLASS:Admin",
+    "name": "Admin",
+    "purpose": "Represents an Admin user type, inheriting from User."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/Role.java#FILE:Role.java",
+    "name": "Role.java",
+    "purpose": "Enum defining user roles such as USER, ADMIN, STUDENT, and INSTRUCTOR."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/user_related/Role.java#CLASS:Role",
+    "name": "Role",
+    "purpose": "Enum defining user roles such as USER, ADMIN, STUDENT, and INSTRUCTOR."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/quiz_related/QuizSubmission.java#FILE:QuizSubmission.java",
+    "name": "QuizSubmission.java",
+    "purpose": "File containing the QuizSubmission entity class definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/quiz_related/QuizSubmission.java#CLASS:QuizSubmission",
+    "name": "QuizSubmission",
+    "purpose": "Entity representing a student's submission for a quiz, including grade."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/AssignmentSubmissionRepo.java#FILE:AssignmentSubmissionRepo.java",
+    "name": "AssignmentSubmissionRepo.java",
+    "purpose": "File containing the AssignmentSubmissionRepo interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/AssignmentSubmissionRepo.java#INTERFACE:AssignmentSubmissionRepo",
+    "name": "AssignmentSubmissionRepo",
+    "purpose": "Repository interface for AssignmentSubmission entity, providing CRUD operations via Spring Data JPA."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/quiz_related/Quiz.java#FILE:Quiz.java",
+    "name": "Quiz.java",
+    "purpose": "File containing the Quiz entity class definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/model/course_related/quiz_related/Quiz.java#CLASS:Quiz",
+    "name": "Quiz",
+    "purpose": "Entity class representing a Quiz with relationships to Course, Questions, and QuizSubmissions."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/FileRepo.java#FILE:FileRepo.java",
+    "name": "FileRepo.java",
+    "purpose": "File containing the FileRepo interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/FileRepo.java#INTERFACE:FileRepo",
+    "name": "FileRepo",
+    "purpose": "Repository interface for FileEntity entity, providing CRUD operations via Spring Data JPA."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/LessonRepo.java#FILE:LessonRepo.java",
+    "name": "LessonRepo.java",
+    "purpose": "File containing the LessonRepo interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/LessonRepo.java#INTERFACE:LessonRepo",
+    "name": "LessonRepo",
+    "purpose": "Repository interface for Lesson entity, providing CRUD operations and custom query for lessons by course."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/QuestionRepo.java#FILE:QuestionRepo.java",
+    "name": "QuestionRepo.java",
+    "purpose": "File containing the QuestionRepo interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/QuestionRepo.java#INTERFACE:QuestionRepo",
+    "name": "QuestionRepo",
+    "purpose": "Repository interface for Question entity, providing CRUD operations via Spring Data JPA."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/QuizSubmissionRepo.java#FILE:QuizSubmissionRepo.java",
+    "name": "QuizSubmissionRepo.java",
+    "purpose": "File containing the QuizSubmissionRepo interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/QuizSubmissionRepo.java#INTERFACE:QuizSubmissionRepo",
+    "name": "QuizSubmissionRepo",
+    "purpose": "Repository interface for QuizSubmission entity, providing CRUD operations via Spring Data JPA."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/StudentRepo.java#FILE:StudentRepo.java",
+    "name": "StudentRepo.java",
+    "purpose": "File containing the StudentRepo interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/StudentRepo.java#INTERFACE:StudentRepo",
+    "name": "StudentRepo",
+    "purpose": "Repository interface for Student entity, providing CRUD operations and custom queries for email and deletion."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/InstructorRepo.java#FILE:InstructorRepo.java",
+    "name": "InstructorRepo.java",
+    "purpose": "File containing the InstructorRepo interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/InstructorRepo.java#INTERFACE:InstructorRepo",
+    "name": "InstructorRepo",
+    "purpose": "Repository interface for Instructor entity, providing CRUD operations and custom queries for email and deletion."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/UserRepo.java#FILE:UserRepo.java",
+    "name": "UserRepo.java",
+    "purpose": "File containing the UserRepo interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/UserRepo.java#INTERFACE:UserRepo",
+    "name": "UserRepo",
+    "purpose": "Repository interface for User entity, providing CRUD operations and custom query for email lookup."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/CourseRepo.java#FILE:CourseRepo.java",
+    "name": "CourseRepo.java",
+    "purpose": "File containing the CourseRepo interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/CourseRepo.java#INTERFACE:CourseRepo",
+    "name": "CourseRepo",
+    "purpose": "Repository interface for Course entity, providing CRUD operations and custom query to retrieve instructor by course ID."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/NotificationRepo.java#FILE:NotificationRepo.java",
+    "name": "NotificationRepo.java",
+    "purpose": "Java file containing the NotificationRepo interface definition, implementing Spring Data JPA repository for Notification entities."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/NotificationRepo.java#INTERFACE:NotificationRepo",
+    "name": "NotificationRepo",
+    "purpose": "Defines the repository interface for accessing Notification entities, providing methods to query notifications by user and read status."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/QuizRepo.java#FILE:QuizRepo.java",
+    "name": "QuizRepo.java",
+    "purpose": "Java file containing the QuizRepo interface definition, implementing Spring Data JPA repository for Quiz entities."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/repository/QuizRepo.java#INTERFACE:QuizRepo",
+    "name": "QuizRepo",
+    "purpose": "Defines the repository interface for accessing Quiz entities."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/AdminService.java#FILE:AdminService.java",
+    "name": "AdminService.java",
+    "purpose": "Java file containing the AdminService interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/AdminService.java#INTERFACE:AdminService",
+    "name": "AdminService",
+    "purpose": "Defines the service interface for admin operations including adding, getting, updating, deleting admins and setting user roles."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/AuthenticationService.java#FILE:AuthenticationService.java",
+    "name": "AuthenticationService.java",
+    "purpose": "Java file containing the AuthenticationService interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/AuthenticationService.java#INTERFACE:AuthenticationService",
+    "name": "AuthenticationService",
+    "purpose": "Defines the service interface for authentication operations including sign-in and sign-up."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/InstructorService.java#FILE:InstructorService.java",
+    "name": "InstructorService.java",
+    "purpose": "Java file containing the InstructorService interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/InstructorService.java#INTERFACE:InstructorService",
+    "name": "InstructorService",
+    "purpose": "Defines the service interface for instructor operations including adding, getting, updating, and deleting instructors."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/FileService.java#FILE:FileService.java",
+    "name": "FileService.java",
+    "purpose": "Java file containing the FileService interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/FileService.java#INTERFACE:FileService",
+    "name": "FileService",
+    "purpose": "Defines the service interface for file operations including saving and retrieving files."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/JwtService.java#FILE:JwtService.java",
+    "name": "JwtService.java",
+    "purpose": "Java file containing the JwtService interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/JwtService.java#INTERFACE:JwtService",
+    "name": "JwtService",
+    "purpose": "Defines the service interface for JWT operations including token extraction, generation, and validation."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/QuestionService.java#FILE:QuestionService.java",
+    "name": "QuestionService.java",
+    "purpose": "Java file containing the QuestionService interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/QuestionService.java#INTERFACE:QuestionService",
+    "name": "QuestionService",
+    "purpose": "Defines the service interface for adding questions to courses."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/NotificationService.java#FILE:NotificationService.java",
+    "name": "NotificationService.java",
+    "purpose": "Java file containing the NotificationService interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/NotificationService.java#INTERFACE:NotificationService",
+    "name": "NotificationService",
+    "purpose": "Defines the service interface for notification operations including retrieving, marking as read, and sending notifications."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/LessonService.java#FILE:LessonService.java",
+    "name": "LessonService.java",
+    "purpose": "Java file containing the LessonService interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/LessonService.java#INTERFACE:LessonService",
+    "name": "LessonService",
+    "purpose": "Defines the service interface for lesson operations including adding lessons, retrieving lessons for a course, and attending lessons."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/AssignmentService.java#FILE:AssignmentService.java",
+    "name": "AssignmentService.java",
+    "purpose": "File containing the AssignmentService interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/AssignmentService.java#INTERFACE:AssignmentService",
+    "name": "AssignmentService",
+    "purpose": "Defines the contract for assignment management operations including creation, submission, retrieval, and grading."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/CourseService.java#FILE:CourseService.java",
+    "name": "CourseService.java",
+    "purpose": "File containing the CourseService interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/CourseService.java#INTERFACE:CourseService",
+    "name": "CourseService",
+    "purpose": "Defines the contract for course management operations including creation, retrieval, update, deletion, enrollment, and file uploads."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/UserService.java#FILE:UserService.java",
+    "name": "UserService.java",
+    "purpose": "File containing the UserService interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/UserService.java#INTERFACE:UserService",
+    "name": "UserService",
+    "purpose": "Defines the contract for user management including retrieving user details by ID or email."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/StudentService.java#FILE:StudentService.java",
+    "name": "StudentService.java",
+    "purpose": "File containing the StudentService interface definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/StudentService.java#INTERFACE:StudentService",
+    "name": "StudentService",
+    "purpose": "Defines the contract for student management operations including retrieval, creation, listing, update, and deletion."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/FileServiceImpl.java#FILE:FileServiceImpl.java",
+    "name": "FileServiceImpl.java",
+    "purpose": "File containing the FileServiceImpl class definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/FileServiceImpl.java#CLASS:FileServiceImpl",
+    "name": "FileServiceImpl",
+    "purpose": "Service implementation for file operations including saving and retrieving files."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/FileServiceImpl.java#FUNCTION:FileServiceImpl.saveFile",
+    "name": "saveFile",
+    "purpose": "Saves a multipart file to the filesystem and persists its metadata to the database."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/FileServiceImpl.java#FUNCTION:FileServiceImpl.getFile",
+    "name": "getFile",
+    "purpose": "Retrieves file metadata by ID, throwing an exception if not found."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#FILE:AssignmentServiceImpl.java",
+    "name": "AssignmentServiceImpl.java",
+    "purpose": "File containing the AssignmentServiceImpl class definition."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#CLASS:AssignmentServiceImpl",
+    "name": "AssignmentServiceImpl",
+    "purpose": "Service implementation for assignment operations including creation, submission, retrieval, and grading."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.addAssignment",
+    "name": "addAssignment",
+    "purpose": "Adds a new assignment to a course, linking it and persisting changes."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.submitAssignment",
+    "name": "submitAssignment",
+    "purpose": "Handles student assignment submission by saving the file and creating a submission record."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.getSubmissions",
+    "name": "getSubmissions",
+    "purpose": "Retrieves all submissions for a specific assignment."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.gradeSubmission",
+    "name": "gradeSubmission",
+    "purpose": "Grades a student submission, updates records, and sends notifications via email and internal service."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FILE:CourseServiceImpl.java",
+    "name": "CourseServiceImpl.java",
+    "purpose": "Java source file containing CourseServiceImpl class definition and imports."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#CLASS:CourseServiceImpl",
+    "name": "CourseServiceImpl",
+    "purpose": "Service implementation class for course-related business logic, integrating with repositories and other services."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.addCourse",
+    "name": "addCourse",
+    "purpose": "Creates a new course by associating it with an instructor and saving it to the repository."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.getCourse",
+    "name": "getCourse",
+    "purpose": "Retrieves a course by its ID from the repository."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.saveCourse",
+    "name": "saveCourse",
+    "purpose": "Saves a course entity to the repository."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.deleteCourse",
+    "name": "deleteCourse",
+    "purpose": "Deletes a course by its ID if it exists in the repository."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.updateCourse",
+    "name": "updateCourse",
+    "purpose": "Updates an existing course's details based on provided data."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.uploadFile",
+    "name": "uploadFile",
+    "purpose": "Uploads a file associated with a specific course and saves it to the repository."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.getCourseById",
+    "name": "getCourseById",
+    "purpose": "Retrieves a course by its ID from the repository (non-overridden method)."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.getAllCourses",
+    "name": "getAllCourses",
+    "purpose": "Retrieves all courses from the repository."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.enrollInCourse",
+    "name": "enrollInCourse",
+    "purpose": "Enrolls a student in a course, updates course-student association, and sends email and notification alerts."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AuthenticationServiceImpl.java#FILE:AuthenticationServiceImpl.java",
+    "name": "AuthenticationServiceImpl.java",
+    "purpose": "Java source file containing AuthenticationServiceImpl class definition and imports."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AuthenticationServiceImpl.java#CLASS:AuthenticationServiceImpl",
+    "name": "AuthenticationServiceImpl",
+    "purpose": "Service implementation class for user authentication, handling sign-in and sign-up operations."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AuthenticationServiceImpl.java#FUNCTION:AuthenticationServiceImpl.signIn",
+    "name": "signIn",
+    "purpose": "Authenticates a user by validating credentials and generating a JWT token for session management."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AuthenticationServiceImpl.java#FUNCTION:AuthenticationServiceImpl.signUp",
+    "name": "signUp",
+    "purpose": "Registers a new user, assigns a role, and generates a JWT token for authentication."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#FILE:AdminServiceImpl.java",
+    "name": "AdminServiceImpl.java",
+    "purpose": "Java file containing AdminServiceImpl class definition with Spring service annotations"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#CLASS:AdminServiceImpl",
+    "name": "AdminServiceImpl",
+    "purpose": "Service implementation for admin-related operations including role management, CRUD operations, and user administration"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.setUserRole",
+    "name": "setUserRole",
+    "purpose": "Updates a user's role by deleting the old user entity and saving a new entity with the specified role."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.addAdmin",
+    "name": "addAdmin",
+    "purpose": "Adds a new admin user to the system if one with the same email does not already exist."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.deleteAdmin",
+    "name": "deleteAdmin",
+    "purpose": "Deletes an admin user by their ID from the repository."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.updateAdmin",
+    "name": "updateAdmin",
+    "purpose": "Updates an existing admin's details such as email, name, and password."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.getAdmin",
+    "name": "getAdmin",
+    "purpose": "Retrieves an admin user by their ID, throwing an exception if not found."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.getAll",
+    "name": "getAll",
+    "purpose": "Retrieves all admin records from the repository"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/QuizService.java#FILE:QuizService.java",
+    "name": "QuizService.java",
+    "purpose": "Java file containing QuizService interface definition"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/QuizService.java#INTERFACE:QuizService",
+    "name": "QuizService",
+    "purpose": "Interface defining quiz-related service operations including adding quizzes, submitting answers, and retrieving submissions"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/EmailService.java#FILE:EmailService.java",
+    "name": "EmailService.java",
+    "purpose": "Service for sending email notifications"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/EmailService.java#CLASS:EmailService",
+    "name": "EmailService",
+    "purpose": "Service for sending email notifications."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/EmailService.java#FUNCTION:EmailService.sendEmail",
+    "name": "sendEmail",
+    "purpose": "Sends an email notification using a mail sender."
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/InstructorServiceImpl.java#FILE:InstructorServiceImpl.java",
+    "name": "InstructorServiceImpl.java",
+    "purpose": "Java file containing InstructorServiceImpl class definition with Spring service annotations"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/InstructorServiceImpl.java#CLASS:InstructorServiceImpl",
+    "name": "InstructorServiceImpl",
+    "purpose": "Service implementation for instructor-related CRUD operations"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/InstructorServiceImpl.java#FUNCTION:InstructorServiceImpl.deleteInstructor",
+    "name": "deleteInstructor",
+    "purpose": "Deletes an instructor by ID after validating existence"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/InstructorServiceImpl.java#FUNCTION:InstructorServiceImpl.addInstructor",
+    "name": "addInstructor",
+    "purpose": "Adds a new instructor after validating email uniqueness"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/InstructorServiceImpl.java#FUNCTION:InstructorServiceImpl.getInstructor",
+    "name": "getInstructor",
+    "purpose": "Retrieves an instructor by ID, returning null if not found"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/InstructorServiceImpl.java#FUNCTION:InstructorServiceImpl.updateInstructor",
+    "name": "updateInstructor",
+    "purpose": "Updates instructor details including name, email, and password with validation"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/InstructorServiceImpl.java#FUNCTION:InstructorServiceImpl.getAll",
+    "name": "getAll",
+    "purpose": "Retrieves all instructors from the repository"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#FILE:NotificationServiceImpl.java",
+    "name": "NotificationServiceImpl.java",
+    "purpose": "Java file containing NotificationServiceImpl class definition with Spring service annotations"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#CLASS:NotificationServiceImpl",
+    "name": "NotificationServiceImpl",
+    "purpose": "Service implementation for notification management including retrieval and sending"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.getNotificationsByUser",
+    "name": "getNotificationsByUser",
+    "purpose": "Retrieves all notifications for a specific user"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.getUnreadNotificationsByUser",
+    "name": "getUnreadNotificationsByUser",
+    "purpose": "Retrieves unread notifications for a specific user"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.markAsRead",
+    "name": "markAsRead",
+    "purpose": "Marks a notification as read by ID"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.sendNotification",
+    "name": "sendNotification",
+    "purpose": "Sends a new notification to a user"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/QuestionServiceImpl.java#FILE:QuestionServiceImpl.java",
+    "name": "QuestionServiceImpl.java",
+    "purpose": "File containing QuestionServiceImpl class definition"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/QuestionServiceImpl.java#CLASS:QuestionServiceImpl",
+    "name": "QuestionServiceImpl",
+    "purpose": "Implements service for adding questions to a course's question bank"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/QuestionServiceImpl.java#FUNCTION:QuestionServiceImpl.addQuestion",
+    "name": "addQuestion",
+    "purpose": "Adds a question to a course's question bank"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/UserServiceImpl.java#FILE:UserServiceImpl.java",
+    "name": "UserServiceImpl.java",
+    "purpose": "File containing UserServiceImpl class definition"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/UserServiceImpl.java#CLASS:UserServiceImpl",
+    "name": "UserServiceImpl",
+    "purpose": "Implements user service operations including authentication and user retrieval"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/UserServiceImpl.java#FUNCTION:UserServiceImpl.userDetailsService",
+    "name": "userDetailsService",
+    "purpose": "Provides UserDetailsService implementation for Spring Security"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/UserServiceImpl.java#FUNCTION:UserServiceImpl.loadUserByUsername",
+    "name": "loadUserByUsername",
+    "purpose": "Loads user details by email for authentication"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/UserServiceImpl.java#FUNCTION:UserServiceImpl.getUser",
+    "name": "getUser",
+    "purpose": "Retrieves user by ID"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/UserServiceImpl.java#FUNCTION:UserServiceImpl.getUserByEmail",
+    "name": "getUserByEmail",
+    "purpose": "Retrieves user by email address"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/LessonServiceImpl.java#FILE:LessonServiceImpl.java",
+    "name": "LessonServiceImpl.java",
+    "purpose": "File containing LessonServiceImpl class definition"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/LessonServiceImpl.java#CLASS:LessonServiceImpl",
+    "name": "LessonServiceImpl",
+    "purpose": "Implements service for lesson management including adding lessons and attendance tracking"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/LessonServiceImpl.java#FUNCTION:LessonServiceImpl.addLesson",
+    "name": "addLesson",
+    "purpose": "Adds a new lesson to a course and notifies students"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/LessonServiceImpl.java#FUNCTION:LessonServiceImpl.getLessonsForCourse",
+    "name": "getLessonsForCourse",
+    "purpose": "Retrieves all lessons for a specific course"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/LessonServiceImpl.java#FUNCTION:LessonServiceImpl.generateOtp",
+    "name": "generateOtp",
+    "purpose": "Generates OTP for lesson access verification"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/LessonServiceImpl.java#FUNCTION:LessonServiceImpl.attendLesson",
+    "name": "attendLesson",
+    "purpose": "Records student attendance for a lesson using OTP verification"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/StudentServiceImpl.java#FILE:StudentServiceImpl.java",
+    "name": "StudentServiceImpl.java",
+    "purpose": "Implements service for student CRUD operations"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/StudentServiceImpl.java#CLASS:StudentServiceImpl",
+    "name": "StudentServiceImpl",
+    "purpose": "Implements service for student CRUD operations"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/StudentServiceImpl.java#FUNCTION:StudentServiceImpl.addStudent",
+    "name": "addStudent",
+    "purpose": "Adds a new student to the system"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/StudentServiceImpl.java#FUNCTION:StudentServiceImpl.deleteStudent",
+    "name": "deleteStudent",
+    "purpose": "Deletes a student from the system"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/StudentServiceImpl.java#FUNCTION:StudentServiceImpl.getStudent",
+    "name": "getStudent",
+    "purpose": "Retrieves a student by ID"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/StudentServiceImpl.java#FUNCTION:StudentServiceImpl.updateStudent",
+    "name": "updateStudent",
+    "purpose": "Updates student information with validation"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/StudentServiceImpl.java#FUNCTION:StudentServiceImpl.getAll",
+    "name": "getAll",
+    "purpose": "Retrieves all students from the system"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#FILE:JwtServiceImpl.java",
+    "name": "JwtServiceImpl.java",
+    "purpose": "File containing JwtServiceImpl class for JWT token management"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#CLASS:JwtServiceImpl",
+    "name": "JwtServiceImpl",
+    "purpose": "Service implementation for JWT token generation, extraction, and validation"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.extractUserName",
+    "name": "extractUserName",
+    "purpose": "Extracts the username (subject) from a JWT token"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.extractRole",
+    "name": "extractRole",
+    "purpose": "Extracts the role claim from a JWT token"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.generateToken",
+    "name": "generateToken",
+    "purpose": "Generates a JWT token for a user details object"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.isTokenValid",
+    "name": "isTokenValid",
+    "purpose": "Validates a JWT token against user details and expiration"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.extractClaim",
+    "name": "extractClaim",
+    "purpose": "Extracts a specific claim from a JWT token using a resolver function"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.extractAllClaims",
+    "name": "extractAllClaims",
+    "purpose": "Parses and extracts all claims from a JWT token using the signing key"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.getSigningKeys",
+    "name": "getSigningKeys",
+    "purpose": "Decodes and generates HMAC SHA key from base64 signing key for JWT"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.isTokenExpired",
+    "name": "isTokenExpired",
+    "purpose": "Checks if a JWT token has expired"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.extractExpiration",
+    "name": "extractExpiration",
+    "purpose": "Extracts the expiration date from a JWT token"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/QuizServiceImpl.java#FILE:QuizServiceImpl.java",
+    "name": "QuizServiceImpl.java",
+    "purpose": "File containing QuizServiceImpl class for quiz management operations"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/QuizServiceImpl.java#CLASS:QuizServiceImpl",
+    "name": "QuizServiceImpl",
+    "purpose": "Service implementation for quiz operations including creation, submission, and retrieval"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/QuizServiceImpl.java#FUNCTION:QuizServiceImpl.addQuiz",
+    "name": "addQuiz",
+    "purpose": "Adds a new quiz to a course with selected questions"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/QuizServiceImpl.java#FUNCTION:QuizServiceImpl.submitQuiz",
+    "name": "submitQuiz",
+    "purpose": "Submits a quiz attempt and calculates the score"
+  },
+  {
+    "uri": "repo://Marcelino-10/test/lms/service/impl/QuizServiceImpl.java#FUNCTION:QuizServiceImpl.getSubmissions",
+    "name": "getSubmissions",
+    "purpose": "Retrieves all submissions for a specific quiz"
+  }
+]

@@ -15,7 +15,8 @@ if TYPE_CHECKING:
 
 
 # Load .env file before settings are initialized
-load_dotenv()
+# override=True ensures .env values win over stale system/shell env vars
+load_dotenv(override=True)
 
 
 class RabbitMQSettings(BaseSettings):

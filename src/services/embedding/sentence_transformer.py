@@ -8,7 +8,7 @@ from sentence_transformers import SentenceTransformer
 class SentenceTransformerEmbedding(EmbeddingBase):
     def __init__(self, model_name: str = None):
         self.model_name = model_name or os.getenv("EMBEDDING_MODEL_NAME", "all-MiniLM-L6-v2")
-        self.model = SentenceTransformer(self.model_name)
+        self.model = SentenceTransformer(self.model_name, trust_remote_code=True)
 
     def encode(self, text: str) -> List[float]:
         """Encode text into an embedding vector."""

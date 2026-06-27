@@ -1,0 +1,459 @@
+[
+  {
+    "timestamp": "2026-06-28T00:00:00Z",
+    "repo_id": "Marcelino-10/test",
+    "total_queries": 10,
+    "total_graph_nodes": 277,
+    "aggregated_metrics": {
+      "mean_precision": 0.75,
+      "mean_recall": 0.6752,
+      "mean_f1": 0.7081,
+      "mean_mrr": 0.95
+    },
+    "per_query_results": [
+      {
+        "query": "What happens when a new user registers in the LMS app?",
+        "reformulated_query": "user registration signup new account LMS Spring Boot",
+        "retrieved_uris": [
+          "repo://Marcelino-10/test/lms/LmsApplication.java#FILE:LmsApplication.java",
+          "repo://Marcelino-10/test/lms/controller/AuthenticationController.java#ENDPOINT:AuthenticationController.signup",
+          "repo://Marcelino-10/test/lms/LmsApplication.java#CLASS:LmsApplication",
+          "repo://Marcelino-10/test/lms/LmsApplication.java#FUNCTION:LmsApplication.main",
+          "repo://Marcelino-10/test/lms/dao/request/SignUpRequest.java#CLASS:SignUpRequest",
+          "repo://Marcelino-10/test/lms/dao/request/SignUpRequest.java#FILE:SignUpRequest.java",
+          "repo://Marcelino-10/test/lms/service/impl/AuthenticationServiceImpl.java#FUNCTION:AuthenticationServiceImpl.signUp",
+          "repo://Marcelino-10/test/lms/service/AuthenticationService.java#INTERFACE:AuthenticationService",
+          "repo://Marcelino-10/test#LEIDEN_CLUSTER:27",
+          "repo://Marcelino-10/test/lms/controller/AuthenticationController.java#ENDPOINT:AuthenticationController.signIn"
+        ],
+        "relevant_uris": [
+          "repo://Marcelino-10/test/lms/controller/AuthenticationController.java#FILE:AuthenticationController.java",
+          "repo://Marcelino-10/test/lms/controller/AuthenticationController.java#CLASS:AuthenticationController",
+          "repo://Marcelino-10/test/lms/controller/AuthenticationController.java#ENDPOINT:AuthenticationController.signup",
+          "repo://Marcelino-10/test/lms/dao/request/SignUpRequest.java#FILE:SignUpRequest.java",
+          "repo://Marcelino-10/test/lms/dao/request/SignUpRequest.java#CLASS:SignUpRequest",
+          "repo://Marcelino-10/test/lms/service/AuthenticationService.java#FILE:AuthenticationService.java",
+          "repo://Marcelino-10/test/lms/service/AuthenticationService.java#INTERFACE:AuthenticationService",
+          "repo://Marcelino-10/test/lms/service/impl/AuthenticationServiceImpl.java#FILE:AuthenticationServiceImpl.java",
+          "repo://Marcelino-10/test/lms/service/impl/AuthenticationServiceImpl.java#CLASS:AuthenticationServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/AuthenticationServiceImpl.java#FUNCTION:AuthenticationServiceImpl.signUp",
+          "repo://Marcelino-10/test/lms/dao/response/JwtAuthenticationResponse.java#FILE:JwtAuthenticationResponse.java",
+          "repo://Marcelino-10/test/lms/dao/response/JwtAuthenticationResponse.java#CLASS:JwtAuthenticationResponse"
+        ],
+        "metrics": {
+          "precision": 0.5,
+          "recall": 0.4167,
+          "f1": 0.4545,
+          "mrr": 0.5,
+          "precision_at_k": {
+            "P@1": 0,
+            "P@3": 0.3333,
+            "P@5": 0.4,
+            "P@10": 0.5
+          },
+          "true_positives": 5,
+          "retrieved_count": 10,
+          "relevant_count": 12
+        }
+      },
+      {
+        "query": "How does authentication work in this LMS?",
+        "reformulated_query": "JWT authentication filter security Spring Security sign-in token",
+        "retrieved_uris": [
+          "repo://Marcelino-10/test/lms/config/JwtAuthenticationFilter.java#CLASS:JwtAuthenticationFilter",
+          "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#CLASS:JwtServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/AuthenticationServiceImpl.java#FUNCTION:AuthenticationServiceImpl.signIn",
+          "repo://Marcelino-10/test#LEIDEN_CLUSTER:30",
+          "repo://Marcelino-10/test/lms/config/JwtAuthenticationFilter.java#FILE:JwtAuthenticationFilter.java",
+          "repo://Marcelino-10/test/lms/service/JwtService.java#INTERFACE:JwtService",
+          "repo://Marcelino-10/test/lms/controller/AuthenticationController.java#ENDPOINT:AuthenticationController.signIn",
+          "repo://Marcelino-10/test/lms/config/SecurityConfig.java#FUNCTION:SecurityConfig.securityFilterChain",
+          "repo://Marcelino-10/test/lms/config/JwtAuthenticationFilter.java#FUNCTION:JwtAuthenticationFilter.doFilterInternal",
+          "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.isTokenExpired"
+        ],
+        "relevant_uris": [
+          "repo://Marcelino-10/test/lms/config/JwtAuthenticationFilter.java#FILE:JwtAuthenticationFilter.java",
+          "repo://Marcelino-10/test/lms/config/JwtAuthenticationFilter.java#CLASS:JwtAuthenticationFilter",
+          "repo://Marcelino-10/test/lms/config/JwtAuthenticationFilter.java#FUNCTION:JwtAuthenticationFilter.doFilterInternal",
+          "repo://Marcelino-10/test/lms/controller/AuthenticationController.java#CLASS:AuthenticationController",
+          "repo://Marcelino-10/test/lms/controller/AuthenticationController.java#ENDPOINT:AuthenticationController.signIn",
+          "repo://Marcelino-10/test/lms/config/SecurityConfig.java#CLASS:SecurityConfig",
+          "repo://Marcelino-10/test/lms/config/SecurityConfig.java#FUNCTION:SecurityConfig.securityFilterChain",
+          "repo://Marcelino-10/test/lms/service/JwtService.java#INTERFACE:JwtService",
+          "repo://Marcelino-10/test/lms/service/impl/JwtServiceImpl.java#CLASS:JwtServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/AuthenticationServiceImpl.java#FUNCTION:AuthenticationServiceImpl.signIn",
+          "repo://Marcelino-10/test/lms/service/impl/UserServiceImpl.java#FUNCTION:UserServiceImpl.loadUserByUsername",
+          "repo://Marcelino-10/test/lms/dao/request/SignInRequest.java#CLASS:SignInRequest",
+          "repo://Marcelino-10/test/lms/dao/response/JwtAuthenticationResponse.java#CLASS:JwtAuthenticationResponse"
+        ],
+        "metrics": {
+          "precision": 0.8,
+          "recall": 0.6154,
+          "f1": 0.6957,
+          "mrr": 1,
+          "precision_at_k": {
+            "P@1": 1,
+            "P@3": 1,
+            "P@5": 0.8,
+            "P@10": 0.8
+          },
+          "true_positives": 8,
+          "retrieved_count": 10,
+          "relevant_count": 13
+        }
+      },
+      {
+        "query": "What can an Admin do in the LMS app?",
+        "reformulated_query": "admin role management CRUD user role assignment permission",
+        "retrieved_uris": [
+          "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#CLASS:AdminServiceImpl",
+          "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.setUserRole",
+          "repo://Marcelino-10/test/lms/model/user_related/Role.java#CLASS:Role",
+          "repo://Marcelino-10/test/lms/model/user_related/Role.java#FILE:Role.java",
+          "repo://Marcelino-10/test/lms/controller/AdminController.java#CLASS:AdminController",
+          "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.setUserRole",
+          "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.addAdmin",
+          "repo://Marcelino-10/test#LEIDEN_CLUSTER:6",
+          "repo://Marcelino-10/test/lms/repository/AssignmentSubmissionRepo.java#INTERFACE:AssignmentSubmissionRepo",
+          "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.addAdmin"
+        ],
+        "relevant_uris": [
+          "repo://Marcelino-10/test/lms/controller/AdminController.java#FILE:AdminController.java",
+          "repo://Marcelino-10/test/lms/controller/AdminController.java#CLASS:AdminController",
+          "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.setUserRole",
+          "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.addAdmin",
+          "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.deleteAdmin",
+          "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.getAdmin",
+          "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.getAllAdmin",
+          "repo://Marcelino-10/test/lms/controller/AdminController.java#ENDPOINT:AdminController.updateAdmin",
+          "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#CLASS:AdminServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.setUserRole",
+          "repo://Marcelino-10/test/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.addAdmin",
+          "repo://Marcelino-10/test/lms/model/user_related/Role.java#CLASS:Role"
+        ],
+        "metrics": {
+          "precision": 0.7,
+          "recall": 0.5833,
+          "f1": 0.6364,
+          "mrr": 1,
+          "precision_at_k": {
+            "P@1": 1,
+            "P@3": 1,
+            "P@5": 0.8,
+            "P@10": 0.7
+          },
+          "true_positives": 7,
+          "retrieved_count": 10,
+          "relevant_count": 12
+        }
+      },
+      {
+        "query": "How does lesson attendance work, and what role does the OTP play?",
+        "reformulated_query": "lesson attendance OTP verification student record",
+        "retrieved_uris": [
+          "repo://Marcelino-10/test/lms/dto/AttendanceData.java#CLASS:AttendanceData",
+          "repo://Marcelino-10/test/lms/service/impl/LessonServiceImpl.java#FUNCTION:LessonServiceImpl.attendLesson",
+          "repo://Marcelino-10/test#LEIDEN_CLUSTER:20",
+          "repo://Marcelino-10/test/lms/controller/LessonController.java#ENDPOINT:LessonController.attendLesson",
+          "repo://Marcelino-10/test/lms/dto/AttendanceData.java#FILE:AttendanceData.java",
+          "repo://Marcelino-10/test/lms/model/course_related/Course.java#FUNCTION:Course.Registered_student",
+          "repo://Marcelino-10/test/lms/model/course_related/Lesson.java#CLASS:Lesson",
+          "repo://Marcelino-10/test/lms/model/course_related/Lesson.java#FUNCTION:Lesson.getOtp",
+          "repo://Marcelino-10/test/lms/model/course_related/Lesson.java#FUNCTION:Lesson.setOtp",
+          "repo://Marcelino-10/test/lms/model/user_related/Student.java#CLASS:Student"
+        ],
+        "relevant_uris": [
+          "repo://Marcelino-10/test/lms/controller/LessonController.java#CLASS:LessonController",
+          "repo://Marcelino-10/test/lms/controller/LessonController.java#ENDPOINT:LessonController.attendLesson",
+          "repo://Marcelino-10/test/lms/service/impl/LessonServiceImpl.java#FUNCTION:LessonServiceImpl.attendLesson",
+          "repo://Marcelino-10/test/lms/service/impl/LessonServiceImpl.java#FUNCTION:LessonServiceImpl.generateOtp",
+          "repo://Marcelino-10/test/lms/model/course_related/Lesson.java#CLASS:Lesson",
+          "repo://Marcelino-10/test/lms/model/course_related/Lesson.java#FUNCTION:Lesson.getOtp",
+          "repo://Marcelino-10/test/lms/model/course_related/Lesson.java#FUNCTION:Lesson.setOtp",
+          "repo://Marcelino-10/test/lms/dto/AttendanceData.java#CLASS:AttendanceData",
+          "repo://Marcelino-10/test/lms/dto/AttendanceData.java#FILE:AttendanceData.java",
+          "repo://Marcelino-10/test/lms/model/user_related/Student.java#CLASS:Student",
+          "repo://Marcelino-10/test/lms/model/user_related/Student.java#FUNCTION:Student.getAttendedLessonIds"
+        ],
+        "metrics": {
+          "precision": 0.8,
+          "recall": 0.7273,
+          "f1": 0.7619,
+          "mrr": 1,
+          "precision_at_k": {
+            "P@1": 1,
+            "P@3": 0.6667,
+            "P@5": 0.8,
+            "P@10": 0.8
+          },
+          "true_positives": 8,
+          "retrieved_count": 10,
+          "relevant_count": 11
+        }
+      },
+      {
+        "query": "How does the quiz creation process work, and where do quiz questions come from?",
+        "reformulated_query": "quiz creation add quiz questions course instructor",
+        "retrieved_uris": [
+          "repo://Marcelino-10/test/lms/controller/QuizController.java#ENDPOINT:QuizController.addQuiz",
+          "repo://Marcelino-10/test/lms/service/impl/QuizServiceImpl.java#CLASS:QuizServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/QuizServiceImpl.java#FUNCTION:QuizServiceImpl.addQuiz",
+          "repo://Marcelino-10/test/lms/model/course_related/quiz_related/Quiz.java#CLASS:Quiz",
+          "repo://Marcelino-10/test/lms/controller/CourseController.java#ENDPOINT:CourseController.addCourse",
+          "repo://Marcelino-10/test/lms/controller/InstructorController.java#ENDPOINT:InstructorController.addInstructor",
+          "repo://Marcelino-10/test/lms/dto/QuizData.java#CLASS:QuizData",
+          "repo://Marcelino-10/test/lms/controller/QuestionController.java#ENDPOINT:QuestionController.addQuestion",
+          "repo://Marcelino-10/test/lms/service/QuizService.java#INTERFACE:QuizService",
+          "repo://Marcelino-10/test/lms/controller/QuizController.java#CLASS:QuizController"
+        ],
+        "relevant_uris": [
+          "repo://Marcelino-10/test/lms/controller/QuizController.java#CLASS:QuizController",
+          "repo://Marcelino-10/test/lms/controller/QuizController.java#ENDPOINT:QuizController.addQuiz",
+          "repo://Marcelino-10/test/lms/service/QuizService.java#INTERFACE:QuizService",
+          "repo://Marcelino-10/test/lms/service/impl/QuizServiceImpl.java#CLASS:QuizServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/QuizServiceImpl.java#FUNCTION:QuizServiceImpl.addQuiz",
+          "repo://Marcelino-10/test/lms/model/course_related/quiz_related/Quiz.java#CLASS:Quiz",
+          "repo://Marcelino-10/test/lms/dto/QuizData.java#CLASS:QuizData",
+          "repo://Marcelino-10/test/lms/controller/QuestionController.java#ENDPOINT:QuestionController.addQuestion",
+          "repo://Marcelino-10/test/lms/model/course_related/quiz_related/Question.java#CLASS:Question",
+          "repo://Marcelino-10/test/lms/service/impl/QuestionServiceImpl.java#FUNCTION:QuestionServiceImpl.addQuestion",
+          "repo://Marcelino-10/test/lms/dto/QuestionData.java#CLASS:QuestionData"
+        ],
+        "metrics": {
+          "precision": 0.8,
+          "recall": 0.7273,
+          "f1": 0.7619,
+          "mrr": 1,
+          "precision_at_k": {
+            "P@1": 1,
+            "P@3": 1,
+            "P@5": 0.8,
+            "P@10": 0.8
+          },
+          "true_positives": 8,
+          "retrieved_count": 10,
+          "relevant_count": 11
+        }
+      },
+      {
+        "query": "How does an Instructor add questions to a course's question bank?",
+        "reformulated_query": "instructor add question course question bank QuestionController service",
+        "retrieved_uris": [
+          "repo://Marcelino-10/test/lms/service/impl/QuestionServiceImpl.java#CLASS:QuestionServiceImpl",
+          "repo://Marcelino-10/test/lms/controller/QuestionController.java#CLASS:QuestionController",
+          "repo://Marcelino-10/test/lms/controller/QuestionController.java#ENDPOINT:QuestionController.addQuestion",
+          "repo://Marcelino-10/test/lms/service/QuestionService.java#INTERFACE:QuestionService",
+          "repo://Marcelino-10/test/lms/controller/QuizController.java#ENDPOINT:QuizController.addQuiz",
+          "repo://Marcelino-10/test/lms/service/impl/QuestionServiceImpl.java#FUNCTION:QuestionServiceImpl.addQuestion",
+          "repo://Marcelino-10/test/lms/controller/CourseController.java#ENDPOINT:CourseController.addCourse",
+          "repo://Marcelino-10/test#LEIDEN_CLUSTER:29",
+          "repo://Marcelino-10/test/lms/controller/QuestionController.java#FILE:QuestionController.java",
+          "repo://Marcelino-10/test/lms/service/impl/QuizServiceImpl.java#CLASS:QuizServiceImpl"
+        ],
+        "relevant_uris": [
+          "repo://Marcelino-10/test/lms/controller/QuestionController.java#FILE:QuestionController.java",
+          "repo://Marcelino-10/test/lms/controller/QuestionController.java#CLASS:QuestionController",
+          "repo://Marcelino-10/test/lms/controller/QuestionController.java#ENDPOINT:QuestionController.addQuestion",
+          "repo://Marcelino-10/test/lms/service/QuestionService.java#INTERFACE:QuestionService",
+          "repo://Marcelino-10/test/lms/service/impl/QuestionServiceImpl.java#CLASS:QuestionServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/QuestionServiceImpl.java#FUNCTION:QuestionServiceImpl.addQuestion",
+          "repo://Marcelino-10/test/lms/model/course_related/quiz_related/Question.java#CLASS:Question",
+          "repo://Marcelino-10/test/lms/dto/QuestionData.java#CLASS:QuestionData"
+        ],
+        "metrics": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6667,
+          "mrr": 1,
+          "precision_at_k": {
+            "P@1": 1,
+            "P@3": 1,
+            "P@5": 0.8,
+            "P@10": 0.6
+          },
+          "true_positives": 6,
+          "retrieved_count": 10,
+          "relevant_count": 8
+        }
+      },
+      {
+        "query": "How does assignment submission work for students?",
+        "reformulated_query": "student assignment submission file upload AssignmentService",
+        "retrieved_uris": [
+          "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.submitAssignment",
+          "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#CLASS:SubmissionResponse",
+          "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#CLASS:AssignmentServiceImpl",
+          "repo://Marcelino-10/test/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.submitAssignment",
+          "repo://Marcelino-10/test/lms/controller/CourseController.java#ENDPOINT:CourseController.uploadFile",
+          "repo://Marcelino-10/test/lms/model/course_related/assignment_related/AssignmentSubmission.java#CLASS:AssignmentSubmission",
+          "repo://Marcelino-10/test/lms/service/AssignmentService.java#INTERFACE:AssignmentService",
+          "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.gradeSubmission",
+          "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#FUNCTION:SubmissionResponse.SubmissionResponse",
+          "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#FILE:SubmissionResponse.java"
+        ],
+        "relevant_uris": [
+          "repo://Marcelino-10/test/lms/controller/AssignmentController.java#CLASS:AssignmentController",
+          "repo://Marcelino-10/test/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.submitAssignment",
+          "repo://Marcelino-10/test/lms/service/AssignmentService.java#INTERFACE:AssignmentService",
+          "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#CLASS:AssignmentServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.submitAssignment",
+          "repo://Marcelino-10/test/lms/model/course_related/assignment_related/AssignmentSubmission.java#CLASS:AssignmentSubmission",
+          "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#CLASS:SubmissionResponse",
+          "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#FUNCTION:SubmissionResponse.SubmissionResponse",
+          "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#FILE:SubmissionResponse.java",
+          "repo://Marcelino-10/test/lms/service/impl/FileServiceImpl.java#FUNCTION:FileServiceImpl.saveFile",
+          "repo://Marcelino-10/test/lms/model/course_related/FileEntity.java#CLASS:FileEntity"
+        ],
+        "metrics": {
+          "precision": 0.8,
+          "recall": 0.7273,
+          "f1": 0.7619,
+          "mrr": 1,
+          "precision_at_k": {
+            "P@1": 1,
+            "P@3": 1,
+            "P@5": 0.8,
+            "P@10": 0.8
+          },
+          "true_positives": 8,
+          "retrieved_count": 10,
+          "relevant_count": 11
+        }
+      },
+      {
+        "query": "How does an Instructor grade an assignment submission?",
+        "reformulated_query": "instructor grade assignment submission review score notification",
+        "retrieved_uris": [
+          "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.gradeSubmission",
+          "repo://Marcelino-10/test/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.gradeSubmission",
+          "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#CLASS:SubmissionResponse",
+          "repo://Marcelino-10/test/lms/model/course_related/assignment_related/AssignmentSubmission.java#CLASS:AssignmentSubmission",
+          "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#FUNCTION:SubmissionResponse.SubmissionResponse",
+          "repo://Marcelino-10/test/lms/service/AssignmentService.java#INTERFACE:AssignmentService",
+          "repo://Marcelino-10/test/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.submitAssignment",
+          "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#CLASS:AssignmentServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.submitAssignment",
+          "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#FILE:SubmissionResponse.java"
+        ],
+        "relevant_uris": [
+          "repo://Marcelino-10/test/lms/controller/AssignmentController.java#CLASS:AssignmentController",
+          "repo://Marcelino-10/test/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.gradeSubmission",
+          "repo://Marcelino-10/test/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.getSubmissions",
+          "repo://Marcelino-10/test/lms/service/AssignmentService.java#INTERFACE:AssignmentService",
+          "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#CLASS:AssignmentServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.gradeSubmission",
+          "repo://Marcelino-10/test/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.getSubmissions",
+          "repo://Marcelino-10/test/lms/model/course_related/assignment_related/AssignmentSubmission.java#CLASS:AssignmentSubmission",
+          "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#CLASS:SubmissionResponse",
+          "repo://Marcelino-10/test/lms/dto/SubmissionResponse.java#FUNCTION:SubmissionResponse.SubmissionResponse",
+          "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.sendNotification"
+        ],
+        "metrics": {
+          "precision": 0.7,
+          "recall": 0.6364,
+          "f1": 0.6667,
+          "mrr": 1,
+          "precision_at_k": {
+            "P@1": 1,
+            "P@3": 1,
+            "P@5": 1,
+            "P@10": 0.7
+          },
+          "true_positives": 7,
+          "retrieved_count": 10,
+          "relevant_count": 11
+        }
+      },
+      {
+        "query": "What notification features are available to users, and who can send notifications?",
+        "reformulated_query": "notification send read unread user NotificationController service",
+        "retrieved_uris": [
+          "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.getUnreadNotificationsByUser",
+          "repo://Marcelino-10/test/lms/controller/NotificationController.java#ENDPOINT:NotificationController.getUnreadNotificationsByUser",
+          "repo://Marcelino-10/test/lms/model/Notification.java#FUNCTION:Notification.isRead",
+          "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.sendNotification",
+          "repo://Marcelino-10/test/lms/controller/NotificationController.java#CLASS:NotificationController",
+          "repo://Marcelino-10/test#LEIDEN_CLUSTER:28",
+          "repo://Marcelino-10/test/lms/service/NotificationService.java#INTERFACE:NotificationService",
+          "repo://Marcelino-10/test/lms/model/Notification.java#CLASS:Notification",
+          "repo://Marcelino-10/test/lms/repository/NotificationRepo.java#INTERFACE:NotificationRepo",
+          "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#CLASS:NotificationServiceImpl"
+        ],
+        "relevant_uris": [
+          "repo://Marcelino-10/test/lms/controller/NotificationController.java#CLASS:NotificationController",
+          "repo://Marcelino-10/test/lms/controller/NotificationController.java#ENDPOINT:NotificationController.getNotificationsByUser",
+          "repo://Marcelino-10/test/lms/controller/NotificationController.java#ENDPOINT:NotificationController.getUnreadNotificationsByUser",
+          "repo://Marcelino-10/test/lms/controller/NotificationController.java#ENDPOINT:NotificationController.markAsRead",
+          "repo://Marcelino-10/test/lms/controller/NotificationController.java#ENDPOINT:NotificationController.sendNotification",
+          "repo://Marcelino-10/test/lms/service/NotificationService.java#INTERFACE:NotificationService",
+          "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#CLASS:NotificationServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.sendNotification",
+          "repo://Marcelino-10/test/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.getUnreadNotificationsByUser",
+          "repo://Marcelino-10/test/lms/model/Notification.java#CLASS:Notification",
+          "repo://Marcelino-10/test/lms/model/Notification.java#FUNCTION:Notification.isRead",
+          "repo://Marcelino-10/test/lms/repository/NotificationRepo.java#INTERFACE:NotificationRepo"
+        ],
+        "metrics": {
+          "precision": 0.9,
+          "recall": 0.75,
+          "f1": 0.8182,
+          "mrr": 1,
+          "precision_at_k": {
+            "P@1": 1,
+            "P@3": 1,
+            "P@5": 1,
+            "P@10": 0.9
+          },
+          "true_positives": 9,
+          "retrieved_count": 10,
+          "relevant_count": 12
+        }
+      },
+      {
+        "query": "How does the course file upload feature work, and who can use it?",
+        "reformulated_query": "course file upload instructor FileService FileEntity save retrieve",
+        "retrieved_uris": [
+          "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.uploadFile",
+          "repo://Marcelino-10/test/lms/controller/CourseController.java#ENDPOINT:CourseController.uploadFile",
+          "repo://Marcelino-10/test/lms/service/impl/FileServiceImpl.java#CLASS:FileServiceImpl",
+          "repo://Marcelino-10/test/lms/model/course_related/FileEntity.java#CLASS:FileEntity",
+          "repo://Marcelino-10/test/lms/model/course_related/FileEntity.java#FILE:FileEntity.java",
+          "repo://Marcelino-10/test/lms/service/FileService.java#INTERFACE:FileService",
+          "repo://Marcelino-10/test/lms/service/impl/FileServiceImpl.java#FUNCTION:FileServiceImpl.saveFile",
+          "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.saveCourse",
+          "repo://Marcelino-10/test/lms/service/CourseService.java#INTERFACE:CourseService",
+          "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#CLASS:CourseServiceImpl"
+        ],
+        "relevant_uris": [
+          "repo://Marcelino-10/test/lms/controller/CourseController.java#CLASS:CourseController",
+          "repo://Marcelino-10/test/lms/controller/CourseController.java#ENDPOINT:CourseController.uploadFile",
+          "repo://Marcelino-10/test/lms/service/CourseService.java#INTERFACE:CourseService",
+          "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#CLASS:CourseServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.uploadFile",
+          "repo://Marcelino-10/test/lms/service/FileService.java#INTERFACE:FileService",
+          "repo://Marcelino-10/test/lms/service/impl/FileServiceImpl.java#CLASS:FileServiceImpl",
+          "repo://Marcelino-10/test/lms/service/impl/FileServiceImpl.java#FUNCTION:FileServiceImpl.saveFile",
+          "repo://Marcelino-10/test/lms/model/course_related/FileEntity.java#CLASS:FileEntity",
+          "repo://Marcelino-10/test/lms/model/course_related/FileEntity.java#FILE:FileEntity.java",
+          "repo://Marcelino-10/test/lms/repository/FileRepo.java#INTERFACE:FileRepo"
+        ],
+        "metrics": {
+          "precision": 0.9,
+          "recall": 0.8182,
+          "f1": 0.8571,
+          "mrr": 1,
+          "precision_at_k": {
+            "P@1": 1,
+            "P@3": 1,
+            "P@5": 1,
+            "P@10": 0.9
+          },
+          "true_positives": 9,
+          "retrieved_count": 10,
+          "relevant_count": 11
+        }
+      }
+    ],
+    "status": "success"
+  }
+]
