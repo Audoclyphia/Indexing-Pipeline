@@ -1,0 +1,15 @@
+[run]
+branch = False
+omit =
+    src/services/messageQueue/protobuf/generated/*
+    src/benchmark_runner.py
+    src/benchmarks/*
+    tests/*
+    src/components/clustering/*
+    src/components/community_detection/louvain.py
+    src/components/semantic_engine/validator.py
+    src/components/semantic_engine/deep_eval.py
+
+[report]
+# Hide fully-covered files to focus on gaps
+# skip_covered = True

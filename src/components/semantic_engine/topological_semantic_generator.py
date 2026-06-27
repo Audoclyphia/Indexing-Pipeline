@@ -128,10 +128,6 @@ class TopologicalSemanticGenerator(SemanticEngine):
             if batch_is_full or would_exceed_tokens:
                 flush_batch()
 
-            # If one node is larger than threshold, keep it alone in its own batch.
-            if current_batch and current_tokens + node_tokens > self.threshold:
-                flush_batch()
-
             current_batch.append(node)
             current_tokens += node_tokens
             done.add(uri)
