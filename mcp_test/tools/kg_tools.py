@@ -6,6 +6,7 @@ from typing import Any, Dict, Optional, List, Tuple
 from mcp_test.config import MCPTestConfig
 from mcp_test.fixtures.factory import NodeFactory
 from src.schemas.node import Node, NodeKind, SemanticSummary
+from src.core.config import get_settings
 
 # Default benchmark file path
 BENCHMARK_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "benchmark.json")
@@ -99,27 +100,59 @@ class KG_tools:
         except Exception as e:
             return {"status": "fail", "error": str(e)}
     
-    def kg_vector_search(query_text: str, top_k: int = 5) -> Dict[str, Any]:
+    def kg_vector_search(
+        query_text: str,
+        top_k: int = 5,
+        repo_id: Optional[str] = None,
+    ) -> Dict[str, Any]:
         try:
-            model = MCPTestConfig.get_embedding_model()
-            vector = model.encode(query_text) 
-            kg = MCPTestConfig.get_knowledge_graph()
+            settings = get_settings()
+            model = settings.get_embed_model()
+            vector = model.encode(query_text)
+            kg = settings.get_knowledge_graph()
 
-            result = kg.kg.query( 
-                """
-                CALL db.index.vector.queryNodes('kg_text_embedding_vector_idx', $topK, $vec)
+            
+            # target project/repo.  fetch_k = top_k * 5 (min 50) ensures we
+            # still get top_k relevant nodes even in a dense multi-tenant KG.
+            fetch_k = max(top_k * 5, 50)
+
+            # Build the WHERE clause based on what filters are provided.
+            # repo_id == "all" means "don't restrict by repo" (show all repos
+            # in the project).
+            where_clause = "node.repo_id = $repo_id"
+            
+
+            result = kg.query(
+                f"""
+                CALL db.index.vector.queryNodes('kg_text_embedding_vector_idx', $fetchK, $vec)
                 YIELD node, score
-                RETURN node.uri AS uri, node.name AS name, score, node.summary_purpose AS summary
+                WHERE {where_clause}
+                RETURN node.uri       AS uri,
+                       node.name      AS name,
+                       node.kind      AS kind,
+                       node.file_path AS file_path,
+                       score,
+                       node.summary_purpose AS summary,
+                       node.code_snippet    AS code_snippet
                 ORDER BY score DESC
                 """,
-                params={"topK": top_k, "vec": vector},
+                params={
+                    "fetchK":     fetch_k,
+                    "vec":        vector,
+                    "repo_id":    repo_id,
+                },
             )
             return {
-                "status": "pass",
-                "query": query_text,
-                "count": len(result),
+                "status":  "pass",
+                "query":   query_text,
+                "count":   len(result[:top_k]),
                 "results": [
-                    {"uri": r["uri"], "name": r["name"], "score": round(r["score"], 4), "summary": r["summary"]}
+                    {
+                        "uri":             r["uri"],
+                        "name":            r["name"],
+                        "kind":            r["kind"],
+                        "score":           round(r["score"], 4),
+                    }
                     for r in result[:top_k]
                 ],
             }
@@ -400,12 +433,16 @@ def register(mcp):
         return KG_tools.get_node_code_details(node_uris)
 
     @mcp.tool()
-    def kg_vector_search(query_text: str, top_k: int = 5) -> Dict[str, Any]:
+    def kg_vector_search(
+        query_text: str,
+        top_k: int = 5,
+        repo_id: Optional[str] = None,
+    ) -> Dict[str, Any]:
         """
         Vector similarity search against kg_text_embedding_vector_idx.
         Tests: Neo4j vector index created by _create_vector_index().
         """
-        return KG_tools.kg_vector_search(query_text, top_k)
+        return KG_tools.kg_vector_search(query_text, top_k, repo_id=repo_id)
         
     @mcp.tool()
     def kg_code_vector_search(query_code: str, top_k: int = 5) -> Dict[str, Any]:
