@@ -1,0 +1,11 @@
+Repo,Model,MRR,F1,Precision,Recall
+ga,mpnet,0.8,0.5246,0.46,0.6552
+ga,nomic,0.9333,0.5921,0.5267,0.7261
+indexing_pipeline,mpnet,0.8333,0.4902,0.4236,0.5943
+indexing_pipeline,nomic,0.8083,0.5628,0.4689,0.7133
+lms,mpnet,0.7333,0.6918,0.59,0.8711
+lms,nomic,0.95,0.7081,0.75,0.6752
+pet_clinic,mpnet,0.9667,0.632,0.5289,0.853
+pet_clinic,nomic,0.9667,0.5743,0.4733,0.7972
+AGGREGATED_AVERAGE,mpnet,0.8333,0.5847,0.5006,0.7434
+AGGREGATED_AVERAGE,nomic,0.9146,0.6093,0.5547,0.7279

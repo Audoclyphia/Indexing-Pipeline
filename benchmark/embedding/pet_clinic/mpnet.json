@@ -1,0 +1,177 @@
+[
+  {
+    "timestamp": "2026-06-28T14:42:12.755120+00:00",
+    "repo_id": "audoclyphia-evals/petclinic-api-gateway",
+    "total_queries": 15,
+    "total_graph_nodes_uploaded_snapshot": 189,
+    "aggregated_metrics": {
+      "mean_precision": 0.5289,
+      "mean_recall": 0.853,
+      "mean_f1": 0.632,
+      "mean_mrr": 0.9667
+    },
+    "per_query_results": [
+      {
+        "query": "How does the API gateway aggregate owner details with their pets' visits from downstream services?",
+        "reformulated_query": "ApiGatewayController getOwnerDetails aggregate owner pets visits CustomersServiceClient getOwner VisitsServiceClient getVisitsForPets addVisitsToOwner emptyVisitsForPets",
+        "metrics": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6667,
+          "mrr": 1
+        }
+      },
+      {
+        "query": "How is the Spring Boot API gateway application configured with load balancing and service discovery?",
+        "reformulated_query": "ApiGatewayApplication main loadBalancedRestTemplate loadBalancedWebClientBuilder routerFunction defaultCustomizer Spring Boot load balancing service discovery configuration",
+        "metrics": {
+          "precision": 0.5,
+          "recall": 0.8333,
+          "f1": 0.625,
+          "mrr": 1
+        }
+      },
+      {
+        "query": "What reactive service clients are used to communicate with the customers, visits, and vets services?",
+        "reformulated_query": "CustomersServiceClient getOwner searchOwners VisitsServiceClient getVisitsForPets getVisitsForVet VetsServiceClient getVet getAllVets reactive service client WebClient",
+        "metrics": {
+          "precision": 0.6,
+          "recall": 0.6667,
+          "f1": 0.6316,
+          "mrr": 1
+        }
+      },
+      {
+        "query": "How does the system handle service unavailability and provide fallback responses?",
+        "reformulated_query": "FallbackController fallback CircuitBreakerConfiguration circuitBreakerRegistry timeLimiterRegistry bulkheadRegistry service unavailability resilience4j fallback response",
+        "metrics": {
+          "precision": 0.7,
+          "recall": 1,
+          "f1": 0.8235,
+          "mrr": 1
+        }
+      },
+      {
+        "query": "What data transfer objects are used to represent owners, pets, visits, and vets in the gateway?",
+        "reformulated_query": "OwnerDetails PetDetails VisitDetails OwnerSummary VetDetails PetType OwnerDetailsBuilder PetDetailsBuilder Visits data transfer object DTO owners pets vets gateway",
+        "metrics": {
+          "precision": 0.8,
+          "recall": 1,
+          "f1": 0.8889,
+          "mrr": 1
+        },
+        "ground_truth_note": "Patched: DTO file nodes exist in live index but were absent from uploaded nodes.json snapshot."
+      },
+      {
+        "query": "How does the Angular frontend handle owner management including listing, viewing details, and creating/editing owners?",
+        "reformulated_query": "owner-list controller component owner-details controller component owner-form controller component Angular owner management listing viewing editing creating",
+        "metrics": {
+          "precision": 0.7,
+          "recall": 0.7778,
+          "f1": 0.7368,
+          "mrr": 1
+        }
+      },
+      {
+        "query": "How does the Angular frontend manage pet creation and editing through the pet form?",
+        "reformulated_query": "pet-form controller component template Angular pet creation editing submit form",
+        "metrics": {
+          "precision": 0.3,
+          "recall": 0.75,
+          "f1": 0.4286,
+          "mrr": 1
+        },
+        "ground_truth_note": "CSV label 'pet-form.controller.js.submit' maps to actual node 'self.submit'; confirmed NOT retrieved in top-10 (genuine recall miss)."
+      },
+      {
+        "query": "How are visits loaded, displayed, and submitted through the Angular visits view?",
+        "reformulated_query": "visits controller component template Angular visits view load display submit",
+        "metrics": {
+          "precision": 0.3,
+          "recall": 0.75,
+          "f1": 0.4286,
+          "mrr": 1
+        },
+        "ground_truth_note": "CSV label 'visits.controller.js.submit' maps to actual node 'self.submit'; confirmed NOT retrieved in top-10 (genuine recall miss)."
+      },
+      {
+        "query": "How does the vet list view load and display veterinarians in the Angular frontend?",
+        "reformulated_query": "vet-list controller component template Angular veterinarian list load display",
+        "metrics": {
+          "precision": 0.3,
+          "recall": 1,
+          "f1": 0.4615,
+          "mrr": 1
+        }
+      },
+      {
+        "query": "How does the chat functionality send messages to the backend and persist conversations?",
+        "reformulated_query": "chat.js sendMessage appendMessage toggleChatbox saveChatMessages loadChatMessages handleKeyPress chat widget backend persistence conversation",
+        "metrics": {
+          "precision": 0.7778,
+          "recall": 1,
+          "f1": 0.875,
+          "mrr": 1
+        },
+        "ground_truth_note": "Patched: chat.js function-level nodes exist in live index but were absent from uploaded nodes.json snapshot."
+      },
+      {
+        "query": "How does the HTTP error handling interceptor process and display validation errors in the Angular app?",
+        "reformulated_query": "httpErrorHandlingInterceptor responseError Angular HTTP interceptor validation error handling display",
+        "metrics": {
+          "precision": 0.2,
+          "recall": 1,
+          "f1": 0.3333,
+          "mrr": 0.5
+        }
+      },
+      {
+        "query": "How does the Angular application configure routing and module dependencies for the main app module?",
+        "reformulated_query": "app.js infrastructure.js owner-details.js owner-form.js owner-list.js pet-form.js vet-list.js visits.js Angular module routing dependency configuration",
+        "metrics": {
+          "precision": 0.8,
+          "recall": 1,
+          "f1": 0.8889,
+          "mrr": 1
+        }
+      },
+      {
+        "query": "What tests verify the API gateway controller's aggregation logic and error handling?",
+        "reformulated_query": "ApiGatewayControllerTest getOwnerDetails_withAvailableVisitsService getOwnerDetails_withServiceError VisitsServiceClientIntegrationTest setUp aggregation logic error handling test",
+        "metrics": {
+          "precision": 0.5,
+          "recall": 0.8333,
+          "f1": 0.625,
+          "mrr": 1
+        }
+      },
+      {
+        "query": "How does the gateway expose endpoints for searching owners by last name and retrieving vet details?",
+        "reformulated_query": "ApiGatewayController searchOwners getVetDetails CustomersServiceClient searchOwners VetsServiceClient getVet getAllVets owner search by last name vet details endpoint",
+        "metrics": {
+          "precision": 0.3,
+          "recall": 0.6,
+          "f1": 0.4,
+          "mrr": 1
+        }
+      },
+      {
+        "query": "What integration tests verify the VisitsServiceClient retrieves visits correctly from the downstream service?",
+        "reformulated_query": "VisitsServiceClientIntegrationTest setUp shutdown getVisitsForPets_withAvailableVisitsService prepareResponse assertVisitDescriptionEquals integration test downstream service visits",
+        "metrics": {
+          "precision": 0.5556,
+          "recall": 0.8333,
+          "f1": 0.6667,
+          "mrr": 1
+        }
+      }
+    ],
+    "data_quality_notes": [
+      "questions.csv contained unquoted commas in 4 of 15 question fields (rows 3,5,6,8), causing column misalignment under standard CSV parsing. Manually re-parsed using the rule that expected_nodes is always the final quoted field on each line.",
+      "nodes.json (189 nodes) is a partial/stale snapshot relative to the live vector index queried by kg_vector_search. Confirmed via direct search that DTO file nodes (OwnerDetails, PetDetails, VisitDetails, VetDetails, PetType) and all 6 chat.js functions exist in the live index but were absent from nodes.json. Ground truth for Q5 and Q10 was patched accordingly.",
+      "CSV expected_nodes labels pet-form.controller.js.submit and visits.controller.js.submit do not match actual indexed node names; the real nodes are both named self.submit. Confirmed via search the real nodes were NOT retrieved in the top-10 for either query - genuine recall misses, not data artifacts.",
+      "kg_vector_search repo_id parameter was empirically verified to correctly scope results to audoclyphia-evals/petclinic-api-gateway before use across all 15 queries."
+    ],
+    "status": "success"
+  }
+]
