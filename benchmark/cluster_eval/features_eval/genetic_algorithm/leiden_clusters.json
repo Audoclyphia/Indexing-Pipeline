@@ -1,0 +1,296 @@
+[
+  {
+    "cluster 1": {
+      "summary": "Defines mutation operators (pixel, swap, uniform, inversion, non-uniform) and chromosome factory interfaces for various encodings (binary, integer, floating-point). Provides the foundational components for introducing genetic variation in genetic algorithm populations.",
+      "members": [
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/BinaryChromosomeFactory.java#FILE:BinaryChromosomeFactory.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/BinaryChromosomeFactory.java#CLASS:BinaryChromosomeFactory",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/BinaryChromosomeFactory.java#FUNCTION:BinaryChromosomeFactory.createRandomChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/ChromosomeFactory.java#FILE:ChromosomeFactory.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/ChromosomeFactory.java#INTERFACE:ChromosomeFactory",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/ChromosomeFactory.java#FUNCTION:ChromosomeFactory.createRandomChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/IntegerChromosomeFactory.java#FILE:IntegerChromosomeFactory.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/IntegerChromosomeFactory.java#CLASS:IntegerChromosomeFactory",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/IntegerChromosomeFactory.java#FUNCTION:IntegerChromosomeFactory.createRandomChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/BinaryOperatorFactory.java#FILE:BinaryOperatorFactory.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/BinaryOperatorFactory.java#CLASS:BinaryOperatorFactory",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/Range.java#FILE:Range.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/Range.java#CLASS:Range",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/Range.java#FUNCTION:Range.Range",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/Range.java#FUNCTION:Range.getLower",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/Range.java#FUNCTION:Range.getUpper",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.GeneticAlgorithmEngine",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/DefaultOperatorFactory.java#FILE:DefaultOperatorFactory.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/DefaultOperatorFactory.java#CLASS:DefaultOperatorFactory",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/FloatingPointOperatorFactory.java#FILE:FloatingPointOperatorFactory.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/FloatingPointOperatorFactory.java#CLASS:FloatingPointOperatorFactory",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/OperatorFactory.java#FILE:OperatorFactory.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/OperatorFactory.java#INTERFACE:OperatorFactory",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/Mutation.java#FILE:Mutation.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/Mutation.java#INTERFACE:Mutation",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/Mutation.java#FUNCTION:Mutation.mutate",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/IntegerOperatorFactory.java#FILE:IntegerOperatorFactory.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/IntegerOperatorFactory.java#CLASS:IntegerOperatorFactory",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/InversionMutation.java#FILE:InversionMutation.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/InversionMutation.java#CLASS:InversionMutation",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/InversionMutation.java#FUNCTION:InversionMutation.mutate",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/NonUniformMutation.java#FILE:NonUniformMutation.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/NonUniformMutation.java#CLASS:NonUniformMutation",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/NonUniformMutation.java#FUNCTION:NonUniformMutation.mutate",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/PixelMutation.java#FILE:PixelMutation.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/PixelMutation.java#CLASS:PixelMutation",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/PixelMutation.java#FUNCTION:PixelMutation.mutate",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/PixelMutation.java#FUNCTION:PixelMutation.clamp",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/SwapMutation.java#FILE:SwapMutation.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/SwapMutation.java#CLASS:SwapMutation",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/SwapMutation.java#FUNCTION:SwapMutation.mutate",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/UniformMutation.java#FILE:UniformMutation.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/UniformMutation.java#CLASS:UniformMutation",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/UniformMutation.java#FUNCTION:UniformMutation.mutate"
+      ]
+    }
+  },
+  {
+    "cluster 2": {
+      "summary": "Implements floating-point chromosome representation with fitness caching and selection strategies such as tournament and rank selection. Provides factory methods and utility functions for creating and evaluating floating-point chromosomes in genetic algorithms.",
+      "members": [
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FitnessFunction.java#FILE:FitnessFunction.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FitnessFunction.java#INTERFACE:FitnessFunction",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FILE:FloatingPointChromosome.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#CLASS:FloatingPointChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.FloatingPointChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.copy",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.length",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.getGenes",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.setGenes",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.getFitness",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.equals",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.hashCode",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/FloatingPointChromosomeFactory.java#FILE:FloatingPointChromosomeFactory.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/FloatingPointChromosomeFactory.java#CLASS:FloatingPointChromosomeFactory",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/FloatingPointChromosomeFactory.java#FUNCTION:FloatingPointChromosomeFactory.createRandomChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RankSelection.java#FILE:RankSelection.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RankSelection.java#CLASS:RankSelection",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RankSelection.java#FUNCTION:RankSelection.select",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RankSelection.java#FUNCTION:RankSelection.binarySearch",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/SelectionStrategy.java#FILE:SelectionStrategy.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/SelectionStrategy.java#INTERFACE:SelectionStrategy",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/SelectionStrategy.java#FUNCTION:SelectionStrategy.select",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/TournamentSelection.java#FILE:TournamentSelection.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/TournamentSelection.java#CLASS:TournamentSelection",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/TournamentSelection.java#FUNCTION:TournamentSelection.TournamentSelection",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/TournamentSelection.java#FUNCTION:TournamentSelection.select",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/TournamentSelection.java#FUNCTION:TournamentSelection.getBestChromosome"
+      ]
+    }
+  },
+  {
+    "cluster 3": {
+      "summary": "Implements a binary chromosome with integer gene storage, fitness caching, and standard methods like copy, equality, and hash code. This community represents the binary-encoded chromosome used in genetic algorithms.",
+      "members": [
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FILE:BinaryChromosome.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#CLASS:BinaryChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.BinaryChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.copy",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.length",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.getGenes",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.setGenes",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.getFitness",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.equals",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.hashCode"
+      ]
+    }
+  },
+  {
+    "cluster 4": {
+      "summary": "Defines the chromosome interface and fitness evaluation for shape-based image approximation, including rendering, feasibility checks using mean squared error, and UI updates upon generation completion. This community focuses on the contract and validation of genetic algorithm chromosomes for artistic image generation.",
+      "members": [
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/InfeasibleCheck.java#FILE:InfeasibleCheck.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/InfeasibleCheck.java#INTERFACE:InfeasibleCheck",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/InfeasibleCheck.java#FUNCTION:InfeasibleCheck.isInfeasible",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FitnessFunction.java#FUNCTION:FitnessFunction.evaluate",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FILE:Chromosome.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#INTERFACE:Chromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FUNCTION:Chromosome.copy",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FUNCTION:Chromosome.length",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FUNCTION:Chromosome.getGenes",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FUNCTION:Chromosome.setGenes",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FUNCTION:Chromosome.getFitness",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FUNCTION:Chromosome.getFitnessFunction",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeInfeasibleCheck.java#FILE:ShapeInfeasibleCheck.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeInfeasibleCheck.java#CLASS:ShapeInfeasibleCheck",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeInfeasibleCheck.java#FUNCTION:ShapeInfeasibleCheck.ShapeInfeasibleCheck",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeInfeasibleCheck.java#FUNCTION:ShapeInfeasibleCheck.isInfeasible",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ImageRenderer.java#FILE:ImageRenderer.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ImageRenderer.java#CLASS:ImageRenderer",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ImageRenderer.java#FUNCTION:ImageRenderer.renderChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeMSE.java#FILE:ShapeMSE.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeMSE.java#CLASS:ShapeMSE",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeMSE.java#FUNCTION:ShapeMSE.ShapeMSE",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeMSE.java#FUNCTION:ShapeMSE.evaluate",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GenerationResult.GenerationResult",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GeneticAlgorithmWorker.onGenerationComplete",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GeneticAlgorithmWorker.onComplete"
+      ]
+    }
+  },
+  {
+    "cluster 5": {
+      "summary": "This community focuses on replacement strategies in genetic algorithms, defining interfaces and implementations for selecting chromosomes to carry over to the next generation. It includes various approaches such as elitist, generational, steady-state, mixing, and cutoff functions, each governing how parent and offspring populations are combined. Together, these components manage population evolution by balancing diversity and convergence pressure.",
+      "members": [
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/SteadyStateReplacement.java#FILE:SteadyStateReplacement.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/SteadyStateReplacement.java#CLASS:SteadyStateReplacement",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/SteadyStateReplacement.java#FUNCTION:SteadyStateReplacement.SteadyStateReplacement",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/SteadyStateReplacement.java#FUNCTION:SteadyStateReplacement.replace",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/Replacement.java#FILE:Replacement.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/Replacement.java#INTERFACE:Replacement",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/Replacement.java#FUNCTION:Replacement.replace",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/ElitistReplacement.java#FILE:ElitistReplacement.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/ElitistReplacement.java#CLASS:ElitistReplacement",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/ElitistReplacement.java#FUNCTION:ElitistReplacement.ElitistReplacement",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/ElitistReplacement.java#FUNCTION:ElitistReplacement.replace",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/CutoffFunction.java#FILE:CutoffFunction.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/CutoffFunction.java#CLASS:CutoffFunction",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/CutoffFunction.java#FUNCTION:CutoffFunction.select",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/GenerationalReplacement.java#FILE:GenerationalReplacement.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/GenerationalReplacement.java#CLASS:GenerationalReplacement",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/GenerationalReplacement.java#FUNCTION:GenerationalReplacement.GenerationalReplacement",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/GenerationalReplacement.java#FUNCTION:GenerationalReplacement.replace",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/MixingFunction.java#FILE:MixingFunction.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/MixingFunction.java#CLASS:MixingFunction",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/MixingFunction.java#FUNCTION:MixingFunction.select",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/ReplacementFunction.java#FILE:ReplacementFunction.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/ReplacementFunction.java#INTERFACE:ReplacementFunction",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/ReplacementFunction.java#FUNCTION:ReplacementFunction.select"
+      ]
+    }
+  },
+  {
+    "cluster 6": {
+      "summary": "Implements the graphical user interface for the artistic image approximation application, handling image loading, GA execution control, and result display via Swing components and a background worker. This community presents the user-facing layer of the genetic algorithm application.",
+      "members": [
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FILE:ArtisticApproximationUI.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#CLASS:ArtisticApproximationUI",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.ArtisticApproximationUI",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.initUI",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.createControlPanel",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.createImagePanel",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.createStatusPanel",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.loadImageAction",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.resetUIState",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.startGaAction",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.stopGaAction",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.saveImageAction",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#CLASS:GenerationResult",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#CLASS:GeneticAlgorithmWorker",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GeneticAlgorithmWorker.GeneticAlgorithmWorker",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GeneticAlgorithmWorker.process",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GeneticAlgorithmWorker.done",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.main"
+      ]
+    }
+  },
+  {
+    "cluster 7": {
+      "summary": "Implements integer chromosome with fitness caching and a shape factory that creates random chromosomes for artistic image approximation. This community handles integer-encoded chromosomes and their use in shape-based genetic algorithms.",
+      "members": [
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FILE:IntegerChromosome.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#CLASS:IntegerChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.IntegerChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.copy",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.length",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.getGenes",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.setGenes",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.getFitness",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.equals",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.hashCode",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/factory/ShapeFactory.java#FILE:ShapeFactory.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/factory/ShapeFactory.java#CLASS:ShapeFactory",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/factory/ShapeFactory.java#FUNCTION:ShapeFactory.ShapeFactory",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/factory/ShapeFactory.java#FUNCTION:ShapeFactory.createRandomChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/factory/ShapeFactory.java#FUNCTION:ShapeFactory.addGenes"
+      ]
+    }
+  },
+  {
+    "cluster 8": {
+      "summary": "Defines a crossover interface and implements N-point and order-one crossover operators, along with population-level crossover execution. This community focuses on genetic recombination strategies for producing offspring chromosomes.",
+      "members": [
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/Crossover.java#FILE:Crossover.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/Crossover.java#INTERFACE:Crossover",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/Crossover.java#FUNCTION:Crossover.crossover",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/NPointCrossover.java#FILE:NPointCrossover.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/NPointCrossover.java#CLASS:NPointCrossover",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/NPointCrossover.java#FUNCTION:NPointCrossover.NPointCrossover",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/NPointCrossover.java#FUNCTION:NPointCrossover.crossover",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/NPointCrossover.java#FUNCTION:NPointCrossover.generateCrossoverPoints",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/PopulationCrossover.java#FILE:PopulationCrossover.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/PopulationCrossover.java#CLASS:PopulationCrossover",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/PopulationCrossover.java#FUNCTION:PopulationCrossover.crossoverPopulation",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/OrderOneCrossover.java#FILE:OrderOneCrossover.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/OrderOneCrossover.java#CLASS:OrderOneCrossover",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/OrderOneCrossover.java#FUNCTION:OrderOneCrossover.crossover",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/OrderOneCrossover.java#FUNCTION:OrderOneCrossover.fillRemainingGenes"
+      ]
+    }
+  },
+  {
+    "cluster 9": {
+      "summary": "Contains the core genetic algorithm engine that manages the evolution lifecycle, including selection, crossover, mutation, and replacement, with progress notification and optimization direction. This community orchestrates the overall genetic algorithm execution.",
+      "members": [
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GAProgressListener.java#FILE:GAProgressListener.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GAProgressListener.java#INTERFACE:GAProgressListener",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GAProgressListener.java#FUNCTION:GAProgressListener.onGenerationComplete",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GAProgressListener.java#FUNCTION:GAProgressListener.onComplete",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/Optimization.java#FILE:Optimization.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/Optimization.java#CLASS:Optimization",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FILE:GeneticAlgorithmEngine.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#CLASS:GeneticAlgorithmEngine",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.addListener",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.removeListener",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.stop",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.run",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.getBestChromosome",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.isBetter"
+      ]
+    }
+  },
+  {
+    "cluster 10": {
+      "summary": "Provides configuration builder for genetic algorithm parameters, along with roulette wheel selection, single-point crossover, and flip mutation operators. This community encapsulates the basic operational components for running a genetic algorithm.",
+      "members": [
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GAConfig.java#FILE:GAConfig.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GAConfig.java#CLASS:GAConfig",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/SinglePointCrossover.java#FILE:SinglePointCrossover.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/SinglePointCrossover.java#CLASS:SinglePointCrossover",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/SinglePointCrossover.java#FUNCTION:SinglePointCrossover.crossover",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/SinglePointCrossover.java#FUNCTION:SinglePointCrossover.generateCrossoverPoint",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/FlipMutation.java#FILE:FlipMutation.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/FlipMutation.java#CLASS:FlipMutation",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/FlipMutation.java#FUNCTION:FlipMutation.mutate",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RouletteWheelSelection.java#FILE:RouletteWheelSelection.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RouletteWheelSelection.java#CLASS:RouletteWheelSelection",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RouletteWheelSelection.java#FUNCTION:RouletteWheelSelection.select",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RouletteWheelSelection.java#FUNCTION:RouletteWheelSelection.binarySearch"
+      ]
+    }
+  },
+  {
+    "cluster 11": {
+      "summary": "Provides utility functions for pixel-to-gene conversion and a shape mutation operator that alters shape attributes, along with a background worker for running artistic image approximation. This community supports the practical application of genetic algorithms to image approximation.",
+      "members": [
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/Utils.java#FILE:Utils.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/Utils.java#CLASS:Utils",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/Utils.java#FUNCTION:Utils.pixelToGene",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/Utils.java#FUNCTION:Utils.geneToPixel",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/Utils.java#FUNCTION:Utils.extractRGB",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GeneticAlgorithmWorker.doInBackground",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/mutation/ShapeMutation.java#FILE:ShapeMutation.java",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/mutation/ShapeMutation.java#CLASS:ShapeMutation",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/mutation/ShapeMutation.java#FUNCTION:ShapeMutation.ShapeMutation",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/mutation/ShapeMutation.java#FUNCTION:ShapeMutation.mutate",
+        "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/mutation/ShapeMutation.java#FUNCTION:ShapeMutation.clamp"
+      ]
+    }
+  }
+]

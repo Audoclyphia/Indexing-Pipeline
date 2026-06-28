@@ -1,0 +1,468 @@
+[
+  {
+    "cluster 1": {
+      "summary": "This community covers user authentication, authorization, and notification management, integrating Spring Security UserDetails for role-based access control (USER, ADMIN, STUDENT, INSTRUCTOR). It also provides notification services for sending, retrieving, and marking notifications as read per user.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/UserData.java#FILE:UserData.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/UserData.java#CLASS:UserData",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/UserData.java#FUNCTION:UserData.UserData",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/Notification.java#FILE:Notification.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/Notification.java#CLASS:Notification",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/Notification.java#FUNCTION:Notification.isRead",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/Role.java#FILE:Role.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/Role.java#CLASS:Role",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/User.java#FILE:User.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/User.java#CLASS:User",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/User.java#FUNCTION:User.getAuthorities",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/User.java#FUNCTION:User.getUsername",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/User.java#FUNCTION:User.isAccountNonExpired",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/User.java#FUNCTION:User.isAccountNonLocked",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/User.java#FUNCTION:User.isCredentialsNonExpired",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/User.java#FUNCTION:User.isEnabled",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/NotificationRepo.java#FILE:NotificationRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/NotificationRepo.java#INTERFACE:NotificationRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/NotificationRepo.java#FUNCTION:NotificationRepo.findByUser",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/NotificationRepo.java#FUNCTION:NotificationRepo.findByUserAndIsRead",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/NotificationRepo.java#FUNCTION:NotificationRepo.findById",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/NotificationService.java#FUNCTION:NotificationService.getNotificationsByUser",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/NotificationService.java#FUNCTION:NotificationService.getUnreadNotificationsByUser",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/NotificationService.java#FUNCTION:NotificationService.sendNotification",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/NotificationServiceImpl.java#FILE:NotificationServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/NotificationServiceImpl.java#CLASS:NotificationServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.getNotificationsByUser",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.getUnreadNotificationsByUser",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.markAsRead",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/NotificationServiceImpl.java#FUNCTION:NotificationServiceImpl.sendNotification"
+      ]
+    }
+  },
+  {
+    "cluster 2": {
+      "summary": "This community manages instructor entities, providing CRUD operations through service, controller, and repository layers. It supports adding, updating, deleting, and retrieving instructors, with data access via Spring Data JPA.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/InstructorController.java#FILE:InstructorController.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/InstructorController.java#CLASS:InstructorController",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/InstructorController.java#ENDPOINT:InstructorController.addInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/InstructorController.java#ENDPOINT:InstructorController.deleteInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/InstructorController.java#ENDPOINT:InstructorController.updateInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/InstructorController.java#ENDPOINT:InstructorController.getInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/InstructorController.java#ENDPOINT:InstructorController.getInstructors",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/Instructor.java#FILE:Instructor.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/Instructor.java#CLASS:Instructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/Instructor.java#FUNCTION:Instructor.getCourses",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/InstructorRepo.java#FILE:InstructorRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/InstructorRepo.java#INTERFACE:InstructorRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/InstructorRepo.java#FUNCTION:InstructorRepo.findByEmail",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/InstructorRepo.java#FUNCTION:InstructorRepo.deleteById",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/InstructorRepo.java#FUNCTION:InstructorRepo.findById",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/InstructorService.java#FILE:InstructorService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/InstructorService.java#INTERFACE:InstructorService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/InstructorService.java#FUNCTION:InstructorService.addInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/InstructorService.java#FUNCTION:InstructorService.getAll",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/InstructorService.java#FUNCTION:InstructorService.getInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/InstructorService.java#FUNCTION:InstructorService.updateInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/InstructorService.java#FUNCTION:InstructorService.deleteInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/InstructorServiceImpl.java#FILE:InstructorServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/InstructorServiceImpl.java#CLASS:InstructorServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/InstructorServiceImpl.java#FUNCTION:InstructorServiceImpl.deleteInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/InstructorServiceImpl.java#FUNCTION:InstructorServiceImpl.addInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/InstructorServiceImpl.java#FUNCTION:InstructorServiceImpl.getInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/InstructorServiceImpl.java#FUNCTION:InstructorServiceImpl.updateInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/InstructorServiceImpl.java#FUNCTION:InstructorServiceImpl.getAll"
+      ]
+    }
+  },
+  {
+    "cluster 3": {
+      "summary": "This community focuses on administrative user management, providing CRUD operations for admin accounts and role assignment. It includes service interfaces, REST controllers, and endpoints to add, update, delete, retrieve admins, and set user roles.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AdminController.java#FILE:AdminController.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AdminController.java#CLASS:AdminController",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AdminController.java#ENDPOINT:AdminController.setUserRole",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AdminController.java#ENDPOINT:AdminController.addAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AdminController.java#ENDPOINT:AdminController.deleteAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AdminController.java#ENDPOINT:AdminController.getAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AdminController.java#ENDPOINT:AdminController.getAllAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AdminController.java#ENDPOINT:AdminController.updateAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/Admin.java#FILE:Admin.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/Admin.java#CLASS:Admin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AdminService.java#FILE:AdminService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AdminService.java#INTERFACE:AdminService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AdminService.java#FUNCTION:AdminService.addAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AdminService.java#FUNCTION:AdminService.getAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AdminService.java#FUNCTION:AdminService.deleteAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AdminService.java#FUNCTION:AdminService.updateAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AdminService.java#FUNCTION:AdminService.getAll",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AdminService.java#FUNCTION:AdminService.setUserRole"
+      ]
+    }
+  },
+  {
+    "cluster 4": {
+      "summary": "This community focuses on question management for quizzes, providing a service layer and REST endpoint to add questions to a course's question bank. It includes DTOs, entities, repositories, and controllers for handling question data transfer and persistence.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/QuestionController.java#FILE:QuestionController.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/QuestionController.java#CLASS:QuestionController",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/QuestionController.java#ENDPOINT:QuestionController.addQuestion",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/QuestionData.java#FILE:QuestionData.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/QuestionData.java#CLASS:QuestionData",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/QuestionData.java#FUNCTION:QuestionData.QuestionData",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/quiz_related/Question.java#FILE:Question.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/quiz_related/Question.java#CLASS:Question",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/QuestionRepo.java#FILE:QuestionRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/QuestionRepo.java#INTERFACE:QuestionRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/QuestionService.java#FILE:QuestionService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/QuestionService.java#INTERFACE:QuestionService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/QuestionService.java#FUNCTION:QuestionService.addQuestion",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/QuestionServiceImpl.java#FILE:QuestionServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/QuestionServiceImpl.java#CLASS:QuestionServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/QuestionServiceImpl.java#FUNCTION:QuestionServiceImpl.addQuestion"
+      ]
+    }
+  },
+  {
+    "cluster 5": {
+      "summary": "This community handles assignment creation, submission with file upload, retrieval of submissions, and grading. It includes service interface, controller, and entity for assignment operations.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AssignmentController.java#FILE:AssignmentController.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AssignmentController.java#CLASS:AssignmentController",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.addAssignment",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.submitAssignment",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.getSubmissions",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AssignmentController.java#ENDPOINT:AssignmentController.gradeSubmission",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/assignment_related/Assignment.java#FILE:Assignment.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/assignment_related/Assignment.java#CLASS:Assignment",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AssignmentService.java#FILE:AssignmentService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AssignmentService.java#INTERFACE:AssignmentService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AssignmentService.java#FUNCTION:AssignmentService.addAssignment",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AssignmentService.java#FUNCTION:AssignmentService.submitAssignment",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AssignmentService.java#FUNCTION:AssignmentService.getSubmissions",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AssignmentService.java#FUNCTION:AssignmentService.gradeSubmission"
+      ]
+    }
+  },
+  {
+    "cluster 6": {
+      "summary": "This community implements file storage and retrieval services, saving files to both disk and database with a dedicated entity and repository. It provides a service interface and implementation for basic file operations like saving and retrieving files by ID.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/FileEntity.java#FILE:FileEntity.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/FileEntity.java#CLASS:FileEntity",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/FileEntity.java#FUNCTION:FileEntity.getFileName",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/FileEntity.java#FUNCTION:FileEntity.setFileName",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/FileRepo.java#FILE:FileRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/FileRepo.java#INTERFACE:FileRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/FileService.java#FILE:FileService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/FileService.java#INTERFACE:FileService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/FileService.java#FUNCTION:FileService.saveFile",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/FileService.java#FUNCTION:FileService.getFile",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/FileServiceImpl.java#FILE:FileServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/FileServiceImpl.java#CLASS:FileServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/FileServiceImpl.java#FUNCTION:FileServiceImpl.saveFile",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/FileServiceImpl.java#FUNCTION:FileServiceImpl.getFile"
+      ]
+    }
+  },
+  {
+    "cluster 7": {
+      "summary": "This community implements JWT token generation and validation services, handling token creation, claim extraction, expiration checking, and role extraction. It provides the core security infrastructure for authenticating users and authorizing access based on JWT tokens.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FILE:JwtServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#CLASS:JwtServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.extractUserName",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.extractRole",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.generateToken",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.isTokenValid",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.extractClaim",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.extractAllClaims",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.getSigningKeys",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.isTokenExpired",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/JwtServiceImpl.java#FUNCTION:JwtServiceImpl.extractExpiration"
+      ]
+    }
+  },
+  {
+    "cluster 8": {
+      "summary": "This community provides administrative user management, offering CRUD operations for admin accounts and role management for changing user roles. It includes a repository and service implementation with email uniqueness validation and exception handling.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/AdminRepo.java#FILE:AdminRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/AdminRepo.java#INTERFACE:AdminRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/AdminRepo.java#FUNCTION:AdminRepo.findByEmail",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AdminServiceImpl.java#FILE:AdminServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AdminServiceImpl.java#CLASS:AdminServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.setUserRole",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.addAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.deleteAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.updateAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.getAdmin",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AdminServiceImpl.java#FUNCTION:AdminServiceImpl.getAll"
+      ]
+    }
+  },
+  {
+    "cluster 9": {
+      "summary": "This community configures Spring Security by defining beans for authentication, password encoding (BCrypt), and the security filter chain. It establishes HTTP security rules and authentication manager setup.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/config/SecurityConfig.java#FILE:SecurityConfig.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/config/SecurityConfig.java#CLASS:SecurityConfig",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/config/SecurityConfig.java#FUNCTION:SecurityConfig.securityFilterChain",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/config/SecurityConfig.java#FUNCTION:SecurityConfig.passwordEncoder",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/config/SecurityConfig.java#FUNCTION:SecurityConfig.authenticationProvider",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/config/SecurityConfig.java#FUNCTION:SecurityConfig.authenticationManager"
+      ]
+    }
+  },
+  {
+    "cluster 10": {
+      "summary": "This community contains the main application class that bootstraps the Spring Boot application. It serves as the entry point for launching the entire system.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/LmsApplication.java#FILE:LmsApplication.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/LmsApplication.java#CLASS:LmsApplication",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/LmsApplication.java#FUNCTION:LmsApplication.main"
+      ]
+    }
+  },
+  {
+    "cluster 11": {
+      "summary": "This community represents the student management subsystem, providing a complete CRUD REST API for student entities. It includes service interfaces, implementations, controllers, and endpoints for adding, updating, retrieving, and deleting students, with duplicate email validation and relationships to assignments, quizzes, and lessons.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/StudentController.java#FILE:StudentController.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/StudentController.java#CLASS:StudentController",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/StudentController.java#ENDPOINT:StudentController.addStudent",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/StudentController.java#ENDPOINT:StudentController.deleteStudent",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/StudentController.java#ENDPOINT:StudentController.updateStudent",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/StudentController.java#ENDPOINT:StudentController.getStudent",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/StudentController.java#ENDPOINT:StudentController.getAllStudents",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/Student.java#FILE:Student.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/Student.java#CLASS:Student",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/user_related/Student.java#FUNCTION:Student.getAttendedLessonIds",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/StudentRepo.java#FILE:StudentRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/StudentRepo.java#INTERFACE:StudentRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/StudentRepo.java#FUNCTION:StudentRepo.findByEmail",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/StudentRepo.java#FUNCTION:StudentRepo.deleteById",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/StudentService.java#FILE:StudentService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/StudentService.java#INTERFACE:StudentService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/StudentService.java#FUNCTION:StudentService.getStudent",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/StudentService.java#FUNCTION:StudentService.addStudent",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/StudentService.java#FUNCTION:StudentService.getAll",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/StudentService.java#FUNCTION:StudentService.updateStudent",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/StudentService.java#FUNCTION:StudentService.deleteStudent",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/StudentServiceImpl.java#FILE:StudentServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/StudentServiceImpl.java#CLASS:StudentServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/StudentServiceImpl.java#FUNCTION:StudentServiceImpl.addStudent",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/StudentServiceImpl.java#FUNCTION:StudentServiceImpl.deleteStudent",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/StudentServiceImpl.java#FUNCTION:StudentServiceImpl.getStudent",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/StudentServiceImpl.java#FUNCTION:StudentServiceImpl.updateStudent",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/StudentServiceImpl.java#FUNCTION:StudentServiceImpl.getAll"
+      ]
+    }
+  },
+  {
+    "cluster 12": {
+      "summary": "This community manages quizzes with endpoints to add quizzes, submit attempts, and retrieve submissions. It includes entities for quiz and submissions, along with service implementation for scoring.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/QuizController.java#FILE:QuizController.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/QuizController.java#CLASS:QuizController",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/QuizController.java#ENDPOINT:QuizController.addQuiz",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/QuizController.java#ENDPOINT:QuizController.submitQuiz",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/QuizController.java#ENDPOINT:QuizController.getSubmissions",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/QuizSubmissionData.java#FILE:QuizSubmissionData.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/QuizSubmissionData.java#CLASS:QuizSubmissionData",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/QuizData.java#FILE:QuizData.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/QuizData.java#CLASS:QuizData",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/quiz_related/QuizSubmission.java#FILE:QuizSubmission.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/quiz_related/QuizSubmission.java#CLASS:QuizSubmission",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/quiz_related/Quiz.java#FILE:Quiz.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/quiz_related/Quiz.java#CLASS:Quiz",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/QuizRepo.java#FILE:QuizRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/QuizRepo.java#INTERFACE:QuizRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/QuizSubmissionRepo.java#FILE:QuizSubmissionRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/QuizSubmissionRepo.java#INTERFACE:QuizSubmissionRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/QuizService.java#FILE:QuizService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/QuizService.java#INTERFACE:QuizService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/QuizService.java#FUNCTION:QuizService.addQuiz",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/QuizService.java#FUNCTION:QuizService.submitQuiz",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/QuizService.java#FUNCTION:QuizService.getSubmissions",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/QuizServiceImpl.java#FILE:QuizServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/QuizServiceImpl.java#CLASS:QuizServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/QuizServiceImpl.java#FUNCTION:QuizServiceImpl.addQuiz",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/QuizServiceImpl.java#FUNCTION:QuizServiceImpl.submitQuiz",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/QuizServiceImpl.java#FUNCTION:QuizServiceImpl.getSubmissions"
+      ]
+    }
+  },
+  {
+    "cluster 13": {
+      "summary": "This community implements user authentication with sign-up and sign-in endpoints, generating JWT tokens. It includes service implementations for user retrieval, password encoding, and token creation, along with DTOs for request/response.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AuthenticationController.java#FILE:AuthenticationController.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AuthenticationController.java#CLASS:AuthenticationController",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AuthenticationController.java#ENDPOINT:AuthenticationController.signup",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/AuthenticationController.java#ENDPOINT:AuthenticationController.signIn",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dao/response/JwtAuthenticationResponse.java#FILE:JwtAuthenticationResponse.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dao/response/JwtAuthenticationResponse.java#CLASS:JwtAuthenticationResponse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dao/request/SignInRequest.java#FILE:SignInRequest.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dao/request/SignInRequest.java#CLASS:SignInRequest",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dao/request/SignUpRequest.java#FILE:SignUpRequest.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dao/request/SignUpRequest.java#CLASS:SignUpRequest",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AuthenticationService.java#FILE:AuthenticationService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AuthenticationService.java#INTERFACE:AuthenticationService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AuthenticationService.java#FUNCTION:AuthenticationService.signIn",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/AuthenticationService.java#FUNCTION:AuthenticationService.signUp",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/UserRepo.java#FILE:UserRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/UserRepo.java#INTERFACE:UserRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/UserRepo.java#FUNCTION:UserRepo.findByEmail",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AuthenticationServiceImpl.java#FILE:AuthenticationServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AuthenticationServiceImpl.java#CLASS:AuthenticationServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AuthenticationServiceImpl.java#FUNCTION:AuthenticationServiceImpl.signIn",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AuthenticationServiceImpl.java#FUNCTION:AuthenticationServiceImpl.signUp",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/UserServiceImpl.java#FILE:UserServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/UserServiceImpl.java#CLASS:UserServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/UserServiceImpl.java#FUNCTION:UserServiceImpl.userDetailsService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/UserServiceImpl.java#FUNCTION:UserServiceImpl.loadUserByUsername",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/UserServiceImpl.java#FUNCTION:UserServiceImpl.getUser",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/UserServiceImpl.java#FUNCTION:UserServiceImpl.getUserByEmail"
+      ]
+    }
+  },
+  {
+    "cluster 14": {
+      "summary": "This community handles lesson creation, retrieval, and student attendance via OTP validation. It includes service, controller, repository, and DTO for attendance data, with notifications to students.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/AttendanceData.java#FILE:AttendanceData.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/AttendanceData.java#CLASS:AttendanceData",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/LessonController.java#FILE:LessonController.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/LessonController.java#CLASS:LessonController",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/LessonController.java#ENDPOINT:LessonController.addLessonToCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/LessonController.java#ENDPOINT:LessonController.getLessonsForCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/LessonController.java#ENDPOINT:LessonController.attendLesson",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/Lesson.java#FILE:Lesson.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/Lesson.java#CLASS:Lesson",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/Lesson.java#FUNCTION:Lesson.setOtp",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/Lesson.java#FUNCTION:Lesson.getOtp",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/LessonRepo.java#FILE:LessonRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/LessonRepo.java#INTERFACE:LessonRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/LessonRepo.java#FUNCTION:LessonRepo.findByCourseId",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/LessonService.java#FILE:LessonService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/LessonService.java#INTERFACE:LessonService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/LessonService.java#FUNCTION:LessonService.addLesson",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/LessonService.java#FUNCTION:LessonService.getLessonsForCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/LessonService.java#FUNCTION:LessonService.attendLesson",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/LessonServiceImpl.java#FILE:LessonServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/LessonServiceImpl.java#CLASS:LessonServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/LessonServiceImpl.java#FUNCTION:LessonServiceImpl.addLesson",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/LessonServiceImpl.java#FUNCTION:LessonServiceImpl.getLessonsForCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/LessonServiceImpl.java#FUNCTION:LessonServiceImpl.generateOtp",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/LessonServiceImpl.java#FUNCTION:LessonServiceImpl.attendLesson"
+      ]
+    }
+  },
+  {
+    "cluster 15": {
+      "summary": "This community handles JWT token generation, validation, and authentication filtering, alongside user service contracts and notification management. It provides endpoints for retrieving notifications and marking them as read, all secured via JWT authentication.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/config/JwtAuthenticationFilter.java#FILE:JwtAuthenticationFilter.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/config/JwtAuthenticationFilter.java#CLASS:JwtAuthenticationFilter",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/config/JwtAuthenticationFilter.java#FUNCTION:JwtAuthenticationFilter.doFilterInternal",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/NotificationController.java#FILE:NotificationController.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/NotificationController.java#CLASS:NotificationController",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/NotificationController.java#ENDPOINT:NotificationController.getNotificationsByUser",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/NotificationController.java#ENDPOINT:NotificationController.getUnreadNotificationsByUser",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/NotificationController.java#ENDPOINT:NotificationController.markAsRead",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/NotificationController.java#ENDPOINT:NotificationController.sendNotification",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/JwtService.java#FILE:JwtService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/JwtService.java#INTERFACE:JwtService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/JwtService.java#FUNCTION:JwtService.extractUserName",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/JwtService.java#FUNCTION:JwtService.generateToken",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/JwtService.java#FUNCTION:JwtService.isTokenValid",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/JwtService.java#FUNCTION:JwtService.extractRole",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/NotificationService.java#FILE:NotificationService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/NotificationService.java#INTERFACE:NotificationService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/NotificationService.java#FUNCTION:NotificationService.markAsRead",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/UserService.java#FILE:UserService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/UserService.java#INTERFACE:UserService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/UserService.java#FUNCTION:UserService.userDetailsService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/UserService.java#FUNCTION:UserService.getUser",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/UserService.java#FUNCTION:UserService.getUserByEmail"
+      ]
+    }
+  },
+  {
+    "cluster 16": {
+      "summary": "This community manages courses with endpoints for creation, update, deletion, file upload, and student enrollment. It includes service interface and controller with authorization checks for instructors and admins.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/CourseController.java#FILE:CourseController.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/CourseController.java#CLASS:CourseController",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/CourseController.java#ENDPOINT:CourseController.addCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/CourseController.java#ENDPOINT:CourseController.uploadFile",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/CourseController.java#ENDPOINT:CourseController.getCourseById",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/CourseController.java#ENDPOINT:CourseController.getAllCourses",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/CourseController.java#ENDPOINT:CourseController.enrollInCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/CourseController.java#ENDPOINT:CourseController.deleteCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/controller/CourseController.java#ENDPOINT:CourseController.updateCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/CourseData.java#FILE:CourseData.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/CourseData.java#CLASS:CourseData",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/CourseService.java#FILE:CourseService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/CourseService.java#INTERFACE:CourseService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/CourseService.java#FUNCTION:CourseService.addCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/CourseService.java#FUNCTION:CourseService.getCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/CourseService.java#FUNCTION:CourseService.deleteCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/CourseService.java#FUNCTION:CourseService.updateCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/CourseService.java#FUNCTION:CourseService.uploadFile",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/CourseService.java#FUNCTION:CourseService.getCourseById",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/CourseService.java#FUNCTION:CourseService.getAllCourses",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/CourseService.java#FUNCTION:CourseService.enrollInCourse"
+      ]
+    }
+  },
+  {
+    "cluster 17": {
+      "summary": "This community encapsulates the course management functionality, handling course creation, retrieval, update, deletion, and student enrollment with instructor association. It includes repository, service, and entity layers for persisting course data and managing course-related operations.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/Course.java#FILE:Course.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/Course.java#CLASS:Course",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/Course.java#FUNCTION:Course.Course",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/Course.java#FUNCTION:Course.Registered_student",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/CourseRepo.java#FILE:CourseRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/CourseRepo.java#INTERFACE:CourseRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/CourseRepo.java#FUNCTION:CourseRepo.getInstructor",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/CourseService.java#FUNCTION:CourseService.saveCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/CourseServiceImpl.java#FILE:CourseServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/CourseServiceImpl.java#CLASS:CourseServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.addCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.getCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.saveCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.deleteCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.updateCourse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.uploadFile",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.getCourseById",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.getAllCourses",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/CourseServiceImpl.java#FUNCTION:CourseServiceImpl.enrollInCourse"
+      ]
+    }
+  },
+  {
+    "cluster 18": {
+      "summary": "This community handles assignment submission and grading workflows, including file upload, persistence of submissions, and automated email notifications upon grading. It provides DTOs, repositories, and service implementations for managing assignments and their submissions.",
+      "members": [
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/SubmissionResponse.java#FILE:SubmissionResponse.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/SubmissionResponse.java#CLASS:SubmissionResponse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/dto/SubmissionResponse.java#FUNCTION:SubmissionResponse.SubmissionResponse",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/assignment_related/AssignmentSubmission.java#FILE:AssignmentSubmission.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/model/course_related/assignment_related/AssignmentSubmission.java#CLASS:AssignmentSubmission",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/AssignmentSubmissionRepo.java#FILE:AssignmentSubmissionRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/AssignmentSubmissionRepo.java#INTERFACE:AssignmentSubmissionRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/AssignmentRepo.java#FILE:AssignmentRepo.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/repository/AssignmentRepo.java#INTERFACE:AssignmentRepo",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/EmailService.java#FILE:EmailService.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/EmailService.java#CLASS:EmailService",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/EmailService.java#FUNCTION:EmailService.sendEmail",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AssignmentServiceImpl.java#FILE:AssignmentServiceImpl.java",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AssignmentServiceImpl.java#CLASS:AssignmentServiceImpl",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.addAssignment",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.submitAssignment",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.getSubmissions",
+        "repo://AbanobEssam19/Test_LMS/src/main/java/com/example/lms/service/impl/AssignmentServiceImpl.java#FUNCTION:AssignmentServiceImpl.gradeSubmission"
+      ]
+    }
+  }
+]

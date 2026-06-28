@@ -1,0 +1,142 @@
+[
+  {
+    "cluster 1": {
+      "summary": "Defines interfaces for fuzzy operators and inference engines. Implements standard min-max operators and Mamdani/Sugeno inference engines for rule evaluation.",
+      "members": [
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/engine/InferenceEngine.java#FILE:InferenceEngine.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/engine/InferenceEngine.java#INTERFACE:InferenceEngine",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/engine/InferenceEngine.java#FUNCTION:InferenceEngine.evaluate",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/engine/InferenceEngine.java#FUNCTION:InferenceEngine.setRules",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/engine/InferenceEngine.java#FUNCTION:InferenceEngine.setFuzzyOperators",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/engine/SugenoInferenceEngine.java#FILE:SugenoInferenceEngine.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/engine/SugenoInferenceEngine.java#CLASS:SugenoInferenceEngine",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/engine/SugenoInferenceEngine.java#FUNCTION:SugenoInferenceEngine.evaluate",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/engine/MamdaniInferenceEngine.java#FILE:MamdaniInferenceEngine.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/engine/MamdaniInferenceEngine.java#CLASS:MamdaniInferenceEngine",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/engine/MamdaniInferenceEngine.java#FUNCTION:MamdaniInferenceEngine.evaluate",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/operators/StandardFuzzyOperators.java#FILE:StandardFuzzyOperators.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/operators/StandardFuzzyOperators.java#CLASS:StandardFuzzyOperators",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/operators/StandardFuzzyOperators.java#FUNCTION:StandardFuzzyOperators.AND",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/operators/StandardFuzzyOperators.java#FUNCTION:StandardFuzzyOperators.OR",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/operators/FuzzyOperators.java#FILE:FuzzyOperators.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/operators/FuzzyOperators.java#INTERFACE:FuzzyOperators",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/operators/FuzzyOperators.java#FUNCTION:FuzzyOperators.AND",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/operators/FuzzyOperators.java#FUNCTION:FuzzyOperators.OR"
+      ]
+    }
+  },
+  {
+    "cluster 2": {
+      "summary": "Provides evaluation of fuzzy logic rules using Mamdani or Sugeno inference. Handles rule creation, editing, enabling/disabling, and variable management.",
+      "members": [
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/FuzzyLogicEvaluator.java#FILE:FuzzyLogicEvaluator.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/FuzzyLogicEvaluator.java#CLASS:FuzzyLogicEvaluator",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/FuzzyLogicEvaluator.java#FUNCTION:FuzzyLogicEvaluator.create",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/FuzzyLogicEvaluator.java#FUNCTION:FuzzyLogicEvaluator.createSugeno",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/FuzzyLogicEvaluator.java#FUNCTION:FuzzyLogicEvaluator.edit",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/FuzzyLogicEvaluator.java#FUNCTION:FuzzyLogicEvaluator.enable",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/FuzzyLogicEvaluator.java#FUNCTION:FuzzyLogicEvaluator.disable",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/FuzzyLogicEvaluator.java#FUNCTION:FuzzyLogicEvaluator.setVariables",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/FuzzyLogicEvaluator.java#FUNCTION:FuzzyLogicEvaluator.createAllRules",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/FuzzyLogicEvaluator.java#FUNCTION:FuzzyLogicEvaluator.getVariable",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/FuzzyLogicEvaluator.java#FUNCTION:FuzzyLogicEvaluator.getFuzzySet"
+      ]
+    }
+  },
+  {
+    "cluster 3": {
+      "summary": "Provides defuzzification interfaces and implementations including weighted average and mean of maxima methods. Includes representation of fuzzy variables.",
+      "members": [
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/FuzzyVariable.java#FILE:FuzzyVariable.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/FuzzyVariable.java#CLASS:FuzzyVariable",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/defuzzification/WeightedAvgDefuzzifier.java#FILE:WeightedAvgDefuzzifier.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/defuzzification/WeightedAvgDefuzzifier.java#CLASS:WeightedAvgDefuzzifier",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/defuzzification/WeightedAvgDefuzzifier.java#FUNCTION:WeightedAvgDefuzzifier.defuzzify",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/defuzzification/MeanMaxDefuzzifier.java#FILE:MeanMaxDefuzzifier.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/defuzzification/MeanMaxDefuzzifier.java#CLASS:MeanMaxDefuzzifier",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/defuzzification/MeanMaxDefuzzifier.java#FUNCTION:MeanMaxDefuzzifier.defuzzify",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/defuzzification/Defuzzifier.java#FILE:Defuzzifier.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/defuzzification/Defuzzifier.java#INTERFACE:Defuzzifier",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/defuzzification/Defuzzifier.java#FUNCTION:Defuzzifier.defuzzify"
+      ]
+    }
+  },
+  {
+    "cluster 4": {
+      "summary": "Defines Sugeno-style fuzzy consequences with coefficients and constant. Includes an abstract base class for consequents and calculation of output using coefficients.",
+      "members": [
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/consequents/Consequent.java#FILE:Consequent.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/consequents/Consequent.java#CLASS:Consequent",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/consequents/Consequent.java#FUNCTION:Consequent.print",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/consequents/SugenoConsequent.java#FILE:SugenoConsequent.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/consequents/SugenoConsequent.java#CLASS:SugenoConsequent",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/consequents/SugenoConsequent.java#FUNCTION:SugenoConsequent.SugenoConsequent",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/consequents/SugenoConsequent.java#FUNCTION:SugenoConsequent.calculateZ",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/consequents/SugenoConsequent.java#FUNCTION:SugenoConsequent.print"
+      ]
+    }
+  },
+  {
+    "cluster 5": {
+      "summary": "Main class for a command-line depression test application using the MADRS scale. Creates fuzzy variables for inputs and outputs, handles user input and fuzzy logic evaluation.",
+      "members": [
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/usecases/MADRSdepressionTest/DepressionTest.java#FILE:DepressionTest.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/usecases/MADRSdepressionTest/DepressionTest.java#CLASS:DepressionTest",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/usecases/MADRSdepressionTest/DepressionTest.java#FUNCTION:DepressionTest.main",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/usecases/MADRSdepressionTest/DepressionTest.java#FUNCTION:DepressionTest.InputRule",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/usecases/MADRSdepressionTest/DepressionTest.java#FUNCTION:DepressionTest.createInput",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/usecases/MADRSdepressionTest/DepressionTest.java#FUNCTION:DepressionTest.createOutput",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/usecases/MADRSdepressionTest/DepressionTest.java#FUNCTION:DepressionTest.createSet"
+      ]
+    }
+  },
+  {
+    "cluster 6": {
+      "summary": "Represents Mamdani-style fuzzy logic consequences, linking a fuzzy variable to an output fuzzy set. Includes a data class for fuzzy sets and functionality to print consequent details.",
+      "members": [
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/consequents/MamdanniConsequent.java#FILE:MamdanniConsequent.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/consequents/MamdanniConsequent.java#CLASS:MamdanniConsequent",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/consequents/MamdanniConsequent.java#FUNCTION:MamdanniConsequent.MamdanniConsequent",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/consequents/MamdanniConsequent.java#FUNCTION:MamdanniConsequent.print",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/FuzzySet.java#FILE:FuzzySet.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/FuzzySet.java#CLASS:FuzzySet"
+      ]
+    }
+  },
+  {
+    "cluster 7": {
+      "summary": "Converts crisp input values to fuzzy membership degrees using trapezoidal or triangular shapes. Provides a wrapper for fuzzy logic evaluation with default Mamdani inference.",
+      "members": [
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/Fuzzifier.java#FILE:Fuzzifier.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/Fuzzifier.java#CLASS:Fuzzifier",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/Fuzzifier.java#FUNCTION:Fuzzifier.Fuzzifier",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/Fuzzifier.java#FUNCTION:Fuzzifier.Fuzzify",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/Fuzzifier.java#FUNCTION:Fuzzifier.calcMembership",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/FuzzyLogicEvaluator.java#FUNCTION:FuzzyLogicEvaluator.evaluate"
+      ]
+    }
+  },
+  {
+    "cluster 8": {
+      "summary": "Defines the structure of fuzzy logic rules including antecedents and consequences. Includes enumeration for fuzzy logic operators and constructs for rule and antecedent.",
+      "members": [
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/Rule.java#FILE:Rule.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/Rule.java#CLASS:Rule",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/Rule.java#CLASS:Operator",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/Rule.java#CLASS:Antecedent",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/Rule.java#FUNCTION:Rule.Rule"
+      ]
+    }
+  },
+  {
+    "cluster 9": {
+      "summary": "Implements fuzzy logic operators using product logic: AND via multiplication and OR via algebraic sum.",
+      "members": [
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/operators/ProductFuzzyOperators.java#FILE:ProductFuzzyOperators.java",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/operators/ProductFuzzyOperators.java#CLASS:ProductFuzzyOperators",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/operators/ProductFuzzyOperators.java#FUNCTION:ProductFuzzyOperators.AND",
+        "repo://AbanobEssam19/Test_fuzzy_logic/src/main/java/fcai/sclibrary/fuzzyLogic/core/operators/ProductFuzzyOperators.java#FUNCTION:ProductFuzzyOperators.OR"
+      ]
+    }
+  }
+]

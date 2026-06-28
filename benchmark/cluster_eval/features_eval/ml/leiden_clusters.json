@@ -1,0 +1,124 @@
+[
+  {
+    "cluster 1": {
+      "summary": "This community focuses on comprehensive feature extraction from images, combining deep learning (ResNet50) with traditional computer vision techniques such as HOG, LBP, GLCM, color histograms, and shape/surface analysis. Its purpose is to generate rich, multi-modal feature representations for material classification tasks.",
+      "members": [
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#FILE:feature_extraction.py",
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#CLASS:FeatureExtractor",
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#FUNCTION:FeatureExtractor.__init__",
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#FUNCTION:FeatureExtractor.extract",
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#FUNCTION:FeatureExtractor.extract_features_from_image",
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#FUNCTION:FeatureExtractor.extract_deep_features",
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#FUNCTION:FeatureExtractor.hog_extractor",
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#FUNCTION:FeatureExtractor.lbp_extractor",
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#FUNCTION:FeatureExtractor.color_histogram",
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#FUNCTION:FeatureExtractor.glcm_features",
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#FUNCTION:FeatureExtractor.edge_features",
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#FUNCTION:FeatureExtractor.shape_features",
+        "repo://AbanobEssam19/Test_ml/src/features/feature_extraction.py#FUNCTION:FeatureExtractor.surface_properties"
+      ]
+    }
+  },
+  {
+    "cluster 2": {
+      "summary": "This cluster centers on training, evaluating, and deploying SVM models for classification with unknown rejection capability. It includes hyperparameter tuning via cross-validation, PCA dimensionality reduction, and utility functions for model persistence and performance scoring.",
+      "members": [
+        "repo://AbanobEssam19/Test_ml/src/models/SVM/train_svm.py#FILE:train_svm.py",
+        "repo://AbanobEssam19/Test_ml/src/models/SVM/train_svm.py#CLASS:SvmModel",
+        "repo://AbanobEssam19/Test_ml/src/models/SVM/train_svm.py#FUNCTION:SvmModel.__init__",
+        "repo://AbanobEssam19/Test_ml/src/models/SVM/train_svm.py#FUNCTION:SvmModel.train",
+        "repo://AbanobEssam19/Test_ml/src/models/SVM/train_svm.py#FUNCTION:SvmModel.predict",
+        "repo://AbanobEssam19/Test_ml/src/models/SVM/train_svm.py#FUNCTION:SvmModel.save",
+        "repo://AbanobEssam19/Test_ml/src/models/SVM/train_svm.py#FUNCTION:SvmModel.load",
+        "repo://AbanobEssam19/Test_ml/src/models/SVM/train_svm.py#FUNCTION:SvmModel.score",
+        "repo://AbanobEssam19/Test_ml/src/models/SVM/train_svm.py#FUNCTION:SvmModel.predict_with_confidence",
+        "repo://AbanobEssam19/Test_ml/src/models/SVM/train_svm.py#FUNCTION:SvmModel.evaluate",
+        "repo://AbanobEssam19/Test_ml/src/pipeline/utils.py#FILE:utils.py",
+        "repo://AbanobEssam19/Test_ml/src/pipeline/utils.py#FUNCTION:evaluate_svm_params"
+      ]
+    }
+  },
+  {
+    "cluster 3": {
+      "summary": "This community handles dimensionality reduction using Principal Component Analysis (PCA) with whitening, providing methods for fitting, transforming, saving, and loading PCA models. Its role is to reduce feature space complexity for downstream classifiers.",
+      "members": [
+        "repo://AbanobEssam19/Test_ml/src/features/pca_reducer.py#FILE:pca_reducer.py",
+        "repo://AbanobEssam19/Test_ml/src/features/pca_reducer.py#CLASS:PCAFeatureReducer",
+        "repo://AbanobEssam19/Test_ml/src/features/pca_reducer.py#FUNCTION:PCAFeatureReducer.__init__",
+        "repo://AbanobEssam19/Test_ml/src/features/pca_reducer.py#FUNCTION:PCAFeatureReducer.fit",
+        "repo://AbanobEssam19/Test_ml/src/features/pca_reducer.py#FUNCTION:PCAFeatureReducer.transform",
+        "repo://AbanobEssam19/Test_ml/src/features/pca_reducer.py#FUNCTION:PCAFeatureReducer.fit_transform",
+        "repo://AbanobEssam19/Test_ml/src/features/pca_reducer.py#FUNCTION:PCAFeatureReducer.save",
+        "repo://AbanobEssam19/Test_ml/src/features/pca_reducer.py#FUNCTION:PCAFeatureReducer.load",
+        "repo://AbanobEssam19/Test_ml/src/features/pca_reducer.py#FUNCTION:PCAFeatureReducer.explained_variance"
+      ]
+    }
+  },
+  {
+    "cluster 4": {
+      "summary": "This group focuses on K-Nearest Neighbors (KNN) classification with threshold-based unknown rejection, including grid search training, model persistence, and evaluation. It provides a complete workflow for KNN-based material classification.",
+      "members": [
+        "repo://AbanobEssam19/Test_ml/src/models/KNN/train_knn.py#FILE:train_knn.py",
+        "repo://AbanobEssam19/Test_ml/src/models/KNN/train_knn.py#CLASS:KnnModel",
+        "repo://AbanobEssam19/Test_ml/src/models/KNN/train_knn.py#FUNCTION:KnnModel.__init__",
+        "repo://AbanobEssam19/Test_ml/src/models/KNN/train_knn.py#FUNCTION:KnnModel.train",
+        "repo://AbanobEssam19/Test_ml/src/models/KNN/train_knn.py#FUNCTION:KnnModel.predict",
+        "repo://AbanobEssam19/Test_ml/src/models/KNN/train_knn.py#FUNCTION:KnnModel.save",
+        "repo://AbanobEssam19/Test_ml/src/models/KNN/train_knn.py#FUNCTION:KnnModel.load",
+        "repo://AbanobEssam19/Test_ml/src/models/KNN/train_knn.py#FUNCTION:KnnModel.evaluate"
+      ]
+    }
+  },
+  {
+    "cluster 5": {
+      "summary": "This community is dedicated to image preprocessing for inference, applying white balance correction (gray world) and CLAHE illumination stabilization. It also includes a prediction pipeline that loads trained models and classifies preprocessed images.",
+      "members": [
+        "repo://AbanobEssam19/Test_ml/test.py#FILE:test.py",
+        "repo://AbanobEssam19/Test_ml/test.py#FUNCTION:predict",
+        "repo://AbanobEssam19/Test_ml/src/pipeline/preprocess.py#FILE:preprocess.py",
+        "repo://AbanobEssam19/Test_ml/src/pipeline/preprocess.py#FUNCTION:gray_world_white_balance",
+        "repo://AbanobEssam19/Test_ml/src/pipeline/preprocess.py#FUNCTION:clahe_on_l_channel",
+        "repo://AbanobEssam19/Test_ml/src/pipeline/preprocess.py#FUNCTION:preprocess_for_inference"
+      ]
+    }
+  },
+  {
+    "cluster 6": {
+      "summary": "This cluster implements data augmentation techniques to increase training data diversity, including JPEG compression simulation, sensor noise addition, and class-specific image generation. Its purpose is to enrich the dataset for robust model training.",
+      "members": [
+        "repo://AbanobEssam19/Test_ml/src/data/augmentation.py#FILE:augmentation.py",
+        "repo://AbanobEssam19/Test_ml/src/data/augmentation.py#CLASS:Augmentor",
+        "repo://AbanobEssam19/Test_ml/src/data/augmentation.py#FUNCTION:Augmentor.__init__",
+        "repo://AbanobEssam19/Test_ml/src/data/augmentation.py#FUNCTION:Augmentor.jpeg_compress",
+        "repo://AbanobEssam19/Test_ml/src/data/augmentation.py#FUNCTION:Augmentor.add_sensor_noise",
+        "repo://AbanobEssam19/Test_ml/src/data/augmentation.py#FUNCTION:Augmentor.process_class"
+      ]
+    }
+  },
+  {
+    "cluster 7": {
+      "summary": "This community provides inference and application-level functionality, including a Settings configuration container, a Predict function for single-image classification, a real-time camera application, and a trained model inference pipeline.",
+      "members": [
+        "repo://AbanobEssam19/Test_ml/src/app/realtime_cam.py#FILE:realtime_cam.py",
+        "repo://AbanobEssam19/Test_ml/src/config/settings.py#FILE:settings.py",
+        "repo://AbanobEssam19/Test_ml/src/config/settings.py#CLASS:Settings",
+        "repo://AbanobEssam19/Test_ml/src/config/settings.py#FUNCTION:Settings.__init__",
+        "repo://AbanobEssam19/Test_ml/src/pipeline/inference.py#FILE:inference.py",
+        "repo://AbanobEssam19/Test_ml/src/pipeline/inference.py#FUNCTION:Predict"
+      ]
+    }
+  },
+  {
+    "cluster 8": {
+      "summary": "This group orchestrates the training pipeline, from data loading via DataLoader to feature extraction, model training, and best model saving. Its central script (train.py) coordinates the entire machine learning workflow for material classification.",
+      "members": [
+        "repo://AbanobEssam19/Test_ml/src/data/data_loader.py#FILE:data_loader.py",
+        "repo://AbanobEssam19/Test_ml/src/data/data_loader.py#CLASS:DataLoader",
+        "repo://AbanobEssam19/Test_ml/src/data/data_loader.py#FUNCTION:DataLoader.__init__",
+        "repo://AbanobEssam19/Test_ml/src/data/data_loader.py#FUNCTION:DataLoader.load_data",
+        "repo://AbanobEssam19/Test_ml/src/pipeline/train.py#FILE:train.py",
+        "repo://AbanobEssam19/Test_ml/src/pipeline/train.py#FUNCTION:main"
+      ]
+    }
+  }
+]

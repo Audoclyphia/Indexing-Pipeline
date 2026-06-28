@@ -1,0 +1,235 @@
+[
+  {
+    "cluster 1": {
+      "summary": "Defines the fundamental building blocks for a neural network's hidden layers, including the DenseLayer and several activation functions (ReLU, Tanh, Linear). It also includes an enumeration for dataset column types.",
+      "members": [
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FILE:Tanh.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#CLASS:Tanh",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.Tanh",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.forward",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Tanh.java#FUNCTION:Tanh.derivative",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FILE:ActivationFunction.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#INTERFACE:ActivationFunction",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.forward",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/ActivationFunction.java#FUNCTION:ActivationFunction.derivative",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FILE:Linear.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Linear.java#CLASS:Linear",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.Linear",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.forward",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Linear.java#FUNCTION:Linear.derivative",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FILE:ReLU.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#CLASS:ReLU",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.ReLU",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.forward",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/ReLU.java#FUNCTION:ReLU.derivative",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FILE:DenseLayer.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#CLASS:DenseLayer",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.DenseLayer",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.forward",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.backward",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getInputData",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getOutputData",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.getOutputSize",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.build",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/ColumnType.java#FILE:ColumnType.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/ColumnType.java#CLASS:ColumnType"
+      ]
+    }
+  },
+  {
+    "cluster 2": {
+      "summary": "Serves as the main application entry point for an Egypt housing price prediction system. It orchestrates data loading, preprocessing (normalization and encoding), model training, and an interactive prediction menu for user input.",
+      "members": [
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/RawDataset.java#FILE:RawDataset.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/RawDataset.java#CLASS:RawDataset",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/RawDataset.java#FUNCTION:RawDataset.RawDataset",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FILE:Main.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#CLASS:Main",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.denormalizePrice",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.formatEGP",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.mseDenormalized",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.maeDenormalized",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.readInt",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.readDouble",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.readCategory",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.normalizeNumeric",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.buildFeatureVector",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.runPredictionMenu",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Main.java#FUNCTION:Main.main",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FILE:PreprocessingState.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#CLASS:PreprocessingState",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FUNCTION:PreprocessingState.getCategoryMaps",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FUNCTION:PreprocessingState.getMinValues",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FUNCTION:PreprocessingState.getMaxValues",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/PreprocessingState.java#FUNCTION:PreprocessingState.getFeatureNames",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FILE:Preprocessor.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#CLASS:Preprocessor",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.Preprocessor",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.fit",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.transform",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Preprocessor.java#FUNCTION:Preprocessor.deNormalization"
+      ]
+    }
+  },
+  {
+    "cluster 3": {
+      "summary": "Defines a custom runtime exception specifically for handling errors that occur during neural network training.",
+      "members": [
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FILE:TrainingException.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#CLASS:TrainingException",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/exceptions/TrainingException.java#FUNCTION:TrainingException.TrainingException"
+      ]
+    }
+  },
+  {
+    "cluster 4": {
+      "summary": "Contains core data structures and utilities for neural network computations, including the multi-dimensional Tensor class and loss functions like MeanSquaredError and CrossEntropy. It also provides a utility for splitting datasets into training and testing sets.",
+      "members": [
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FILE:DimensionMismatchException.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#CLASS:DimensionMismatchException",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/exceptions/DimensionMismatchException.java#FUNCTION:DimensionMismatchException.DimensionMismatchException",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FILE:Tensor.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/Tensor.java#CLASS:Tensor",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.Tensor",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.dot",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.add",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.subtract",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.multiply",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.transpose",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/Tensor.java#FUNCTION:Tensor.get",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FILE:LossFunction.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#INTERFACE:LossFunction",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/loss/LossFunction.java#FUNCTION:LossFunction.computeError",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FILE:CrossEntropy.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#CLASS:CrossEntropy",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/loss/CrossEntropy.java#FUNCTION:CrossEntropy.computeError",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FILE:MeanSquaredError.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#CLASS:MeanSquaredError",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/loss/MeanSquaredError.java#FUNCTION:MeanSquaredError.computeError",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FILE:Split.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#CLASS:Split",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/Split.java#FUNCTION:Split.trainTestSplit"
+      ]
+    }
+  },
+  {
+    "cluster 5": {
+      "summary": "Provides the foundational input layer for the neural network, which passes data through without modification. It also defines the Optimizer interface and its concrete GradientDescent implementation for updating model parameters.",
+      "members": [
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FILE:InputLayer.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#CLASS:InputLayer",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.InputLayer",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.forward",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.backward",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.updateParameters",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getInputData",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getOutputData",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.getOutputSize",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/InputLayer.java#FUNCTION:InputLayer.build",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/DenseLayer.java#FUNCTION:DenseLayer.updateParameters",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.updateParameters",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FILE:GradientDescent.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#CLASS:GradientDescent",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FUNCTION:GradientDescent.GradientDescent",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/optimizers/GradientDescent.java#FUNCTION:GradientDescent.update",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FILE:Optimizer.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#INTERFACE:Optimizer",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/optimizers/Optimizer.java#FUNCTION:Optimizer.update"
+      ]
+    }
+  },
+  {
+    "cluster 6": {
+      "summary": "Establishes the core Layer interface and weight initialization strategies (RandomUniform and Xavier) for building neural network layers. It provides the contracts and implementations for initializing layer parameters.",
+      "members": [
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FILE:WeightInitializer.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#INTERFACE:WeightInitializer",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/initialization/WeightInitializer.java#FUNCTION:WeightInitializer.initialize",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FILE:RandomUniform.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#CLASS:RandomUniform",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FUNCTION:RandomUniform.RandomUniform",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/initialization/RandomUniform.java#FUNCTION:RandomUniform.initialize",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FILE:Xavier.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#CLASS:Xavier",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.Xavier",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/initialization/Xavier.java#FUNCTION:Xavier.initialize",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FILE:Layer.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/Layer.java#INTERFACE:Layer",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.forward",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.backward",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getInputData",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getOutputData",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.getOutputSize",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/layers/Layer.java#FUNCTION:Layer.build"
+      ]
+    }
+  },
+  {
+    "cluster 7": {
+      "summary": "Handles the core lifecycle of a neural network, including compilation, training, prediction, and evaluation. It relies on configuration classes for network structure and training parameters, with custom exceptions for invalid settings.",
+      "members": [
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#FILE:TrainingConfig.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/config/TrainingConfig.java#CLASS:TrainingConfig",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FILE:NeuralNetwork.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#CLASS:NeuralNetwork",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.compile",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.train",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.predict",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/core/NeuralNetwork.java#FUNCTION:NeuralNetwork.evaluateMSE",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/config/NetworkConfig.java#FILE:NetworkConfig.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/config/NetworkConfig.java#CLASS:NetworkConfig",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FILE:InvalidConfigurationException.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#CLASS:InvalidConfigurationException",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/exceptions/InvalidConfigurationException.java#FUNCTION:InvalidConfigurationException.InvalidConfigurationException"
+      ]
+    }
+  },
+  {
+    "cluster 8": {
+      "summary": "This community represents the ProcessedDataset class and its associated getter methods, which serve as a container for processed dataset features, labels, and preprocessing state. The central purpose is to encapsulate and provide controlled access to the results of dataset preprocessing. Together, they define the data structure and retrieval interface for downstream tasks.",
+      "members": [
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FILE:ProcessedDataset.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#CLASS:ProcessedDataset",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FUNCTION:ProcessedDataset.ProcessedDataset",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FUNCTION:ProcessedDataset.getFeatures",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FUNCTION:ProcessedDataset.getLabels",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Preprocessing/ProcessedDataset.java#FUNCTION:ProcessedDataset.getState"
+      ]
+    }
+  },
+  {
+    "cluster 9": {
+      "summary": "Implements the Sigmoid activation function, providing both forward and derivative computations for use in neural network layers.",
+      "members": [
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FILE:Sigmoid.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#CLASS:Sigmoid",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.Sigmoid",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.forward",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/nn/activations/Sigmoid.java#FUNCTION:Sigmoid.derivative"
+      ]
+    }
+  },
+  {
+    "cluster 10": {
+      "summary": "Handles data ingestion by loading and parsing raw housing data from a CSV file into a structured dataset, using a provided schema for validation.",
+      "members": [
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataLoader.java#FILE:DataLoader.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataLoader.java#CLASS:DataLoader",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataLoader.java#FUNCTION:DataLoader.load",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataLoader.java#FUNCTION:DataLoader.isHeaderRow",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataLoader.java#FUNCTION:DataLoader.parseRow"
+      ]
+    }
+  },
+  {
+    "cluster 11": {
+      "summary": "Represents a single row of data, providing a simple container for accessing typed values by index.",
+      "members": [
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataRow.java#FILE:DataRow.java",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataRow.java#CLASS:DataRow",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataRow.java#FUNCTION:DataRow.DataRow",
+        "repo://AbanobEssam19/Test_nn/src/main/java/fcai/sclibrary/usecases/EgyptHousingPricesPrediction/Dataset/DataRow.java#FUNCTION:DataRow.get"
+      ]
+    }
+  }
+]
