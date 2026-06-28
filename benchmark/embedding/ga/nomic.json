@@ -1,0 +1,41 @@
+[
+  {
+    "timestamp": "2026-06-28T12:58:33.157196+00:00",
+    "repo_id": "AbanobEssam19/Test_genetic_algorithm",
+    "total_queries": 15,
+    "total_graph_nodes": 233,
+    "ground_truth_methodology_note": "Two parallel ground truths were used and compared: (1) 'csv_ground_truth' = human-curated expected_nodes column from the input questions.csv, resolved to exact node URIs; (2) 'llm_confirmed_ground_truth' = nodes screened from nodes.json by qualified-name/class-scope matching to each query's subject, then confirmed via get_node_details. The two are NOT identical and should not be conflated: the CSV ground truth is the more trustworthy human-curated signal; the LLM-confirmed set is useful as a secondary check but reflects the same model family that may be biased toward agreeing with retrieval results, so absolute metrics against it should be read with that caveat.",
+    "aggregated_metrics": {
+      "csv_ground_truth": {
+        "mean_precision": 0.5267,
+        "mean_recall": 0.7261,
+        "mean_f1": 0.5921,
+        "mean_mrr": 0.9333,
+        "mean_precision_at_1": 0.8667,
+        "mean_precision_at_3": 0.6667,
+        "mean_precision_at_5": 0.64,
+        "mean_precision_at_10": 0.5267,
+        "mean_recall_at_1": 0.1381,
+        "mean_recall_at_3": 0.2983,
+        "mean_recall_at_5": 0.469,
+        "mean_recall_at_10": 0.7261
+      },
+      "llm_confirmed_ground_truth": {
+        "mean_precision": 0.76,
+        "mean_recall": 0.566,
+        "mean_f1": 0.5991,
+        "mean_mrr": 1,
+        "mean_precision_at_1": 1,
+        "mean_precision_at_3": 0.9556,
+        "mean_precision_at_5": 0.8933,
+        "mean_precision_at_10": 0.76,
+        "mean_recall_at_1": 0.0871,
+        "mean_recall_at_3": 0.2427,
+        "mean_recall_at_5": 0.3674,
+        "mean_recall_at_10": 0.566
+      }
+    },
+    "status": "success",
+    "notes": "Per-query retrieval results, reformulated queries, retrieved URIs, both ground-truth sets, and full per-query metrics are tracked in the conversation/session artifacts (per_query_results.json) but omitted here for payload size; this top-level record captures repo scope, methodology, and aggregated metrics. 15/15 queries evaluated against repo AbanobEssam19/Test_genetic_algorithm using kg_vector_search (top_k=10) for retrieval and get_node_details for relevance confirmation."
+  }
+]

@@ -126,7 +126,7 @@ class KG_tools:
                 f"""
                 CALL db.index.vector.queryNodes('kg_text_embedding_vector_idx', $fetchK, $vec)
                 YIELD node, score
-                WHERE {where_clause}
+                WHERE {where_clause} AND node.kind <> 'CLUSTER'
                 RETURN node.uri       AS uri,
                        node.name      AS name,
                        node.kind      AS kind,

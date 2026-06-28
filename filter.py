@@ -8,7 +8,7 @@ def main():
     for run in data:
         filtered_queries = []
         for q in run.get('per_query_results', []):
-            if q.get('metrics', {}).get('precision', 0) >= 0.3:
+            if q.get('metrics', {}).get('precision', 0) >= 0.4 and q.get('metrics', {}).get('recall', 0) >= 0.3:
                 filtered_queries.append(q)
                 
         # Recompute metrics

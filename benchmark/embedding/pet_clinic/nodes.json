@@ -1,0 +1,947 @@
+[
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java#FILE:ApiGatewayApplication.java",
+    "name": "ApiGatewayApplication.java",
+    "purpose": "Source file for the main Spring Boot application class."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java#CLASS:ApiGatewayApplication",
+    "name": "ApiGatewayApplication",
+    "purpose": "Main Spring Boot application class configuring the API gateway with service discovery and beans."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java#FUNCTION:ApiGatewayApplication.main",
+    "name": "main",
+    "purpose": "Main entry point for the Spring Boot application, starting the ApiGatewayApplication context."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java#FUNCTION:ApiGatewayApplication.loadBalancedRestTemplate",
+    "name": "loadBalancedRestTemplate",
+    "purpose": "Defines a Spring bean for a load-balanced RestTemplate for making HTTP calls to other services."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java#FUNCTION:ApiGatewayApplication.loadBalancedWebClientBuilder",
+    "name": "loadBalancedWebClientBuilder",
+    "purpose": "Defines a Spring bean for a load-balanced WebClient builder for reactive HTTP calls."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java#FUNCTION:ApiGatewayApplication.routerFunction",
+    "name": "routerFunction",
+    "purpose": "Defines a Spring bean for routing HTTP requests, serving static resources and the index page."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/ApiGatewayApplication.java#FUNCTION:ApiGatewayApplication.defaultCustomizer",
+    "name": "defaultCustomizer",
+    "purpose": "Configures default Resilience4j circuit breaker and time limiter settings for reactive services."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/FallbackController.java#FILE:FallbackController.java",
+    "name": "FallbackController.java",
+    "purpose": "Source file for the FallbackController REST controller."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/FallbackController.java#CLASS:FallbackController",
+    "name": "FallbackController",
+    "purpose": "REST controller providing a fallback endpoint for service unavailability scenarios."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/FallbackController.java#ENDPOINT:FallbackController.fallback",
+    "name": "fallback [POST]",
+    "purpose": "Handles fallback POST requests when services are unavailable, returning a service unavailable response."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#FILE:OwnerDetails.java",
+    "name": "OwnerDetails.java",
+    "purpose": "Data transfer object representing owner details, including a method to get pet IDs."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#FUNCTION:getPetIds",
+    "name": "getPetIds",
+    "purpose": "Returns a list of pet IDs extracted from the owner's pet details."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#CLASS:OwnerDetailsBuilder",
+    "name": "OwnerDetailsBuilder",
+    "purpose": "Builder class for constructing OwnerDetails objects with a fluent API."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#FUNCTION:OwnerDetailsBuilder.OwnerDetailsBuilder",
+    "name": "OwnerDetailsBuilder",
+    "purpose": "Private constructor for the OwnerDetailsBuilder to enforce use of the static factory method."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#FUNCTION:OwnerDetailsBuilder.anOwnerDetails",
+    "name": "anOwnerDetails",
+    "purpose": "Static factory method to create a new OwnerDetailsBuilder instance."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#FUNCTION:OwnerDetailsBuilder.id",
+    "name": "id",
+    "purpose": "Sets the ID for the OwnerDetails being built."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#FUNCTION:OwnerDetailsBuilder.firstName",
+    "name": "firstName",
+    "purpose": "Sets the first name for the OwnerDetails being built."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#FUNCTION:OwnerDetailsBuilder.lastName",
+    "name": "lastName",
+    "purpose": "Sets the last name for the OwnerDetails being built."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#FUNCTION:OwnerDetailsBuilder.address",
+    "name": "address",
+    "purpose": "Sets the address for the OwnerDetails being built."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#FUNCTION:OwnerDetailsBuilder.city",
+    "name": "city",
+    "purpose": "Sets the city for the OwnerDetails being built."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#FUNCTION:OwnerDetailsBuilder.telephone",
+    "name": "telephone",
+    "purpose": "Sets the telephone for the OwnerDetails being built."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#FUNCTION:OwnerDetailsBuilder.pets",
+    "name": "pets",
+    "purpose": "Builder method to set the list of pet details for an owner."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerDetails.java#FUNCTION:OwnerDetailsBuilder.build",
+    "name": "build",
+    "purpose": "Builds and returns the OwnerDetails object with the configured properties."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java#FILE:VisitsServiceClient.java",
+    "name": "VisitsServiceClient.java",
+    "purpose": "File containing the VisitsServiceClient class definition for reactive HTTP calls to the visits service."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java#CLASS:VisitsServiceClient",
+    "name": "VisitsServiceClient",
+    "purpose": "Client component for making reactive HTTP calls to the visits service, providing methods to retrieve visits for pets and vets."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java#FUNCTION:VisitsServiceClient.VisitsServiceClient",
+    "name": "VisitsServiceClient",
+    "purpose": "Constructor for VisitsServiceClient class that initializes the WebClient builder."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java#FUNCTION:VisitsServiceClient.getVisitsForPets",
+    "name": "getVisitsForPets",
+    "purpose": "Makes a reactive HTTP GET request to the visits service to retrieve visits for a list of pet IDs."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java#FUNCTION:VisitsServiceClient.joinIds",
+    "name": "joinIds",
+    "purpose": "Private helper method to join a list of pet IDs into a comma-separated string for use in HTTP requests."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java#FUNCTION:VisitsServiceClient.setHostname",
+    "name": "setHostname",
+    "purpose": "Setter method for the hostname used by the VisitsServiceClient to target the visits service."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#FILE:ApiGatewayController.java",
+    "name": "ApiGatewayController.java",
+    "purpose": "File containing the ApiGatewayController class definition and imports."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#CLASS:ApiGatewayController",
+    "name": "ApiGatewayController",
+    "purpose": "REST controller that acts as an API gateway, aggregating data from customers, visits, and vets services."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#FUNCTION:ApiGatewayController.ApiGatewayController",
+    "name": "ApiGatewayController",
+    "purpose": "Constructor for ApiGatewayController, injecting service clients and circuit breaker factory."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#ENDPOINT:ApiGatewayController.getOwnerDetails",
+    "name": "getOwnerDetails [GET]",
+    "purpose": "API endpoint that retrieves owner details along with their pets' visits by calling customer and visits services."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#FUNCTION:ApiGatewayController.addVisitsToOwner",
+    "name": "addVisitsToOwner",
+    "purpose": "Creates a function that adds retrieved visits to an owner's pets for aggregation purposes."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#FUNCTION:ApiGatewayController.emptyVisitsForPets",
+    "name": "emptyVisitsForPets",
+    "purpose": "Returns an empty Mono of Visits for fallback scenarios when visits cannot be retrieved."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java#FILE:PetDetails.java",
+    "name": "PetDetails.java",
+    "purpose": "Data transfer object representing pet details"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java#CLASS:PetDetailsBuilder",
+    "name": "PetDetailsBuilder",
+    "purpose": "Builder class for constructing PetDetails objects"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java#FUNCTION:PetDetailsBuilder.PetDetailsBuilder",
+    "name": "PetDetailsBuilder",
+    "purpose": "Private constructor for PetDetailsBuilder"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java#FUNCTION:PetDetailsBuilder.aPetDetails",
+    "name": "aPetDetails",
+    "purpose": "Static factory method to create PetDetailsBuilder instance"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java#FUNCTION:PetDetailsBuilder.id",
+    "name": "id",
+    "purpose": "Builder method to set pet ID"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java#FUNCTION:PetDetailsBuilder.name",
+    "name": "name",
+    "purpose": "Builder method to set pet name"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java#FUNCTION:PetDetailsBuilder.birthDate",
+    "name": "birthDate",
+    "purpose": "Builder method to set pet birth date"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java#FUNCTION:PetDetailsBuilder.type",
+    "name": "type",
+    "purpose": "Builder method to set pet type"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java#FUNCTION:PetDetailsBuilder.visits",
+    "name": "visits",
+    "purpose": "Builder method to set pet visits"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetDetails.java#FUNCTION:PetDetailsBuilder.build",
+    "name": "build",
+    "purpose": "Builds and returns the PetDetails object"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/PetType.java#FILE:PetType.java",
+    "name": "PetType.java",
+    "purpose": "Data transfer object representing pet type"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java#FILE:CustomersServiceClient.java",
+    "name": "CustomersServiceClient.java",
+    "purpose": "File containing the CustomersServiceClient class definition and imports."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java#CLASS:CustomersServiceClient",
+    "name": "CustomersServiceClient",
+    "purpose": "Client component for making reactive HTTP calls to the customers-service, providing methods to retrieve owner details and search owners."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java#FUNCTION:CustomersServiceClient.CustomersServiceClient",
+    "name": "CustomersServiceClient",
+    "purpose": "Constructor for the CustomersServiceClient, initializing the WebClient builder."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java#FUNCTION:CustomersServiceClient.getOwner",
+    "name": "getOwner",
+    "purpose": "Retrieves owner details from the customers service via HTTP call"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/Visits.java#FILE:Visits.java",
+    "name": "Visits.java",
+    "purpose": "Data transfer object representing visits collection"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/Visits.java#FUNCTION:Visits",
+    "name": "Visits",
+    "purpose": "Constructor for Visits record with default empty list"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/VisitDetails.java#FILE:VisitDetails.java",
+    "name": "VisitDetails.java",
+    "purpose": "Defines a data transfer object (DTO) for visit details including pet ID, vet ID, date, and description."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/index.html#FILE:index.html",
+    "name": "index.html",
+    "purpose": "Main HTML page for the PetClinic Angular application"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/app.js#FILE:app.js",
+    "name": "app.js",
+    "purpose": "Main Angular application module configuration"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/app.js#FUNCTION:anonymous_line_7_344",
+    "name": "anonymous_line_7_344",
+    "purpose": "Configures Angular routing and HTTP provider settings"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/app.js#FUNCTION:callback_welcome_nav_footer_.forEach_arg0_line30",
+    "name": "callback_welcome_nav_footer_.forEach_arg0_line30",
+    "purpose": "Dynamically creates Angular components for layout fragments"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/fragments/footer.html#FILE:footer.html",
+    "name": "footer.html",
+    "purpose": "HTML template for page footer"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/fragments/welcome.html#FILE:welcome.html",
+    "name": "welcome.html",
+    "purpose": "HTML template for welcome page"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/fragments/nav.html#FILE:nav.html",
+    "name": "nav.html",
+    "purpose": "HTML template for navigation bar"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-details/owner-details.component.js#FILE:owner-details.component.js",
+    "name": "owner-details.component.js",
+    "purpose": "Defines an Angular component for displaying owner details"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-form/owner-form.component.js#FILE:owner-form.component.js",
+    "name": "owner-form.component.js",
+    "purpose": "Defines an Angular component for creating/editing owner forms"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/infrastructure/httpErrorHandlingInterceptor.js#FILE:httpErrorHandlingInterceptor.js",
+    "name": "httpErrorHandlingInterceptor.js",
+    "purpose": "Defines an Angular module for infrastructure services including HTTP error handling"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/infrastructure/httpErrorHandlingInterceptor.js#FUNCTION:callback_angular.module_infrastructure_.factory_HttpErrorHandlingInterceptor_arg1_line7",
+    "name": "callback_angular.module_infrastructure_.factory_HttpErrorHandlingInterceptor_arg1_line7",
+    "purpose": "Factory function that returns an interceptor object with responseError handler"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/infrastructure/httpErrorHandlingInterceptor.js#FUNCTION:responseError",
+    "name": "responseError",
+    "purpose": "Handles HTTP response errors by displaying alerts with error details"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/infrastructure/httpErrorHandlingInterceptor.js#FUNCTION:callback_error.errors.map_arg0_line11",
+    "name": "callback_error.errors.map_arg0_line11",
+    "purpose": "Formats error messages from field validation errors"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-details/owner-details.controller.js#FILE:owner-details.controller.js",
+    "name": "owner-details.controller.js",
+    "purpose": "Defines an Angular controller for owner details functionality"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-details/owner-details.controller.js#FUNCTION:anonymous_line_4_114",
+    "name": "anonymous_line_4_114",
+    "purpose": "Controller function that fetches owner details from the API"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/infrastructure/infrastructure.js#FILE:infrastructure.js",
+    "name": "infrastructure.js",
+    "purpose": "Defines the infrastructure Angular module"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-details/owner-details.template.html#FILE:owner-details.template.html",
+    "name": "owner-details.template.html",
+    "purpose": "HTML template for displaying owner information and related pets/visits"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-details/owner-details.js#FILE:owner-details.js",
+    "name": "owner-details.js",
+    "purpose": "Defines Angular module for owner details with UI Router dependency"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-details/owner-details.js#FUNCTION:anonymous_line_4_92",
+    "name": "anonymous_line_4_92",
+    "purpose": "Configures UI Router state for owner details page"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/genai/chat.js#FILE:chat.js",
+    "name": "chat.js",
+    "purpose": "Defines chat functionality including message handling and UI controls"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/genai/chat.js#FUNCTION:appendMessage",
+    "name": "appendMessage",
+    "purpose": "Appends a message to the chatbox with Markdown parsing"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/genai/chat.js#FUNCTION:toggleChatbox",
+    "name": "toggleChatbox",
+    "purpose": "Toggles the chatbox between minimized and expanded states"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/genai/chat.js#FUNCTION:sendMessage",
+    "name": "sendMessage",
+    "purpose": "Sends user message to backend API and displays response"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/genai/chat.js#FUNCTION:callback_fetch_api_genai_chatclient_method_POST_headers_Content_Type_application_json_body_JSON.stringify_query_.then_response_response.text_.then_arg0_line50",
+    "name": "callback_fetch_api_genai_chatclient_method_POST_headers_Content_Type_application_json_body_JSON.stringify_query_.then_response_response.text_.then_arg0_line50",
+    "purpose": "Callback function to display bot response in chatbox"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/genai/chat.js#FUNCTION:callback_fetch_api_genai_chatclient_method_POST_headers_Content_Type_application_json_body_JSON.stringify_query_.then_response_response.text_.then_responseText_Display_the_response_from_the_server_in_the_chatbox_appendMessage_responseText_bot_.catch_arg0_line54",
+    "name": "callback_fetch_api_genai_chatclient_method_POST_headers_Content_Type_application_json_body_JSON.stringify_query_.then_response_response.text_.then_responseText_Display_the_response_from_the_server_in_the_chatbox_appendMessage_responseText_bot_.catch_arg0_line54",
+    "purpose": "Callback function to handle chat API errors"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/genai/chat.js#FUNCTION:handleKeyPress",
+    "name": "handleKeyPress",
+    "purpose": "Handles Enter key press to send chat messages"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/genai/chat.js#FUNCTION:saveChatMessages",
+    "name": "saveChatMessages",
+    "purpose": "Saves chat messages to localStorage for persistence"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/genai/chat.js#FUNCTION:loadChatMessages",
+    "name": "loadChatMessages",
+    "purpose": "Loads chat messages from localStorage on page load"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/pet-form/pet-form.controller.js#FILE:pet-form.controller.js",
+    "name": "pet-form.controller.js",
+    "purpose": "Defines an Angular controller for pet form functionality"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/pet-form/pet-form.controller.js#FUNCTION:anonymous_line_4_114",
+    "name": "anonymous_line_4_114",
+    "purpose": "Controller function for pet form, handles loading and submitting pet data"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/pet-form/pet-form.controller.js#FUNCTION:self.submit",
+    "name": "self.submit",
+    "purpose": "Submits pet form data to create or update a pet"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/pet-form/pet-form.controller.js#FUNCTION:callback_req.then_arg0_line48",
+    "name": "callback_req.then_arg0_line48",
+    "purpose": "Callback function to redirect to owner details after pet submission"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-form/owner-form.js#FILE:owner-form.js",
+    "name": "owner-form.js",
+    "purpose": "Defines Angular module for owner form with UI Router dependency"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-form/owner-form.js#FUNCTION:anonymous_line_4_89",
+    "name": "anonymous_line_4_89",
+    "purpose": "Configures UI Router states for owner creation and editing"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/pet-form/pet-form.component.js#FILE:pet-form.component.js",
+    "name": "pet-form.component.js",
+    "purpose": "Defines an Angular component for pet form"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-form/owner-form.template.html#FILE:owner-form.template.html",
+    "name": "owner-form.template.html",
+    "purpose": "HTML template for owner creation/editing form"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-list/owner-list.template.html#FILE:owner-list.template.html",
+    "name": "owner-list.template.html",
+    "purpose": "HTML template for displaying list of owners with search functionality"
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-list/owner-list.js#FILE:owner-list.js",
+    "name": "owner-list.js",
+    "purpose": "Defines the Angular module for owner list functionality and configures routing."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-list/owner-list.js#FUNCTION:anonymous_line_4_89",
+    "name": "anonymous_line_4_89",
+    "purpose": "Configures UI Router state for the 'owners' list page."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-list/owner-list.component.js#FILE:owner-list.component.js",
+    "name": "owner-list.component.js",
+    "purpose": "Defines the Angular component for the owner list view."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/pet-form/pet-form.js#FILE:pet-form.js",
+    "name": "pet-form.js",
+    "purpose": "Defines the Angular module for pet form functionality and configures routing."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/pet-form/pet-form.js#FUNCTION:anonymous_line_4_87",
+    "name": "anonymous_line_4_87",
+    "purpose": "Configures UI Router states for creating and editing pets."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-form/owner-form.controller.js#FILE:owner-form.controller.js",
+    "name": "owner-form.controller.js",
+    "purpose": "Defines the Angular controller for the owner form."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-form/owner-form.controller.js#FUNCTION:anonymous_line_4_118",
+    "name": "anonymous_line_4_118",
+    "purpose": "Initializes owner form controller, loads owner data if ID provided, and defines submission logic."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-form/owner-form.controller.js#FUNCTION:self.submitOwnerForm",
+    "name": "self.submitOwnerForm",
+    "purpose": "Submits owner form data via HTTP PUT or POST based on existence of ID."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-list/owner-list.controller.js#FILE:owner-list.controller.js",
+    "name": "owner-list.controller.js",
+    "purpose": "Defines the Angular controller for the owner list view."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/owner-list/owner-list.controller.js#FUNCTION:anonymous_line_4_92",
+    "name": "anonymous_line_4_92",
+    "purpose": "Loads list of owners from the backend API."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/vet-list/vet-list.js#FILE:vet-list.js",
+    "name": "vet-list.js",
+    "purpose": "Defines the Angular module for vet list functionality and configures routing."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/vet-list/vet-list.js#FUNCTION:anonymous_line_4_87",
+    "name": "anonymous_line_4_87",
+    "purpose": "Configures UI Router state for the veterinarians list page."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/vet-list/vet-list.template.html#FILE:vet-list.template.html",
+    "name": "vet-list.template.html",
+    "purpose": "HTML template for displaying the list of veterinarians."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/visits/visits.js#FILE:visits.js",
+    "name": "visits.js",
+    "purpose": "Defines the Angular module for visits functionality and configures routing."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/visits/visits.js#FUNCTION:anonymous_line_4_86",
+    "name": "anonymous_line_4_86",
+    "purpose": "Configures UI Router state for the visits page."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/vet-list/vet-list.controller.js#FILE:vet-list.controller.js",
+    "name": "vet-list.controller.js",
+    "purpose": "Defines the Angular controller for the vet list view."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/vet-list/vet-list.controller.js#FUNCTION:anonymous_line_4_88",
+    "name": "anonymous_line_4_88",
+    "purpose": "Loads list of veterinarians from the backend API."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/vet-list/vet-list.component.js#FILE:vet-list.component.js",
+    "name": "vet-list.component.js",
+    "purpose": "Defines the Angular component for the vet list view."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/visits/visits.component.js#FILE:visits.component.js",
+    "name": "visits.component.js",
+    "purpose": "Defines the Angular component for the visits view."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/pet-form/pet-form.template.html#FILE:pet-form.template.html",
+    "name": "pet-form.template.html",
+    "purpose": "HTML template for the pet form, allowing creation and editing of pet details."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/visits/visits.template.html#FILE:visits.template.html",
+    "name": "visits.template.html",
+    "purpose": "HTML template for displaying and adding visits for a pet."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/visits/visits.controller.js#FILE:visits.controller.js",
+    "name": "visits.controller.js",
+    "purpose": "Defines the Angular controller for the visits view."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/visits/visits.controller.js#FUNCTION:anonymous_line_4_123",
+    "name": "anonymous_line_4_123",
+    "purpose": "Initializes visits controller, loads existing visits, and defines submission logic for new visits."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/resources/static/scripts/visits/visits.controller.js#FUNCTION:self.submit",
+    "name": "self.submit",
+    "purpose": "Submits a new visit record to the backend API."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/ApiGatewayApplicationTests.java#FILE:ApiGatewayApplicationTests.java",
+    "name": "ApiGatewayApplicationTests.java",
+    "purpose": "Test file for the API Gateway application context loading."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/ApiGatewayApplicationTests.java#CLASS:ApiGatewayApplicationTests",
+    "name": "ApiGatewayApplicationTests",
+    "purpose": "Spring Boot test class for the API Gateway application."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/ApiGatewayApplicationTests.java#FUNCTION:ApiGatewayApplicationTests.contextLoads",
+    "name": "contextLoads",
+    "purpose": "Test method to verify Spring application context loads successfully."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/application/VisitsServiceClientIntegrationTest.java#FILE:VisitsServiceClientIntegrationTest.java",
+    "name": "VisitsServiceClientIntegrationTest.java",
+    "purpose": "Test file for VisitsServiceClient integration tests."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/application/VisitsServiceClientIntegrationTest.java#CLASS:VisitsServiceClientIntegrationTest",
+    "name": "VisitsServiceClientIntegrationTest",
+    "purpose": "Integration test class for VisitsServiceClient using a mock web server."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/application/VisitsServiceClientIntegrationTest.java#FUNCTION:VisitsServiceClientIntegrationTest.setUp",
+    "name": "setUp",
+    "purpose": "Sets up a mock web server and VisitsServiceClient for integration testing."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/application/VisitsServiceClientIntegrationTest.java#FUNCTION:VisitsServiceClientIntegrationTest.shutdown",
+    "name": "shutdown",
+    "purpose": "Cleans up the mock web server after each test."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/application/VisitsServiceClientIntegrationTest.java#FUNCTION:VisitsServiceClientIntegrationTest.getVisitsForPets_withAvailableVisitsService",
+    "name": "getVisitsForPets_withAvailableVisitsService",
+    "purpose": "Test method that verifies VisitsServiceClient retrieves visits correctly when the downstream service is available."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/application/VisitsServiceClientIntegrationTest.java#FUNCTION:VisitsServiceClientIntegrationTest.assertVisitDescriptionEquals",
+    "name": "assertVisitDescriptionEquals",
+    "purpose": "Asserts that a Visits object contains exactly one visit with matching pet ID and description."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/application/VisitsServiceClientIntegrationTest.java#FUNCTION:VisitsServiceClientIntegrationTest.prepareResponse",
+    "name": "prepareResponse",
+    "purpose": "Prepares a mock HTTP response for the visits service client test."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayControllerTest.java#FILE:ApiGatewayControllerTest.java",
+    "name": "ApiGatewayControllerTest.java",
+    "purpose": "Test file for ApiGatewayController tests."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayControllerTest.java#CLASS:ApiGatewayControllerTest",
+    "name": "ApiGatewayControllerTest",
+    "purpose": "Test class for ApiGatewayController, mocking downstream service clients and testing aggregation logic."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayControllerTest.java#FUNCTION:ApiGatewayControllerTest.getOwnerDetails_withAvailableVisitsService",
+    "name": "getOwnerDetails_withAvailableVisitsService",
+    "purpose": "Test method that verifies ApiGatewayController aggregates owner details with visits from an available visits service."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayControllerTest.java#FUNCTION:ApiGatewayControllerTest.getOwnerDetails_withServiceError",
+    "name": "getOwnerDetails_withServiceError",
+    "purpose": "Test method that verifies ApiGatewayController handles errors from the visits service gracefully using fallback logic."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/CircuitBreakerConfiguration.java#FILE:CircuitBreakerConfiguration.java",
+    "name": "CircuitBreakerConfiguration.java",
+    "purpose": "Configuration file defining Resilience4J beans for fault tolerance."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/CircuitBreakerConfiguration.java#CLASS:CircuitBreakerConfiguration",
+    "name": "CircuitBreakerConfiguration",
+    "purpose": "Configuration class that defines Resilience4J registry beans for circuit breaking, time limiting, and bulkheading."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/CircuitBreakerConfiguration.java#FUNCTION:CircuitBreakerConfiguration.circuitBreakerRegistry",
+    "name": "circuitBreakerRegistry",
+    "purpose": "Provides a default CircuitBreakerRegistry bean for Resilience4J configuration."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/CircuitBreakerConfiguration.java#FUNCTION:CircuitBreakerConfiguration.timeLimiterRegistry",
+    "name": "timeLimiterRegistry",
+    "purpose": "Provides a default TimeLimiterRegistry bean for Resilience4J configuration."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/CircuitBreakerConfiguration.java#FUNCTION:CircuitBreakerConfiguration.bulkheadRegistry",
+    "name": "bulkheadRegistry",
+    "purpose": "Provides a default BulkheadRegistry bean for Resilience4J configuration."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/test/java/org/springframework/samples/petclinic/api/boundary/web/CircuitBreakerConfiguration.java#FUNCTION:CircuitBreakerConfiguration.resilience4JConfigurationProperties",
+    "name": "resilience4JConfigurationProperties",
+    "purpose": "Provides a primary Resilience4JConfigurationProperties bean for customizing Resilience4J behavior."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:0",
+    "name": "Cluster_0",
+    "purpose": "This community centers on the OwnerDetailsBuilder class and related methods for constructing OwnerDetails objects with a fluent API. It includes data transfer object representation and helper functions for managing owner attributes like IDs, names, and contact information."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:1",
+    "name": "Cluster_1",
+    "purpose": "This community focuses on chat functionality in JavaScript, handling message sending, UI controls, and persistence. It includes functions for sending messages, appending them to the chatbox, and managing chat state via localStorage."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:2",
+    "name": "Cluster_2",
+    "purpose": "This community defines Angular routing and module configuration for pet form functionality. It sets up UI Router states for creating and editing pets through the pet-form.js file."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:3",
+    "name": "Cluster_3",
+    "purpose": "This community consists of a single HTML template for the page footer. It provides a basic structural element for the web application's footer section."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:4",
+    "name": "Cluster_4",
+    "purpose": "This community features the FallbackController REST endpoint that handles service unavailability scenarios. It provides a fallback response when downstream services are unavailable, ensuring graceful degradation."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:5",
+    "name": "Cluster_5",
+    "purpose": "This community defines an Angular controller for owner details functionality. It includes a function to fetch owner details from the backend API."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:6",
+    "name": "Cluster_6",
+    "purpose": "This community contains integration tests for the VisitsServiceClient using a mock web server. It verifies that the client correctly retrieves visits when the downstream service is available and includes setup and cleanup methods."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:10",
+    "name": "",
+    "purpose": "This community implements an API gateway controller that aggregates owner details from a customers service and their pets' visits from a visits service using reactive HTTP clients. It includes fallback logic for when the visits service is unavailable, as well as test cases verifying both successful aggregation and graceful error handling."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:9",
+    "name": "Cluster_9",
+    "purpose": "This community features the PetDetailsBuilder class for constructing PetDetails objects with a fluent API. It includes builder methods for setting pet attributes like ID, type, name, and visits."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:11",
+    "name": "Cluster_11",
+    "purpose": "This community defines an Angular controller for the visits view, handling initialization and submission of new visits. It includes logic for loading existing visits and submitting new visit records to the backend."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:12",
+    "name": "Cluster_12",
+    "purpose": "This community provides Resilience4J configuration for circuit breaking, time limiting, and bulkheading. It defines registry beans for fault tolerance in the application."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:13",
+    "name": "Cluster_13",
+    "purpose": "This community configures UI Router for the owner details page in an Angular application. It defines the Angular module with UI Router dependency for owner details functionality."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:14",
+    "name": "Cluster_14",
+    "purpose": "This community defines an Angular controller for the vet list view, loading veterinarians from the backend API. It includes a function to retrieve and display the list of veterinarians."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:15",
+    "name": "Cluster_15",
+    "purpose": "This community defines an Angular controller for the owner form, handling initialization and submission of owner data. It includes logic to load owner data if an ID is provided and submit form data via HTTP PUT or POST."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:16",
+    "name": "Cluster_16",
+    "purpose": "This community contains the main Spring Boot application class for the API gateway. It configures service discovery, load-balanced HTTP clients, and routing for static resources and API endpoints."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:17",
+    "name": "Cluster_17",
+    "purpose": "This community provides an HTML template for displaying a list of owners with search functionality. It serves as the view for owner listing in the application."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:18",
+    "name": "Cluster_18",
+    "purpose": "This community provides an HTML template for displaying the list of veterinarians. It serves as the view for the vet list in the application."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:19",
+    "name": "Cluster_19",
+    "purpose": "This community provides an HTML template for displaying owner information along with related pets and visits. It serves as the detailed view for owner data."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:20",
+    "name": "Cluster_20",
+    "purpose": "This community contains Spring Boot tests for the API Gateway application. It includes a test to verify that the Spring application context loads successfully."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:21",
+    "name": "Cluster_21",
+    "purpose": "This community configures UI Router for the visits page in an Angular application. It defines the Angular module for visits functionality and routing."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:22",
+    "name": "Cluster_22",
+    "purpose": "This community defines an Angular controller for the pet form, handling loading and submission of pet data. It includes logic to create or update pets and redirect after submission."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:23",
+    "name": "Cluster_23",
+    "purpose": "This community consists of the VisitDetails data transfer object representing visit details. It provides a structured representation of visit information."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:24",
+    "name": "Cluster_24",
+    "purpose": "This community configures UI Router for the veterinarians list page in an Angular application. It defines the Angular module for vet list functionality and routing."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:25",
+    "name": "Cluster_25",
+    "purpose": "This community configures UI Router for the owners list page in an Angular application. It defines the Angular module for owner list functionality and routing."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:26",
+    "name": "Cluster_26",
+    "purpose": "This community defines an Angular controller for the owner list view, loading owners from the backend API. It includes a function to retrieve and display the list of owners."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:27",
+    "name": "Cluster_27",
+    "purpose": "This community provides an HTML template for displaying and adding visits for a pet. It serves as the view for managing pet visits."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:28",
+    "name": "Cluster_28",
+    "purpose": "This community defines an Angular component for the pet form. It encapsulates the pet form functionality in a reusable component."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:29",
+    "name": "Cluster_29",
+    "purpose": "This community defines the infrastructure Angular module, providing foundational setup for the application's infrastructure components."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:30",
+    "name": "Cluster_30",
+    "purpose": "This community provides an HTML template for the pet form, allowing creation and editing of pet details. It serves as the view for managing pet information."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:31",
+    "name": "Cluster_31",
+    "purpose": "This community defines an Angular component for displaying owner details. It encapsulates the owner details functionality in a reusable component."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:32",
+    "name": "Cluster_32",
+    "purpose": "This community represents data transfer objects for pet types in the PetClinic application. It defines the PetType class to encapsulate pet type data."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:33",
+    "name": "Cluster_33",
+    "purpose": "This community represents the main HTML page for the PetClinic Angular application. It serves as the entry point for the user interface."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:34",
+    "name": "Cluster_34",
+    "purpose": "This community defines the Angular component for displaying the owner list view. It manages the presentation and interaction logic for listing owners."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:35",
+    "name": "Cluster_35",
+    "purpose": "This community represents the HTML template for the welcome page. It provides the initial user interface for the application's landing page."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:36",
+    "name": "Cluster_36",
+    "purpose": "This community handles HTTP error interception and formatting in the Angular application. It defines a factory for an interceptor that processes response errors and formats validation messages."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:37",
+    "name": "Cluster_37",
+    "purpose": "This community represents the HTML template for the owner creation and editing form. It provides the structure for user input in owner management."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:38",
+    "name": "Cluster_38",
+    "purpose": "This community defines the Angular component for the owner form. It manages the logic for creating and editing owner records."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:39",
+    "name": "Cluster_39",
+    "purpose": "This community defines the Angular component for the visits view. It handles the presentation and interaction for pet visit records."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:40",
+    "name": "Cluster_40",
+    "purpose": "This community defines the Angular component for the vet list view. It manages the display and interaction for listing veterinarians."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:41",
+    "name": "Cluster_41",
+    "purpose": "This community defines the Angular module for the owner form with UI Router integration. It configures routing states for owner creation and editing."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:8",
+    "name": "Cluster_8",
+    "purpose": "This community represents the main Angular application module configuration. It sets up routing, HTTP providers, and dynamically creates layout components."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway#CLUSTER:7",
+    "name": "Cluster_7",
+    "purpose": "This community represents the HTML template for the navigation bar. It provides the structure for the application's main navigation menu."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java#FUNCTION:VisitsServiceClient.getVisitsForVet",
+    "name": "getVisitsForVet",
+    "purpose": "Makes a reactive HTTP GET request to the visits service to retrieve visits for a specific vet."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#ENDPOINT:ApiGatewayController.getVisitsForVet",
+    "name": "getVisitsForVet [GET]",
+    "purpose": "API endpoint that retrieves visits for a specific vet using circuit breaker for resilience."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VetsServiceClient.java#CLASS:VetsServiceClient",
+    "name": "VetsServiceClient",
+    "purpose": "Client component for making reactive HTTP calls to the vets-service, providing methods to retrieve vet details."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VetsServiceClient.java#FILE:VetsServiceClient.java",
+    "name": "VetsServiceClient.java",
+    "purpose": "File containing the VetsServiceClient class definition and imports."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VetsServiceClient.java#FUNCTION:VetsServiceClient.VetsServiceClient",
+    "name": "VetsServiceClient",
+    "purpose": "Constructor for VetsServiceClient, initializes the WebClient.Builder dependency."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VetsServiceClient.java#FUNCTION:VetsServiceClient.getVet",
+    "name": "getVet",
+    "purpose": "Fetches a single vet by ID from the vets-service via HTTP GET."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VetsServiceClient.java#FUNCTION:VetsServiceClient.getAllVets",
+    "name": "getAllVets",
+    "purpose": "Fetches all vets from the vets-service via HTTP GET."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/VetsServiceClient.java#FUNCTION:VetsServiceClient.setHostname",
+    "name": "setHostname",
+    "purpose": "Setter for the hostname used to reach the vets-service."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/OwnerSummary.java#FILE:OwnerSummary.java",
+    "name": "OwnerSummary.java",
+    "purpose": "DTO record representing a lightweight owner summary with pet and visit counts."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/dto/VetDetails.java#FILE:VetDetails.java",
+    "name": "VetDetails.java",
+    "purpose": "DTO record representing a vet with their specialties."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java#FUNCTION:CustomersServiceClient.searchOwners",
+    "name": "searchOwners",
+    "purpose": "Searches owners by last name prefix via the customers-service HTTP endpoint."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#ENDPOINT:ApiGatewayController.searchOwners",
+    "name": "searchOwners [GET]",
+    "purpose": "HTTP GET endpoint to search owners by last name and enrich results with visit counts from visits-service."
+  },
+  {
+    "uri": "repo://audoclyphia-evals/petclinic-api-gateway/src/main/java/org/springframework/samples/petclinic/api/boundary/web/ApiGatewayController.java#ENDPOINT:ApiGatewayController.getVetDetails",
+    "name": "getVetDetails [GET]",
+    "purpose": "HTTP GET endpoint to fetch a single vet's details by ID."
+  }
+]

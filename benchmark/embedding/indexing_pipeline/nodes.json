@@ -1,0 +1,2757 @@
+[
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/batch_generator.py#FUNCTION:BatchSemanticEngine.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the BatchSemanticEngine with configuration and LLM service."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/batch_generator.py#FUNCTION:BatchSemanticEngine.generate_semantics",
+    "name": "generate_semantics",
+    "purpose": "Generates semantic summaries for a list of nodes by batching them based on token limits."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/batch_generator.py#FUNCTION:BatchSemanticEngine.generate_batch",
+    "name": "generate_batch",
+    "purpose": "Generates semantic summaries for a batch of code nodes using an LLM in a single request."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FILE:deep_eval.py",
+    "name": "deep_eval.py",
+    "purpose": "File defining the DeepEvaluator and OpenRouterDeepEvalAdapter for LLM-based semantic summary evaluation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#CLASS:OpenRouterDeepEvalAdapter",
+    "name": "OpenRouterDeepEvalAdapter",
+    "purpose": "Adapter class to use the project's OpenRouter service as a DeepEval model for LLM-as-Judge evaluation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:OpenRouterDeepEvalAdapter.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the OpenRouterDeepEvalAdapter with an OpenRouter LLM instance."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:OpenRouterDeepEvalAdapter.load_model",
+    "name": "load_model",
+    "purpose": "Returns the OpenRouter LLM instance used by the adapter."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:OpenRouterDeepEvalAdapter.generate",
+    "name": "generate",
+    "purpose": "Generates a string response from the LLM for a given prompt using synchronous call."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:OpenRouterDeepEvalAdapter.a_generate",
+    "name": "a_generate",
+    "purpose": "Generates a string response from the LLM for a given prompt using asynchronous call."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:OpenRouterDeepEvalAdapter.get_model_name",
+    "name": "get_model_name",
+    "purpose": "Returns the model name of the LLM with adapter identification."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:_to_deepeval_model",
+    "name": "_to_deepeval_model",
+    "purpose": "Converts an OpenRouter model instance to a DeepEval-compatible model adapter."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:create_all_metrics",
+    "name": "create_all_metrics",
+    "purpose": "Creates GEval metrics for evaluating semantic summary fields like purpose, domain, and call completeness."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#CLASS:DeepEvaluator",
+    "name": "DeepEvaluator",
+    "purpose": "Class for evaluating semantic summaries of code nodes using LLM-as-Judge metrics and validation logic."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the DeepEvaluator with an OpenRouter model and prepares evaluation metrics."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator.build_summary_context",
+    "name": "build_summary_context",
+    "purpose": "Formats a SemanticSummary object into a string context for LLM judge evaluation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator.evaluate_semantic_summary",
+    "name": "evaluate_semantic_summary",
+    "purpose": "Evaluates a semantic summary against its source code using LLM-as-Judge metrics and returns a detailed report."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator.evaluate_batch",
+    "name": "evaluate_batch",
+    "purpose": "Evaluates a batch of code snippets and their semantic summaries, aggregating results into a single report."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator._print_summary_report",
+    "name": "_print_summary_report",
+    "purpose": "Prints a formatted report of the semantic summary evaluation results to the console."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/smart_batch_generator.py#FILE:smart_batch_generator.py",
+    "name": "smart_batch_generator.py",
+    "purpose": "Defines the SmartBatchSemanticEngine class for optimized batch semantic summary generation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/smart_batch_generator.py#CLASS:SmartBatchSemanticEngine",
+    "name": "SmartBatchSemanticEngine",
+    "purpose": "Smart batch semantic engine that inherits from SemanticEngine with optimized batching logic."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/smart_batch_generator.py#FUNCTION:SmartBatchSemanticEngine.__init__",
+    "name": "__init__",
+    "purpose": "Initializes SmartBatchSemanticEngine with configuration, token thresholds, and LLM service."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/smart_batch_generator.py#FUNCTION:SmartBatchSemanticEngine.generate_semantics",
+    "name": "generate_semantics",
+    "purpose": "Generates semantic summaries for nodes by batching them based on token limits and relationships."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/smart_batch_generator.py#FUNCTION:SmartBatchSemanticEngine._build_adjacency",
+    "name": "_build_adjacency",
+    "purpose": "Builds adjacency graph from relations to map connections between code nodes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/smart_batch_generator.py#FUNCTION:SmartBatchSemanticEngine._build_batches",
+    "name": "_build_batches",
+    "purpose": "Builds batches of nodes optimized for token limits and semantic relationships."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/smart_batch_generator.py#FUNCTION:SmartBatchSemanticEngine.select_seed",
+    "name": "select_seed",
+    "purpose": "Selects a seed node from an unassigned set by maximizing node degree."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/smart_batch_generator.py#FUNCTION:SmartBatchSemanticEngine.try_add",
+    "name": "try_add",
+    "purpose": "Attempts to add a node to current batch based on token limits and node count constraints."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/smart_batch_generator.py#FUNCTION:SmartBatchSemanticEngine.generate_batch",
+    "name": "generate_batch",
+    "purpose": "Generates semantic summaries for a batch of nodes using LLM and validates JSON responses."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FILE:validator.py",
+    "name": "validator.py",
+    "purpose": "Defines the SemanticValidator class for validating semantic summaries against thresholds and heuristics."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#CLASS:SemanticValidator",
+    "name": "SemanticValidator",
+    "purpose": "Validates semantic summaries of code nodes against thresholds using an LLM and heuristics."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the semantic validator with configuration settings and thresholds, enabling validation and setting up thresholds, retries, and LLM if enabled."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator.validate_batch",
+    "name": "validate_batch",
+    "purpose": "Orchestrates the full batch validation process including prechecks, judgment, merging, repair, and reporting."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._persist_final_report",
+    "name": "_persist_final_report",
+    "purpose": "Persists the final validation report to a file with metadata such as timestamps and pass/fail counts."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._run_prechecks",
+    "name": "_run_prechecks",
+    "purpose": "Runs pre-validation checks on nodes, assessing purpose, complexity, and integration evidence, and computing heuristics for faithfulness, truthfulness, and rubric compliance."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._judge_batch",
+    "name": "_judge_batch",
+    "purpose": "Batches nodes and sends them to an LLM for semantic judgment, merging results and handling chunked processing."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._judge_payload",
+    "name": "_judge_payload",
+    "purpose": "Sends a batch payload to an LLM for semantic scoring and returns the parsed judgment with faithfulness, truthfulness, and rubric scores."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._merge_reports",
+    "name": "_merge_reports",
+    "purpose": "Merges precheck heuristics and LLM judgments into final validation reports, applying thresholds and deduplication."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._repair_failed_nodes",
+    "name": "_repair_failed_nodes",
+    "purpose": "Constructs repair payloads for failed nodes and orchestrates chunked repair calls to the LLM."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._repair_payload_chunk",
+    "name": "_repair_payload_chunk",
+    "purpose": "Repairs failed semantic summaries by sending evidence to an LLM and parsing the corrected JSON response."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._build_evidence",
+    "name": "_build_evidence",
+    "purpose": "Builds an evidence payload for a node, including code signals and relation hints based on existing semantics and relations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._relation_hint",
+    "name": "_relation_hint",
+    "purpose": "Generates a hint string describing a relation's direction and peer node purpose, including the peer's summary if available."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._extract_code_signals",
+    "name": "_extract_code_signals",
+    "purpose": "Extracts code signals from a code string by compacting lines into a snippet for evidence building."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._extract_integration_signals",
+    "name": "_extract_integration_signals",
+    "purpose": "Extracts signals of external integrations from code snippets by counting matches of predefined patterns for HTTP, queues, and APIs."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._tokenize",
+    "name": "_tokenize",
+    "purpose": "Tokenizes text into meaningful keywords by extracting words matching a regex pattern and filtering out stopwords."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._lexical_alignment_score",
+    "name": "_lexical_alignment_score",
+    "purpose": "Calculates a lexical alignment score between a purpose string and code snippet by tokenizing both, computing token overlap, and clamping the result."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._attach_validation_metadata",
+    "name": "_attach_validation_metadata",
+    "purpose": "Attaches validation metadata (status, scores, issues) to node objects after validation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._load_rubric",
+    "name": "_load_rubric",
+    "purpose": "Loads a validation rubric from a specified path or a default location, attempting candidate paths and returning content if found, otherwise falling back to a default rubric."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._normalize_complexity",
+    "name": "_normalize_complexity",
+    "purpose": "Normalizes a complexity value to an integer between 1 and 10, using a fallback if necessary."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._safe_score",
+    "name": "_safe_score",
+    "purpose": "Safely converts a value to a float and clamps it between 0.0 and 1.0, returning a fallback on error."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._clamp_score",
+    "name": "_clamp_score",
+    "purpose": "Clamps a float value between 0.0 and 1.0."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/task.py#FILE:task.py",
+    "name": "task.py",
+    "purpose": "Defines task-related data structures including FileChangeStatus, TaskMetadata, FileChange, FileContent, and DocumentationTask"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/task.py#FUNCTION:_utc_now",
+    "name": "_utc_now",
+    "purpose": "Returns the current UTC time as a timezone-aware datetime object."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/task.py#CLASS:FileChangeStatus",
+    "name": "FileChangeStatus",
+    "purpose": "Enum defining possible file change statuses (added, modified, deleted, renamed)"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/task.py#CLASS:TaskMetadata",
+    "name": "TaskMetadata",
+    "purpose": "Defines metadata structure for tasks including priority, source service, and timestamps"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/task.py#FUNCTION:TaskMetadata.__post_init__",
+    "name": "__post_init__",
+    "purpose": "Validates priority value is between 1 and 10"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/task.py#CLASS:FileChange",
+    "name": "FileChange",
+    "purpose": "Represents a file change with status, additions, deletions, and patch information"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/task.py#FUNCTION:FileChange.__post_init__",
+    "name": "__post_init__",
+    "purpose": "Validates file change data including enum conversion and required fields for renamed files"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/task.py#CLASS:FileContent",
+    "name": "FileContent",
+    "purpose": "Represents file content with path, encoding, size, and SHA information"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/task.py#FUNCTION:FileContent.__post_init__",
+    "name": "__post_init__",
+    "purpose": "Auto-calculates file size and extracts filename from path if not provided"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/task.py#CLASS:DocumentationTask",
+    "name": "DocumentationTask",
+    "purpose": "Represents a documentation task with metadata, repository info, and file changes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/task.py#FUNCTION:DocumentationTask.task_id",
+    "name": "task_id",
+    "purpose": "Property getter that returns the task ID from metadata"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/observability.py#FILE:observability.py",
+    "name": "observability.py",
+    "purpose": "Configures OpenTelemetry observability with tracing and metrics for performance monitoring"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/observability.py#FUNCTION:benchmark",
+    "name": "benchmark",
+    "purpose": "Decorator that instruments functions with tracing and performance metrics collection."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/observability.py#FUNCTION:decorator",
+    "name": "decorator",
+    "purpose": "Decorator factory that creates instrumentation wrapper for function benchmarking."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/observability.py#FUNCTION:wrapper",
+    "name": "wrapper",
+    "purpose": "Wrapper function that instruments function execution with tracing and metrics recording."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/observability.py#CLASS:BenchmarkCollector",
+    "name": "BenchmarkCollector",
+    "purpose": "Collects and manages benchmark metrics for performance analysis"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/observability.py#FUNCTION:BenchmarkCollector.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the BenchmarkCollector with an empty results dictionary"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/observability.py#FUNCTION:BenchmarkCollector.record",
+    "name": "record",
+    "purpose": "Records benchmark metrics including duration, timestamp, and metadata for an operation"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/observability.py#FUNCTION:BenchmarkCollector.get_stats",
+    "name": "get_stats",
+    "purpose": "Computes statistical metrics (count, average, min, max) for a recorded operation"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/observability.py#FUNCTION:BenchmarkCollector.export_results",
+    "name": "export_results",
+    "purpose": "Exports collected benchmark results to a JSON file"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/indexing_result.py#FILE:indexing_result.py",
+    "name": "indexing_result.py",
+    "purpose": "Defines data structure for indexing results including project and repository information"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/indexing_result.py#CLASS:IndexingResult",
+    "name": "IndexingResult",
+    "purpose": "Represents indexing results with added, modified, deleted nodes and code files"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/file.py#FILE:file.py",
+    "name": "file.py",
+    "purpose": "Defines data classes for file-related entities including metadata and file representation"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/file.py#CLASS:FileMetadata",
+    "name": "FileMetadata",
+    "purpose": "Defines metadata structure for files including path, size, encoding, and modification info"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/file.py#FUNCTION:FileMetadata.__post_init__",
+    "name": "__post_init__",
+    "purpose": "Validates file size is not negative"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/file.py#CLASS:File",
+    "name": "File",
+    "purpose": "Represents a file with content, metadata, language, and change status information"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/file.py#FUNCTION:File.__post_init__",
+    "name": "__post_init__",
+    "purpose": "Normalizes path separators to forward slashes for cross-platform compatibility"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/file.py#FUNCTION:File.filename",
+    "name": "filename",
+    "purpose": "Returns filename without the full path using PurePosixPath for consistent behavior"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/file.py#FUNCTION:File.extension",
+    "name": "extension",
+    "purpose": "Returns file extension without leading dot, handling dotfiles and multi-part extensions"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/file.py#FUNCTION:File.full_extension",
+    "name": "full_extension",
+    "purpose": "Returns all file extensions (e.g., tar.gz) for multi-part extension files"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/documentation.py#FILE:documentation.py",
+    "name": "documentation.py",
+    "purpose": "Defines data classes for documentation entities including file representation and generation results"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/documentation.py#FUNCTION:_utc_now",
+    "name": "_utc_now",
+    "purpose": "Utility function to return current UTC time as timezone-aware datetime"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/documentation.py#CLASS:DocumentationFile",
+    "name": "DocumentationFile",
+    "purpose": "Defines a data structure for documentation files, including path, content, type, format, metadata, and generation timestamps"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/documentation.py#CLASS:GenerationResult",
+    "name": "GenerationResult",
+    "purpose": "Defines a data structure for documentation generation results, including task status, generated files, errors, warnings, and metrics"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/__init__.py#FILE:__init__.py",
+    "name": "__init__.py",
+    "purpose": "Module initialization and export of entity classes for schema definitions"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/repository.py#FILE:repository.py",
+    "name": "repository.py",
+    "purpose": "Defines data structure for repository information including metadata and statistics"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/repository.py#CLASS:Repository",
+    "name": "Repository",
+    "purpose": "Class that defines the data structure for repository information including metadata and statistics"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/entities/repository.py#FUNCTION:Repository.identifier",
+    "name": "identifier",
+    "purpose": "Returns the identifier of a repository as its full name"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FILE:orchestrator.py",
+    "name": "orchestrator.py",
+    "purpose": "Defines the orchestrator class and imports necessary components for the knowledge graph pipeline."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#CLASS:Orchestrator",
+    "name": "Orchestrator",
+    "purpose": "Orchestrates the complete knowledge graph pipeline, including file processing, parsing, semantic generation, embedding, clustering, and graph writing, based on child method signatures."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.__init__",
+    "name": "__init__",
+    "purpose": "Initializes orchestrator with task, settings, and component instances for knowledge graph pipeline"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.run",
+    "name": "run",
+    "purpose": "Orchestrates complete knowledge graph pipeline from file processing to community generation"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator._flush_llm_stats",
+    "name": "_flush_llm_stats",
+    "purpose": "Flushes accumulated LLM token statistics to log file for monitoring and analysis"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.seprate_files",
+    "name": "seprate_files",
+    "purpose": "Separates task files into added, modified, and deleted categories based on file status"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.get_deleted_nodes",
+    "name": "get_deleted_nodes",
+    "purpose": "Retrieves deleted nodes from knowledge graph based on deleted files"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.check_files",
+    "name": "check_files",
+    "purpose": "Filters and categorizes files into dependencies or code files based on relevance and language detection"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.parsing_code_files",
+    "name": "parsing_code_files",
+    "purpose": "Parses code files, analyzes diffs, links relations, and validates knowledge graph nodes and relations"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.semantic_generation",
+    "name": "semantic_generation",
+    "purpose": "Generates semantic summaries for code nodes using LLM and existing knowledge graph context"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.embedding_generation",
+    "name": "embedding_generation",
+    "purpose": "Generates text embeddings for nodes based on their semantic summaries"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.generate_clusters",
+    "name": "generate_clusters",
+    "purpose": "Generates clusters of nodes in the knowledge graph using a clustering strategy and updates the graph with cluster nodes and relations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.generate_communities",
+    "name": "generate_communities",
+    "purpose": "Generates communities/clusters from knowledge graph nodes and relations using detection strategy"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.kg_write",
+    "name": "kg_write",
+    "purpose": "Writes nodes, relations, and dependencies to knowledge graph based on task type (initialize or update)"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.link_repos",
+    "name": "link_repos",
+    "purpose": "Links code entities across repositories within the same project using cross-repository linker"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.reparse",
+    "name": "reparse",
+    "purpose": "Reparses modified files and updates knowledge graph nodes while preserving existing metadata"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/embedding/sentence_transformer.py#FILE:sentence_transformer.py",
+    "name": "sentence_transformer.py",
+    "purpose": "Implements the embedding interface using the SentenceTransformer library."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/embedding/sentence_transformer.py#CLASS:SentenceTransformerEmbedding",
+    "name": "SentenceTransformerEmbedding",
+    "purpose": "Implements the embedding interface using the SentenceTransformer library."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/embedding/sentence_transformer.py#FUNCTION:SentenceTransformerEmbedding.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the SentenceTransformerEmbedding class, loading the model from environment or default."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/embedding/sentence_transformer.py#FUNCTION:SentenceTransformerEmbedding.encode",
+    "name": "encode",
+    "purpose": "Encodes a text string into a numerical embedding vector using the loaded model."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/enums/__init__.py#FILE:__init__.py",
+    "name": "__init__.py",
+    "purpose": "Exports enumeration classes for agent types, documentation types, output formats, and task types."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/node.py#FILE:node.py",
+    "name": "node.py",
+    "purpose": "Defines data structures for nodes, node kinds, and semantic summaries in the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/node.py#CLASS:NodeKind",
+    "name": "NodeKind",
+    "purpose": "Enumerates the possible types of nodes in the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/node.py#CLASS:SemanticSummary",
+    "name": "SemanticSummary",
+    "purpose": "Defines the structured summary output generated by the LLM for a code node."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/node.py#FUNCTION:SemanticSummary.normalize_cross_repo_candidate",
+    "name": "normalize_cross_repo_candidate",
+    "purpose": "Normalizes the 'is_cross_repo_candidate' field to a standardized 'T' or 'F' string."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/node.py#FUNCTION:SemanticSummary.normalize_signal_list",
+    "name": "normalize_signal_list",
+    "purpose": "Normalizes various input types into a standardized list of strings."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/node.py#CLASS:Node",
+    "name": "Node",
+    "purpose": "Defines the data structure for a node in the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/embedding/base.py#FILE:base.py",
+    "name": "base.py",
+    "purpose": "Defines an abstract base class for embedding services, enforcing an encode method."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/embedding/base.py#CLASS:EmbeddingBase",
+    "name": "EmbeddingBase",
+    "purpose": "Defines an abstract base class for embedding services, enforcing an encode method."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/enums/doc_type.py#FILE:doc_type.py",
+    "name": "doc_type.py",
+    "purpose": "Defines enumeration classes for documentation types and output formats."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/enums/doc_type.py#CLASS:DocumentationType",
+    "name": "DocumentationType",
+    "purpose": "Enumerates types of documentation that can be generated."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/enums/doc_type.py#CLASS:OutputFormat",
+    "name": "OutputFormat",
+    "purpose": "Enumerates output formats for generated documentation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/relation.py#FILE:relation.py",
+    "name": "relation.py",
+    "purpose": "Defines data structures for relationships between nodes in the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/relation.py#CLASS:Relation",
+    "name": "Relation",
+    "purpose": "Defines the data structure for a relationship between nodes in the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/relation.py#CLASS:UnClearRelation",
+    "name": "UnClearRelation",
+    "purpose": "Defines a data structure to represent unclear or ambiguous code relations with source, destination, type, and line number fields."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/base.py#FILE:base.py",
+    "name": "base.py",
+    "purpose": "Defines the abstract interface for knowledge graph operations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/base.py#CLASS:KnowledgeGraphBase",
+    "name": "KnowledgeGraphBase",
+    "purpose": "Defines the abstract interface for knowledge graph operations, specifying required methods for node and relation management."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/enums/agent_type.py#FILE:agent_type.py",
+    "name": "agent_type.py",
+    "purpose": "Defines enumeration for agent types."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/enums/agent_type.py#CLASS:AgentType",
+    "name": "AgentType",
+    "purpose": "Enumerates types of agents in the documentation system."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/enums/agent_type.py#FUNCTION:AgentType.from_string",
+    "name": "from_string",
+    "purpose": "Converts a string to an AgentType enum value, defaulting to UNKNOWN."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FILE:neo4j.py",
+    "name": "neo4j.py",
+    "purpose": "Defines Neo4jKnowledgeGraph class implementing knowledge graph interface for database connections and queries, based on class definition and imports."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#CLASS:Neo4jKnowledgeGraph",
+    "name": "Neo4jKnowledgeGraph",
+    "purpose": "Implements the knowledge graph interface using Neo4j, handling database connections, queries, and schema management."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the Neo4j connection and configures the database schema."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph._ensure_schema",
+    "name": "_ensure_schema",
+    "purpose": "Ensures the Neo4j database schema (constraints and indexes) is initialized."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph._create_vector_index",
+    "name": "_create_vector_index",
+    "purpose": "Creates a vector index in Neo4j for efficient similarity search on node embeddings."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph._node_to_params",
+    "name": "_node_to_params",
+    "purpose": "Converts a Node object into a dictionary of parameters for Neo4j queries."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph._props_to_node",
+    "name": "_props_to_node",
+    "purpose": "Reconstructs a Node object from flat database properties retrieved from Neo4j."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph._validate_rel_type",
+    "name": "_validate_rel_type",
+    "purpose": "Validates the format and allowed types of relationship strings in the graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph._resolve_repo_id",
+    "name": "_resolve_repo_id",
+    "purpose": "Resolves the repository ID, defaulting to the instance's repo_id if not provided."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.add_node",
+    "name": "add_node",
+    "purpose": "Adds or updates a node in the Neo4j knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_related_nodes",
+    "name": "get_related_nodes",
+    "purpose": "Retrieves nodes related to a specific node URI with optional relationship type and repository filtering"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_related_nodes_batch",
+    "name": "get_related_nodes_batch",
+    "purpose": "Retrieves related nodes for multiple URIs in a single batch query for efficiency"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.add_relation",
+    "name": "add_relation",
+    "purpose": "Adds a relationship between two nodes in the Neo4j knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.build_graph",
+    "name": "build_graph",
+    "purpose": "Builds the knowledge graph by upserting the repository node"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.delete_node",
+    "name": "delete_node",
+    "purpose": "Deletes a node from the knowledge graph with optional repository filtering"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.delete_relation",
+    "name": "delete_relation",
+    "purpose": "Deletes a specific relationship between two nodes in the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_all_nodes_uri",
+    "name": "get_all_nodes_uri",
+    "purpose": "Retrieves all node URIs with optional filtering by repository name or ID"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_all_nodes",
+    "name": "get_all_nodes",
+    "purpose": "Retrieves all node objects with optional filtering by repository name or ID"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.delete_file_and_contents",
+    "name": "delete_file_and_contents",
+    "purpose": "Deletes a file node and all its contained child nodes from the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.delete_outgoing_relations",
+    "name": "delete_outgoing_relations",
+    "purpose": "Deletes all outgoing relationships from a list of node URIs"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.query",
+    "name": "query",
+    "purpose": "Executes a raw Cypher query against the Neo4j knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_all_relations",
+    "name": "get_all_relations",
+    "purpose": "Retrieves all relationships in the knowledge graph with optional repository filtering"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_node_details",
+    "name": "get_node_details",
+    "purpose": "Retrieves detailed information for a specific node URI"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_subtree",
+    "name": "get_subtree",
+    "purpose": "Retrieves a subtree of nodes starting from a root URI"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_subtree_batch",
+    "name": "get_subtree_batch",
+    "purpose": "Retrieves subtrees for multiple root URIs in a single batch query"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_file_nodes",
+    "name": "get_file_nodes",
+    "purpose": "Retrieves nodes associated with a specific file path"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_file_nodes_batch",
+    "name": "get_file_nodes_batch",
+    "purpose": "Retrieves nodes for multiple file paths in a single batch query"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_summary_edges",
+    "name": "get_summary_edges",
+    "purpose": "Retrieves summary edges between nodes that have summary purposes defined"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_node_display_details",
+    "name": "get_node_display_details",
+    "purpose": "Retrieves display details for multiple node URIs including name, description, and type"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_node_embeddings",
+    "name": "get_node_embeddings",
+    "purpose": "Retrieves text embeddings for multiple node URIs"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_cross_repo_candidates",
+    "name": "get_cross_repo_candidates",
+    "purpose": "Retrieves nodes marked as cross-repository candidates from the knowledge graph for a given repository."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_all_repo_ids",
+    "name": "get_all_repo_ids",
+    "purpose": "Retrieves all unique repository IDs associated with a given project from the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_graph",
+    "name": "get_graph",
+    "purpose": "Retrieves the full graph structure (nodes and relations) for a specific repository from the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/enums/task_type.py#FILE:task_type.py",
+    "name": "task_type.py",
+    "purpose": "Defines enumeration classes for task types, statuses, and documentation sections."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/enums/task_type.py#CLASS:TaskType",
+    "name": "TaskType",
+    "purpose": "Enumerates types of documentation tasks."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/enums/task_type.py#CLASS:TaskStatus",
+    "name": "TaskStatus",
+    "purpose": "Enumerates statuses of documentation tasks."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/enums/task_type.py#CLASS:DocumentationSection",
+    "name": "DocumentationSection",
+    "purpose": "Enumerates sections of documentation that can be generated."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/__init__.py#FILE:__init__.py",
+    "name": "__init__.py",
+    "purpose": "Package initializer for message queue services, exporting RabbitMQ and Protobuf utilities"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/gemini.py#FILE:gemini.py",
+    "name": "gemini.py",
+    "purpose": "File containing Gemini LLM service implementation using Google GenAI SDK"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/gemini.py#CLASS:Gemini",
+    "name": "Gemini",
+    "purpose": "LLM service class backed by Google Gemini API with model fallback and statistics tracking"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/gemini.py#FUNCTION:Gemini.__init__",
+    "name": "__init__",
+    "purpose": "Initializes Gemini LLM client with configuration from environment variables and parameters"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/gemini.py#FUNCTION:Gemini.repo_id",
+    "name": "repo_id",
+    "purpose": "Returns the model name as an alias for compatibility with HuggingFace interface"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/gemini.py#FUNCTION:Gemini.call",
+    "name": "call",
+    "purpose": "Iterates through configured models, calls the Gemini API with a prompt, handles quota errors with fallback, and tracks usage and latency statistics."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/generated/documentation_service_pb2.py#FILE:documentation_service_pb2.py",
+    "name": "documentation_service_pb2.py",
+    "purpose": "Generated Protocol Buffer definitions for documentation service messages and RPC services"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/generated/documentation_service_pb_grpc.py#FILE:documentation_service_pb_grpc.py",
+    "name": "documentation_service_pb_grpc.py",
+    "purpose": "Generated gRPC client and server classes for documentation service"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/base.py#FILE:base.py",
+    "name": "base.py",
+    "purpose": "Defines an abstract base class for LLM services, providing a structure for statistics tracking and logging functionality."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/base.py#CLASS:LLMBase",
+    "name": "LLMBase",
+    "purpose": "Abstract base class for LLM services providing statistics tracking and logging functionality"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/base.py#FUNCTION:LLMBase.__init__",
+    "name": "__init__",
+    "purpose": "Initializes LLM base service with token logging path and reset statistics"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/base.py#FUNCTION:LLMBase._reset_accumulated_stats",
+    "name": "_reset_accumulated_stats",
+    "purpose": "Resets accumulated LLM usage statistics to initial zero values"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/base.py#FUNCTION:LLMBase._accumulate_stats",
+    "name": "_accumulate_stats",
+    "purpose": "Accumulates LLM call statistics including tokens, latency, success/failure counts, and errors"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/base.py#FUNCTION:LLMBase.flush_stats",
+    "name": "flush_stats",
+    "purpose": "Flushes accumulated LLM statistics to a JSONL log file and returns the stats"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/base.py#FUNCTION:LLMBase._append_jsonl",
+    "name": "_append_jsonl",
+    "purpose": "Appends a JSON log entry to the token log file"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/__init__.py#FILE:__init__.py",
+    "name": "__init__.py",
+    "purpose": "Package initializer for protobuf messaging infrastructure, exporting ProtobufMapper utilities"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/huggingface.py#FILE:huggingface.py",
+    "name": "huggingface.py",
+    "purpose": "File containing HuggingFace LLM service implementation using transformers and langchain"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/huggingface.py#CLASS:HuggingFace",
+    "name": "HuggingFace",
+    "purpose": "LLM service class backed by HuggingFace API with model fallback and token counting"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/huggingface.py#FUNCTION:HuggingFace.__init__",
+    "name": "__init__",
+    "purpose": "Initializes HuggingFace LLM client with configuration from environment variables and parameters"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/huggingface.py#FUNCTION:HuggingFace._make_endpoint",
+    "name": "_make_endpoint",
+    "purpose": "Creates and caches HuggingFace endpoint for a given repository ID"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/huggingface.py#FUNCTION:HuggingFace._get_tokenizer",
+    "name": "_get_tokenizer",
+    "purpose": "Retrieves and caches tokenizer for a given repository ID"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/huggingface.py#FUNCTION:HuggingFace._count_tokens",
+    "name": "_count_tokens",
+    "purpose": "Counts tokens in text using the tokenizer for a given repository ID"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/huggingface.py#FUNCTION:HuggingFace.call",
+    "name": "call",
+    "purpose": "Calls HuggingFace API with prompt, handles model fallback for payment errors, and tracks statistics"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/generated/__init__.py#FILE:__init__.py",
+    "name": "__init__.py",
+    "purpose": "Package initializer for generated protobuf files, re-exporting documentation service messages"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/openrouter.py#FILE:openrouter.py",
+    "name": "openrouter.py",
+    "purpose": "File containing OpenRouter LLM service implementation using OpenAI SDK"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/openrouter.py#CLASS:OpenRouter",
+    "name": "OpenRouter",
+    "purpose": "OpenRouter LLM service implementation with model fallback, text extraction, and API integration"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/openrouter.py#FUNCTION:OpenRouter.__init__",
+    "name": "__init__",
+    "purpose": "Initializes OpenRouter LLM service with API key, model configuration, and OpenAI client setup"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/openrouter.py#FUNCTION:OpenRouter.repo_id",
+    "name": "repo_id",
+    "purpose": "Returns model name as repo_id for HuggingFace interface compatibility"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/openrouter.py#FUNCTION:OpenRouter._count_tokens",
+    "name": "_count_tokens",
+    "purpose": "Estimates token count for text using rough character-based calculation"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/openrouter.py#FUNCTION:OpenRouter._extract_text_from_response",
+    "name": "_extract_text_from_response",
+    "purpose": "Extracts text content from OpenRouter/OpenAI SDK response objects with robust error handling"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/openrouter.py#FUNCTION:OpenRouter.call",
+    "name": "call",
+    "purpose": "Calls OpenRouter API with fallback to multiple models, handles errors, and tracks usage statistics"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/generated/documentation_service_pb2_grpc.py#FILE:documentation_service_pb2_grpc.py",
+    "name": "documentation_service_pb2_grpc.py",
+    "purpose": "Generated gRPC client and server classes for documentation service (duplicate entry)"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/worker.py#FILE:worker.py",
+    "name": "worker.py",
+    "purpose": "File containing the worker logic including task processing and main entry point, acting as the consumer for the indexing pipeline."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/worker.py#FUNCTION:process_task",
+    "name": "process_task",
+    "purpose": "Processes a documentation task through the indexing pipeline, orchestrating parsing, semantic generation, embedding, clustering, and graph writing, and returns a result dictionary with status and indexing data."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/worker.py#FUNCTION:main",
+    "name": "main",
+    "purpose": "Main entry point for the worker that initializes the RabbitMQ connection, sets up signal handling, and starts consuming tasks from the queue."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/worker.py#FUNCTION:signal_handler",
+    "name": "signal_handler",
+    "purpose": "Handles shutdown signals (SIGINT, SIGTERM) by disconnecting the message queue service and exiting the process gracefully."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FILE:service.py",
+    "name": "service.py",
+    "purpose": "RabbitMQ messaging service module providing unified service for task consumption and result publishing with protobuf serialization."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#CLASS:MessageContext",
+    "name": "MessageContext",
+    "purpose": "Data structure representing metadata for a received message, including delivery tag, correlation ID, and timestamps."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#CLASS:RabbitMQService",
+    "name": "RabbitMQService",
+    "purpose": "Unified RabbitMQ service for task consumption and result publishing with automatic reconnection and protobuf serialization."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the RabbitMQ service with settings, connection state, and thread locking."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.connect",
+    "name": "connect",
+    "purpose": "Establishes a connection to RabbitMQ, sets up channels, declares queues, and configures QoS for fair dispatch."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService._declare_queues",
+    "name": "_declare_queues",
+    "purpose": "Declares input and output queues in RabbitMQ to ensure they exist for task consumption and result publishing."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.disconnect",
+    "name": "disconnect",
+    "purpose": "Gracefully closes the RabbitMQ channel and connection, ensuring clean disconnection."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService._ensure_connected",
+    "name": "_ensure_connected",
+    "purpose": "Ensures a valid RabbitMQ connection exists, reconnecting if necessary and re-declaring queues."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService._parse_task_wrapper",
+    "name": "_parse_task_wrapper",
+    "purpose": "Parses raw bytes from a message into a TaskWrapper protobuf object."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService._task_from_protobuf",
+    "name": "_task_from_protobuf",
+    "purpose": "Converts a TaskWrapper protobuf object into a domain DocumentationTask object using a mapper."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService._extract_task_id",
+    "name": "_extract_task_id",
+    "purpose": "Extracts the task ID from a TaskWrapper protobuf object by checking which oneof task field is set."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.publish_result",
+    "name": "publish_result",
+    "purpose": "Publishes a TaskResult protobuf message to the output queue for consumption by other services."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.publish_multi_agent_task",
+    "name": "publish_multi_agent_task",
+    "purpose": "Builds and publishes a TaskWrapper containing a multi_agent_task to the generation queue, aggregating indexing results and status."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.publish_to_generation",
+    "name": "publish_to_generation",
+    "purpose": "Forwards an enriched TaskWrapper protobuf to the generation queue for the Multi-Agents service."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService._log_failed_message",
+    "name": "_log_failed_message",
+    "purpose": "Logs failed message processing attempts for debugging, extracting task ID from the protobuf body."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.start_consuming",
+    "name": "start_consuming",
+    "purpose": "Starts consuming messages from a RabbitMQ queue, handling connection retries and message processing via a provided handler."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.on_message",
+    "name": "on_message",
+    "purpose": "Callback function triggered by RabbitMQ when a message arrives, delegating to _handle_message for processing."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService._handle_message",
+    "name": "_handle_message",
+    "purpose": "Handles a single message from the queue by parsing it, executing the handler, and publishing the result or error status back to the queue."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.stop_consuming",
+    "name": "stop_consuming",
+    "purpose": "Stops the RabbitMQ consumer gracefully by setting a flag and closing the channel."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:get_mq_service",
+    "name": "get_mq_service",
+    "purpose": "Provides a singleton accessor for the RabbitMQ service instance."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/__init__.py#FILE:__init__.py",
+    "name": "__init__.py",
+    "purpose": "Package initialization for RabbitMQ messaging infrastructure, exporting service classes and singleton instances."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FILE:mapper.py",
+    "name": "mapper.py",
+    "purpose": "Provides protobuf to domain entity mapping functionality"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#CLASS:ProtobufMapper",
+    "name": "ProtobufMapper",
+    "purpose": "Maps between protobuf messages and domain entities for serialization and deserialization"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.timestamp_to_datetime",
+    "name": "timestamp_to_datetime",
+    "purpose": "Converts protobuf Timestamp objects to Python datetime objects for domain logic usage."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.datetime_to_timestamp",
+    "name": "datetime_to_timestamp",
+    "purpose": "Converts Python datetime objects to protobuf Timestamp objects for serialization."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.pb_task_type_to_domain",
+    "name": "pb_task_type_to_domain",
+    "purpose": "Maps protobuf TaskType enum values to domain TaskType enum values."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.domain_task_type_to_pb",
+    "name": "domain_task_type_to_pb",
+    "purpose": "Maps domain TaskType enum values to protobuf TaskType enum values."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.pb_file_status_to_domain",
+    "name": "pb_file_status_to_domain",
+    "purpose": "Maps protobuf FileChange.ChangeStatus enum values to domain FileChangeStatus enum values."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.domain_node_kind_to_pb",
+    "name": "domain_node_kind_to_pb",
+    "purpose": "Maps domain NodeKind strings to protobuf NodeKind enum values."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.node_to_pb",
+    "name": "node_to_pb",
+    "purpose": "Converts domain Node objects to protobuf Node messages for serialization."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.domain_task_status_to_pb",
+    "name": "domain_task_status_to_pb",
+    "purpose": "Maps domain TaskStatus enum values to protobuf MultiAgentTask.TaskStatus enum values."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.domain_change_status_to_pb",
+    "name": "domain_change_status_to_pb",
+    "purpose": "Maps domain file status values to protobuf ChangeStatus enum values."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.code_file_to_pb",
+    "name": "code_file_to_pb",
+    "purpose": "Converts domain File objects to protobuf CodeFile messages for serialization."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.repository_from_pb",
+    "name": "repository_from_pb",
+    "purpose": "Converts protobuf Repository messages to domain Repository objects."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.task_metadata_from_pb",
+    "name": "task_metadata_from_pb",
+    "purpose": "Converts protobuf TaskMetadata messages to domain TaskMetadata objects."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.file_change_from_pb",
+    "name": "file_change_from_pb",
+    "purpose": "Converts protobuf FileChange messages to domain FileChange objects."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.file_content_from_pb",
+    "name": "file_content_from_pb",
+    "purpose": "Converts protobuf FileContent messages to domain FileContent objects."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.task_from_initialize",
+    "name": "task_from_initialize",
+    "purpose": "Converts protobuf InitializeTask messages to domain DocumentationTask objects."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.task_from_update",
+    "name": "task_from_update",
+    "purpose": "Converts UpdateTask protobuf messages to domain DocumentationTask objects"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.task_from_wrapper",
+    "name": "task_from_wrapper",
+    "purpose": "Converts TaskWrapper protobuf messages to domain DocumentationTask objects based on task type"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.repository_to_pb",
+    "name": "repository_to_pb",
+    "purpose": "Converts domain Repository objects to protobuf Repository messages"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.create_multi_agent_task",
+    "name": "create_multi_agent_task",
+    "purpose": "Creates MultiAgentTask protobuf messages from domain DocumentationTask and indexing results"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/reranker/cross_encoder_reranker.py#FILE:cross_encoder_reranker.py",
+    "name": "cross_encoder_reranker.py",
+    "purpose": "Cross-encoder reranker service implementation using sentence transformers"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/reranker/cross_encoder_reranker.py#CLASS:CrossEncoderReranker",
+    "name": "CrossEncoderReranker",
+    "purpose": "Cross-encoder based reranker implementation for search result ranking"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/reranker/cross_encoder_reranker.py#FUNCTION:CrossEncoderReranker.__init__",
+    "name": "__init__",
+    "purpose": "Initializes CrossEncoder reranker model with configurable model name and device selection"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/reranker/cross_encoder_reranker.py#FUNCTION:CrossEncoderReranker.rerank",
+    "name": "rerank",
+    "purpose": "Reranks candidate nodes based on relevance to a query using cross-encoder model"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/reranker/cross_encoder_reranker.py#FUNCTION:CrossEncoderReranker._node_to_passage",
+    "name": "_node_to_passage",
+    "purpose": "Converts Node objects to text passages for cross-encoder reranking input"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/reranker/base.py#FILE:base.py",
+    "name": "base.py",
+    "purpose": "Abstract base class definition for reranker implementations"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/services/reranker/base.py#CLASS:RerankerBase",
+    "name": "RerankerBase",
+    "purpose": "Abstract base class defining reranker interface"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:0",
+    "name": "Cluster_0",
+    "purpose": "This community manages RabbitMQ messaging for task consumption and result publishing in the indexing pipeline. It includes worker initialization, connection handling, and protobuf-based message processing to orchestrate multi-agent task execution."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:1",
+    "name": "Cluster_1",
+    "purpose": "This community handles clustering strategies for the knowledge graph, deciding between full reclustering and incremental node assignment based on repository statistics. It uses embedding similarity to assign nodes to existing clusters and manages cluster lifecycle operations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:2",
+    "name": "Cluster_2",
+    "purpose": "This community provides multi-language code parsers (JavaScript, Python, Java, HTML, C++) that extract code structure and relationships for knowledge graph construction. It discovers nodes like classes and functions and extracts logical relations such as inheritance and imports."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:3",
+    "name": "Cluster_3",
+    "purpose": "This community validates semantic summaries of code nodes using LLMs and heuristics. It performs batch validation, builds evidence payloads, repairs failed summaries, and ensures compliance with validation thresholds and rubrics."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:4",
+    "name": "Cluster_4",
+    "purpose": "This community orchestrates the complete knowledge graph pipeline, from file processing and parsing to semantic generation, embedding, clustering, and graph writing. It manages task execution, file categorization, and cross-repository linking."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:5",
+    "name": "Cluster_5",
+    "purpose": "This community maps protobuf messages to domain entities for serialization and deserialization. It handles conversions between protobuf and domain objects for tasks, files, nodes, and repositories to enable seamless data exchange."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:6",
+    "name": "Cluster_6",
+    "purpose": "This community defines the strategy for processing knowledge graph communities, deciding between full recluster or incremental assignment. It manages cluster summaries, neighbor voting, and embedding similarity for community detection."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:7",
+    "name": "Cluster_7",
+    "purpose": "This community performs Louvain-based community detection on the code knowledge graph to identify feature-level clusters. It generates cluster nodes, computes centroids, and uses LLMs to create semantic summaries for detected communities."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:8",
+    "name": "Cluster_8",
+    "purpose": "This community manages application configuration, embedding models, and clustering algorithms. It includes settings management, graph embedding enhancement, cluster generation, and semantic summarization for knowledge graph communities."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:9",
+    "name": "Cluster_9",
+    "purpose": "This community generates structured semantic summaries for code nodes using a Large Language Model. It batches nodes topologically, builds dependency graphs, and processes nodes in order to create accurate semantic representations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:12",
+    "name": "Cluster_12",
+    "purpose": "This community links code entities across repositories by analyzing integration signals and using embeddings. It infers relations between repositories through candidate pair validation and LLM-based inference."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:14",
+    "name": "Cluster_14",
+    "purpose": "This community defines task-related data structures and file checking utilities. It includes classes for documentation tasks, file changes, and metadata, along with language detection and dependency checking functions."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:13",
+    "name": "Cluster_13",
+    "purpose": "This community provides a Writer interface for building and managing knowledge graphs. It handles node and relation addition, dependency management, and querying operations for repository graphs."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:15",
+    "name": "Cluster_15",
+    "purpose": "This community contains generated gRPC client and server classes for the documentation service, enabling remote procedure calls for documentation-related operations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:16",
+    "name": "Cluster_16",
+    "purpose": "This community evaluates semantic summaries using LLM-as-Judge metrics through DeepEval integration. It provides adapters for OpenRouter models and generates detailed evaluation reports for code node summaries."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:17",
+    "name": "Cluster_17",
+    "purpose": "This community implements LLM services with OpenRouter, HuggingFace, and Gemini APIs. It handles model fallback, token counting, and usage statistics tracking for various language model integrations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:18",
+    "name": "Cluster_18",
+    "purpose": "This community exports enumeration classes for agent types, documentation types, output formats, and task types, providing standardized type definitions across the system."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:30",
+    "name": "Cluster_30",
+    "purpose": "This community provides base classes and utilities for knowledge graph operations, node embedding, and reranking. It includes diff analysis, cross-encoder reranking, and various embedding generation methods."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:20",
+    "name": "Cluster_20",
+    "purpose": "This community implements a C++ language parser that discovers code structure and extracts relationships for knowledge graph construction. It handles namespaces, classes, functions, and logical relations from C++ source code."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:21",
+    "name": "Cluster_21",
+    "purpose": "This community validates knowledge graph nodes and relations, ensuring structural integrity and removing duplicates. It provides validation methods for nodes, relations, and URI formats."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:22",
+    "name": "Cluster_22",
+    "purpose": "This community implements a Neo4j-based knowledge graph interface, handling database connections, queries, and schema management. It supports node and relation operations, batch queries, and vector indexing for similarity search."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:24",
+    "name": "Cluster_24",
+    "purpose": "This community orchestrates GraphSAGE-based graph embedding generation from Neo4j data. It includes model training, inference, and embedding writing back to the knowledge graph for enhanced similarity search."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:25",
+    "name": "Cluster_25",
+    "purpose": "This community initializes the protobuf messaging infrastructure, exporting ProtobufMapper utilities for serialization and deserialization operations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:28",
+    "name": "Cluster_28",
+    "purpose": "This community generates structured semantic summaries using LLMs with batching optimization. It includes benchmarking tools for comparing different semantic analysis approaches and performance monitoring."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:29",
+    "name": "Cluster_29",
+    "purpose": "This community defines data classes for documentation entities, including file representation and generation results with timestamps and metadata."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:33",
+    "name": "Cluster_33",
+    "purpose": "This community enumerates task types, statuses, and documentation sections, providing standardized type definitions for documentation tasks."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:32",
+    "name": "Cluster_32",
+    "purpose": "This community enumerates documentation types and output formats, defining standardized types for generated documentation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:10",
+    "name": "Cluster_10",
+    "purpose": "This community initializes the protobuf package, re-exporting documentation service messages for external use."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:11",
+    "name": "Cluster_11",
+    "purpose": "This community enumerates agent types in the documentation system, providing conversion utilities from strings to enum values."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:19",
+    "name": "Cluster_19",
+    "purpose": "This community initializes the schema definitions package, exporting entity classes for use across the system."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:23",
+    "name": "Cluster_23",
+    "purpose": "This community focuses on the core RabbitMQ messaging infrastructure initialization, defining package-level exports for service classes and singleton instances. It establishes the foundational setup for message queue services within the system."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:26",
+    "name": "Cluster_26",
+    "purpose": "This community centers on the package initialization for message queue services, specifically exporting RabbitMQ and Protobuf utilities. It provides the essential configuration and export points for messaging and serialization operations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:27",
+    "name": "Cluster_27",
+    "purpose": "This community encompasses the generated gRPC client and server classes for the documentation service, enabling remote procedure calls. It defines the communication interface for handling documentation-related operations across services."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline#CLUSTER:31",
+    "name": "Cluster_31",
+    "purpose": "This community contains the generated Protocol Buffer definitions for documentation service messages and RPC services. It establishes the data structures and service contracts used in gRPC communication for documentation handling."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/generator.py#FUNCTION:SemanticEngine._normalize_string_list",
+    "name": "_normalize_string_list",
+    "purpose": "Normalizes various input types into a list of strings."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/generator.py#FUNCTION:SemanticEngine._extract_json",
+    "name": "_extract_json",
+    "purpose": "Extracts JSON content from LLM responses, handling markdown code blocks."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/generator.py#FUNCTION:SemanticEngine.generate_semantics",
+    "name": "generate_semantics",
+    "purpose": "Generates semantic summaries for a list of code nodes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/generator.py#FUNCTION:SemanticEngine.generate",
+    "name": "generate",
+    "purpose": "Generates a structured semantic summary for a code node using an LLM."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/validator.py#FILE:validator.py",
+    "name": "validator.py",
+    "purpose": "Defines the Validator class and imports necessary schemas and types for knowledge graph validation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/validator.py#CLASS:Validator",
+    "name": "Validator",
+    "purpose": "Provides a class structure for validating knowledge graph nodes and relations, delegating to specific methods."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/validator.py#FUNCTION:Validator.__init__",
+    "name": "__init__",
+    "purpose": "Initializes a regex pattern to validate knowledge graph node URIs."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/validator.py#FUNCTION:Validator.validate_node",
+    "name": "validate_node",
+    "purpose": "Validates a single node's structure, URI format, name, kind, and code snippet presence."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/validator.py#FUNCTION:Validator.validate_relation",
+    "name": "validate_relation",
+    "purpose": "Validates a relation's source/destination URIs, type, and structural constraints (e.g., INHERITS, IMPLEMENTS)."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/validator.py#FUNCTION:Validator.remove_duplicate_relations",
+    "name": "remove_duplicate_relations",
+    "purpose": "Removes duplicate relations based on source, destination, type, and line number properties."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/validator.py#FUNCTION:Validator.remove_duplicate_nodes",
+    "name": "remove_duplicate_nodes",
+    "purpose": "Removes duplicate nodes based on their unique URI."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/validator.py#FUNCTION:Validator.validate",
+    "name": "validate",
+    "purpose": "Orchestrates the validation of nodes and relations, deduplicates them, and aggregates errors."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/config.py#FILE:config.py",
+    "name": "config.py",
+    "purpose": "Manages application configuration, including RabbitMQ settings and lazy-loaded services."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/config.py#CLASS:RabbitMQSettings",
+    "name": "RabbitMQSettings",
+    "purpose": "Defines configuration settings for RabbitMQ connection and queue names."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/config.py#CLASS:Settings",
+    "name": "Settings",
+    "purpose": "Manages application configuration and lazy-loads services like LLM, embedding models, and the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/config.py#CLASS:Config",
+    "name": "Config",
+    "purpose": "Configuration class with arbitrary types allowed setting"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/config.py#FUNCTION:Settings.get_llm",
+    "name": "get_llm",
+    "purpose": "Lazy-loads and returns an OpenRouter LLM service instance"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/config.py#FUNCTION:Settings.get_embed_model",
+    "name": "get_embed_model",
+    "purpose": "Lazy-loads and returns a general text embedding model instance."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/config.py#FUNCTION:Settings.get_code_embed_model",
+    "name": "get_code_embed_model",
+    "purpose": "Lazy-loads and returns a code-specific embedding model instance."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/config.py#FUNCTION:Settings.get_knowledge_graph",
+    "name": "get_knowledge_graph",
+    "purpose": "Lazy-loads and returns the knowledge graph service instance, initializing it with the current repository context."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/core/config.py#FUNCTION:get_settings",
+    "name": "get_settings",
+    "purpose": "Returns cached Settings instance for application configuration."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/topological_semantic_generator.py#FILE:topological_semantic_generator.py",
+    "name": "topological_semantic_generator.py",
+    "purpose": "Defines the TopologicalSemanticGenerator class, which generates structured semantic summaries for code nodes using a Large Language Model and validates them."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/topological_semantic_generator.py#CLASS:TopologicalSemanticGenerator",
+    "name": "TopologicalSemanticGenerator",
+    "purpose": "Generates structured semantic summaries for code nodes using a Large Language Model."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/topological_semantic_generator.py#FUNCTION:TopologicalSemanticGenerator.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the semantic generator with configuration, LLM, and validator dependencies."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/topological_semantic_generator.py#FUNCTION:TopologicalSemanticGenerator.generate_semantics",
+    "name": "generate_semantics",
+    "purpose": "Generates semantic summaries for all nodes by batching them topologically and processing each batch."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/topological_semantic_generator.py#FUNCTION:TopologicalSemanticGenerator._build_graph",
+    "name": "_build_graph",
+    "purpose": "Builds a dependency graph from relations, categorizing edges as CONTAINS or OTHER."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/topological_semantic_generator.py#FUNCTION:TopologicalSemanticGenerator._build_batches",
+    "name": "_build_batches",
+    "purpose": "Partitions nodes into batches based on graph traversal, token limits, and node count constraints."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/topological_semantic_generator.py#FUNCTION:TopologicalSemanticGenerator.flush_batch",
+    "name": "flush_batch",
+    "purpose": "Finalizes the current batch and resets the token counter."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/topological_semantic_generator.py#FUNCTION:TopologicalSemanticGenerator.add_node_to_batch",
+    "name": "add_node_to_batch",
+    "purpose": "Adds a node to the current batch, flushing it if size or token limits are exceeded."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/topological_semantic_generator.py#FUNCTION:TopologicalSemanticGenerator.traverse_graph",
+    "name": "traverse_graph",
+    "purpose": "Traverses the graph depth-first to process nodes in topological order, adding them to batches."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/topological_semantic_generator.py#FUNCTION:TopologicalSemanticGenerator.generate_batch",
+    "name": "generate_batch",
+    "purpose": "Generates semantic summaries for a batch of nodes by constructing a prompt and calling the LLM."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/topological_semantic_generator.py#FUNCTION:TopologicalSemanticGenerator._summary_purpose",
+    "name": "_summary_purpose",
+    "purpose": "Extracts the purpose string from a SemanticSummary or dictionary object."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/batch_generator.py#FILE:batch_generator.py",
+    "name": "batch_generator.py",
+    "purpose": "Defines the BatchSemanticEngine class for batch processing semantic summary generation, inheriting from SemanticEngine."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/batch_generator.py#CLASS:BatchSemanticEngine",
+    "name": "BatchSemanticEngine",
+    "purpose": "Batch processing semantic engine that inherits from SemanticEngine and provides batch-based semantic summary generation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/benchmarks/compare_approaches.py#FILE:compare_approaches.py",
+    "name": "compare_approaches.py",
+    "purpose": "File containing benchmark comparison implementation for clustering and semantic engines."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/benchmarks/compare_approaches.py#CLASS:ApproachBenchmark",
+    "name": "ApproachBenchmark",
+    "purpose": "Benchmark comparison tool that tests different clustering and semantic analysis approaches."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/benchmarks/compare_approaches.py#FUNCTION:ApproachBenchmark.__init__",
+    "name": "__init__",
+    "purpose": "Initializes a benchmark comparison tool with a BenchmarkCollector instance"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/benchmarks/compare_approaches.py#FUNCTION:ApproachBenchmark.compare_clustering",
+    "name": "compare_clustering",
+    "purpose": "Benchmarks the performance of full versus incremental clustering strategies."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/benchmarks/compare_approaches.py#FUNCTION:ApproachBenchmark.compare_semantic_engines",
+    "name": "compare_semantic_engines",
+    "purpose": "Compares performance of single, batch, and smart batch semantic engines."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/benchmarks/compare_approaches.py#FUNCTION:ApproachBenchmark.run_all_benchmarks",
+    "name": "run_all_benchmarks",
+    "purpose": "Runs all benchmark comparisons and exports results with performance statistics."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/assigner.py#FILE:assigner.py",
+    "name": "assigner.py",
+    "purpose": "File containing cluster assigner functionality for node assignment based on embedding similarity."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/assigner.py#CLASS:ClusterAssigner",
+    "name": "ClusterAssigner",
+    "purpose": "Provides functionality to assign nodes to existing clusters based on embedding similarity."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/assigner.py#FUNCTION:ClusterAssigner.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the ClusterAssigner with configuration and retrieves the knowledge graph service."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/assigner.py#FUNCTION:ClusterAssigner.assign_nodes_to_clusters",
+    "name": "assign_nodes_to_clusters",
+    "purpose": "Assigns new nodes to existing clusters based on centroid similarity and returns relation objects."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/assigner.py#FUNCTION:ClusterAssigner._get_existing_clusters",
+    "name": "_get_existing_clusters",
+    "purpose": "Retrieves all existing cluster nodes from the knowledge graph for use in assignment."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/assigner.py#FUNCTION:ClusterAssigner._find_nearest_cluster",
+    "name": "_find_nearest_cluster",
+    "purpose": "Finds the nearest cluster for a node based on cosine similarity of embeddings."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/assigner.py#FUNCTION:ClusterAssigner._cosine_similarity",
+    "name": "_cosine_similarity",
+    "purpose": "Calculates the cosine similarity between two numerical vectors (embeddings)."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#FILE:strategy.py",
+    "name": "strategy.py",
+    "purpose": "File containing clustering strategy logic for deciding between full and incremental clustering."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#CLASS:ClusteringStrategy",
+    "name": "ClusteringStrategy",
+    "purpose": "Manages the logic for deciding between full reclustering and incremental assignment based on repository state."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#FUNCTION:ClusteringStrategy.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the clustering strategy with configuration and retrieves the knowledge graph service."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#FUNCTION:ClusteringStrategy.should_recluster",
+    "name": "should_recluster",
+    "purpose": "Determines whether to perform full reclustering based on repository statistics and new node count."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#FUNCTION:ClusteringStrategy.process_clustering",
+    "name": "process_clustering",
+    "purpose": "Decides and executes the clustering strategy (full reclustering or incremental assignment) based on repository statistics."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#FUNCTION:ClusteringStrategy._full_recluster",
+    "name": "_full_recluster",
+    "purpose": "Performs full reclustering by deleting existing clusters and generating new ones based on current nodes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#FUNCTION:ClusteringStrategy._incremental_assign",
+    "name": "_incremental_assign",
+    "purpose": "Assigns new nodes to existing clusters using the ClusterAssigner component."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#FUNCTION:ClusteringStrategy._get_repository_stats",
+    "name": "_get_repository_stats",
+    "purpose": "Retrieves repository statistics (total nodes, cluster count, unassigned nodes) from the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#FUNCTION:ClusteringStrategy._delete_existing_clusters",
+    "name": "_delete_existing_clusters",
+    "purpose": "Deletes all existing cluster nodes and their relations from the knowledge graph for a specific repository."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/benchmark_runner.py#FILE:benchmark_runner.py",
+    "name": "benchmark_runner.py",
+    "purpose": "Main entry point script that runs benchmark comparisons of different clustering and semantic analysis approaches"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/benchmark_runner.py#FUNCTION:create_test_nodes",
+    "name": "create_test_nodes",
+    "purpose": "Creates test nodes for benchmarking and testing purposes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/algo.py#FILE:algo.py",
+    "name": "algo.py",
+    "purpose": "Provides functionality to cluster nodes based on semantic embeddings using UMAP and HDBSCAN algorithms"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/algo.py#CLASS:ClusterGenerator",
+    "name": "ClusterGenerator",
+    "purpose": "Provides functionality to cluster nodes based on semantic embeddings using UMAP and HDBSCAN algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/algo.py#FUNCTION:ClusterGenerator.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the cluster generator with configuration and embedding model for clustering operations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/algo.py#FUNCTION:ClusterGenerator.cluster_nodes",
+    "name": "cluster_nodes",
+    "purpose": "Generates cluster nodes and relations from semantic embeddings using dimensionality reduction and clustering algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/algo.py#FUNCTION:ClusterGenerator._make_cluster_uri",
+    "name": "_make_cluster_uri",
+    "purpose": "Generates a unique URI for a cluster node based on repository ID and cluster identifier."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/algo.py#FUNCTION:ClusterGenerator._l2_normalize",
+    "name": "_l2_normalize",
+    "purpose": "Performs L2 normalization on embedding vectors to prepare them for cosine similarity clustering."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/diff_analysis/diff_analysis.py#FILE:diff_analysis.py",
+    "name": "diff_analysis.py",
+    "purpose": "File containing DiffAnalysis class for analyzing code differences"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/diff_analysis/diff_analysis.py#CLASS:DiffAnalysis",
+    "name": "DiffAnalysis",
+    "purpose": "Class for analyzing differences between code versions to identify added, modified, and deleted nodes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/diff_analysis/diff_analysis.py#FUNCTION:DiffAnalysis.__init__",
+    "name": "__init__",
+    "purpose": "Initializes DiffAnalysis with configuration settings"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/diff_analysis/diff_analysis.py#FUNCTION:DiffAnalysis.check_diff",
+    "name": "check_diff",
+    "purpose": "Analyzes differences between old and modified files to identify added, modified, and deleted nodes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/diff_analysis/diff_analysis.py#FUNCTION:DiffAnalysis._is_equal",
+    "name": "_is_equal",
+    "purpose": "Compares two nodes for equality based on URI, code hash, name, kind, and metadata"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedder/embedder.py#FILE:embedder.py",
+    "name": "embedder.py",
+    "purpose": "File that defines the Embedder class for generating embeddings for code nodes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedder/embedder.py#CLASS:Embedder",
+    "name": "Embedder",
+    "purpose": "Class that provides methods for generating various types of embeddings for code nodes using different embedding models"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedder/embedder.py#FUNCTION:Embedder.__init__",
+    "name": "__init__",
+    "purpose": "Initializes Embedder with configuration and loads embedding models"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedder/embedder.py#FUNCTION:Embedder.code_embedding",
+    "name": "code_embedding",
+    "purpose": "Generates code embeddings for nodes using a code-specific embedding model"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedder/embedder.py#FUNCTION:Embedder.seemantic_embed",
+    "name": "seemantic_embed",
+    "purpose": "Generates semantic embeddings for nodes based on feature domain and purpose"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedder/embedder.py#FUNCTION:Embedder.embed",
+    "name": "embed",
+    "purpose": "Generates comprehensive embeddings for nodes including name, URI, kind, path, summary, and code"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedder/embedder.py#FUNCTION:Embedder.embed_text",
+    "name": "embed_text",
+    "purpose": "Generates text-based embeddings for nodes including name, URI, kind, and summary"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/summarizer.py#FILE:summarizer.py",
+    "name": "summarizer.py",
+    "purpose": "File that defines the Summarizer class for generating semantic summaries for clusters of code nodes using LLM"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/summarizer.py#CLASS:Summarizer",
+    "name": "Summarizer",
+    "purpose": "Provides functionality to generate semantic summaries for clusters of code nodes using LLM."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/summarizer.py#FUNCTION:Summarizer.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the summarizer with configuration and LLM service for generating cluster summaries."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/summarizer.py#FUNCTION:Summarizer.summarize_node",
+    "name": "summarize_node",
+    "purpose": "Generates a semantic summary for a cluster of nodes using LLM to describe their collective functionality."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/example.py#FILE:example.py",
+    "name": "example.py",
+    "purpose": "Example file containing community detection demonstration code"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/example.py#FUNCTION:remove_existing_clusters",
+    "name": "remove_existing_clusters",
+    "purpose": "Removes all existing cluster nodes and their relationships from the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/example.py#FUNCTION:main",
+    "name": "main",
+    "purpose": "Example script demonstrating community detection on knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#FILE:graphsage_neo4j.py",
+    "name": "graphsage_neo4j.py",
+    "purpose": "Defines configuration for GraphSAGE embedding enhancement, including node filtering and relation types, and declares a GraphEmbeddingEnhancer class for graph-based embedding operations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#CLASS:GraphEmbeddingEnhancer",
+    "name": "GraphEmbeddingEnhancer",
+    "purpose": "Produces graph embeddings for eligible nodes using Neo4j GDS GraphSAGE."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#FUNCTION:GraphEmbeddingEnhancer.__init__",
+    "name": "__init__",
+    "purpose": "Initializes GraphSAGE embedding enhancer with Neo4j knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#FUNCTION:GraphEmbeddingEnhancer.enhance",
+    "name": "enhance",
+    "purpose": "Runs the full GraphSAGE pipeline: project, train, write embeddings, and cleanup."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#FUNCTION:GraphEmbeddingEnhancer._project_graph",
+    "name": "_project_graph",
+    "purpose": "Projects a filtered repository subgraph into GDS in-memory using Cypher aggregation for GraphSAGE training."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#FUNCTION:GraphEmbeddingEnhancer._train_graphsage",
+    "name": "_train_graphsage",
+    "purpose": "Trains a GraphSAGE model on the projected graph with specified hyperparameters."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#FUNCTION:GraphEmbeddingEnhancer._write_embeddings",
+    "name": "_write_embeddings",
+    "purpose": "Writes learned graph embeddings back to Neo4j nodes as a property named 'graph_embedding'."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#FUNCTION:GraphEmbeddingEnhancer._ensure_vector_index",
+    "name": "_ensure_vector_index",
+    "purpose": "Creates a vector index on the 'graph_embedding' property of KGNode for similarity search."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#FUNCTION:GraphEmbeddingEnhancer._cleanup",
+    "name": "_cleanup",
+    "purpose": "Drops the GDS model and graph projection from Neo4j if they exist, handling errors silently."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FILE:cross_repo_linker.py",
+    "name": "cross_repo_linker.py",
+    "purpose": "Defines the CrossRepoLinker class for linking code entities across repositories by analyzing integration signals."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#CLASS:CrossRepoLinker",
+    "name": "CrossRepoLinker",
+    "purpose": "Links code entities across repositories by analyzing integration signals."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker.__init__",
+    "name": "__init__",
+    "purpose": "Initializes CrossRepoLinker with configuration, knowledge graph, LLM, and embedding model."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker.repo_linking",
+    "name": "repo_linking",
+    "purpose": "Runs the full cross-repo linking pipeline to infer relations between repositories."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._fetch_candidate_nodes",
+    "name": "_fetch_candidate_nodes",
+    "purpose": "Fetches candidate nodes for cross-repo linking from the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._has_outbound",
+    "name": "_has_outbound",
+    "purpose": "Checks if a node has outbound integration signals."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._has_inbound",
+    "name": "_has_inbound",
+    "purpose": "Checks if a node has inbound integration contracts."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._linkable_nodes",
+    "name": "_linkable_nodes",
+    "purpose": "Filters nodes to keep only those with outbound or inbound integration signals."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._chunk_items",
+    "name": "_chunk_items",
+    "purpose": "Splits a list into chunks of a specified size."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._build_embedding_candidates",
+    "name": "_build_embedding_candidates",
+    "purpose": "Builds candidate node pairs by comparing outbound calls to inbound contracts using embeddings."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._embed_signal_texts",
+    "name": "_embed_signal_texts",
+    "purpose": "Encodes signal texts into embeddings using the configured embedding model."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._cosine_similarity",
+    "name": "_cosine_similarity",
+    "purpose": "Calculates cosine similarity between two embedding vectors."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker.infer_relations_from_candidate_pairs",
+    "name": "infer_relations_from_candidate_pairs",
+    "purpose": "Sends candidate pairs to the LLM for strict validation and returns inferred relations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._build_candidate_pair_prompt",
+    "name": "_build_candidate_pair_prompt",
+    "purpose": "Constructs a prompt for the LLM to validate embedding-selected candidate pairs."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker.serialize",
+    "name": "serialize",
+    "purpose": "Serializes a node into a dictionary for prompt construction."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._parse_node_set_response",
+    "name": "_parse_node_set_response",
+    "purpose": "Parses and validates inferred relations from the LLM's node-set response."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._extract_json",
+    "name": "_extract_json",
+    "purpose": "Extracts JSON content from an LLM response, stripping markdown fences."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._extract_repo",
+    "name": "_extract_repo",
+    "purpose": "Extracts the repository identifier from a node URI."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FILE:updater.py",
+    "name": "updater.py",
+    "purpose": "File containing the CommunityDetectionStrategy class for deciding between full Louvain detection or incremental assignment."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#CLASS:CommunityDetectionStrategy",
+    "name": "CommunityDetectionStrategy",
+    "purpose": "Defines the CommunityDetectionStrategy class for orchestrating community detection via full or incremental methods."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the CommunityDetectionStrategy with configuration, repository ID, and knowledge graph instance."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy.should_recluster",
+    "name": "should_recluster",
+    "purpose": "Determines whether to perform a full recluster based on node change ratio and unassigned node ratio thresholds."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy.process_communities",
+    "name": "process_communities",
+    "purpose": "Main entry point for processing communities, deciding between full recluster or incremental assignment."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._full_recluster",
+    "name": "_full_recluster",
+    "purpose": "Performs a full Louvain community detection from scratch, returning new cluster nodes and relations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._incremental_assign",
+    "name": "_incremental_assign",
+    "purpose": "Incrementally assigns new nodes to existing communities using neighbor voting and embedding similarity."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._vote_for_community",
+    "name": "_vote_for_community",
+    "purpose": "Performs a plurality vote among a node's neighbors to determine its community assignment."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._assign_by_embedding",
+    "name": "_assign_by_embedding",
+    "purpose": "Assigns a node to a cluster using cosine similarity fallback against cluster centroids."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._refresh_cluster_summaries",
+    "name": "_refresh_cluster_summaries",
+    "purpose": "Refreshes semantic summaries for clusters whose membership has changed using LLM batch generation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._get_repository_stats",
+    "name": "_get_repository_stats",
+    "purpose": "Retrieves repository statistics including total nodes, cluster count, and unassigned nodes from the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._load_current_membership",
+    "name": "_load_current_membership",
+    "purpose": "Loads the current membership mapping of nodes to their clusters from the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._load_neighbors",
+    "name": "_load_neighbors",
+    "purpose": "Loads graph neighbors for specified URIs, excluding cluster and repository nodes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._load_cluster_centroids",
+    "name": "_load_cluster_centroids",
+    "purpose": "Loads centroid vectors for all clusters in the current repository."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._get_cluster_member_uris",
+    "name": "_get_cluster_member_uris",
+    "purpose": "Retrieves the URIs of all nodes belonging to a specific cluster."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._fetch_node_details",
+    "name": "_fetch_node_details",
+    "purpose": "Fetches detailed information (name, summary, type) for a list of node URIs."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._delete_existing_clusters",
+    "name": "_delete_existing_clusters",
+    "purpose": "Deletes all existing CLUSTER nodes and their edges for the current repository."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FILE:graphsage.py",
+    "name": "graphsage.py",
+    "purpose": "File containing GraphSAGE model, loss function, and embedding enhancer classes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#CLASS:GraphSAGEModel",
+    "name": "GraphSAGEModel",
+    "purpose": "2-layer GraphSAGE encoder model for embedding generation"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphSAGEModel.__init__",
+    "name": "__init__",
+    "purpose": "Initializes a GraphSAGE model with specified input, hidden, and output channel dimensions."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphSAGEModel.forward",
+    "name": "forward",
+    "purpose": "Defines the forward pass for the GraphSAGE model, applying convolution, activation, and dropout layers."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:unsupervised_loss",
+    "name": "unsupervised_loss",
+    "purpose": "Contrastive loss function for unsupervised GraphSAGE training using negative sampling"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#CLASS:GraphEmbeddingEnhancer",
+    "name": "GraphEmbeddingEnhancer",
+    "purpose": "Orchestrates GraphSAGE-based graph embedding generation from Neo4j data"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphEmbeddingEnhancer.__init__",
+    "name": "__init__",
+    "purpose": "Initialize GraphEmbeddingEnhancer with configuration and hyperparameters"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphEmbeddingEnhancer.enhance",
+    "name": "enhance",
+    "purpose": "Execute full GraphSAGE pipeline: fetch, train, infer, write back, and index"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphEmbeddingEnhancer._fetch_graph",
+    "name": "_fetch_graph",
+    "purpose": "Fetch graph nodes and edges from Neo4j for GraphSAGE processing"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphEmbeddingEnhancer._train_and_infer",
+    "name": "_train_and_infer",
+    "purpose": "Train GraphSAGE model unsupervised and infer embeddings for all nodes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphEmbeddingEnhancer._write_embeddings",
+    "name": "_write_embeddings",
+    "purpose": "Write computed graph embeddings back to Neo4j in batches"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphEmbeddingEnhancer._ensure_vector_index",
+    "name": "_ensure_vector_index",
+    "purpose": "Create or ensure vector index on graph_embedding for similarity search"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FILE:louvain.py",
+    "name": "louvain.py",
+    "purpose": "File containing LouvainCommunityDetection class for performing Louvain-based community detection on a code knowledge graph to identify feature-level clusters"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#CLASS:LouvainCommunityDetection",
+    "name": "LouvainCommunityDetection",
+    "purpose": "Performs Louvain-based community detection on a code knowledge graph to identify feature-level clusters"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection.__init__",
+    "name": "__init__",
+    "purpose": "Initializes Louvain community detection with configuration and optionally builds graph from data"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._build_graph_from_data",
+    "name": "_build_graph_from_data",
+    "purpose": "Builds an in-memory graph from provided nodes and relations for community detection"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection.load_graph",
+    "name": "load_graph",
+    "purpose": "Loads graph edges from the knowledge graph for community detection"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection.detect",
+    "name": "detect",
+    "purpose": "Main entry point for Louvain community detection algorithm"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._find_optimal_resolution",
+    "name": "_find_optimal_resolution",
+    "purpose": "Finds optimal resolution parameter for Louvain algorithm by testing multiple values"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._find_optimal_level",
+    "name": "_find_optimal_level",
+    "purpose": "Selects optimal hierarchical level from dendrogram for community partitioning"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection.build_community_nodes",
+    "name": "build_community_nodes",
+    "purpose": "Creates cluster nodes and relations for detected communities with LLM summaries"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._build_context",
+    "name": "_build_context",
+    "purpose": "Builds context string for a community by extracting top representative nodes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._batch_generate_summaries",
+    "name": "_batch_generate_summaries",
+    "purpose": "Generates semantic summaries for communities using batched LLM calls"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._build_batch_prompt",
+    "name": "_build_batch_prompt",
+    "purpose": "Constructs batch prompt for LLM to generate community summaries"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._parse_response",
+    "name": "_parse_response",
+    "purpose": "Parses LLM response to extract JSON summaries"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._fetch_node_details",
+    "name": "_fetch_node_details",
+    "purpose": "Fetches node details from knowledge graph or in-memory cache"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._make_uri",
+    "name": "_make_uri",
+    "purpose": "Generates URI for a community cluster node"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._compute_centroid",
+    "name": "_compute_centroid",
+    "purpose": "Computes centroid embedding for a community by averaging member embeddings"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._print_summary",
+    "name": "_print_summary",
+    "purpose": "Prints summary statistics about detected communities"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/file_checker/checker.py#FILE:checker.py",
+    "name": "checker.py",
+    "purpose": "File containing FileChecker class for file processing utilities including language detection and dependency checking"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/file_checker/checker.py#CLASS:FileChecker",
+    "name": "FileChecker",
+    "purpose": "Class for checking file properties such as language, relevance, and dependency status"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/file_checker/checker.py#FUNCTION:FileChecker.__init__",
+    "name": "__init__",
+    "purpose": "Initialize FileChecker with language and dependency configuration"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/file_checker/checker.py#FUNCTION:FileChecker.is_irrelevent",
+    "name": "is_irrelevent",
+    "purpose": "Check if a file path is irrelevant based on configured directories"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/file_checker/checker.py#FUNCTION:FileChecker.get_file_language",
+    "name": "get_file_language",
+    "purpose": "Determine programming language of a file based on extension"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/file_checker/checker.py#FUNCTION:FileChecker.is_dependency_file",
+    "name": "is_dependency_file",
+    "purpose": "Check if a file is a dependency file based on configured names"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/factory.py#FILE:factory.py",
+    "name": "factory.py",
+    "purpose": "File containing parser factory logic and file extension to language mapping."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/factory.py#FUNCTION:get_parser_for_language",
+    "name": "get_parser_for_language",
+    "purpose": "Factory function that returns the appropriate language parser based on the file extension or language name."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#FILE:python.py",
+    "name": "python.py",
+    "purpose": "Python language parser implementation file."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#CLASS:PythonParser",
+    "name": "PythonParser",
+    "purpose": "Parser implementation for Python language, inheriting from ParserBase."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#FUNCTION:PythonParser.__init__",
+    "name": "__init__",
+    "purpose": "Initialize Python parser with configuration"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#FUNCTION:PythonParser.parse",
+    "name": "parse",
+    "purpose": "Parses a Python file using a syntax tree to generate a knowledge graph of code nodes (files, modules, classes, functions) and their hierarchical relationships."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#FUNCTION:PythonParser.get_text",
+    "name": "get_text",
+    "purpose": "Extract text content from a syntax tree node"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#FUNCTION:PythonParser.discover_nodes",
+    "name": "discover_nodes",
+    "purpose": "Recursively traverses a syntax tree to discover and classify Python code nodes (classes, functions, endpoints) and build a hierarchical structure."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#FUNCTION:PythonParser._strip_python_implementations",
+    "name": "_strip_python_implementations",
+    "purpose": "Strip Python implementation bodies while preserving signatures"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#FUNCTION:PythonParser._extract_logic_relations",
+    "name": "_extract_logic_relations",
+    "purpose": "Extracts logical relations like inheritance, imports, and function calls from Python code."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#FUNCTION:PythonParser._extract_python_params",
+    "name": "_extract_python_params",
+    "purpose": "Extracts parameter names and types from a Python function definition."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#FUNCTION:PythonParser._extract_decorator_path",
+    "name": "_extract_decorator_path",
+    "purpose": "Extracts the URL path from a Python decorator node."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#FUNCTION:PythonParser._check_is_endpoint",
+    "name": "_check_is_endpoint",
+    "purpose": "Checks if a Python function is a REST endpoint and extracts method and URL."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#FUNCTION:PythonParser._is_abstract_python_method",
+    "name": "_is_abstract_python_method",
+    "purpose": "Detects if a Python method is decorated with @abstractmethod."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/python.py#FUNCTION:PythonParser._is_in_interface_like_python_class",
+    "name": "_is_in_interface_like_python_class",
+    "purpose": "Determines if a node is within a Protocol or ABC-like interface class."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/html.py#FILE:html.py",
+    "name": "html.py",
+    "purpose": "HTML language parser implementation file."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/html.py#CLASS:HTMLParser",
+    "name": "HTMLParser",
+    "purpose": "HTML language parser implementation that processes HTML files for knowledge graph construction."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/html.py#FUNCTION:HTMLParser.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the HTML parser by calling the parent class constructor."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/html.py#FUNCTION:HTMLParser.parse",
+    "name": "parse",
+    "purpose": "Parses HTML content into a single file node in the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FILE:writer.py",
+    "name": "writer.py",
+    "purpose": "Defines the Writer class for building and managing a knowledge graph repository."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#CLASS:Writer",
+    "name": "Writer",
+    "purpose": "Provides interface for building, querying, and managing knowledge graph for a repository"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.__init__",
+    "name": "__init__",
+    "purpose": "Initializes graph writer with configuration and project context"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.build_graph",
+    "name": "build_graph",
+    "purpose": "Builds complete knowledge graph with repository node, dependencies, and nodes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.add_dependencies",
+    "name": "add_dependencies",
+    "purpose": "Adds dependency nodes and relations to the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.add_nodes",
+    "name": "add_nodes",
+    "purpose": "Adds nodes to the knowledge graph with appropriate relations"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.add_relations",
+    "name": "add_relations",
+    "purpose": "Adds relations to the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.delete_nodes",
+    "name": "delete_nodes",
+    "purpose": "Deletes specified nodes from the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.delete_relations",
+    "name": "delete_relations",
+    "purpose": "Deletes relations from the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.get_related_nodes",
+    "name": "get_related_nodes",
+    "purpose": "Gets related nodes from the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.get_related_nodes_batch",
+    "name": "get_related_nodes_batch",
+    "purpose": "Gets related nodes in batch from the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.get_subtree",
+    "name": "get_subtree",
+    "purpose": "Gets subtree from the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.get_subtree_batch",
+    "name": "get_subtree_batch",
+    "purpose": "Gets subtrees in batch from the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.get_file_nodes",
+    "name": "get_file_nodes",
+    "purpose": "Gets file nodes from the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.get_file_nodes_batch",
+    "name": "get_file_nodes_batch",
+    "purpose": "Gets file nodes in batch from the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.get_all_nodes_uri",
+    "name": "get_all_nodes_uri",
+    "purpose": "Gets all node URIs from the knowledge graph for the repository"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.delete_files",
+    "name": "delete_files",
+    "purpose": "Deletes file nodes and their contents from the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.delete_relations_with_nodes",
+    "name": "delete_relations_with_nodes",
+    "purpose": "Deletes outgoing relations from given nodes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/graph_writer/writer.py#FUNCTION:Writer.get_node_details",
+    "name": "get_node_details",
+    "purpose": "Gets detailed information for a specific node from the knowledge graph"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/base.py#FILE:base.py",
+    "name": "base.py",
+    "purpose": "Defines base classes and data structures for code parsing, including ParserResult and ParserBase."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/base.py#CLASS:ParserResult",
+    "name": "ParserResult",
+    "purpose": "Container class that holds parsed code elements including nodes, relations, and unclear relations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/base.py#CLASS:ParserBase",
+    "name": "ParserBase",
+    "purpose": "Abstract base class defining the interface for code parsers."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/base.py#FUNCTION:ParserBase.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the parser with configuration and repository ID."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/base.py#FUNCTION:ParserBase._make_stable_uri",
+    "name": "_make_stable_uri",
+    "purpose": "Generates a stable URI for a code element based on file path, kind, and name."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/base.py#FUNCTION:ParserBase.compute_code_hash",
+    "name": "compute_code_hash",
+    "purpose": "Computes an MD5 hash of a code snippet for change detection."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/linker.py#FILE:linker.py",
+    "name": "linker.py",
+    "purpose": "Contains the Linker class for resolving unclear relations in the knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/linker.py#CLASS:Linker",
+    "name": "Linker",
+    "purpose": "Resolves unclear relations to actual knowledge graph nodes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/linker.py#FUNCTION:Linker.link",
+    "name": "link",
+    "purpose": "Resolves unclear relations to actual nodes by matching names and paths, prioritizing CLASS/INTERFACE nodes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FILE:cpp.py",
+    "name": "cpp.py",
+    "purpose": "Implements a C++ language parser using tree-sitter to extract code structure and relations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#CLASS:CppParser",
+    "name": "CppParser",
+    "purpose": "C++ language parser implementation that discovers code structure and extracts relationships for knowledge graph construction."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the C++ parser by calling the parent class constructor with configuration settings."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser.parse",
+    "name": "parse",
+    "purpose": "Parses C++ source code into a knowledge graph by discovering nodes (files, modules, classes, functions) and extracting logic relations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser.get_text",
+    "name": "get_text",
+    "purpose": "Extracts text from a syntax tree node using byte offsets."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser.discover_nodes",
+    "name": "discover_nodes",
+    "purpose": "Discovers and registers nodes (namespaces, classes, functions, endpoints) from C++ source code into a knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._strip_cpp_implementations",
+    "name": "_strip_cpp_implementations",
+    "purpose": "Strips C++ function and class body implementations from source code while preserving signatures."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._extract_logic_relations",
+    "name": "_extract_logic_relations",
+    "purpose": "Extracts and categorizes logical relationships (inheritance, usage, calls) from C++ syntax tree nodes into structured relation objects."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._sanitize_symbol_name",
+    "name": "_sanitize_symbol_name",
+    "purpose": "Sanitizes symbol names by replacing special characters and normalizing formatting."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._strip_extension",
+    "name": "_strip_extension",
+    "purpose": "Removes the file extension from a name string."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._normalize_type_name",
+    "name": "_normalize_type_name",
+    "purpose": "Normalizes C++ type names by removing qualifiers and special characters."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._extract_include_path",
+    "name": "_extract_include_path",
+    "purpose": "Extracts the file path from a C++ #include directive."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._build_include_candidates",
+    "name": "_build_include_candidates",
+    "purpose": "Builds candidate file names and paths from a C++ include path."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._extract_namespace_name",
+    "name": "_extract_namespace_name",
+    "purpose": "Extracts and sanitizes the namespace name from a C++ syntax tree node."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._extract_class_name",
+    "name": "_extract_class_name",
+    "purpose": "Extracts and sanitizes the class or struct name from a C++ syntax tree node."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._is_function_like_node",
+    "name": "_is_function_like_node",
+    "purpose": "Determines if a syntax tree node represents a function definition."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._extract_function_name",
+    "name": "_extract_function_name",
+    "purpose": "Extracts and sanitizes the function name from a C++ function definition node."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._extract_identifier_from_declarator",
+    "name": "_extract_identifier_from_declarator",
+    "purpose": "Recursively extracts an identifier from a C++ declarator node."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._extract_cpp_params",
+    "name": "_extract_cpp_params",
+    "purpose": "Extracts parameter names and types from a C++ function definition node."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._find_first_node_by_type",
+    "name": "_find_first_node_by_type",
+    "purpose": "Recursively searches a syntax tree for the first node of a specific type."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._extract_base_classes",
+    "name": "_extract_base_classes",
+    "purpose": "Extracts base class names from a C++ class definition."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._extract_call_name",
+    "name": "_extract_call_name",
+    "purpose": "Extracts the method or function name from a C++ call expression text."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/cpp.py#FUNCTION:CppParser._check_is_endpoint",
+    "name": "_check_is_endpoint",
+    "purpose": "Heuristically checks if a C++ node is an HTTP endpoint handler and extracts method and path."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/java.py#FILE:java.py",
+    "name": "java.py",
+    "purpose": "Implements a Java language parser using tree-sitter to extract code structure and relations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/java.py#CLASS:JavaParser",
+    "name": "JavaParser",
+    "purpose": "Defines a Java language parser that processes source files to extract code structure, relationships, and endpoint information for knowledge graph construction."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/java.py#FUNCTION:JavaParser.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the Java parser by calling the parent constructor."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/java.py#FUNCTION:JavaParser.parse",
+    "name": "parse",
+    "purpose": "Parses a Java source file into a structured representation of nodes and relationships, handling syntax tree traversal and metadata extraction."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/java.py#FUNCTION:JavaParser.get_text",
+    "name": "get_text",
+    "purpose": "Extracts text content from a syntax tree node."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/java.py#FUNCTION:JavaParser.discover_nodes",
+    "name": "discover_nodes",
+    "purpose": "Discovers and registers code nodes (classes, interfaces, methods, constructors) within a Java file, building the structural hierarchy and identifying REST endpoints."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/java.py#FUNCTION:JavaParser.collect_class_base_paths",
+    "name": "collect_class_base_paths",
+    "purpose": "Walks a Java syntax tree to collect @RequestMapping base paths from class-level annotations for use in constructing full endpoint URLs."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/java.py#FUNCTION:JavaParser._strip_java_implementations",
+    "name": "_strip_java_implementations",
+    "purpose": "Strips implementation bodies from Java code while preserving signatures."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/java.py#FUNCTION:JavaParser._extract_logic_relations",
+    "name": "_extract_logic_relations",
+    "purpose": "Extracts logical relationships between Java code elements, including inheritance, implementation, imports, method invocations, and object creations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/java.py#FUNCTION:JavaParser._extract_java_params",
+    "name": "_extract_java_params",
+    "purpose": "Extracts parameter names and types from a Java method or constructor syntax tree node, handling both regular and variadic parameters."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/java.py#FUNCTION:JavaParser._extract_annotation_path",
+    "name": "_extract_annotation_path",
+    "purpose": "Extracts the URL path from a Java annotation node."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/java.py#FUNCTION:JavaParser._check_is_endpoint",
+    "name": "_check_is_endpoint",
+    "purpose": "Checks if a Java method is a REST endpoint and extracts method and URL from annotations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FILE:javascript.py",
+    "name": "javascript.py",
+    "purpose": "Implements a JavaScript language parser using tree-sitter to extract code structure and relations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#CLASS:JavaScriptParser",
+    "name": "JavaScriptParser",
+    "purpose": "Parses JavaScript source code into a knowledge graph by discovering nodes and extracting logic relations, using a syntax tree parser."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the JavaScript parser by calling the parent class constructor with configuration settings."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser.parse",
+    "name": "parse",
+    "purpose": "Parses JavaScript source code into a knowledge graph by discovering nodes and extracting logic relations, using a syntax tree parser."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser.get_text",
+    "name": "get_text",
+    "purpose": "Extracts text content from a syntax tree node by decoding bytes between start and end positions."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._safe_name",
+    "name": "_safe_name",
+    "purpose": "Sanitizes a name string by replacing invalid characters with underscores, defaulting to 'anonymous' if empty."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._extract_callable_name",
+    "name": "_extract_callable_name",
+    "purpose": "Extracts the name and source type from a callable syntax tree node in JavaScript code."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._infer_anonymous_name",
+    "name": "_infer_anonymous_name",
+    "purpose": "Infers a stable, meaningful name for anonymous JavaScript callables based on surrounding syntax context."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._extract_node_snippet",
+    "name": "_extract_node_snippet",
+    "purpose": "Extracts a source code snippet for a syntax tree node, falling back to parent context if needed."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser.discover_nodes",
+    "name": "discover_nodes",
+    "purpose": "Discovers and extracts code nodes (classes, functions, endpoints) from a JavaScript syntax tree for graph generation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._strip_javascript_implementations",
+    "name": "_strip_javascript_implementations",
+    "purpose": "Strips JavaScript function bodies while preserving class signatures and structure for analysis."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._extract_logic_relations",
+    "name": "_extract_logic_relations",
+    "purpose": "Extracts logic relations from a JavaScript syntax tree, including inheritance, imports, and module file relations, to build a knowledge graph."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._normalize_module_path",
+    "name": "_normalize_module_path",
+    "purpose": "Normalizes a module import path string by stripping quotes and standardizing separators."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._emit_module_file_unclear_relation",
+    "name": "_emit_module_file_unclear_relation",
+    "purpose": "Emits an unclear relation for imported local module files to support cross-file dependency tracking."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._extract_endpoint_path",
+    "name": "_extract_endpoint_path",
+    "purpose": "Extracts the URL path string from a route handler call expression arguments."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._has_javascript_implementation",
+    "name": "_has_javascript_implementation",
+    "purpose": "Checks if a JavaScript callable node has a concrete implementation body."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._is_inline_argument_callable",
+    "name": "_is_inline_argument_callable",
+    "purpose": "Checks if a callable node is an inline callback passed as a function argument."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._should_skip_small_callable",
+    "name": "_should_skip_small_callable",
+    "purpose": "Filters out small, noisy inline callbacks to reduce graph noise during node discovery."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._is_direct_route_callback",
+    "name": "_is_direct_route_callback",
+    "purpose": "Determines if a node is directly passed as a callback argument to a route handler call."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/parser/languages/javascript.py#FUNCTION:JavaScriptParser._check_is_endpoint",
+    "name": "_check_is_endpoint",
+    "purpose": "Checks if a function is an Express.js style endpoint handler and extracts HTTP method and path."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/generator.py#FILE:generator.py",
+    "name": "generator.py",
+    "purpose": "Generates structured semantic summaries for code nodes using a Large Language Model."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/generator.py#CLASS:SemanticEngine",
+    "name": "SemanticEngine",
+    "purpose": "Generates structured semantic summaries for code nodes using a Large Language Model."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/generator.py#FUNCTION:SemanticEngine.__init__",
+    "name": "__init__",
+    "purpose": "Initializes the SemanticEngine with configuration settings."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/generator.py#FUNCTION:SemanticEngine._normalize_cross_repo_candidate",
+    "name": "_normalize_cross_repo_candidate",
+    "purpose": "Normalizes LLM output for the cross-repository candidate flag to a canonical 'T' or 'F' string."
+  }
+]

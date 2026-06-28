@@ -1,0 +1,1167 @@
+[
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/InfeasibleCheck.java#FILE:InfeasibleCheck.java",
+    "name": "InfeasibleCheck.java",
+    "purpose": "Defines an interface for checking if a chromosome is infeasible given a range."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/InfeasibleCheck.java#INTERFACE:InfeasibleCheck",
+    "name": "InfeasibleCheck",
+    "purpose": "Defines an interface for checking if a chromosome is infeasible based on constraints."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/InfeasibleCheck.java#FUNCTION:InfeasibleCheck.isInfeasible",
+    "name": "isInfeasible",
+    "purpose": "Defines a predicate function to check if a chromosome violates constraint ranges"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FitnessFunction.java#FILE:FitnessFunction.java",
+    "name": "FitnessFunction.java",
+    "purpose": "Defines an interface for evaluating the fitness of a chromosome within a range."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FitnessFunction.java#INTERFACE:FitnessFunction",
+    "name": "FitnessFunction",
+    "purpose": "Defines the contract for evaluating chromosome fitness in a genetic algorithm"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FitnessFunction.java#FUNCTION:FitnessFunction.evaluate",
+    "name": "evaluate",
+    "purpose": "Defines the fitness evaluation function signature for scoring chromosomes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FILE:BinaryChromosome.java",
+    "name": "BinaryChromosome.java",
+    "purpose": "Defines a binary chromosome implementation with genes, fitness evaluation, and utility methods"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#CLASS:BinaryChromosome",
+    "name": "BinaryChromosome",
+    "purpose": "Implements the Chromosome interface for binary-encoded genetic algorithms with integer gene storage and fitness caching"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.BinaryChromosome",
+    "name": "BinaryChromosome",
+    "purpose": "Constructor for a binary chromosome using a range for gene values."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.copy",
+    "name": "copy",
+    "purpose": "Creates a deep copy of a binary chromosome."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.length",
+    "name": "length",
+    "purpose": "Returns the length of a binary chromosome"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.getGenes",
+    "name": "getGenes",
+    "purpose": "Returns the list of genes for a binary chromosome."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.setGenes",
+    "name": "setGenes",
+    "purpose": "Set genes and reset fitness value"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.getFitness",
+    "name": "getFitness",
+    "purpose": "Computes and caches the fitness value for a binary chromosome"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.equals",
+    "name": "equals",
+    "purpose": "Checks equality of two binary chromosomes based on their genes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/BinaryChromosome.java#FUNCTION:BinaryChromosome.hashCode",
+    "name": "hashCode",
+    "purpose": "Generate hash code for chromosome"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FILE:FloatingPointChromosome.java",
+    "name": "FloatingPointChromosome.java",
+    "purpose": "Implements a chromosome representation using a list of floating-point genes with fitness evaluation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#CLASS:FloatingPointChromosome",
+    "name": "FloatingPointChromosome",
+    "purpose": "Implements the Chromosome interface for floating-point encoded genetic algorithms with double gene storage and fitness caching"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.FloatingPointChromosome",
+    "name": "FloatingPointChromosome",
+    "purpose": "Constructor for a floating-point chromosome using a range for gene values."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.copy",
+    "name": "copy",
+    "purpose": "Creates a copy of a floating-point chromosome."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.length",
+    "name": "length",
+    "purpose": "Returns the length of the chromosome genes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.getGenes",
+    "name": "getGenes",
+    "purpose": "Getter method to retrieve genes from a floating-point chromosome"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.setGenes",
+    "name": "setGenes",
+    "purpose": "Sets the genes for a floating-point chromosome and invalidates the fitness cache if genes change."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.getFitness",
+    "name": "getFitness",
+    "purpose": "Computes and caches the fitness value for a floating-point chromosome"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.equals",
+    "name": "equals",
+    "purpose": "Compares two FloatingPointChromosome instances for equality based on their genes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/FloatingPointChromosome.java#FUNCTION:FloatingPointChromosome.hashCode",
+    "name": "hashCode",
+    "purpose": "Computes a hash code for the FloatingPointChromosome based on its genes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/BinaryChromosomeFactory.java#FILE:BinaryChromosomeFactory.java",
+    "name": "BinaryChromosomeFactory.java",
+    "purpose": "Factory class for creating random binary chromosomes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/BinaryChromosomeFactory.java#CLASS:BinaryChromosomeFactory",
+    "name": "BinaryChromosomeFactory",
+    "purpose": "Factory class for creating random binary chromosomes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/BinaryChromosomeFactory.java#FUNCTION:BinaryChromosomeFactory.createRandomChromosome",
+    "name": "createRandomChromosome",
+    "purpose": "Creates a random binary chromosome within specified ranges."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FILE:IntegerChromosome.java",
+    "name": "IntegerChromosome.java",
+    "purpose": "Implements an integer chromosome with fitness caching and genetic operations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#CLASS:IntegerChromosome",
+    "name": "IntegerChromosome",
+    "purpose": "Implements the Chromosome interface for integer-encoded genetic algorithms with integer gene storage and fitness caching"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.IntegerChromosome",
+    "name": "IntegerChromosome",
+    "purpose": "Constructor for an integer chromosome using a range for gene values."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.copy",
+    "name": "copy",
+    "purpose": "Creates a copy of an integer chromosome with its genes and fitness function."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.length",
+    "name": "length",
+    "purpose": "Returns the size of the genes list."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.getGenes",
+    "name": "getGenes",
+    "purpose": "Getter method for retrieving genes from an integer chromosome."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.setGenes",
+    "name": "setGenes",
+    "purpose": "Sets the genes for an integer chromosome and invalidates the fitness cache if genes change."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.getFitness",
+    "name": "getFitness",
+    "purpose": "Computes and caches the fitness value for an integer chromosome"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.equals",
+    "name": "equals",
+    "purpose": "Implements equality check for integer chromosomes based on gene comparison"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/IntegerChromosome.java#FUNCTION:IntegerChromosome.hashCode",
+    "name": "hashCode",
+    "purpose": "Computes hash code for an integer chromosome based on its genes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/ChromosomeFactory.java#FILE:ChromosomeFactory.java",
+    "name": "ChromosomeFactory.java",
+    "purpose": "Defines the contract for creating random chromosomes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/ChromosomeFactory.java#INTERFACE:ChromosomeFactory",
+    "name": "ChromosomeFactory",
+    "purpose": "Defines an interface for creating random chromosomes in a genetic algorithm"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/ChromosomeFactory.java#FUNCTION:ChromosomeFactory.createRandomChromosome",
+    "name": "createRandomChromosome",
+    "purpose": "Interface definition for creating a random chromosome."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FILE:Chromosome.java",
+    "name": "Chromosome.java",
+    "purpose": "Interface defining the structure and operations for a chromosome in genetic algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#INTERFACE:Chromosome",
+    "name": "Chromosome",
+    "purpose": "Defines the contract for genetic algorithm chromosomes, specifying required methods for copying, accessing genes, and fitness evaluation"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FUNCTION:Chromosome.copy",
+    "name": "copy",
+    "purpose": "Abstract method declaration for copying a chromosome"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FUNCTION:Chromosome.length",
+    "name": "length",
+    "purpose": "Returns the length of the chromosome."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FUNCTION:Chromosome.getGenes",
+    "name": "getGenes",
+    "purpose": "Defines a contract to retrieve the list of genes from a Chromosome."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FUNCTION:Chromosome.setGenes",
+    "name": "setGenes",
+    "purpose": "Sets the genes of a chromosome."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FUNCTION:Chromosome.getFitness",
+    "name": "getFitness",
+    "purpose": "Retrieves the fitness value of a chromosome"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/Chromosome.java#FUNCTION:Chromosome.getFitnessFunction",
+    "name": "getFitnessFunction",
+    "purpose": "Defines a method to retrieve a fitness function for a chromosome"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GAProgressListener.java#FILE:GAProgressListener.java",
+    "name": "GAProgressListener.java",
+    "purpose": "Defines interface for listening to genetic algorithm progress."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GAProgressListener.java#INTERFACE:GAProgressListener",
+    "name": "GAProgressListener",
+    "purpose": "Defines interface for genetic algorithm progress notifications"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GAProgressListener.java#FUNCTION:GAProgressListener.onGenerationComplete",
+    "name": "onGenerationComplete",
+    "purpose": "Defines callback signature for notifying listeners when a generation completes with the best chromosome"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GAProgressListener.java#FUNCTION:GAProgressListener.onComplete",
+    "name": "onComplete",
+    "purpose": "Defines callback signature for notifying listeners when the genetic algorithm completes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/IntegerChromosomeFactory.java#FILE:IntegerChromosomeFactory.java",
+    "name": "IntegerChromosomeFactory.java",
+    "purpose": "Factory class to create random integer chromosomes for genetic algorithms"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/IntegerChromosomeFactory.java#CLASS:IntegerChromosomeFactory",
+    "name": "IntegerChromosomeFactory",
+    "purpose": "Factory class for creating random integer chromosomes with specified size and range."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/IntegerChromosomeFactory.java#FUNCTION:IntegerChromosomeFactory.createRandomChromosome",
+    "name": "createRandomChromosome",
+    "purpose": "Creates a random integer chromosome within specified ranges."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/FloatingPointChromosomeFactory.java#FILE:FloatingPointChromosomeFactory.java",
+    "name": "FloatingPointChromosomeFactory.java",
+    "purpose": "Factory for creating random floating-point chromosomes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/FloatingPointChromosomeFactory.java#CLASS:FloatingPointChromosomeFactory",
+    "name": "FloatingPointChromosomeFactory",
+    "purpose": "Factory class for creating random floating-point chromosomes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/FloatingPointChromosomeFactory.java#FUNCTION:FloatingPointChromosomeFactory.createRandomChromosome",
+    "name": "createRandomChromosome",
+    "purpose": "Creates a random floating-point chromosome within specified ranges."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/Optimization.java#FILE:Optimization.java",
+    "name": "Optimization.java",
+    "purpose": "Define optimization direction enum"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/Optimization.java#CLASS:Optimization",
+    "name": "Optimization",
+    "purpose": "Defines optimization direction (minimize or maximize) for the genetic algorithm."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/BinaryOperatorFactory.java#FILE:BinaryOperatorFactory.java",
+    "name": "BinaryOperatorFactory.java",
+    "purpose": "Placeholder class for binary operator factory in genetic algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/BinaryOperatorFactory.java#CLASS:BinaryOperatorFactory",
+    "name": "BinaryOperatorFactory",
+    "purpose": "Placeholder class for binary operator factory in genetic algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/Range.java#FILE:Range.java",
+    "name": "Range.java",
+    "purpose": "Stores lower and upper bounds for a range."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/Range.java#CLASS:Range",
+    "name": "Range",
+    "purpose": "Defines a generic range container with lower and upper bounds for genetic algorithm parameters."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/Range.java#FUNCTION:Range.Range",
+    "name": "Range",
+    "purpose": "Constructor for a Range object defining lower and upper bounds."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/Range.java#FUNCTION:Range.getLower",
+    "name": "getLower",
+    "purpose": "Returns lower bound of range"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/chromosome/factory/Range.java#FUNCTION:Range.getUpper",
+    "name": "getUpper",
+    "purpose": "Get upper bound of range"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GAConfig.java#FILE:GAConfig.java",
+    "name": "GAConfig.java",
+    "purpose": "Configuration container for genetic algorithm parameters."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GAConfig.java#CLASS:GAConfig",
+    "name": "GAConfig",
+    "purpose": "Configuration builder for genetic algorithm parameters and strategies."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FILE:GeneticAlgorithmEngine.java",
+    "name": "GeneticAlgorithmEngine.java",
+    "purpose": "Executes the genetic algorithm evolution process."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#CLASS:GeneticAlgorithmEngine",
+    "name": "GeneticAlgorithmEngine",
+    "purpose": "Core engine that executes the genetic algorithm lifecycle including selection, crossover, mutation, and replacement."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.GeneticAlgorithmEngine",
+    "name": "GeneticAlgorithmEngine",
+    "purpose": "Initializes the genetic algorithm engine and creates the initial population."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.addListener",
+    "name": "addListener",
+    "purpose": "Adds a listener to monitor genetic algorithm progress."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.removeListener",
+    "name": "removeListener",
+    "purpose": "Removes a progress listener from the genetic algorithm engine's listener list."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.stop",
+    "name": "stop",
+    "purpose": "Stops the genetic algorithm engine execution"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.run",
+    "name": "run",
+    "purpose": "Main execution loop for the genetic algorithm, orchestrating selection, crossover, mutation, replacement, and tracking best chromosome over generations."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.getBestChromosome",
+    "name": "getBestChromosome",
+    "purpose": "Finds the best chromosome in a population based on optimization direction (maximize or minimize fitness)."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/core/GeneticAlgorithmEngine.java#FUNCTION:GeneticAlgorithmEngine.isBetter",
+    "name": "isBetter",
+    "purpose": "Compares two chromosomes to determine which has better fitness based on optimization direction (maximization or minimization)"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/DefaultOperatorFactory.java#FILE:DefaultOperatorFactory.java",
+    "name": "DefaultOperatorFactory.java",
+    "purpose": "Placeholder class for default genetic operators."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/DefaultOperatorFactory.java#CLASS:DefaultOperatorFactory",
+    "name": "DefaultOperatorFactory",
+    "purpose": "Placeholder class for default operator factory."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/FloatingPointOperatorFactory.java#FILE:FloatingPointOperatorFactory.java",
+    "name": "FloatingPointOperatorFactory.java",
+    "purpose": "Placeholder class for floating-point genetic operators."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/FloatingPointOperatorFactory.java#CLASS:FloatingPointOperatorFactory",
+    "name": "FloatingPointOperatorFactory",
+    "purpose": "Placeholder class for floating-point genetic operators."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/Crossover.java#FILE:Crossover.java",
+    "name": "Crossover.java",
+    "purpose": "Defines interface for chromosome crossover operations"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/Crossover.java#INTERFACE:Crossover",
+    "name": "Crossover",
+    "purpose": "Defines the contract for crossover operations in genetic algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/Crossover.java#FUNCTION:Crossover.crossover",
+    "name": "crossover",
+    "purpose": "Defines the crossover operator interface for creating offspring chromosomes from two parent chromosomes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/OperatorFactory.java#FILE:OperatorFactory.java",
+    "name": "OperatorFactory.java",
+    "purpose": "Defines a factory interface for creating genetic algorithm operators."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/OperatorFactory.java#INTERFACE:OperatorFactory",
+    "name": "OperatorFactory",
+    "purpose": "Interface defining a factory for genetic algorithm operators."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/NPointCrossover.java#FILE:NPointCrossover.java",
+    "name": "NPointCrossover.java",
+    "purpose": "Performs N-point crossover between two chromosomes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/NPointCrossover.java#CLASS:NPointCrossover",
+    "name": "NPointCrossover",
+    "purpose": "Crossover operator that creates offspring by combining genes from two parent chromosomes at multiple points."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/NPointCrossover.java#FUNCTION:NPointCrossover.NPointCrossover",
+    "name": "NPointCrossover",
+    "purpose": "Constructor for NPointCrossover operator with validation for crossover points"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/NPointCrossover.java#FUNCTION:NPointCrossover.crossover",
+    "name": "crossover",
+    "purpose": "Performs N-point crossover between two chromosomes to produce two child chromosomes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/NPointCrossover.java#FUNCTION:NPointCrossover.generateCrossoverPoints",
+    "name": "generateCrossoverPoints",
+    "purpose": "Generates unique crossover points for N-point crossover in genetic algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/PopulationCrossover.java#FILE:PopulationCrossover.java",
+    "name": "PopulationCrossover.java",
+    "purpose": "Performs crossover operation on entire population of chromosomes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/PopulationCrossover.java#CLASS:PopulationCrossover",
+    "name": "PopulationCrossover",
+    "purpose": "Performs crossover operation on a population of chromosomes to produce offspring."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/PopulationCrossover.java#FUNCTION:PopulationCrossover.crossoverPopulation",
+    "name": "crossoverPopulation",
+    "purpose": "Performs crossover on a population of chromosomes to produce offspring."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/OrderOneCrossover.java#FILE:OrderOneCrossover.java",
+    "name": "OrderOneCrossover.java",
+    "purpose": "Performs order-one crossover on two chromosomes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/OrderOneCrossover.java#CLASS:OrderOneCrossover",
+    "name": "OrderOneCrossover",
+    "purpose": "Implements order-one crossover operator for genetic algorithms that preserves gene ordering while creating offspring."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/OrderOneCrossover.java#FUNCTION:OrderOneCrossover.crossover",
+    "name": "crossover",
+    "purpose": "Performs order-one crossover between two chromosomes to preserve sequence order."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/OrderOneCrossover.java#FUNCTION:OrderOneCrossover.fillRemainingGenes",
+    "name": "fillRemainingGenes",
+    "purpose": "Fills remaining genes in a child chromosome during order-one crossover."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/Mutation.java#FILE:Mutation.java",
+    "name": "Mutation.java",
+    "purpose": "Interface defining a mutation operator for chromosomes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/Mutation.java#INTERFACE:Mutation",
+    "name": "Mutation",
+    "purpose": "Defines an interface for mutating chromosomes in a genetic algorithm"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/Mutation.java#FUNCTION:Mutation.mutate",
+    "name": "mutate",
+    "purpose": "Defines the contract for mutating a chromosome within a range."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/SinglePointCrossover.java#FILE:SinglePointCrossover.java",
+    "name": "SinglePointCrossover.java",
+    "purpose": "Implements single-point crossover operator for genetic algorithms"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/SinglePointCrossover.java#CLASS:SinglePointCrossover",
+    "name": "SinglePointCrossover",
+    "purpose": "Implements a single-point crossover operator for genetic algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/SinglePointCrossover.java#FUNCTION:SinglePointCrossover.crossover",
+    "name": "crossover",
+    "purpose": "Performs single-point crossover between two chromosomes to create offspring"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/crossover/SinglePointCrossover.java#FUNCTION:SinglePointCrossover.generateCrossoverPoint",
+    "name": "generateCrossoverPoint",
+    "purpose": "Generates a random crossover point for single-point crossover operation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/FlipMutation.java#FILE:FlipMutation.java",
+    "name": "FlipMutation.java",
+    "purpose": "Implements a binary flip mutation operator for genetic algorithms"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/FlipMutation.java#CLASS:FlipMutation",
+    "name": "FlipMutation",
+    "purpose": "Implements a mutation operator that flips binary genes (0 to 1, 1 to 0) based on a probability."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/FlipMutation.java#FUNCTION:FlipMutation.mutate",
+    "name": "mutate",
+    "purpose": "Performs flip mutation on binary chromosomes by toggling gene values"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/IntegerOperatorFactory.java#FILE:IntegerOperatorFactory.java",
+    "name": "IntegerOperatorFactory.java",
+    "purpose": "Placeholder class for integer genetic operators."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/factory/IntegerOperatorFactory.java#CLASS:IntegerOperatorFactory",
+    "name": "IntegerOperatorFactory",
+    "purpose": "Empty class for integer operator factory"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/InversionMutation.java#FILE:InversionMutation.java",
+    "name": "InversionMutation.java",
+    "purpose": "Implements inversion mutation operator for genetic algorithms"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/InversionMutation.java#CLASS:InversionMutation",
+    "name": "InversionMutation",
+    "purpose": "Implements a genetic algorithm mutation operator that inverts a segment of genes in a chromosome."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/InversionMutation.java#FUNCTION:InversionMutation.mutate",
+    "name": "mutate",
+    "purpose": "Performs inversion mutation on a chromosome's genes by swapping elements between two random indices."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/NonUniformMutation.java#FILE:NonUniformMutation.java",
+    "name": "NonUniformMutation.java",
+    "purpose": "Performs non-uniform mutation on a double chromosome"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/NonUniformMutation.java#CLASS:NonUniformMutation",
+    "name": "NonUniformMutation",
+    "purpose": "Implements non-uniform mutation operator that adjusts chromosome genes based on probability and range constraints."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/NonUniformMutation.java#FUNCTION:NonUniformMutation.mutate",
+    "name": "mutate",
+    "purpose": "Performs non-uniform mutation on a chromosome's genes using a probability and range."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/PixelMutation.java#FILE:PixelMutation.java",
+    "name": "PixelMutation.java",
+    "purpose": "Implements pixel-level mutation operator for genetic algorithm chromosomes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/PixelMutation.java#CLASS:PixelMutation",
+    "name": "PixelMutation",
+    "purpose": "Implements a genetic algorithm mutation operator that adds Gaussian noise to pixel values in a chromosome."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/PixelMutation.java#FUNCTION:PixelMutation.mutate",
+    "name": "mutate",
+    "purpose": "Mutates a chromosome by applying Gaussian noise to pixel values for artistic image approximation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/PixelMutation.java#FUNCTION:PixelMutation.clamp",
+    "name": "clamp",
+    "purpose": "Clamps an integer value between 0 and 255."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/SwapMutation.java#FILE:SwapMutation.java",
+    "name": "SwapMutation.java",
+    "purpose": "Implements a mutation operator that swaps two genes in a chromosome based on a probability."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/SwapMutation.java#CLASS:SwapMutation",
+    "name": "SwapMutation",
+    "purpose": "Implements a genetic algorithm mutation operator that swaps two genes in a chromosome based on a probability."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/SwapMutation.java#FUNCTION:SwapMutation.mutate",
+    "name": "mutate",
+    "purpose": "Performs swap mutation by exchanging genes between random positions"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/SteadyStateReplacement.java#FILE:SteadyStateReplacement.java",
+    "name": "SteadyStateReplacement.java",
+    "purpose": "Implements steady-state replacement strategy for genetic algorithms"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/SteadyStateReplacement.java#CLASS:SteadyStateReplacement",
+    "name": "SteadyStateReplacement",
+    "purpose": "Implements a steady-state replacement strategy for genetic algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/SteadyStateReplacement.java#FUNCTION:SteadyStateReplacement.SteadyStateReplacement",
+    "name": "SteadyStateReplacement",
+    "purpose": "Constructs a steady-state replacement strategy using a random selection function"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/SteadyStateReplacement.java#FUNCTION:SteadyStateReplacement.replace",
+    "name": "replace",
+    "purpose": "Implements the replacement logic for steady-state genetic algorithms"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/Replacement.java#FILE:Replacement.java",
+    "name": "Replacement.java",
+    "purpose": "Defines the contract for replacement strategies in genetic algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/Replacement.java#INTERFACE:Replacement",
+    "name": "Replacement",
+    "purpose": "Defines the contract for replacement strategies in genetic algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/Replacement.java#FUNCTION:Replacement.replace",
+    "name": "replace",
+    "purpose": "Defines a method signature for replacing chromosomes in a genetic algorithm population."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/ElitistReplacement.java#FILE:ElitistReplacement.java",
+    "name": "ElitistReplacement.java",
+    "purpose": "Implements elitist replacement strategy for genetic algorithm population management"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/ElitistReplacement.java#CLASS:ElitistReplacement",
+    "name": "ElitistReplacement",
+    "purpose": "Replacement strategy that maintains elite chromosomes while replacing others with new offspring."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/ElitistReplacement.java#FUNCTION:ElitistReplacement.ElitistReplacement",
+    "name": "ElitistReplacement",
+    "purpose": "Constructs an elitist replacement strategy using a random selection function"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/ElitistReplacement.java#FUNCTION:ElitistReplacement.replace",
+    "name": "replace",
+    "purpose": "Implements the replacement logic for elitist genetic algorithms"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/UniformMutation.java#FILE:UniformMutation.java",
+    "name": "UniformMutation.java",
+    "purpose": "Implements uniform mutation operator for real-valued chromosomes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/UniformMutation.java#CLASS:UniformMutation",
+    "name": "UniformMutation",
+    "purpose": "Implements a uniform mutation operator for floating-point chromosomes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/mutation/UniformMutation.java#FUNCTION:UniformMutation.mutate",
+    "name": "mutate",
+    "purpose": "Performs uniform mutation on chromosomes within specified range"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/CutoffFunction.java#FILE:CutoffFunction.java",
+    "name": "CutoffFunction.java",
+    "purpose": "Selects top chromosomes based on fitness for replacement."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/CutoffFunction.java#CLASS:CutoffFunction",
+    "name": "CutoffFunction",
+    "purpose": "Replacement function that selects the top chromosomes based on fitness for the next generation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/CutoffFunction.java#FUNCTION:CutoffFunction.select",
+    "name": "select",
+    "purpose": "Selects top chromosomes based on fitness for replacement in genetic algorithm"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/GenerationalReplacement.java#FILE:GenerationalReplacement.java",
+    "name": "GenerationalReplacement.java",
+    "purpose": "Implements generational replacement for genetic algorithms, selecting new chromosomes based on a cutoff or mixing function."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/GenerationalReplacement.java#CLASS:GenerationalReplacement",
+    "name": "GenerationalReplacement",
+    "purpose": "Implements a generational replacement strategy for genetic algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/GenerationalReplacement.java#FUNCTION:GenerationalReplacement.GenerationalReplacement",
+    "name": "GenerationalReplacement",
+    "purpose": "Constructs a generational replacement strategy using a random selection function"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/GenerationalReplacement.java#FUNCTION:GenerationalReplacement.replace",
+    "name": "replace",
+    "purpose": "Implements the replacement logic for generational genetic algorithms"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/MixingFunction.java#FILE:MixingFunction.java",
+    "name": "MixingFunction.java",
+    "purpose": "Selects chromosomes for replacement by mixing top and bottom performers"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/MixingFunction.java#CLASS:MixingFunction",
+    "name": "MixingFunction",
+    "purpose": "Implements a chromosome selection strategy that mixes the best and worst chromosomes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/MixingFunction.java#FUNCTION:MixingFunction.select",
+    "name": "select",
+    "purpose": "Selects chromosomes for replacement using mixing strategy"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RankSelection.java#FILE:RankSelection.java",
+    "name": "RankSelection.java",
+    "purpose": "Implements rank-based selection strategy for genetic algorithm population selection"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RankSelection.java#CLASS:RankSelection",
+    "name": "RankSelection",
+    "purpose": "Implements rank-based selection strategy for genetic algorithms using cumulative probability distribution."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RankSelection.java#FUNCTION:RankSelection.select",
+    "name": "select",
+    "purpose": "Selects chromosomes from a population using rank-based selection"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RankSelection.java#FUNCTION:RankSelection.binarySearch",
+    "name": "binarySearch",
+    "purpose": "Performs binary search on a sorted list of fitness values to find the index where a value would be inserted."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeInfeasibleCheck.java#FILE:ShapeInfeasibleCheck.java",
+    "name": "ShapeInfeasibleCheck.java",
+    "purpose": "Implements infeasibility check for shape-based chromosomes used in artistic image approximation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeInfeasibleCheck.java#CLASS:ShapeInfeasibleCheck",
+    "name": "ShapeInfeasibleCheck",
+    "purpose": "Checks if a chromosome representing shapes is infeasible based on dimension and parameter constraints."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeInfeasibleCheck.java#FUNCTION:ShapeInfeasibleCheck.ShapeInfeasibleCheck",
+    "name": "ShapeInfeasibleCheck",
+    "purpose": "Constructor for shape infeasibility check"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeInfeasibleCheck.java#FUNCTION:ShapeInfeasibleCheck.isInfeasible",
+    "name": "isInfeasible",
+    "purpose": "Validates chromosome feasibility for artistic image approximation constraints"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/Utils.java#FILE:Utils.java",
+    "name": "Utils.java",
+    "purpose": "Utility functions for converting between pixel values and genetic algorithm genes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/Utils.java#CLASS:Utils",
+    "name": "Utils",
+    "purpose": "Utility class providing static methods for pixel and gene conversion in image processing."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/Utils.java#FUNCTION:Utils.pixelToGene",
+    "name": "pixelToGene",
+    "purpose": "Convert RGB pixel value to gene representation"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/Utils.java#FUNCTION:Utils.geneToPixel",
+    "name": "geneToPixel",
+    "purpose": "Converts a gene value to a pixel color integer."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/Utils.java#FUNCTION:Utils.extractRGB",
+    "name": "extractRGB",
+    "purpose": "Extracts RGB components from a color integer"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ImageRenderer.java#FILE:ImageRenderer.java",
+    "name": "ImageRenderer.java",
+    "purpose": "Renders a chromosome (list of genes) into a BufferedImage by drawing shapes based on gene values."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ImageRenderer.java#CLASS:ImageRenderer",
+    "name": "ImageRenderer",
+    "purpose": "Renders a chromosome's genetic data into a BufferedImage using geometric shapes"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ImageRenderer.java#FUNCTION:ImageRenderer.renderChromosome",
+    "name": "renderChromosome",
+    "purpose": "Renders a chromosome as a BufferedImage by drawing shapes based on gene values."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RouletteWheelSelection.java#FILE:RouletteWheelSelection.java",
+    "name": "RouletteWheelSelection.java",
+    "purpose": "Implements roulette wheel selection strategy for genetic algorithms"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RouletteWheelSelection.java#CLASS:RouletteWheelSelection",
+    "name": "RouletteWheelSelection",
+    "purpose": "Selects chromosomes from population using roulette wheel selection algorithm"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RouletteWheelSelection.java#FUNCTION:RouletteWheelSelection.select",
+    "name": "select",
+    "purpose": "Selects chromosomes from a population using roulette wheel selection"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/RouletteWheelSelection.java#FUNCTION:RouletteWheelSelection.binarySearch",
+    "name": "binarySearch",
+    "purpose": "Performs binary search on a list of fitness values to find an index."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/SelectionStrategy.java#FILE:SelectionStrategy.java",
+    "name": "SelectionStrategy.java",
+    "purpose": "Defines interface for selection strategies in genetic algorithms"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/SelectionStrategy.java#INTERFACE:SelectionStrategy",
+    "name": "SelectionStrategy",
+    "purpose": "Defines the contract for selection strategies in genetic algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/SelectionStrategy.java#FUNCTION:SelectionStrategy.select",
+    "name": "select",
+    "purpose": "Defines the contract for chromosome selection strategies"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeMSE.java#FILE:ShapeMSE.java",
+    "name": "ShapeMSE.java",
+    "purpose": "Implements fitness function calculating Mean Squared Error between rendered and target images"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeMSE.java#CLASS:ShapeMSE",
+    "name": "ShapeMSE",
+    "purpose": "Implements fitness evaluation using mean squared error for shape-based image approximation"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeMSE.java#FUNCTION:ShapeMSE.ShapeMSE",
+    "name": "ShapeMSE",
+    "purpose": "Constructor for ShapeMSE fitness function"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ShapeMSE.java#FUNCTION:ShapeMSE.evaluate",
+    "name": "evaluate",
+    "purpose": "Evaluates the fitness of a chromosome by calculating Mean Squared Error between rendered and target images"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/TournamentSelection.java#FILE:TournamentSelection.java",
+    "name": "TournamentSelection.java",
+    "purpose": "Implements a tournament selection strategy to choose parents for the next generation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/TournamentSelection.java#CLASS:TournamentSelection",
+    "name": "TournamentSelection",
+    "purpose": "Selection strategy that selects the best chromosomes from random tournaments."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/TournamentSelection.java#FUNCTION:TournamentSelection.TournamentSelection",
+    "name": "TournamentSelection",
+    "purpose": "Constructor for TournamentSelection"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/TournamentSelection.java#FUNCTION:TournamentSelection.select",
+    "name": "select",
+    "purpose": "Selects chromosomes from a population using tournament selection"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/selection/TournamentSelection.java#FUNCTION:TournamentSelection.getBestChromosome",
+    "name": "getBestChromosome",
+    "purpose": "Selects the best chromosome from a tournament selection pool."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/ReplacementFunction.java#FILE:ReplacementFunction.java",
+    "name": "ReplacementFunction.java",
+    "purpose": "Defines interface for replacement functions in genetic algorithms"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/ReplacementFunction.java#INTERFACE:ReplacementFunction",
+    "name": "ReplacementFunction",
+    "purpose": "Defines an interface for selecting chromosomes during replacement in a genetic algorithm"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/ga/operators/replacement/functions/ReplacementFunction.java#FUNCTION:ReplacementFunction.select",
+    "name": "select",
+    "purpose": "Defines a contract for selecting a subset of chromosomes from a list."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FILE:ArtisticApproximationUI.java",
+    "name": "ArtisticApproximationUI.java",
+    "purpose": "Provides a graphical user interface for configuring and running a genetic algorithm to approximate an image using shapes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#CLASS:ArtisticApproximationUI",
+    "name": "ArtisticApproximationUI",
+    "purpose": "User interface for an artistic image approximation application using genetic algorithms, handling image loading, GA execution, and result display."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.ArtisticApproximationUI",
+    "name": "ArtisticApproximationUI",
+    "purpose": "Constructor for the main UI frame, sets up window properties and initializes components"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.initUI",
+    "name": "initUI",
+    "purpose": "Initializes the main UI layout by assembling control, image, and status panels"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.createControlPanel",
+    "name": "createControlPanel",
+    "purpose": "Creates a control panel UI with buttons and dropdowns for managing image approximation workflow"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.createImagePanel",
+    "name": "createImagePanel",
+    "purpose": "Creates a panel displaying target and generated images side by side"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.createStatusPanel",
+    "name": "createStatusPanel",
+    "purpose": "Creates a status panel showing generation metrics and progress bar"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.loadImageAction",
+    "name": "loadImageAction",
+    "purpose": "Handles loading a target image from file system, resizing it, and updating UI state"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.resetUIState",
+    "name": "resetUIState",
+    "purpose": "Resets the UI state for the artistic image approximation use case."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.startGaAction",
+    "name": "startGaAction",
+    "purpose": "Starts the genetic algorithm worker to begin image approximation process"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.stopGaAction",
+    "name": "stopGaAction",
+    "purpose": "Stops the running genetic algorithm and updates UI state accordingly"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.saveImageAction",
+    "name": "saveImageAction",
+    "purpose": "Saves the generated approximation image to a file with format selection"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#CLASS:GenerationResult",
+    "name": "GenerationResult",
+    "purpose": "Stores results of a generation in an artistic image approximation use case"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GenerationResult.GenerationResult",
+    "name": "GenerationResult",
+    "purpose": "Constructor for a result object holding generation number, fitness, and image data."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#CLASS:GeneticAlgorithmWorker",
+    "name": "GeneticAlgorithmWorker",
+    "purpose": "SwingWorker that runs genetic algorithm in background thread for artistic image approximation, handling UI updates and progress reporting."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GeneticAlgorithmWorker.GeneticAlgorithmWorker",
+    "name": "GeneticAlgorithmWorker",
+    "purpose": "Initializes genetic algorithm worker with target image dimensions"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GeneticAlgorithmWorker.doInBackground",
+    "name": "doInBackground",
+    "purpose": "Background worker function that runs a genetic algorithm to approximate an artistic image using shapes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GeneticAlgorithmWorker.onGenerationComplete",
+    "name": "onGenerationComplete",
+    "purpose": "Handles UI updates when a generation completes, rendering the best chromosome and publishing results."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GeneticAlgorithmWorker.onComplete",
+    "name": "onComplete",
+    "purpose": "Handles completion of genetic algorithm execution and displays the final rendered image"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GeneticAlgorithmWorker.process",
+    "name": "process",
+    "purpose": "Update UI with latest generation results"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:GeneticAlgorithmWorker.done",
+    "name": "done",
+    "purpose": "Handles UI completion logic after genetic algorithm execution."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/ArtisticApproximationUI.java#FUNCTION:ArtisticApproximationUI.main",
+    "name": "main",
+    "purpose": "Main entry point that launches the Swing UI for artistic image approximation application."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/factory/ShapeFactory.java#FILE:ShapeFactory.java",
+    "name": "ShapeFactory.java",
+    "purpose": "Factory for creating integer chromosomes representing shapes for artistic image approximation using genetic algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/factory/ShapeFactory.java#CLASS:ShapeFactory",
+    "name": "ShapeFactory",
+    "purpose": "Factory class that creates random chromosomes (shapes) for the genetic algorithm population."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/factory/ShapeFactory.java#FUNCTION:ShapeFactory.ShapeFactory",
+    "name": "ShapeFactory",
+    "purpose": "Constructor for ShapeFactory to initialize parameters for artistic image approximation"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/factory/ShapeFactory.java#FUNCTION:ShapeFactory.createRandomChromosome",
+    "name": "createRandomChromosome",
+    "purpose": "Creates a random chromosome for shape-based genetic algorithm"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/factory/ShapeFactory.java#FUNCTION:ShapeFactory.addGenes",
+    "name": "addGenes",
+    "purpose": "Generates random genes for shape chromosomes by sampling target image pixels for color hints and adding variation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/mutation/ShapeMutation.java#FILE:ShapeMutation.java",
+    "name": "ShapeMutation.java",
+    "purpose": "Mutate chromosome genes for shape-based genetic algorithm"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/mutation/ShapeMutation.java#CLASS:ShapeMutation",
+    "name": "ShapeMutation",
+    "purpose": "Mutation operator that randomly alters shape attributes in chromosomes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/mutation/ShapeMutation.java#FUNCTION:ShapeMutation.ShapeMutation",
+    "name": "ShapeMutation",
+    "purpose": "Constructor for ShapeMutation"
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/mutation/ShapeMutation.java#FUNCTION:ShapeMutation.mutate",
+    "name": "mutate",
+    "purpose": "Mutates a chromosome by swapping shapes or adjusting shape attributes for artistic image approximation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm/src/main/java/fcai/sclibrary/usecases/artisticImageApproximation/mutation/ShapeMutation.java#FUNCTION:ShapeMutation.clamp",
+    "name": "clamp",
+    "purpose": "Clamps an integer value between a specified minimum and maximum."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:0",
+    "name": "Cluster_0",
+    "purpose": "This community focuses on chromosome feasibility and fitness evaluation for artistic image approximation using genetic algorithms. It includes interfaces for chromosome structure, shape-based rendering, and mean squared error fitness calculation, ensuring constraints are met during image generation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:1",
+    "name": "Cluster_1",
+    "purpose": "This community deals with chromosome creation and fitness evaluation interfaces for genetic algorithms. It includes factory classes for generating random integer, binary, and floating-point chromosomes, along with fitness function definitions for evaluation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:2",
+    "name": "Cluster_2",
+    "purpose": "This community centers on the core genetic algorithm engine, handling evolution lifecycle, selection, crossover, mutation, and replacement. It includes configuration, progress tracking, and optimization direction management for efficient algorithm execution."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:3",
+    "name": "Cluster_3",
+    "purpose": "This community provides a user interface for an artistic image approximation application using genetic algorithms. It handles image loading, GA execution, result display, and background processing with Swing-based UI components."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:4",
+    "name": "Cluster_4",
+    "purpose": "This community implements various mutation operators for genetic algorithms, including non-uniform, inversion, flip, pixel-level, swap, and uniform mutation. It defines interfaces and range constraints for adjusting chromosome genes during evolution."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:12",
+    "name": "Cluster_12",
+    "purpose": "This community focuses on selection strategies for genetic algorithms, including rank-based, roulette wheel, and tournament selection. It defines interfaces for selecting chromosomes based on fitness to guide evolution."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:6",
+    "name": "Cluster_6",
+    "purpose": "This community handles replacement strategies for genetic algorithms, including generational, elitist, and steady-state replacement. It defines interfaces for replacing chromosomes to maintain population quality during evolution."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:7",
+    "name": "Cluster_7",
+    "purpose": "This community focuses on shape-based mutation and crossover for artistic image approximation using genetic algorithms. It includes mutation operators for shape attributes, N-point crossover, and utility methods for gene-to-pixel conversion."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:8",
+    "name": "Cluster_8",
+    "purpose": "This community implements floating-point chromosome representation for genetic algorithms, with fitness evaluation, gene storage, and caching. It defines constructors, copy methods, and equality checks for floating-point encoded chromosomes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:13",
+    "name": "Cluster_13",
+    "purpose": "This community defines a factory interface for creating genetic algorithm operators, providing a contract for operator generation in evolutionary algorithms."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:14",
+    "name": "Cluster_14",
+    "purpose": "This community implements crossover operators for genetic algorithms, including single-point, order-one, and population crossover. It defines interfaces for creating offspring while preserving gene order and sequence."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:15",
+    "name": "Cluster_15",
+    "purpose": "This community provides a placeholder class for binary operator factory in genetic algorithms, serving as a template for future implementation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:9",
+    "name": "Cluster_9",
+    "purpose": "This community provides a placeholder class for integer operator factory in genetic algorithms, serving as a template for future implementation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:10",
+    "name": "Cluster_10",
+    "purpose": "This community implements binary chromosome representation for genetic algorithms, with fitness evaluation, gene storage, and utility methods. It defines constructors, copy methods, and equality checks for binary encoded chromosomes."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:11",
+    "name": "Cluster_11",
+    "purpose": "This community provides a placeholder class for floating-point operator factory in genetic algorithms, serving as a template for future implementation."
+  },
+  {
+    "uri": "repo://AbanobEssam19/Test_genetic_algorithm#CLUSTER:5",
+    "name": "Cluster_5",
+    "purpose": "This community provides a placeholder class for default operator factory in genetic algorithms, serving as a template for future implementation."
+  }
+]

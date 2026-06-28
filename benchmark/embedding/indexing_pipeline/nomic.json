@@ -1,0 +1,405 @@
+{
+  "benchmark_data": {
+    "timestamp": "2026-06-28T12:00:00+00:00",
+    "repo_id": "AbanobEssam19/Test_indexing_pipeline",
+    "total_queries": 10,
+    "total_graph_nodes": 551,
+    "aggregated_metrics": {
+      "mean_precision": 0.4689,
+      "mean_recall": 0.7133,
+      "mean_f1": 0.5628,
+      "mean_mrr": 0.8083,
+      "mean_precision_at_1": 0.7,
+      "mean_precision_at_3": 0.5667,
+      "mean_precision_at_5": 0.52,
+      "mean_precision_at_10": 0.43
+    },
+    "per_query_results": [
+      {
+        "query": "How does the semantic validator ensure the quality of generated summaries?",
+        "reformulated_query": "semantic validator summary quality validation LLM judge batch repair",
+        "retrieved_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._judge_batch",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator.validate_batch",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._judge_payload",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FILE:validator.py",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#CLASS:SemanticValidator",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._repair_failed_nodes",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator.evaluate_batch",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._repair_payload_chunk",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator.evaluate_semantic_summary",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator.__init__"
+        ],
+        "relevant_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#CLASS:SemanticValidator",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator.validate_batch",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._run_prechecks",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._judge_batch",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._repair_failed_nodes",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._build_evidence"
+        ],
+        "metrics": {
+          "precision": 0.4,
+          "recall": 0.6667,
+          "f1": 0.5,
+          "mrr": 1.0,
+          "precision_at_k": {
+            "P@1": 1.0,
+            "P@3": 0.6667,
+            "P@5": 0.6,
+            "P@10": 0.4
+          },
+          "true_positives": 4,
+          "retrieved_count": 10,
+          "relevant_count": 6
+        }
+      },
+      {
+        "query": "How does the system determine whether to perform a full recluster or incremental assignment of nodes?",
+        "reformulated_query": "clustering strategy recluster incremental node assignment community detection",
+        "retrieved_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._incremental_assign",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._full_recluster",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy.should_recluster",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy.process_communities",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#FUNCTION:ClusteringStrategy._full_recluster",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#FUNCTION:ClusteringStrategy.should_recluster",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#CLASS:CommunityDetectionStrategy",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._vote_for_community",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection.detect"
+        ],
+        "relevant_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#CLASS:ClusteringStrategy",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#FUNCTION:ClusteringStrategy.should_recluster",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/clustering/strategy.py#FUNCTION:ClusteringStrategy.process_clustering",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#CLASS:CommunityDetectionStrategy",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy.should_recluster",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy.process_communities"
+        ],
+        "metrics": {
+          "precision": 0.4444,
+          "recall": 0.6667,
+          "f1": 0.5333,
+          "mrr": 0.3333,
+          "precision_at_k": {
+            "P@1": 0.0,
+            "P@3": 0.3333,
+            "P@5": 0.4,
+            "P@10": 0.4
+          },
+          "true_positives": 4,
+          "retrieved_count": 9,
+          "relevant_count": 6
+        }
+      },
+      {
+        "query": "What LLM services are supported and how do they handle model fallback?",
+        "reformulated_query": "LLM service provider model fallback OpenRouter HuggingFace Gemini call",
+        "retrieved_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/gemini.py#CLASS:Gemini",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/core/config.py#FUNCTION:Settings.get_llm",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/gemini.py#FUNCTION:Gemini.call",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/gemini.py#FILE:gemini.py",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/openrouter.py#CLASS:OpenRouter",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/openrouter.py#FUNCTION:OpenRouter.call",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:OpenRouterDeepEvalAdapter.load_model",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/huggingface.py#FUNCTION:HuggingFace.call",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/gemini.py#FUNCTION:Gemini.__init__"
+        ],
+        "relevant_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/openrouter.py#CLASS:OpenRouter",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/huggingface.py#CLASS:HuggingFace",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/gemini.py#CLASS:Gemini",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/base.py#CLASS:LLMBase",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/openrouter.py#FUNCTION:OpenRouter.call",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/huggingface.py#FUNCTION:HuggingFace.call",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/llm/gemini.py#FUNCTION:Gemini.call"
+        ],
+        "metrics": {
+          "precision": 0.5556,
+          "recall": 0.7143,
+          "f1": 0.625,
+          "mrr": 1.0,
+          "precision_at_k": {
+            "P@1": 1.0,
+            "P@3": 0.6667,
+            "P@5": 0.6,
+            "P@10": 0.5
+          },
+          "true_positives": 5,
+          "retrieved_count": 9,
+          "relevant_count": 7
+        }
+      },
+      {
+        "query": "How does the pipeline communicate tasks and results between services?",
+        "reformulated_query": "RabbitMQ message queue pipeline task communication publish consume",
+        "retrieved_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#CLASS:RabbitMQService",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService._declare_queues",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.publish_to_generation",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.publish_multi_agent_task",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.start_consuming",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService._handle_message",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.publish_result",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FILE:service.py",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.on_message",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/__init__.py#FILE:__init__.py"
+        ],
+        "relevant_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#CLASS:RabbitMQService",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.start_consuming",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.publish_result",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.on_message",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService.publish_multi_agent_task",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/worker.py#FILE:worker.py",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/worker.py#FUNCTION:process_task"
+        ],
+        "metrics": {
+          "precision": 0.5,
+          "recall": 0.7143,
+          "f1": 0.5882,
+          "mrr": 1.0,
+          "precision_at_k": {
+            "P@1": 1.0,
+            "P@3": 0.3333,
+            "P@5": 0.6,
+            "P@10": 0.5
+          },
+          "true_positives": 5,
+          "retrieved_count": 10,
+          "relevant_count": 7
+        }
+      },
+      {
+        "query": "How does the Neo4j knowledge graph store and manage code nodes and relations?",
+        "reformulated_query": "Neo4j knowledge graph store manage code nodes relations vector index",
+        "retrieved_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FILE:neo4j.py",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#CLASS:Neo4jKnowledgeGraph",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph._create_vector_index",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_graph",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.build_graph",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.add_relation",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.add_node",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph._ensure_schema"
+        ],
+        "relevant_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#CLASS:Neo4jKnowledgeGraph",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.add_node",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.add_relation",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.get_related_nodes",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph.query",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/neo4j.py#FUNCTION:Neo4jKnowledgeGraph._create_vector_index",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/knowledge_graph/base.py#CLASS:KnowledgeGraphBase"
+        ],
+        "metrics": {
+          "precision": 0.5,
+          "recall": 0.5714,
+          "f1": 0.5333,
+          "mrr": 0.5,
+          "precision_at_k": {
+            "P@1": 0.0,
+            "P@3": 0.6667,
+            "P@5": 0.4,
+            "P@10": 0.4
+          },
+          "true_positives": 4,
+          "retrieved_count": 8,
+          "relevant_count": 7
+        }
+      },
+      {
+        "query": "How does the cross-repository linker discover relationships between different repositories?",
+        "reformulated_query": "cross-repository linker discover relationships candidate nodes embedding inference",
+        "retrieved_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker.repo_linking",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._linkable_nodes",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker.infer_relations_from_candidate_pairs",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._build_embedding_candidates",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/pipeline/orchestrator.py#FUNCTION:Orchestrator.link_repos",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker.__init__",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#CLASS:CrossRepoLinker",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._fetch_candidate_nodes",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._build_candidate_pair_prompt",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FILE:cross_repo_linker.py"
+        ],
+        "relevant_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#CLASS:CrossRepoLinker",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker.repo_linking",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._fetch_candidate_nodes",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker._build_embedding_candidates",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/cross_repo_linker/cross_repo_linker.py#FUNCTION:CrossRepoLinker.infer_relations_from_candidate_pairs"
+        ],
+        "metrics": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "mrr": 1.0,
+          "precision_at_k": {
+            "P@1": 1.0,
+            "P@3": 0.6667,
+            "P@5": 0.6,
+            "P@10": 0.5
+          },
+          "true_positives": 5,
+          "retrieved_count": 10,
+          "relevant_count": 5
+        }
+      },
+      {
+        "query": "How does the Louvain community detection algorithm identify feature-level clusters?",
+        "reformulated_query": "Louvain community detection algorithm feature cluster resolution centroid",
+        "retrieved_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._compute_centroid",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection.detect",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._find_optimal_resolution",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection.build_community_nodes",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FILE:louvain.py",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/updater.py#FUNCTION:CommunityDetectionStrategy._load_cluster_centroids",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection.__init__",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._find_optimal_level"
+        ],
+        "relevant_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#CLASS:LouvainCommunityDetection",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection.detect",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._find_optimal_resolution",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection.build_community_nodes",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/community_detection/louvain.py#FUNCTION:LouvainCommunityDetection._compute_centroid"
+        ],
+        "metrics": {
+          "precision": 0.5,
+          "recall": 0.8,
+          "f1": 0.6154,
+          "mrr": 1.0,
+          "precision_at_k": {
+            "P@1": 1.0,
+            "P@3": 1.0,
+            "P@5": 0.8,
+            "P@10": 0.4
+          },
+          "true_positives": 4,
+          "retrieved_count": 8,
+          "relevant_count": 5
+        }
+      },
+      {
+        "query": "How are protobuf messages mapped to and from domain entities for task serialization?",
+        "reformulated_query": "protobuf message serialization domain entity mapper task node",
+        "retrieved_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FILE:mapper.py",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/rabbitmq/service.py#FUNCTION:RabbitMQService._task_from_protobuf",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.task_metadata_from_pb",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#CLASS:ProtobufMapper",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.domain_task_status_to_pb",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.domain_task_type_to_pb",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.pb_task_type_to_domain",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.task_from_initialize",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.task_from_update",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.task_from_wrapper"
+        ],
+        "relevant_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#CLASS:ProtobufMapper",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.task_from_wrapper",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.node_to_pb",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.task_from_initialize",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.task_from_update",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/services/messageQueue/protobuf/mapper.py#FUNCTION:ProtobufMapper.repository_from_pb"
+        ],
+        "metrics": {
+          "precision": 0.4,
+          "recall": 0.6667,
+          "f1": 0.5,
+          "mrr": 0.25,
+          "precision_at_k": {
+            "P@1": 0.0,
+            "P@3": 0.0,
+            "P@5": 0.2,
+            "P@10": 0.4
+          },
+          "true_positives": 4,
+          "retrieved_count": 10,
+          "relevant_count": 6
+        }
+      },
+      {
+        "query": "How does the DeepEval LLM-as-Judge evaluator assess the quality of semantic summaries?",
+        "reformulated_query": "DeepEval LLM judge evaluate semantic summary quality assessment metrics",
+        "retrieved_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator.evaluate_semantic_summary",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator.build_summary_context",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#CLASS:DeepEvaluator",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FILE:deep_eval.py",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#FUNCTION:SemanticValidator._judge_payload",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator._print_summary_report",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator.evaluate_batch",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/validator.py#CLASS:SemanticValidator",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/schemas/node.py#CLASS:SemanticSummary"
+        ],
+        "relevant_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#CLASS:DeepEvaluator",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator.evaluate_semantic_summary",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator.evaluate_batch",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#CLASS:OpenRouterDeepEvalAdapter",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:create_all_metrics",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/semantic_engine/deep_eval.py#FUNCTION:DeepEvaluator.build_summary_context"
+        ],
+        "metrics": {
+          "precision": 0.4444,
+          "recall": 0.6667,
+          "f1": 0.5333,
+          "mrr": 1.0,
+          "precision_at_k": {
+            "P@1": 1.0,
+            "P@3": 1.0,
+            "P@5": 0.6,
+            "P@10": 0.4
+          },
+          "true_positives": 4,
+          "retrieved_count": 9,
+          "relevant_count": 6
+        }
+      },
+      {
+        "query": "How does the GraphSAGE embedding enhancer improve node embeddings using graph structure?",
+        "reformulated_query": "GraphSAGE embedding enhancer node embeddings graph structure improve",
+        "retrieved_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphEmbeddingEnhancer.enhance",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#FUNCTION:GraphEmbeddingEnhancer.enhance",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#CLASS:GraphEmbeddingEnhancer",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#CLASS:GraphEmbeddingEnhancer",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#FILE:graphsage_neo4j.py",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#CLASS:GraphSAGEModel",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphEmbeddingEnhancer._fetch_graph",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage_neo4j.py#FUNCTION:GraphEmbeddingEnhancer._write_embeddings",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphEmbeddingEnhancer._write_embeddings"
+        ],
+        "relevant_uris": [
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#CLASS:GraphEmbeddingEnhancer",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphEmbeddingEnhancer.enhance",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#CLASS:GraphSAGEModel",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphSAGEModel.forward",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:unsupervised_loss",
+          "repo://AbanobEssam19/Test_indexing_pipeline/src/components/embedding_enhancer/graphsage.py#FUNCTION:GraphEmbeddingEnhancer._write_embeddings"
+        ],
+        "metrics": {
+          "precision": 0.4444,
+          "recall": 0.6667,
+          "f1": 0.5333,
+          "mrr": 1.0,
+          "precision_at_k": {
+            "P@1": 1.0,
+            "P@3": 0.3333,
+            "P@5": 0.4,
+            "P@10": 0.4
+          },
+          "true_positives": 4,
+          "retrieved_count": 9,
+          "relevant_count": 6
+        }
+      }
+    ],
+    "status": "success",
+    "notes": "[UPDATED] CLUSTER nodes removed and metrics recalculated. 7 CLUSTER nodes removed."
+  }
+}

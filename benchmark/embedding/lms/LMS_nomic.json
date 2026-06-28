@@ -8,7 +8,11 @@
       "mean_precision": 0.75,
       "mean_recall": 0.6752,
       "mean_f1": 0.7081,
-      "mean_mrr": 0.95
+      "mean_mrr": 0.95,
+      "mean_precision_at_1": 0.9,
+      "mean_precision_at_3": 0.9,
+      "mean_precision_at_5": 0.82,
+      "mean_precision_at_10": 0.75
     },
     "per_query_results": [
       {
@@ -46,7 +50,7 @@
           "f1": 0.4545,
           "mrr": 0.5,
           "precision_at_k": {
-            "P@1": 0,
+            "P@1": 0.0,
             "P@3": 0.3333,
             "P@5": 0.4,
             "P@10": 0.5
@@ -90,10 +94,10 @@
           "precision": 0.8,
           "recall": 0.6154,
           "f1": 0.6957,
-          "mrr": 1,
+          "mrr": 1.0,
           "precision_at_k": {
-            "P@1": 1,
-            "P@3": 1,
+            "P@1": 1.0,
+            "P@3": 1.0,
             "P@5": 0.8,
             "P@10": 0.8
           },
@@ -135,10 +139,10 @@
           "precision": 0.7,
           "recall": 0.5833,
           "f1": 0.6364,
-          "mrr": 1,
+          "mrr": 1.0,
           "precision_at_k": {
-            "P@1": 1,
-            "P@3": 1,
+            "P@1": 1.0,
+            "P@3": 1.0,
             "P@5": 0.8,
             "P@10": 0.7
           },
@@ -179,9 +183,9 @@
           "precision": 0.8,
           "recall": 0.7273,
           "f1": 0.7619,
-          "mrr": 1,
+          "mrr": 1.0,
           "precision_at_k": {
-            "P@1": 1,
+            "P@1": 1.0,
             "P@3": 0.6667,
             "P@5": 0.8,
             "P@10": 0.8
@@ -223,10 +227,10 @@
           "precision": 0.8,
           "recall": 0.7273,
           "f1": 0.7619,
-          "mrr": 1,
+          "mrr": 1.0,
           "precision_at_k": {
-            "P@1": 1,
-            "P@3": 1,
+            "P@1": 1.0,
+            "P@3": 1.0,
             "P@5": 0.8,
             "P@10": 0.8
           },
@@ -264,10 +268,10 @@
           "precision": 0.6,
           "recall": 0.75,
           "f1": 0.6667,
-          "mrr": 1,
+          "mrr": 1.0,
           "precision_at_k": {
-            "P@1": 1,
-            "P@3": 1,
+            "P@1": 1.0,
+            "P@3": 1.0,
             "P@5": 0.8,
             "P@10": 0.6
           },
@@ -308,10 +312,10 @@
           "precision": 0.8,
           "recall": 0.7273,
           "f1": 0.7619,
-          "mrr": 1,
+          "mrr": 1.0,
           "precision_at_k": {
-            "P@1": 1,
-            "P@3": 1,
+            "P@1": 1.0,
+            "P@3": 1.0,
             "P@5": 0.8,
             "P@10": 0.8
           },
@@ -352,11 +356,11 @@
           "precision": 0.7,
           "recall": 0.6364,
           "f1": 0.6667,
-          "mrr": 1,
+          "mrr": 1.0,
           "precision_at_k": {
-            "P@1": 1,
-            "P@3": 1,
-            "P@5": 1,
+            "P@1": 1.0,
+            "P@3": 1.0,
+            "P@5": 1.0,
             "P@10": 0.7
           },
           "true_positives": 7,
@@ -397,11 +401,11 @@
           "precision": 0.9,
           "recall": 0.75,
           "f1": 0.8182,
-          "mrr": 1,
+          "mrr": 1.0,
           "precision_at_k": {
-            "P@1": 1,
-            "P@3": 1,
-            "P@5": 1,
+            "P@1": 1.0,
+            "P@3": 1.0,
+            "P@5": 1.0,
             "P@10": 0.9
           },
           "true_positives": 9,
@@ -441,11 +445,11 @@
           "precision": 0.9,
           "recall": 0.8182,
           "f1": 0.8571,
-          "mrr": 1,
+          "mrr": 1.0,
           "precision_at_k": {
-            "P@1": 1,
-            "P@3": 1,
-            "P@5": 1,
+            "P@1": 1.0,
+            "P@3": 1.0,
+            "P@5": 1.0,
             "P@10": 0.9
           },
           "true_positives": 9,
@@ -454,6 +458,7 @@
         }
       }
     ],
-    "status": "success"
+    "status": "success",
+    "notes": "[UPDATED] CLUSTER nodes removed and metrics recalculated. 0 CLUSTER nodes removed. [UPDATED] CLUSTER nodes removed and metrics recalculated. 0 CLUSTER nodes removed."
   }
 ]

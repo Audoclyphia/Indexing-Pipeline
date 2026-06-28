@@ -1,0 +1,42 @@
+[
+    {
+        "timestamp": "2026-06-28T13:30:00+00:00",
+        "repo_id": "AbanobEssam19/Test_genetic_algorithm",
+        "total_queries": 15,
+        "total_graph_nodes": 233,
+        "embedding_model_change_note": "This run was triggered by a change to the embedding model used by kg_vector_search. Ground truth (CSV-curated expected_nodes and LLM-confirmed relevant sets) was reused unchanged from the prior run since it does not depend on embeddings. Only retrieval (kg_vector_search, top_k=10) was re-executed for all 15 queries against the same repo.",
+        "ground_truth_methodology_note": "Two parallel ground truths: (1) csv_ground_truth = human-curated expected_nodes from questions.csv, resolved to exact node URIs; (2) llm_confirmed_ground_truth = nodes screened from nodes.json by qualified-name/class-scope matching, then confirmed via get_node_details. csv_ground_truth is the more trustworthy signal.",
+        "aggregated_metrics": {
+            "csv_ground_truth": {
+                "mean_precision": 0.46,
+                "mean_recall": 0.6552,
+                "mean_f1": 0.5246,
+                "mean_mrr": 0.8,
+                "mean_precision_at_1": 0.6,
+                "mean_precision_at_3": 0.7333,
+                "mean_precision_at_5": 0.6,
+                "mean_precision_at_10": 0.46,
+                "mean_recall_at_1": 0.0884,
+                "mean_recall_at_3": 0.3324,
+                "mean_recall_at_5": 0.4433,
+                "mean_recall_at_10": 0.6552
+            },
+            "llm_confirmed_ground_truth": {
+                "mean_precision": 0.76,
+                "mean_recall": 0.5539,
+                "mean_f1": 0.5926,
+                "mean_mrr": 0.9667,
+                "mean_precision_at_1": 0.9333,
+                "mean_precision_at_3": 0.9778,
+                "mean_precision_at_5": 0.9067,
+                "mean_precision_at_10": 0.76,
+                "mean_recall_at_1": 0.0737,
+                "mean_recall_at_3": 0.2479,
+                "mean_recall_at_5": 0.3644,
+                "mean_recall_at_10": 0.5539
+            }
+        },
+        "notes": "Re-run after embedding model change. Full per-query retrieved URIs and metrics are tracked in session working files (per_query_results_v2.json) but omitted here for payload size. Versus the previous embedding model: mean recall dropped 0.726->0.655, mean F1 0.592->0.525, mean MRR 0.933->0.800, and P@1 0.867->0.600 against the curated CSV ground truth -- the new embedding model performs somewhat worse on this benchmark, especially at ranking the single best result first.",
+        "status": "success"
+    }
+]
