@@ -1,0 +1,5 @@
+src/services/messageQueue/protobuf/generated/documentation_service_pb2.py
+tests/
+mcp_test/
+benchmark/
+src/components/clustering/
