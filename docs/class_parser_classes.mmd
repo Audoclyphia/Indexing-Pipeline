@@ -1,0 +1,63 @@
+---
+config:
+  layout: elk
+---
+classDiagram
+    namespace ParserSystem {
+        class BaseParser {
+            <<Abstract>>
+            +parse(file_path: str): List~Node~
+            +extract_relations(file_path: str): List~Relation~
+        }
+
+        class PythonParser {
+            +parse(file_path: str): List~Node~
+            +extract_relations(file_path: str): List~Relation~
+        }
+
+        class JavaParser {
+            +parse(file_path: str): List~Node~
+            +extract_relations(file_path: str): List~Relation~
+        }
+
+        class JavaScriptParser {
+            +parse(file_path: str): List~Node~
+            +extract_relations(file_path: str): List~Relation~
+        }
+
+        class HtmlParser {
+            +parse(file_path: str): List~Node~
+            +extract_relations(file_path: str): List~Relation~
+        }
+
+        class CppParser {
+            +parse(file_path: str): List~Node~
+            +extract_relations(file_path: str): List~Relation~
+        }
+
+        class ParserFactory {
+            +create_parser(language: str): BaseParser
+        }
+
+        class Linker {
+            +link_nodes(nodes: List~Node~, relations: List~Relation~): List~Relation~
+        }
+
+        class Validator {
+            +validate(nodes: List~Node~, relations: List~Relation~): List~Node~
+        }
+    }
+
+    %% Inheritance relationships
+    BaseParser <|-- PythonParser
+    BaseParser <|-- JavaParser
+    BaseParser <|-- JavaScriptParser
+    BaseParser <|-- HtmlParser
+    BaseParser <|-- CppParser
+
+    %% Factory relationship
+    ParserFactory --> BaseParser : creates
+
+    %% Linker and Validator relationships
+    BaseParser ..> Linker : uses
+    BaseParser ..> Validator : uses

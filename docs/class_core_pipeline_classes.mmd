@@ -1,0 +1,13 @@
+classDiagram
+    class Animal {
+        +name: String
+        +makeSound(): String
+    }
+    class Dog {
+        +makeSound(): String
+    }
+    class Cat {
+        +makeSound(): String
+    }
+    Animal <|-- Dog
+    Animal <|-- Cat

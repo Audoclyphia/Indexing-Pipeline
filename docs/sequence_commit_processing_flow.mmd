@@ -1,0 +1,41 @@
+sequenceDiagram
+    participant W as Worker
+    participant O as Orchestrator
+    participant DA as DiffAnalysis
+    participant PF as ParserFactory
+    participant GW as GraphWriter
+    participant SE as SemanticEngine
+    participant KG as KnowledgeGraph
+
+    W->>O: process_commit(commit_data)
+    activate O
+    O->>DA: check_diff(modified_files, old_nodes)
+    activate DA
+    DA-->>O: diff_result
+    deactivate DA
+
+    O->>PF: get_parser(language)
+    activate PF
+    PF-->>O: parser
+    deactivate PF
+
+    O->>GW: write_nodes(nodes)
+    activate GW
+    GW->>KG: create/update(nodes)
+    activate KG
+    KG-->>GW: success
+    deactivate KG
+    GW-->>O: updated
+    deactivate GW
+
+    O->>SE: generate_semantics(nodes)
+    activate SE
+    SE->>KG: fetch_context(nodes)
+    activate KG
+    KG-->>SE: context
+    deactivate KG
+    SE-->>O: context_generated
+    deactivate SE
+
+    O-->>W: completion
+    deactivate O

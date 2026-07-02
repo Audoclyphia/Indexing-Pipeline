@@ -1,0 +1,32 @@
+sequenceDiagram
+    %% source: Cluster_5 - Cross-repo linker
+    participant Caller as "Orchestrator"
+    participant Linker as "CrossRepoLinker"
+    participant KG as "KnowledgeGraphService"
+    participant Emb as "EmbedderService"
+    participant LLM as "LLMService"
+    
+    Note over Caller,LLM: Cross-Repository Linking Flow (Cluster_5)
+    
+    Caller->>+Linker: repo_linking(target_repo)
+    %% source: cross_repo_linker.py#CrossRepoLinker.repo_linking
+    Linker->>+KG: fetch_candidate_nodes(repo_id)
+    %% source: cross_repo_linker.py#CrossRepoLinker._fetch_candidate_nodes
+    KG-->>-Linker: candidate_nodes
+    
+    Linker->>Linker: _build_embedding_candidates(src_nodes, dst_nodes)
+    %% source: cross_repo_linker.py#CrossRepoLinker._build_embedding_candidates
+    
+    Linker->>+Emb: embed_signal_texts(signal_texts)
+    %% source: cross_repo_linker.py#CrossRepoLinker._embed_signal_texts
+    Emb-->>-Linker: embeddings
+    
+    Linker->>Linker: rerank_candidates(candidates, embeddings)
+    %% source: cross_repo_linker.py#CrossRepoLinker._cosine_similarity (reranking logic)
+    
+    Linker->>+LLM: infer_relations_from_candidate_pairs(candidate_pairs)
+    %% source: cross_repo_linker.py#CrossRepoLinker.infer_relations_from_candidate_pairs
+    LLM-->>-Linker: inferred_relations
+    
+    Linker-->>-Caller: relations
+    Note over Linker: Returns List[Relation] with EXTERNAL_REPO_CALL type

@@ -1,0 +1,18 @@
+---
+config:
+  layout: elk
+---
+classDiagram
+    direction TB
+
+    namespace knowledge_graph {
+        class KnowledgeGraphBase {
+            <<Interface>>
+        }
+
+        class Neo4jKnowledgeGraph {
+            <<Concrete>>
+        }
+    }
+
+    Neo4jKnowledgeGraph ..|> KnowledgeGraphBase : implements
