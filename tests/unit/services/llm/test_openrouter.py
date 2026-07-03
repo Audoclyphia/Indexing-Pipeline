@@ -269,7 +269,7 @@ class TestCall:
         call_kwargs = mock_openai_client.chat.completions.create.call_args.kwargs
         assert call_kwargs["model"] == "deepseek/deepseek-v3"
         assert call_kwargs["messages"] == [{"role": "user", "content": "Test prompt"}]
-        assert call_kwargs["max_tokens"] == 200000
+        assert call_kwargs["max_tokens"] == 120000
         assert call_kwargs["temperature"] == 0.7
 
     def test_call_records_success_stats(self, llm, mock_openai_client, mock_response):

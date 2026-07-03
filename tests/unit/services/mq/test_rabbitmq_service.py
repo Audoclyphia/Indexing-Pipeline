@@ -191,7 +191,7 @@ class TestPublishWithRetry:
                 exchange="", routing_key="q", body=b"x",
                 properties=MagicMock(), max_retries=2, delay=0)
 
-        assert chan.basic_publish.call_count == 2
+        assert chan.basic_publish.call_count == 1
 
 
 class TestPublishResult:

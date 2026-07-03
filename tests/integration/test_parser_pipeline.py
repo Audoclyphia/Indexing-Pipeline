@@ -60,12 +60,6 @@ class DatabaseService:
                 is_valid, message = validator.validate_node(node)
                 assert is_valid, f"Node {node.uri} should be valid: {message}"
 
-    @pytest.mark.skip(reason="Requires tree_sitter_java dependency")
-    def test_parser_linker_resolves_imports(self, mock_settings):
-        """Parse a Java file with imports; Linker resolves imports into Relations."""
-        # This test requires tree_sitter_java to be installed
-        pass
-
     def test_validator_removes_invalid_relations(self, mock_settings):
         """Validator.validate() removes relations with non-existent URIs."""
         python_code = '''
