@@ -355,11 +355,12 @@ class JavaScriptParser(ParserBase):
             discover_nodes(tree.root_node, file_uri, "")
 
             # --- Pass 2: Logic & Dependency Extraction ---
-            unclear_relations, extra_relations = self._extract_logic_relations(
+            unclear_relations, extra_relations, extra_nodes = self._extract_logic_relations(
                 tree.root_node, file_uri, get_text, name, local_scope, var_types, file_path
             )
             
             relations.extend(extra_relations)
+            nodes.extend(extra_nodes)
             
             return ParserResult(nodes=nodes, relations=relations, unclear_relations=unclear_relations)
 
@@ -431,6 +432,7 @@ class JavaScriptParser(ParserBase):
         realname_import = {}  # alias -> (real_name, module_dist)
         relation_mapping = []
         relations = []
+        nodes = []  # Extra nodes discovered during relation extraction (e.g., endpoints)
 
         def _normalize_module_path(module_path: str) -> str:
             return (module_path or "").strip().strip("'\"").replace("\\", "/")
@@ -584,6 +586,104 @@ class JavaScriptParser(ParserBase):
                 func_node = node.child_by_field_name("function")
                 if func_node:
                     line_num = node.start_point[0] + 1
+                    
+                    # SPECIAL CASE: Detect route registrations (router.get/post/etc)
+                    # This handles cases like: router.post("/signup", signup)
+                    if func_node.type == "member_expression":
+                        prop_node = func_node.child_by_field_name("property")
+                        if prop_node:
+                            method_name = get_text(prop_node).lower()
+                            # Check if this is a route registration method
+                            if method_name in ['get', 'post', 'put', 'delete', 'patch', 'all', 'use']:
+                                # Extract the endpoint path from first argument
+                                endpoint_path = self._extract_endpoint_path(node, get_text)
+                                
+                                # Extract handler info from arguments
+                                args = node.child_by_field_name("arguments")
+                                handler_name = None
+                                handler_is_inline = False
+                                
+                                if args:
+                                    arg_list = list(args.named_children)
+                                    # Handler is typically the last argument (after middleware)
+                                    for arg in arg_list:
+                                        if arg.type == "identifier":
+                                            handler_name = get_text(arg)
+                                        elif arg.type == "member_expression":
+                                            # Handle cases like ctrl.getItems
+                                            handler_name = get_text(arg)
+                                        elif arg.type in ("function", "function_expression", "arrow_function"):
+                                            # Inline handler - will be processed by discover_nodes, don't duplicate
+                                            handler_is_inline = True
+                                
+                                # Only create endpoint node for named handler references (not inline functions)
+                                # Inline function endpoints are already handled by discover_nodes pass
+                                # Skip router.use() as they typically mount sub-routers or middleware
+                                if endpoint_path and endpoint_path not in ['', '/'] and not handler_is_inline and handler_name and method_name != 'use':
+                                    # Generate a meaningful endpoint name using re.sub (same as _safe_name)
+                                    route_safe_name = re.sub(r'[^a-zA-Z0-9_.$]+', '_', endpoint_path).strip('_') or "root"
+                                    endpoint_name = f"{handler_name}_{method_name}_{route_safe_name}"
+                                    
+                                    endpoint_uri = self._make_stable_uri(
+                                        file_path=file_path, 
+                                        kind="ENDPOINT", 
+                                        name=endpoint_name
+                                    )
+                                    
+                                    # Create display name with HTTP method
+                                    display_name = f"{endpoint_path} [{method_name.upper()}]"
+                                    
+                                    # Create endpoint node
+                                    endpoint_metadata = {
+                                        "start_line": line_num,
+                                        "end_line": line_num,
+                                        "http_method": method_name.upper(),
+                                        "url": endpoint_path,
+                                        "route_registration": True
+                                    }
+                                    
+                                    nodes.append(Node(
+                                        uri=endpoint_uri,
+                                        repo_id=self.repo_id,
+                                        name=display_name,
+                                        kind=NodeKind("ENDPOINT"),
+                                        file_path=file_path,
+                                        language="javascript",
+                                        code_snippet=get_text(node),
+                                        code_hash=self.compute_code_hash(get_text(node)),
+                                        metadata=endpoint_metadata
+                                    ))
+                                    
+                                    # Link endpoint to containing file
+                                    relations.append(Relation(
+                                        src=context_uri, 
+                                        dst=endpoint_uri, 
+                                        type="CONTAINS"
+                                    ))
+                                    
+                                    # Try to link endpoint to handler function
+                                    if handler_name and handler_name not in self.BUILTIN_BLACKLIST:
+                                        if handler_name in scope:
+                                            # Handler is defined in this file
+                                            relations.append(Relation(
+                                                src=endpoint_uri,
+                                                dst=scope[handler_name],
+                                                type="USES",
+                                                props={"line_num": line_num}
+                                            ))
+                                        elif handler_name in realname_import:
+                                            # Handler is imported from another module
+                                            real_name, dist = realname_import[handler_name]
+                                            relation_mapping.append(
+                                                UnClearRelation(
+                                                    src=endpoint_uri,
+                                                    node_name=real_name,
+                                                    dist=dist,
+                                                    type="USES",
+                                                    line_num=line_num
+                                                )
+                                            )
+                    
                     # Case 1: Simple identifier (function call)
                     if func_node.type == "identifier":
                         call_name = get_text(func_node)
@@ -862,7 +962,7 @@ class JavaScriptParser(ParserBase):
             for child in reversed(node.children):
                 stack.append((child, child_context))
                 
-        return relation_mapping, relations
+        return relation_mapping, relations, nodes
 
     def _extract_endpoint_path(self, call_node, get_text_fn) -> Optional[str]:
         """Extract endpoint path from call args, e.g. server.get('/users', handler)."""

@@ -1,6 +1,7 @@
 import json
 import os
 import time
+import threading
 from abc import ABC, abstractmethod
 from typing import Any, Dict, Optional
 
@@ -10,6 +11,7 @@ class LLMBase(ABC):
             "LLM_TOKEN_LOG_PATH", "benchmark/llm/llm_task_log.jsonl"
         )
         self._accumulated_stats = self._reset_accumulated_stats()
+        self._stats_lock = threading.Lock()
 
     @abstractmethod
     def call(self, prompt: str) -> str:
@@ -37,22 +39,23 @@ class LLMBase(ABC):
         success: bool,
         error: str = None,
     ) -> None:
-        self._accumulated_stats["call_count"] += 1
-        self._accumulated_stats["latency_ms"] += latency_ms
-        self._accumulated_stats["models_used"].add(model)
+        with self._stats_lock:
+            self._accumulated_stats["call_count"] += 1
+            self._accumulated_stats["latency_ms"] += latency_ms
+            self._accumulated_stats["models_used"].add(model)
 
-        if success:
-            self._accumulated_stats["success_count"] += 1
-            if prompt_tokens is not None:
-                self._accumulated_stats["prompt_tokens"] += prompt_tokens
-            if completion_tokens is not None:
-                self._accumulated_stats["completion_tokens"] += completion_tokens
-            if prompt_tokens is not None and completion_tokens is not None:
-                self._accumulated_stats["total_tokens"] += prompt_tokens + completion_tokens
-        else:
-            self._accumulated_stats["failure_count"] += 1
-            if error:
-                self._accumulated_stats["errors"].append(error)
+            if success:
+                self._accumulated_stats["success_count"] += 1
+                if prompt_tokens is not None:
+                    self._accumulated_stats["prompt_tokens"] += prompt_tokens
+                if completion_tokens is not None:
+                    self._accumulated_stats["completion_tokens"] += completion_tokens
+                if prompt_tokens is not None and completion_tokens is not None:
+                    self._accumulated_stats["total_tokens"] += prompt_tokens + completion_tokens
+            else:
+                self._accumulated_stats["failure_count"] += 1
+                if error:
+                    self._accumulated_stats["errors"].append(error)
 
     def flush_stats(self, files, nodes, relations, total_time) -> Dict[str, Any]:
         stats = self._accumulated_stats

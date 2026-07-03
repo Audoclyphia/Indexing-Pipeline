@@ -1,4 +1,6 @@
 from typing import Any, Dict, List, Optional, Set
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from src.schemas.node import Node, SemanticSummary, NodeKind
 from src.schemas.relation import Relation
 from src.components.semantic_engine.generator import SemanticEngine
@@ -23,6 +25,7 @@ class TopologicalSemanticGenerator(SemanticEngine):
         # Unchanged/previously-known summaries keyed by node uri.
         self.existing_semantics: Dict[str, Any] = existing_semantics or {}
         self.validator = SemanticValidator(self.config)
+        self.max_workers = int(os.getenv("SEMANTIC_MAX_WORKERS", "3"))
         
 
     def generate_semantics(
@@ -47,27 +50,71 @@ class TopologicalSemanticGenerator(SemanticEngine):
         graph = self._build_graph(self.relations, node_map)
         batches = self._build_batches(node_map, token_cache, file_nodes, graph)
 
-        for batch in batches:
-            batch_results = self.generate_batch(batch, self.relations, self.existing_semantics)
-            # deep_eval = DeepEvaluator(self.llm)
-            # summaries = [batch_results[node.uri] for node in batch if node.uri in batch_results]
-            # code_snippets = [node.code_snippet for node in batch if node.uri in batch_results]
-            # eval_results = deep_eval.evaluate_batch(code_snippets, summaries)
-            # deep_eval._print_summary_report(eval_results)
+        levels = self._compute_batch_levels(batches, self.relations)
 
-            # batch_results = self.validator.validate_batch(
-            #     nodes=batch,
-            #     summaries=batch_results,
-            #     relations=self.relations,
-            #     existing_semantics=self.existing_semantics,
-            # )
-            results.update(batch_results)
-            # Let subsequent batches use newly-generated summaries as external context.
-            for uri, summary in batch_results.items():
-                self.existing_semantics[uri] = summary
+        with ThreadPoolExecutor(max_workers=self.max_workers) as executor:
+            for level in levels:
+                futures = {
+                    executor.submit(
+                        self.generate_batch, batches[i], self.relations, self.existing_semantics
+                    ): i
+                    for i in level
+                }
+                for future in as_completed(futures):
+                    batch_idx = futures[future]
+                    batch_results = future.result()
+                    results.update(batch_results)
+                    # Let subsequent levels use newly-generated summaries as external context.
+                    for uri, summary in batch_results.items():
+                        self.existing_semantics[uri] = summary
 
         return results
-    
+
+    @staticmethod
+    def _compute_batch_levels(
+        batches: List[List[Node]],
+        relations: List[Relation],
+    ) -> List[List[int]]:
+
+        n = len(batches)
+        if n <= 1:
+            return [list(range(n))]
+
+        # Map each node URI to its batch index
+        uri_to_batch: Dict[str, int] = {}
+        for idx, batch in enumerate(batches):
+            for node in batch:
+                uri_to_batch[node.uri] = idx
+
+        # Build adjacency list and in-degree count
+        adj: List[Set[int]] = [set() for _ in range(n)]
+        in_degree: List[int] = [0] * n
+
+        for relation in relations:
+            batch_src = uri_to_batch.get(relation.src)
+            batch_dst = uri_to_batch.get(relation.dst)
+            # Only care about edges that cross batch boundaries
+            if batch_src is not None and batch_dst is not None and batch_src != batch_dst:
+                if batch_dst not in adj[batch_src]:
+                    adj[batch_src].add(batch_dst)
+                    in_degree[batch_dst] += 1
+
+        # Group nodes into topological levels
+        levels: List[List[int]] = []
+        queue: deque[int] = deque(i for i in range(n) if in_degree[i] == 0)
+
+        while queue:
+            level = list(queue)
+            levels.append(level)
+            next_queue: deque[int] = deque()
+            for node in level:
+                for neighbor in adj[node]:
+                    in_degree[neighbor] -= 1
+                    if in_degree[neighbor] == 0:
+                        next_queue.append(neighbor)
+            queue = next_queue
+
+        return levels
 
     def _build_graph(
         self,

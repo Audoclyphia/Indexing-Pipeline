@@ -25,7 +25,7 @@ class OpenRouter(LLMBase):
         api_key: str = None,
         model_list: Optional[List[str]] = None,
         token_log_path: str = None,
-        max_tokens: int = 200000,
+        max_tokens: int = 120000,
         temperature: float = 0.7,
         timeout: float = 120.0,
     ):

@@ -54,6 +54,10 @@ class RabbitMQService:
         self.mapper = ProtobufMapper()
         self._is_consuming = False
         self._lock = threading.Lock()
+        self._in_flight_lock = threading.Lock()
+        # Maps delivery_tag → context dict for tasks whose worker thread has
+        # finished but the result hasn't been published/acked yet.
+        self._in_flight: Dict[int, Dict[str, Any]] = {}
     
     # ==================== Connection Management ====================
     
@@ -128,8 +132,6 @@ class RabbitMQService:
     def disconnect(self) -> None:
         """Gracefully close the connection."""
         with self._lock:
-            self._is_consuming = False
-
             if self.consume_channel and getattr(self.consume_channel, "is_open", False):
                 try:
                     self.consume_channel.close()
@@ -216,11 +218,13 @@ class RabbitMQService:
                 last_error = e
                 logger.warning(f"⚠️ Publish failed to {routing_key} (attempt {attempt}/{max_retries}): {e}")
                 
-                # Close the connection so _ensure_connected will recreate it
-                try:
-                    self.disconnect()
-                except Exception:
-                    pass
+                # Close the publish channel to force recreation
+                if getattr(self, "publish_channel", None) and getattr(self.publish_channel, "is_open", False):
+                    try:
+                        self.publish_channel.close()
+                    except Exception:
+                        pass
+                self.publish_channel = None
                 
                 if attempt < max_retries:
                     time.sleep(delay)
@@ -438,12 +442,6 @@ class RabbitMQService:
             # Parse the protobuf message
             wrapper = self._parse_task_wrapper(body)
             task = self._task_from_protobuf(wrapper)
-            retry_count = wrapper.retry_count
-            first_attempt_at = (
-                self.mapper.timestamp_to_datetime(wrapper.first_attempt_at)
-                if wrapper.HasField('first_attempt_at')
-                else None
-            )
 
             # publish state indexing to the backend
             task_type_value = getattr(task.metadata.task_type, "value", task.metadata.task_type)
@@ -458,45 +456,97 @@ class RabbitMQService:
             logger.info(f"⚡ Received task: {task.task_id} (type: {task.metadata.task_type.value})")
             logger.info(f"   Repository: {repo_name}")
 
-            # Execute the handler (indexing/enrichment logic) in a separate thread
-            # This allows the main thread to process heartbeats and prevent connection drops
-            result = None
-            handler_error = None
-
-            def _run_handler():
-                nonlocal result, handler_error
-                try:
-                    result = handler(task)
-                except Exception as e:
-                    handler_error = e
-
-            worker_thread = threading.Thread(target=_run_handler)
-            worker_thread.start()
-
-            # Keep connection alive while the handler runs
-            while worker_thread.is_alive():
-                try:
-                    if self.connection and getattr(self.connection, "is_open", False):
-                        # Process data events (sends heartbeats) without blocking
-                        self.connection.process_data_events(time_limit=0)
-                except Exception as e:
-                    # If connection is lost, just wait for the worker thread to finish
-                    # The publish methods have retry logic and will reconnect.
-                    pass
-                
-                # Wait for the thread up to 0.5 seconds
-                worker_thread.join(timeout=0.5)
-
-            if handler_error:
-                raise handler_error
-
-            indexing_result: IndexingResult = result.get('result') if result else None
-
             if task_type_value in ("reparse", "delete"):
                 logger.info(f"Skipping publish for {task_type_value} task {task.task_id}.")
                 logger.info(f"✅ Task {task.task_id} completed")
                 channel.basic_ack(delivery_tag=method.delivery_tag)
                 return
+
+            # Track in-flight so the result survives a connection drop
+            delivery_tag = method.delivery_tag
+            with self._in_flight_lock:
+                self._in_flight[delivery_tag] = {
+                    "task": task,
+                    "wrapper": wrapper,
+                    "repo_id": repo_id_for_update,
+                    "task_type": task_type_value,
+                    "body": body,
+                    "properties": properties,
+                    "result": None,
+                    "handler_error": None,
+                }
+
+            # Execute the handler (indexing/enrichment logic) in a separate thread
+            # Returning immediately allows the main thread (Pika event loop) to process heartbeats
+            def _run_handler():
+                result = None
+                handler_error = None
+                try:
+                    result = handler(task)
+                except Exception as e:
+                    handler_error = e
+
+                # Always store the result in _in_flight first, so it survives
+                # a connection drop that happens before add_callback_threadsafe.
+                with self._in_flight_lock:
+                    if delivery_tag in self._in_flight:
+                        self._in_flight[delivery_tag]["result"] = result
+                        self._in_flight[delivery_tag]["handler_error"] = handler_error
+
+                # Try to schedule the completion callback on the main thread
+                def _on_complete():
+                    self._finish_message(delivery_tag)
+
+                try:
+                    if self.connection and getattr(self.connection, "is_open", False):
+                        self.connection.add_callback_threadsafe(_on_complete)
+                    else:
+                        logger.warning(f"⚠️ Connection closed before task {task.task_id} callback. Result saved in _in_flight for post-reconnect flush.")
+                except Exception:
+                    logger.warning(f"⚠️ Failed to schedule callback for task {task.task_id}. Result saved in _in_flight for post-reconnect flush.")
+
+            worker_thread = threading.Thread(target=_run_handler)
+            worker_thread.start()
+            # Return immediately to let Pika handle heartbeats natively
+
+        except Exception as e:
+            logger.error(f"❌ Failed to handle message: {e}")
+            channel.basic_nack(delivery_tag=method.delivery_tag, requeue=True)
+
+    def _finish_message(self, delivery_tag: int, channel=None) -> None:
+        """Publish the result for an in-flight task and ack the message.
+
+        Args:
+            delivery_tag: The delivery tag of the message being finished.
+            channel: Optional channel to use for ack. If None, uses the
+                     current consume_channel.
+        """
+        with self._in_flight_lock:
+            ctx = self._in_flight.pop(delivery_tag, None)
+
+        if ctx is None:
+            return
+
+        task = ctx["task"]
+        wrapper = ctx["wrapper"]
+        result = ctx["result"]
+        handler_error = ctx["handler_error"]
+        repo_id_for_update = ctx["repo_id"]
+        task_type_value = ctx["task_type"]
+
+        ack_channel = channel or self.consume_channel
+
+        try:
+            if handler_error:
+                raise handler_error
+
+            indexing_result: IndexingResult = result.get('result') if result else None
+            retry_count = wrapper.retry_count if wrapper else 0
+            first_attempt_at = (
+                self.mapper.timestamp_to_datetime(wrapper.first_attempt_at)
+                if wrapper and wrapper.HasField('first_attempt_at')
+                else None
+            )
 
             if result and result.get('status') == TaskStatus.COMPLETED:
                 self.publish_multi_agent_task(
@@ -504,10 +554,10 @@ class RabbitMQService:
                     status=TaskStatus.COMPLETED,
                     commit_messages=task.commit_message,
                     indexing_result=indexing_result,
-                    project_id=wrapper.project_id,
+                    project_id=wrapper.project_id if wrapper else task.project_id,
                     retry_count=retry_count,
                     first_attempt_at=first_attempt_at,
-                    dead_letter_reason=wrapper.dead_letter_reason or None,
+                    dead_letter_reason=wrapper.dead_letter_reason if wrapper and wrapper.dead_letter_reason else None,
                 )
 
                 self.publish_state_update(
@@ -520,75 +570,99 @@ class RabbitMQService:
                 error_message = "Task handler returned no result"
                 if result:
                     error_message = str(result.get('error') or result.get('message') or error_message)
+                raise Exception(error_message)
 
-                self.publish_multi_agent_task(
-                    task=task,
-                    status=TaskStatus.FAILED,
-                    commit_messages=task.commit_message,
-                    indexing_result=indexing_result,
-                    errors=[
-                        {
-                            'code': 'PROCESSING_ERROR',
-                            'message': error_message,
-                        }
-                    ],
-                    project_id=wrapper.project_id,
-                    retry_count=retry_count,
-                    first_attempt_at=first_attempt_at,
-                    dead_letter_reason=wrapper.dead_letter_reason or None,
-                )
-                logger.warning(f"⚠️ Task {task.task_id} failed in handler")
-
-            # Acknowledge the message
-            channel.basic_ack(delivery_tag=method.delivery_tag)
-
-        except DecodeError as e:
-            logger.error(f"❌ Failed to parse protobuf message: {e}")
-            self._log_failed_message(body, f"Protobuf decode error: {e}", properties)
-            try:
-                channel.basic_ack(delivery_tag=method.delivery_tag)
-            except Exception:
-                pass
+            if ack_channel and getattr(ack_channel, "is_open", False):
+                ack_channel.basic_ack(delivery_tag=delivery_tag)
 
         except Exception as e:
-            logger.error(f"❌ Error processing task: {e}", exc_info=True)
+            logger.error(f"❌ Error processing task {task.task_id}: {e}", exc_info=True)
 
-            # Publish error result if we have the task
-            if task:
-                first_attempt_at = (
-                    self.mapper.timestamp_to_datetime(wrapper.first_attempt_at)
-                    if wrapper and wrapper.HasField('first_attempt_at')
-                    else None
-                )
-                self.publish_multi_agent_task(
-                    task=task,
-                    status=TaskStatus.FAILED,
-                    project_id=wrapper.project_id if wrapper else task.project_id,
-                    retry_count=wrapper.retry_count if wrapper else 0,
-                    first_attempt_at=first_attempt_at,
-                    dead_letter_reason=wrapper.dead_letter_reason if wrapper and wrapper.dead_letter_reason else None,
-                    errors=[{
-                        'code': 'PROCESSING_ERROR',
-                        'message': str(e),
-                    }],
-                )
-            else:
-                self._log_failed_message(body, f"Processing error: {e}", properties)
+            first_attempt_at = (
+                self.mapper.timestamp_to_datetime(wrapper.first_attempt_at)
+                if wrapper and wrapper.HasField('first_attempt_at')
+                else None
+            )
+            self.publish_multi_agent_task(
+                task=task,
+                status=TaskStatus.FAILED,
+                project_id=wrapper.project_id if wrapper else task.project_id,
+                retry_count=wrapper.retry_count if wrapper else 0,
+                first_attempt_at=first_attempt_at,
+                dead_letter_reason=wrapper.dead_letter_reason if wrapper and wrapper.dead_letter_reason else None,
+                errors=[{
+                    'code': 'PROCESSING_ERROR',
+                    'message': str(e),
+                }],
+            )
 
-            # Acknowledge to prevent requeue loops
             try:
-                channel.basic_ack(delivery_tag=method.delivery_tag)
-            except Exception:
-                pass
+                if ack_channel and getattr(ack_channel, "is_open", False):
+                    ack_channel.basic_ack(delivery_tag=delivery_tag)
+            except Exception as ack_err:
+                logger.error(f"Failed to ack task {task.task_id} after error: {ack_err}")
+
+    def _flush_in_flight(self) -> None:
+        """Publish and ack any in-flight task results after a reconnect.
+
+        Called before reconnecting so that results computed by worker threads
+        (while the connection was down) are not lost.
+        """
+        with self._in_flight_lock:
+            if not self._in_flight:
+                return
+            pending = dict(self._in_flight)
+            self._in_flight.clear()
+
+        logger.info(f"🔄 Flushing {len(pending)} in-flight task(s) after reconnect...")
+
+        # Ensure we have a fresh connection
+        try:
+            self._ensure_connected()
+        except Exception as e:
+            logger.error(f"❌ Cannot flush in-flight tasks — reconnection failed: {e}")
+            # Put them back so they aren't lost forever
+            with self._in_flight_lock:
+                self._in_flight.update(pending)
+            return
+
+        for delivery_tag, ctx in pending.items():
+            task = ctx.get("task")
+            task_id = task.task_id if task else "unknown"
+            try:
+                self._finish_message(delivery_tag, channel=self.consume_channel)
+                logger.info(f"✅ Flushed in-flight task {task_id}")
+            except Exception as e:
+                logger.error(f"❌ Failed to flush in-flight task {task_id}: {e}", exc_info=True)
+                # Requeue the message so it will be retried
+                try:
+                    if self.consume_channel and getattr(self.consume_channel, "is_open", False):
+                        self.consume_channel.basic_nack(delivery_tag=delivery_tag, requeue=True)
+                except Exception:
+                    pass
 
     def stop_consuming(self) -> None:
-        """Stop the consumer gracefully."""
+        """Stop the consumer gracefully, waiting for in-flight tasks to finish."""
         self._is_consuming = False
         if self.consume_channel and getattr(self.consume_channel, "is_open", False):
             try:
                 self.consume_channel.stop_consuming()
             except Exception as e:
                 logger.warning(f"Error stopping consumer: {e}")
+
+        # Wait for in-flight worker threads to finish (up to 5 minutes)
+        deadline = time.time() + 300
+        while time.time() < deadline:
+            with self._in_flight_lock:
+                if not self._in_flight:
+                    break
+            logger.info(f"⏳ Waiting for {len(self._in_flight)} in-flight task(s) to finish...")
+            time.sleep(2)
+
+        with self._in_flight_lock:
+            remaining = len(self._in_flight)
+        if remaining:
+            logger.warning(f"⚠️ Timeout waiting for {remaining} in-flight task(s). They may be requeued.")
 
 
 # ==================== Singleton Instance ====================
