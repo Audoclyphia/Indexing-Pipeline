@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "benchmark_id": "audoclyphia-petclinic-cross-repo-v1",
+  "project_id": "audoclyphia-camera-ready-petclinic-20260909",
+  "annotation": {
+    "required_annotators": 2,
+    "completed_human_annotators": 0,
+    "status": "pending_two_author_consensus",
+    "note": "The six links are source-audited and ready for independent author confirmation; do not describe them as two-author consensus until that confirmation is recorded."
+  },
+  "configuration": {
+    "llm_model": "google/gemini-2.5-flash-lite",
+    "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+    "temperature": 0,
+    "embedding_threshold": 0.7,
+    "confidence_threshold": 0.25,
+    "pair_cap": 0
+  },
+  "scope": {
+    "endpoint_definition": "Direct HTTP links from the six declared Spring service-client methods to provider endpoints; browser-controller and higher-level facade calls are outside this endpoint-level universe.",
+    "endpoint_source_symbols": [
+      "CustomersServiceClient.getOwner",
+      "CustomersServiceClient.searchOwners",
+      "VetsServiceClient.getVet",
+      "VetsServiceClient.getAllVets",
+      "VisitsServiceClient.getVisitsForPets",
+      "VisitsServiceClient.getVisitsForVet"
+    ]
+  },
+  "repositories": [
+    {
+      "id": "audoclyphia-evals/petclinic-api-gateway",
+      "role": "caller",
+      "url": "https://github.com/audoclyphia-evals/petclinic-api-gateway",
+      "sha": "b0e5d23e3129a170eeb04adaf81235b433a8f3ab"
+    },
+    {
+      "id": "audoclyphia-evals/petclinic-customers-service",
+      "role": "provider",
+      "url": "https://github.com/audoclyphia-evals/petclinic-customers-service",
+      "sha": "333870405eab0f99fdc39cf2174ddb262e4cc13b"
+    },
+    {
+      "id": "audoclyphia-evals/petclinic-vets-service",
+      "role": "provider",
+      "url": "https://github.com/audoclyphia-evals/petclinic-vets-service",
+      "sha": "4d92a93a4f42829051cf48b1dfec45d34eefaa66"
+    },
+    {
+      "id": "audoclyphia-evals/petclinic-visits-service",
+      "role": "provider",
+      "url": "https://github.com/audoclyphia-evals/petclinic-visits-service",
+      "sha": "86b4001f3756a96cd08cc508edbc514200cbb934"
+    }
+  ],
+  "repository_links": [
+    {
+      "id": "repo-gateway-customers",
+      "source_repo": "audoclyphia-evals/petclinic-api-gateway",
+      "target_repo": "audoclyphia-evals/petclinic-customers-service",
+      "endpoint_link_ids": ["ep-customers-owner", "ep-customers-search"]
+    },
+    {
+      "id": "repo-gateway-vets",
+      "source_repo": "audoclyphia-evals/petclinic-api-gateway",
+      "target_repo": "audoclyphia-evals/petclinic-vets-service",
+      "endpoint_link_ids": ["ep-vets-one", "ep-vets-all"]
+    },
+    {
+      "id": "repo-gateway-visits",
+      "source_repo": "audoclyphia-evals/petclinic-api-gateway",
+      "target_repo": "audoclyphia-evals/petclinic-visits-service",
+      "endpoint_link_ids": ["ep-visits-pets", "ep-visits-vet"]
+    }
+  ],
+  "endpoint_links": [
+    {
+      "id": "ep-customers-owner",
+      "source_repo": "audoclyphia-evals/petclinic-api-gateway",
+      "source_symbol": "CustomersServiceClient.getOwner",
+      "source_evidence": {"path": "src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java", "lines": [36, 40]},
+      "target_repo": "audoclyphia-evals/petclinic-customers-service",
+      "target_symbol": "OwnerResource.findOwner",
+      "target_evidence": {"path": "src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java", "lines": [39, 40, 67, 69]},
+      "http_method": "GET",
+      "http_path": "/owners/{ownerId}"
+    },
+    {
+      "id": "ep-customers-search",
+      "source_repo": "audoclyphia-evals/petclinic-api-gateway",
+      "source_symbol": "CustomersServiceClient.searchOwners",
+      "source_evidence": {"path": "src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java", "lines": [47, 51]},
+      "target_repo": "audoclyphia-evals/petclinic-customers-service",
+      "target_symbol": "OwnerResource.searchOwners",
+      "target_evidence": {"path": "src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java", "lines": [39, 40, 84, 89]},
+      "http_method": "GET",
+      "http_path": "/owners/search"
+    },
+    {
+      "id": "ep-vets-one",
+      "source_repo": "audoclyphia-evals/petclinic-api-gateway",
+      "source_symbol": "VetsServiceClient.getVet",
+      "source_evidence": {"path": "src/main/java/org/springframework/samples/petclinic/api/application/VetsServiceClient.java", "lines": [41, 46]},
+      "target_repo": "audoclyphia-evals/petclinic-vets-service",
+      "target_symbol": "VetResource.showResourcesVet",
+      "target_evidence": {"path": "src/main/java/org/springframework/samples/petclinic/vets/web/VetResource.java", "lines": [37, 38, 56, 60]},
+      "http_method": "GET",
+      "http_path": "/vets/{vetId}"
+    },
+    {
+      "id": "ep-vets-all",
+      "source_repo": "audoclyphia-evals/petclinic-api-gateway",
+      "source_symbol": "VetsServiceClient.getAllVets",
+      "source_evidence": {"path": "src/main/java/org/springframework/samples/petclinic/api/application/VetsServiceClient.java", "lines": [52, 57]},
+      "target_repo": "audoclyphia-evals/petclinic-vets-service",
+      "target_symbol": "VetResource.showResourcesVetList",
+      "target_evidence": {"path": "src/main/java/org/springframework/samples/petclinic/vets/web/VetResource.java", "lines": [37, 38, 47, 50]},
+      "http_method": "GET",
+      "http_path": "/vets"
+    },
+    {
+      "id": "ep-visits-pets",
+      "source_repo": "audoclyphia-evals/petclinic-api-gateway",
+      "source_symbol": "VisitsServiceClient.getVisitsForPets",
+      "source_evidence": {"path": "src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java", "lines": [42, 47]},
+      "target_repo": "audoclyphia-evals/petclinic-visits-service",
+      "target_symbol": "VisitResource.read",
+      "target_evidence": {"path": "src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java", "lines": [46, 48, 74, 77]},
+      "http_method": "GET",
+      "http_path": "/pets/visits"
+    },
+    {
+      "id": "ep-visits-vet",
+      "source_repo": "audoclyphia-evals/petclinic-api-gateway",
+      "source_symbol": "VisitsServiceClient.getVisitsForVet",
+      "source_evidence": {"path": "src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java", "lines": [50, 55]},
+      "target_repo": "audoclyphia-evals/petclinic-visits-service",
+      "target_symbol": "VisitResource.readByVet",
+      "target_evidence": {"path": "src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java", "lines": [46, 48, 80, 82]},
+      "http_method": "GET",
+      "http_path": "/vets/{vetId}/visits"
+    }
+  ]
+}

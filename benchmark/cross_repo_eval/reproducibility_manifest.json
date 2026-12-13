@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "frozen_at_utc": "2026-09-09T06:55:00Z",
+  "paper_source": "Audoclyphia_camera_ready_merged_revised.tex",
+  "final_artifacts": {
+    "verified_at_utc": "2026-09-14T13:18:36Z",
+    "source_sha256": "BD00822C6993D840B13A2D2C8DF6BF62C96621B6B9C7C6CD68962A56400458B5",
+    "pdf_sha256": "6B0CCD41C31BAD6774F91F37677016D3ED5BBBDC39917DC66DDA38C96D1C2892",
+    "pdf_pages": 4,
+    "pdf_page_size": "A4",
+    "pdf_version": "1.5",
+    "pdf_fonts_embedded": true,
+    "pdf_annotations": 0,
+    "pdf_bookmarks": 0,
+    "pdf_attachments": 0,
+    "pdf_encrypted": false
+  },
+  "components": {
+    "indexing-pipeline": "c2339e8cee429ca0da410c2758cf3fcf9848fe3f",
+    "Github-Integration-Service": "eb2297d130dc14f9efb33b7631958542dacd8cea",
+    "Multi-AI-Agents-System": "7201613f6009d7dac2361a21fd6366880bab6119",
+    "Platform-Backend": "7e013819ee726ac11c8964f67269a35fc510c1da",
+    "Platform-Frontend": "fb0e3cb73a5faa29d40e916624a2b77b31ff62a0"
+  },
+  "runtime": {
+    "os": "Microsoft Windows NT 10.0.26200.0",
+    "architecture": "x64",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_processors": 16,
+    "available_memory_bytes_at_capture": 21319708672,
+    "python": "3.12.14",
+    "docker_client": "29.4.3",
+    "docker_desktop": "4.73.0",
+    "docker_server": "29.4.3",
+    "docker_status": "available",
+    "neo4j": "5.26.30",
+    "benchmark_container": "neo4j:5.26 with APOC, isolated project and no persistent volume"
+  },
+  "cross_repository_benchmark": {
+    "ground_truth_file": "petclinic_ground_truth.json",
+    "ground_truth_sha256": "83B75507C47A45AC3A6A8643DBB7F2DBDDF249BD033A36C1A06D02BB65C45382",
+    "results_file": "results.json",
+    "results_sha256": "59CEA693A02B624F62DEEBF5B697D997374A1CFE810B924E8FDCC5C9F6ECD01B",
+    "project_id": "audoclyphia-camera-ready-petclinic-20260909",
+    "requested_repetitions": 3,
+    "completed_repetitions": 3,
+    "raw_run_sha256": {
+      "run-1": "ACC02ED6BA8F9E3902B628DBD634BF47F14C5BEB39BAEA3F796D7745B69A1FC9",
+      "run-2": "3AC47364C8BDE8C6FCBD5979E6F2AACC3CABAF20D3A16498025A1804598FD8E3",
+      "run-3": "D3642A64F889664ED17DE0BFEFF89A58C4EDB034C30CDF8461E7DE75272F41A3"
+    },
+    "manual_error_audit_file": "manual_error_audit.json",
+    "manual_error_audit_sha256": "FC33218DD37ABCF20E5C263D91DB002A106826DB2BA546D7A8FD381DB46F14F6",
+    "configuration": {
+      "llm_model": "google/gemini-2.5-flash-lite",
+      "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+      "temperature": 0,
+      "embedding_threshold": 0.7,
+      "confidence_threshold": 0.25,
+      "pair_cap": 0
+    },
+    "metric_definitions": {
+      "precision": "TP/(TP+FP), or 0 when no positive link is emitted",
+      "recall": "TP/(TP+FN), or 0 when ground truth has no positive link",
+      "f1": "harmonic mean of precision and recall, or 0 when both are 0",
+      "candidate_recall": "ground-truth endpoint links present after embedding prefilter divided by six",
+      "repository_match": "exact directed source-repository to target-repository pair",
+      "endpoint_universe": "the six declared Spring service-client source methods; browser-controller and facade predictions are outside the endpoint-level universe",
+      "endpoint_match": "exact normalized source repository, caller symbol, target repository, HTTP method, and path"
+    },
+    "observed_results": {
+      "run_consistency": "all three repetitions produced identical metric and error sets",
+      "repository_level": {"tp": 3, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0, "f1": 1.0},
+      "endpoint_level": {"tp": 5, "fp": 2, "fn": 1, "precision": 0.7142857142857143, "recall": 0.8333333333333334, "f1": 0.7692307692307692},
+      "candidate_stage_recall": 0.8333333333333334,
+      "annotation_status": "pending_two_author_consensus"
+    }
+  },
+  "archived_artifact_corpus": {
+    "description": "13 archived workflow runs over seven unique repositories; seven initialization snapshots and six update snapshots.",
+    "repositories": [
+      {
+        "name": "black",
+        "url": "https://github.com/audoclyphia-evals/black",
+        "language": "Python",
+        "canonical_source_sha": "58c023cac4fb23498ad85628999b9f95eb3056c1",
+        "canonical_output_sha": "2e527ab3323595ae417dca20f74d06f1009a2658"
+      },
+      {
+        "name": "code",
+        "url": "https://github.com/audoclyphia-evals/code",
+        "language": "JavaScript",
+        "canonical_source_sha": "8d6b6011d8cc0835b1190f8030dc358dd73eff74",
+        "canonical_output_sha": "daf74ae036831be230c339680f16a49ed749545e"
+      },
+      {
+        "name": "petclinic-api-gateway",
+        "url": "https://github.com/audoclyphia-evals/petclinic-api-gateway",
+        "language": "Java",
+        "canonical_source_sha": "9656868e239f9f04833c8bfa1b19a00f2412065e",
+        "canonical_output_sha": "b8b27bfcbd5327f944a8a9b53b62473ab734709e"
+      },
+      {
+        "name": "petclinic-customers-service",
+        "url": "https://github.com/audoclyphia-evals/petclinic-customers-service",
+        "language": "Java",
+        "canonical_source_sha": "333870405eab0f99fdc39cf2174ddb262e4cc13b",
+        "canonical_output_sha": "7a8d688f484cd8bc1c6b13897e639ee9bfb7815f"
+      },
+      {
+        "name": "petclinic-vets-service",
+        "url": "https://github.com/audoclyphia-evals/petclinic-vets-service",
+        "language": "Java",
+        "canonical_source_sha": "f1573fea36d585172476acf5dfadca5e1de90f24",
+        "canonical_output_sha": "7485b4bef22c0ede96785953ae88afb032be553f"
+      },
+      {
+        "name": "petclinic-visits-service",
+        "url": "https://github.com/audoclyphia-evals/petclinic-visits-service",
+        "language": "Java",
+        "canonical_source_sha": "7f9e09dd5d4c79df7757c6c576956eb3425722e4",
+        "canonical_output_sha": "89f64db7af4d4aa5c040567ef5aef925bb7b8759"
+      },
+      {
+        "name": "spdlog",
+        "url": "https://github.com/audoclyphia-evals/spdlog",
+        "language": "C++",
+        "canonical_source_sha": "2c5c72783e00394ffce1c8a336e32328066a7da0",
+        "canonical_output_sha": "33b471a11c5b0803e3a2c1bdd31f3e88a125e343"
+      }
+    ],
+    "valid_update_scenarios": [
+      {"name": "code", "source_sha": "544bdf989fe05d6f45a357039ca5e62fbf088649", "output_sha": "dc0834b28783847bb48efa2a66c94e916ef5d6a8"},
+      {"name": "petclinic-api-gateway", "source_sha": "b0e5d23e3129a170eeb04adaf81235b433a8f3ab", "output_sha": "59dac4d832393c19c01f9a49c14cc1afe5ee10a0"},
+      {"name": "petclinic-vets-service", "source_sha": "4d92a93a4f42829051cf48b1dfec45d34eefaa66", "output_sha": "31b6fe35c28d2cc66354451063003073b7c676ca"},
+      {"name": "petclinic-visits-service", "source_sha": "86b4001f3756a96cd08cc508edbc514200cbb934", "output_sha": "1831091b3f3bb9f19045246dd1b41b1a78ea521c"},
+      {"name": "spdlog", "source_sha": "9032beaa4bff508a81ef53db9a294eb756a4ddbf", "output_sha": "3675fe805416ffc7cdde65d33b3a0d8925879164"}
+    ],
+    "excluded_update": {
+      "name": "petclinic-customers-service_update",
+      "reason": "touched_files.json records no changed, added, or touched files at the evaluator boundary"
+    }
+  },
+  "deterministic_rescore": {
+    "command": "python -m evals.run_evals --root-only --output evals/output/camera_ready_deterministic_all.json",
+    "report": "Multi-AI-Agents-System/evals/output/camera_ready_deterministic_all.json",
+    "report_sha256": "98300C03EE4B1A170FDD359E2C8A4E4C3213163B82BA4243B8E7EF75797F6D3F",
+    "selection": {
+      "snapshot_rule": "lifecycle_stage == initialize",
+      "update_rule": "lifecycle_stage == update and repo_name != audoclyphia-evals_petclinic-customers-service_update"
+    },
+    "snapshot_category_results": {
+      "readme": {"n": 7, "mean": 0.6969571428571429},
+      "api": {"n": 6, "mean": 0.8079999999999999},
+      "uml": {"n": 6, "mean": 0.7726999999999999},
+      "orchestration": {"n": 7, "mean": 0.9881}
+    },
+    "update_category_results": {
+      "comments": {"n": 5, "mean": 0.38442},
+      "changelog": {"n": 5, "mean": 0.71248}
+    },
+    "reporting_rule": "Category means retain their actual denominators. The later camera-ready composite reconstruction is reported separately with its archived-data limitations."
+  },
+  "camera_ready_composite": {
+    "status": "historical_pre_source_comments_revision",
+    "report": "Multi-AI-Agents-System/evals/output/camera_ready_composite_reconstruction.json",
+    "report_sha256": "759C9C592D0E0ADC19459CB4C401B7F976A83163961E16C8C8BD32CF3298F99C",
+    "operation": "arithmetic reconstruction from archived outputs; no agents or LLMs invoked",
+    "track_weights": {
+      "deterministic": 0.4,
+      "ai_judged": 0.4,
+      "clear": 0.2
+    },
+    "scores": {
+      "deterministic": 0.716242,
+      "ai_judged": 0.763764,
+      "clear": 0.757644,
+      "overall": 0.743531,
+      "overall_percentage": 74.35,
+      "codewiki_descriptive_gap_percentage_points": 5.56
+    },
+    "limitations": [
+      "The archived AI-judge model identifier is missing.",
+      "Three CLEAR records with zero total latency and nonzero per-agent latency are excluded.",
+      "CodeWiki uses a different corpus, rubric, judges, and aggregation protocol; the numerical gap is descriptive, not a controlled head-to-head result."
+    ]
+  },
+  "camera_ready_composite_revised": {
+    "report": "Multi-AI-Agents-System/evals/output/comments_revised_composite.json",
+    "report_sha256": "A048D1E1A5CB02DC07299C3BB2E00F6641973F803D111E0B21C2B557A5810766",
+    "source_comments_report": "Multi-AI-Agents-System/evals/output/comments_source_audit_v1.json",
+    "source_comments_report_sha256": "605CD486AED64B725765F51831AB8ED30B0786DAD8431C7B6E30F085ED24195F",
+    "comments_protocol": "five equal-weight structural/coverage/integrity rates per update, then unweighted macro mean over five valid updates",
+    "scores": {
+      "comments": 0.7285087719298246,
+      "deterministic": 0.7735896842105263,
+      "ai_judged": 0.763764,
+      "clear": 0.757644,
+      "overall": 0.7664702736842106,
+      "overall_percentage": 76.64702736842106
+    },
+    "status": "exploratory_post_hoc_reconstruction_pending_manual_comment_flag_adjudication"
+  },
+  "human_study": {
+    "source_workbook": "Audoclyphia_ Automating Cross-Repository Software Documentation Human Evaluation (Responses) (2).xlsx",
+    "source_sha256": "78AA1E77A98225C3E98C45CF2C6DDDD48CD51F4BFAE3A885556B9AE9111F7603",
+    "analysis_script": "Multi-AI-Agents-System/evals/recompute_human_study.py",
+    "analysis_script_sha256": "AA2026593F9B11F40A618AFD730A79B342F9924648B31E256F2414D38E5B5217",
+    "analysis_report": "Multi-AI-Agents-System/evals/output/human_study_reanalysis.json",
+    "analysis_report_sha256": "0DD1E40DD41870A1171C27BC68EFAE016BD7A2937A8978150336A735AD0B9330",
+    "audoclyphia_blind_label_by_project": {"Black": "A", "PetClinic": "B", "spdlog": "A"},
+    "blind_label_mapping_status": "reconstructed_from_original_paper_means_pending_original_key_confirmation",
+    "participants": 20,
+    "participant_composition": {"students": 9, "junior_developers": 9, "senior_developers": 2},
+    "comparison": "blind fixed anonymous baseline package",
+    "audoclyphia_mean": 4.15,
+    "baseline_mean": 3.88,
+    "paired_mean_difference": 0.27,
+    "participant_cluster_bootstrap": {
+      "seed": 20260909,
+      "replicates": 200000,
+      "overall_rating_difference_95_percentile_ci": [0.05, 0.5125],
+      "non_tie_preference_share_95_percentile_ci": [0.4782608695652174, 0.7777777777777778]
+    },
+    "preferences": {
+      "audoclyphia": 34,
+      "baseline": 20,
+      "ties": 6,
+      "audoclyphia_share_excluding_ties": 0.6296296296296297,
+      "audoclyphia_share_all_judgments": 0.5666666666666667
+    }
+  },
+  "known_provenance_limitations": [
+    "The customers update has zero touched-file ground truth and is excluded from update metrics.",
+    "The canonical customers snapshot and spdlog snapshot have recovered provenance defects; they remain archived snapshot evidence, not clean regeneration claims.",
+    "Legacy AI-judge model configuration was not preserved.",
+    "Three legacy CLEAR sidecars contain zero total latency despite nonzero agent timings."
+  ]
+}
