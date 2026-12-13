@@ -41,3 +41,5 @@ pyarrow>=14.0.1,<16.0.0
 datasets>=2.18.0,<3.0.0
 # numpy 1.x for binary compat with hdbscan/umap-learn C extensions
 numpy<2.0.0
+# huggingface_hub<0.25.0 needed for sentence-transformers compatibility (cached_download function)
+huggingface_hub<0.25.0

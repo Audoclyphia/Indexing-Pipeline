@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "benchmark_id": "audoclyphia-petclinic-cross-repo-v1",
+  "audited_at": "2026-09-09T09:55:00+03:00",
+  "scope": "All unique endpoint-level false positives and false negatives reported across runs 1--3.",
+  "run_consistency": {"identical_error_sets": true, "runs_checked": ["run-1", "run-2", "run-3"]},
+  "false_positives": [
+    {
+      "source_symbol": "VetsServiceClient.getVet",
+      "predicted_target_repo": "audoclyphia-evals/petclinic-visits-service",
+      "predicted_target_symbol": "VisitResource.readByVet",
+      "source_path": "src/main/java/org/springframework/samples/petclinic/api/application/VetsServiceClient.java",
+      "source_lines": [41, 46],
+      "target_path": "src/main/java/org/springframework/samples/petclinic/visits/web/VisitResource.java",
+      "target_lines": [80, 82],
+      "disposition": "confirmed_false_positive",
+      "evidence": "The source calls host vets-service at /vets/{vetId}; the predicted target is in visits-service and requires the additional /visits suffix. The correct vets-service edge was also emitted."
+    },
+    {
+      "source_symbol": "VisitsServiceClient.getVisitsForVet",
+      "predicted_target_repo": "audoclyphia-evals/petclinic-vets-service",
+      "predicted_target_symbol": "VetResource.showResourcesVet",
+      "source_path": "src/main/java/org/springframework/samples/petclinic/api/application/VisitsServiceClient.java",
+      "source_lines": [50, 55],
+      "target_path": "src/main/java/org/springframework/samples/petclinic/vets/web/VetResource.java",
+      "target_lines": [56, 60],
+      "disposition": "confirmed_false_positive",
+      "evidence": "The source calls host visits-service at /vets/{vetId}/visits; the predicted vets-service endpoint omits /visits and is in the wrong repository. The correct visits-service edge was also emitted."
+    }
+  ],
+  "false_negatives": [
+    {
+      "source_symbol": "CustomersServiceClient.searchOwners",
+      "expected_target_repo": "audoclyphia-evals/petclinic-customers-service",
+      "expected_target_symbol": "OwnerResource.searchOwners",
+      "source_path": "src/main/java/org/springframework/samples/petclinic/api/application/CustomersServiceClient.java",
+      "source_lines": [47, 51],
+      "target_path": "src/main/java/org/springframework/samples/petclinic/customers/web/OwnerResource.java",
+      "target_lines": [84, 89],
+      "disposition": "confirmed_false_negative",
+      "failure_stage": "embedding_candidate_prefilter",
+      "evidence": "The source and provider code both define GET /owners/search, but no candidate pair for CustomersServiceClient.searchOwners was exported, so the verifier could not recover the link."
+    }
+  ]
+}
