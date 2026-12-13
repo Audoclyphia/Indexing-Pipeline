@@ -1,0 +1,46 @@
+sequenceDiagram
+    autonumber
+    %% Participants grounded in context
+    participant ES as "ExampleScript"
+    participant LCD as "LouvainCommunityDetection"
+    participant KG as "KnowledgeGraph"
+    participant LLM as "LLM"
+
+    %% Flow: Example script triggers community detection
+    ES->>LCD: create instance(config, nodes, relations)
+    activate LCD
+    LCD-->>ES: instance created
+    deactivate LCD
+
+    %% Step 1: Load graph from knowledge graph
+    ES->>LCD: load_graph()
+    activate LCD
+    LCD->>KG: fetch nodes and relations
+    activate KG
+    KG-->>LCD: nodes, relations
+    deactivate KG
+    deactivate LCD
+
+    %% Step 2: Detect communities (internal resolution optimization)
+    ES->>LCD: detect()
+    activate LCD
+    note over LCD: Internally runs Louvain algorithm#59; includes resolution optimization
+    LCD-->>ES: community assignments
+    deactivate LCD
+
+    %% Step 3: Build community nodes with summaries
+    ES->>LCD: build_community_nodes(top_k)
+    activate LCD
+    %% Internal: build context for each community
+    LCD->>KG: fetch node details for context building
+    activate KG
+    KG-->>LCD: node details
+    deactivate KG
+    %% Internal: generate summaries via LLM
+    LCD->>LLM: batch generate summaries(context_map)
+    activate LLM
+    LLM-->>LCD: summaries
+    deactivate LLM
+    %% Compute centroids and build nodes/relations
+    LCD-->>ES: community nodes and relations
+    deactivate LCD
